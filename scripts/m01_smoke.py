@@ -1,6 +1,7 @@
 """Fixed M01 filesystem cases; disposable fixtures only, never execute Markdown."""
 import platform
 from pathlib import Path
+import re
 import shutil
 import stat
 import subprocess
@@ -22,8 +23,9 @@ CASE_NAMES = ("paths", "navigation", "listing", "create-files", "copy-move",
               "delete-safely", "search-files", "metadata-links")
 
 
-def fixed_commands(label):
+def fixed_commands(label, platform_name=None):
     """All argv tails are literals; no paths or commands supplied by learners."""
+    platform_name = sys.platform if platform_name is None else platform_name
     if label == "CMD":
         return {
             "paths": ("cd",),
@@ -35,7 +37,7 @@ def fixed_commands(label):
             "delete-safely": (r"dir /b workspace\disposable.txt",
                               r"del workspace\disposable.txt"),
             "search-files": (r"dir /b /s /a-d workspace\*.txt",),
-            "metadata-links": (r"dir /a workspace\note.txt",),
+            "metadata-links": (r"for %I in (workspace\note.txt) do @echo %~nxI %~zI %~aI",),
         }
     if label in ("Windows PowerShell", "PowerShell 7"):
         return {
@@ -49,9 +51,18 @@ def fixed_commands(label):
             "delete-safely": ("(Get-Item -LiteralPath workspace/disposable.txt).Name",
                               "Remove-Item -LiteralPath workspace/disposable.txt"),
             "search-files": ("Get-ChildItem -LiteralPath workspace -Force -Filter '*.txt' -File -Recurse | ForEach-Object { $_.FullName }",),
-            "metadata-links": ("Get-Item -LiteralPath workspace/note.txt | Select-Object -ExpandProperty Name",),
+            "metadata-links": ("$item = Get-Item -LiteralPath workspace/note.txt; "
+                               "'{0}|{1}|{2}|{3}' -f $item.Name, $item.Length, "
+                               "$item.PSIsContainer, ([int]$item.Attributes)",),
         }
     if label in ("Bash", "Zsh"):
+        # BSD stat uses octal mode; GNU stat uses hexadecimal raw mode.
+        if platform_name == "darwin":
+            metadata = "stat -f '%N|%z|%Op' workspace/note.txt"
+        elif platform_name.startswith("linux"):
+            metadata = "stat -c '%n|%s|%f' workspace/note.txt"
+        else:
+            raise ValueError("unsupported POSIX metadata platform: " + platform_name)
         return {
             "paths": ("pwd -P",),
             "navigation": ("cd workspace && pwd -P",),
@@ -61,7 +72,7 @@ def fixed_commands(label):
                           "mv -i workspace/copy.txt workspace/renamed.txt"),
             "delete-safely": ("ls -l workspace/disposable.txt", "rm workspace/disposable.txt"),
             "search-files": ("find workspace -type f -name '*.txt'",),
-            "metadata-links": ("stat workspace/note.txt", "ln -s note.txt workspace/link.txt",
+            "metadata-links": (metadata, "ln -s note.txt workspace/link.txt",
                                "ls -ld workspace/link.txt"),
         }
     raise ValueError("unknown shell: " + label)
@@ -71,9 +82,17 @@ def junction(path):
     return getattr(path, "is_junction", lambda: False)()
 
 
+def reparse_point(info):
+    # Python exposes Windows attributes on lstat; POSIX lacks this field.
+    return bool(getattr(info, "st_file_attributes", 0) &
+                stat.FILE_ATTRIBUTE_REPARSE_POINT)
+
+
 def snapshot(root):
     """Read only regular fixture bytes, without following links or junctions."""
-    if root.is_symlink() or junction(root) or not root.is_dir():
+    info = root.lstat()
+    if (root.is_symlink() or junction(root) or reparse_point(info) or
+            not stat.S_ISDIR(info.st_mode)):
         raise RuntimeError("invalid fixture root")
     result = {}
 
@@ -83,6 +102,8 @@ def snapshot(root):
             info = path.lstat()
             if junction(path):
                 raise RuntimeError("unexpected fixture junction: " + name)
+            if reparse_point(info):
+                raise RuntimeError("unexpected fixture reparse point: " + name)
             if stat.S_ISLNK(info.st_mode):
                 result[name] = ("link", str(path.readlink()))
             elif stat.S_ISDIR(info.st_mode):
@@ -146,6 +167,46 @@ def verify_search(output, root):
         raise RuntimeError("unexpected search membership: " + repr(actual))
 
 
+def verify_metadata(label, output, platform_name=None):
+    """Validate shell-reported identity, byte length and type/attributes."""
+    platform_name = sys.platform if platform_name is None else platform_name
+    size = len(DATA["workspace/note.txt"])
+    valid = False
+    if label == "CMD":
+        # FOR expansions report basename, byte count and attribute string.
+        # A leading d is a directory; l denotes a reparse/link attribute.
+        match = re.fullmatch(r"note\.txt ([0-9]+) (-[a-zA-Z-]+)", output)
+        valid = bool(match and int(match[1]) == size and
+                     not {"d", "l"}.intersection(match[2].lower()))
+    elif label in ("Windows PowerShell", "PowerShell 7"):
+        match = re.fullmatch(r"note\.txt\|([0-9]+)\|False\|([0-9]+)", output)
+        if match:
+            attrs = int(match[2])
+            valid = (int(match[1]) == size and attrs > 0 and
+                     not attrs & (stat.FILE_ATTRIBUTE_DIRECTORY |
+                                  stat.FILE_ATTRIBUTE_REPARSE_POINT))
+    elif label in ("Bash", "Zsh"):
+        if platform_name == "darwin":
+            mode_pattern, radix = r"[0-7]+", 8
+        elif platform_name.startswith("linux"):
+            mode_pattern, radix = r"[0-9a-fA-F]+", 16
+        else:
+            raise ValueError("unsupported POSIX metadata platform: " + platform_name)
+        match = re.fullmatch(r"workspace/note\.txt\|([0-9]+)\|(" +
+                             mode_pattern + r")", output)
+        valid = bool(match and int(match[1]) == size and
+                     stat.S_ISREG(int(match[2], radix)))
+    if not valid:
+        raise RuntimeError("incorrect metadata evidence: " + repr(output))
+
+
+def verify_link_output(output):
+    """Require a symbolic-link listing of the exact entry and relative target."""
+    if not re.fullmatch(r"l[rwxstST-]{9}[+@.]?\s+[^\r\n]+\s+"
+                        r"workspace/link\.txt -> note\.txt", output):
+        raise RuntimeError("incorrect link evidence: " + repr(output))
+
+
 def verify_case(label, prefix, name, root):
     """Operate only on a fresh, known fixture; validate before each mutation."""
     commands = fixed_commands(label)[name]
@@ -191,14 +252,12 @@ def verify_case(label, prefix, name, root):
     elif name == "search-files":
         verify_search(out, root)
     elif name == "metadata-links":
-        if "note.txt" not in out:
-            raise RuntimeError("metadata output missing fixture name")
+        verify_metadata(label, out)
         if label in ("Bash", "Zsh"):
             step(1)
             state["workspace/link.txt"] = ("link", "note.txt")
             link_output = step(2)
-            if "link.txt" not in link_output or "note.txt" not in link_output:
-                raise RuntimeError("link inspection missing name or target")
+            verify_link_output(link_output)
     else:
         raise ValueError("unknown case")
     require_state(root, state)

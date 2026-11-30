@@ -18,6 +18,16 @@ Terminal deletion commonly bypasses the recycle bin. Preview a single exact regu
 
 Create a fresh sandbox with regular workspace, disposable.txt and keep.txt, all fictional. Verify full paths and types; inspect disposable.txt first. Only if you choose to remove that exact file, run the confirmation command and approve only the expected target. A read-only preview is enough to practice without deleting.
 
+Before any delete command, confirm the recorded absolute lab path and inspect each parent component in the file manager: ordinary local directory, not a symbolic link, junction or other reparse point. If you cannot positively establish this, stop after read-only inspection. Execute the checks below one at a time, from the verified lab root, not as a pasted block.
+
+CMD read-only preflight: `cd`; `dir /a .`; `dir /a:l /b .`; `dir /a workspace`; `dir /a:l /b workspace`. In the parent listings, require workspace to be an ordinary directory and disposable.txt to be the exact regular file with a byte size, not a directory or reparse entry. Reject workspace or disposable.txt in the corresponding reparse listing; no matches can be reported as file not found. If any output is ambiguous or an inspection fails unexpectedly, stop. A bare-name listing alone does not establish type. CMD del accepts a directory target and can delete files inside it even without recursion or wildcards; see [Microsoft del documentation](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/del).
+
+Windows PowerShell 5.1 / PowerShell 7 read-only preflight: `Get-Location`; `Get-Item -LiteralPath '.', 'workspace', 'workspace/disposable.txt' | Select-Object FullName,PSIsContainer,Attributes,LinkType`. Require exact full paths, containers for the two directories, no container for disposable.txt, no ReparsePoint attribute or link type for any entry. Stop if any check is uncertain.
+
+Bash / Zsh read-only preflight: `pwd -P`; `ls -ld . workspace workspace/disposable.txt`. Require the recorded physical lab path, type d for both directories, type - for the exact file, and no symbolic link. Check the parent components as above.
+
+Only after all applicable checks pass, optionally run the matching confirmation command below. Do not approve any other target; stop if the listing or target changes. These commands are not a guarantee against concurrent changes.
+
 CMD: `dir /b workspace\disposable.txt`; `del /p workspace\disposable.txt`; `dir /b workspace`.
 
 Windows PowerShell 5.1 / PowerShell 7: `Get-Item -LiteralPath workspace/disposable.txt`; `Remove-Item -LiteralPath workspace/disposable.txt -WhatIf`; `Remove-Item -LiteralPath workspace/disposable.txt -Confirm`; `Get-ChildItem -LiteralPath workspace`.
@@ -28,7 +38,7 @@ Use only a new, verified, disposable M00 sandbox with fictional files. Verify th
 
 ## Expected results
 
-Before deletion both files exist. After confirmed deletion only keep.txt remains; if declined or only previewed, both remain. Verify with the final listing; deletion is not required for the guided activity.
+Expected results: every read-only check leaves both files unchanged. After confirmed deletion only keep.txt remains; if declined or only previewed, both remain. Verify with the final listing. Deletion is not required.
 
 ## Common errors
 
