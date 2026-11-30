@@ -1,6 +1,5 @@
 """Stdlib-only validation of the planned curriculum contract (not a runtime consumer)."""
 import json
-from pathlib import Path
 import re
 import sys
 
@@ -108,6 +107,29 @@ def expected_folder(module, slug):
     return "modules/" + module.lower() + "/" + slug
 
 
+WINDOWS_DEVICE_NAMES = frozenset(
+    {"con", "prn", "aux", "nul", "conin$", "conout$"} |
+    {prefix + digit for prefix in ("com", "lpt") for digit in "123456789¹²³"}
+)
+
+
+def windows_reserved_component(path):
+    # The stem before the first dot is reserved even with an extension.
+    # The manifest's ASCII path pattern already excludes trailing spaces,
+    # trailing dots and other forbidden Windows characters.
+    return next((part for part in path.split("/")
+                 if part.split(".", 1)[0].rstrip(" ").casefold() in WINDOWS_DEVICE_NAMES), None)
+
+
+def ancestors(path):
+    parts = path.split("/")
+    return {"/".join(parts[:i]) for i in range(1, len(parts))}
+
+
+def path_prefixes(paths):
+    return {parent for path in paths for parent in ancestors(path)}
+
+
 def validate_manifest(manifest, schema, tracked_paths=()):
     errors = schema_errors(manifest, schema)
     if errors:
@@ -130,10 +152,14 @@ def validate_manifest(manifest, schema, tracked_paths=()):
     seen_modules = set()
     seen_entries = set()
     paths = set()
-    tracked = set(tracked_paths)
+    tracked = {path.casefold() for path in tracked_paths}
+    tracked_directories = path_prefixes(tracked)
+    planned_directories = set()
     reference_total = 0
     for i, module in enumerate(modules):
         mid = module["id"]
+        if any(not module["titles"][locale].strip() for locale in LOCALES):
+            errors.append(mid + ": empty localized module title")
         if not set(module["prerequisites"]) <= seen_modules:
             errors.append(mid + ": unknown, self or forward module dependency")
         seen_modules.add(mid)
@@ -156,6 +182,8 @@ def validate_manifest(manifest, schema, tracked_paths=()):
                    any(not objective.strip() for objective in entry["objectives"][loc])
                    for loc in LOCALES):
                 errors.append(eid + ": empty localized text")
+            if len({len(entry["objectives"][locale]) for locale in LOCALES}) != 1:
+                errors.append(eid + ": localized objective count mismatch")
             if i == 7:
                 expected_level = LEVELS[0 if j < 3 else 1 if j < 6 else 2]
                 if entry["recommendedSeniority"] != expected_level:
@@ -177,12 +205,20 @@ def validate_manifest(manifest, schema, tracked_paths=()):
                 path = entry["localizedPaths"][locale]
                 if not folder or path != folder + "/README" + suffix + ".md":
                     errors.append(eid + ": noncanonical localized path")
+                if windows_reserved_component(path) is not None:
+                    errors.append(eid + ": Windows reserved path component: " + path)
                 folded = path.casefold()
+                parents = ancestors(folded)
                 if folded in paths:
                     errors.append(eid + ": duplicate localized path")
+                if parents & paths or folded in planned_directories:
+                    errors.append(eid + ": planned file/directory conflict: " + path)
+                if folded in tracked:
+                    errors.append(eid + ": planned path already tracked (case-insensitive): " + path)
+                if parents & tracked or folded in tracked_directories:
+                    errors.append(eid + ": tracked file/directory conflict: " + path)
                 paths.add(folded)
-                if path in tracked:
-                    errors.append(eid + ": planned path already tracked")
+                planned_directories.update(parents)
     if reference_total != INVENTORY["referenceOperations"]:
         errors.append("reference operation target mismatch")
     return errors

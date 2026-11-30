@@ -177,5 +177,32 @@
     ],
     "value": "x",
     "expect": "unexpected unexpected"
+  },
+  {
+    "name": "blank-module-title",
+    "path": [
+      "modules",
+      0,
+      "titles",
+      "pt-BR"
+    ],
+    "value": " \t\n",
+    "expect": "empty localized module title"
+  },
+  {
+    "name": "objective-parity-drift",
+    "path": [
+      "modules",
+      0,
+      "entries",
+      0,
+      "objectives",
+      "en"
+    ],
+    "value": [
+      "Distinguish OS, shell, CLI, console and emulator",
+      "Identify a separate concept"
+    ],
+    "expect": "localized objective count mismatch"
   }
 ]

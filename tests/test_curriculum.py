@@ -4,6 +4,7 @@ import unittest
 from scripts.validate import ROOT
 from scripts.validate_curriculum import (
     MANIFEST, SCHEMA, parse_json, validate_manifest, validate_repository, schema_errors,
+    windows_reserved_component,
 )
 
 
@@ -60,6 +61,50 @@ class CurriculumTests(unittest.TestCase):
         path = self.manifest["modules"][0]["entries"][0]["localizedPaths"]["en"]
         self.assertTrue(any("planned path already tracked" in e
                             for e in validate_manifest(self.manifest, self.schema, [path])))
+
+    def test_case_insensitive_tracked_path_collisions(self):
+        path = self.manifest["modules"][0]["entries"][0]["localizedPaths"]["en"]
+        for tracked in (path.lower(), path.upper(), path.replace("README", "ReadMe")):
+            with self.subTest(tracked=tracked):
+                errors = validate_manifest(self.manifest, self.schema, [tracked])
+                self.assertTrue(any("planned path already tracked" in e for e in errors), errors)
+
+    def test_tracked_file_directory_conflicts(self):
+        path = self.manifest["modules"][0]["entries"][0]["localizedPaths"]["en"]
+        folder = path.rsplit("/", 1)[0]
+        for tracked in (folder, folder.upper(), "modules/M00",
+                        path + "/nested.md", path.lower() + "/nested.md"):
+            with self.subTest(tracked=tracked):
+                errors = validate_manifest(self.manifest, self.schema, [tracked])
+                self.assertTrue(any("tracked file/directory conflict" in e for e in errors), errors)
+        # A shared directory and a similar but distinct sibling are legal.
+        self.assertEqual(validate_manifest(self.manifest, self.schema,
+                         [folder + "/notes.txt", folder + "-extra/README.md"]), [])
+
+    def test_windows_reserved_names_rejected(self):
+        # Pure metadata mutations: no reserved filesystem paths are created.
+        original = self.manifest["modules"][0]["entries"][0]["id"]
+        names = ("con", "prn", "aux", "nul",
+                 *("com" + str(i) for i in range(1, 10)),
+                 *("lpt" + str(i) for i in range(1, 10)))
+        for name in names:
+            with self.subTest(name=name):
+                data = copy.deepcopy(self.manifest)
+                entry = data["modules"][0]["entries"][0]
+                entry["id"] = "m00." + name
+                for locale, suffix in zip(("en", "pt-BR", "es"), ("", ".pt-BR", ".es")):
+                    entry["localizedPaths"][locale] = "modules/m00/" + name + "/README" + suffix + ".md"
+                for module in data["modules"]:
+                    for item in module["entries"]:
+                        item["prerequisites"] = [entry["id"] if p == original else p
+                                                 for p in item["prerequisites"]]
+                errors = validate_manifest(data, self.schema)
+                self.assertTrue(any("Windows reserved path component" in e for e in errors), errors)
+        for component in ("CON.txt", "NUL", "COM¹", "LPT².log", "CONIN$", "CONOUT$"):
+            with self.subTest(component=component):
+                self.assertEqual(windows_reserved_component("folder/" + component + "/README.md"), component)
+        for component in ("console", "com0", "com10", "lpt10", "auxiliary"):
+            self.assertIsNone(windows_reserved_component("folder/" + component + "/README.md"))
 
     def test_unknown_schema_keyword(self):
         self.assertTrue(schema_errors({}, {"unsupported": True}))

@@ -102,13 +102,13 @@
           },
           "objectives": {
             "en": [
-              "Identify CMD, PowerShell, Bash and Zsh environments"
+              "Identify CMD, Windows PowerShell 5.1, PowerShell 7, Bash and Zsh environments, distinguishing Git Bash and WSL as environments rather than assuming tested compatibility"
             ],
             "pt-BR": [
-              "Identificar ambientes CMD, PowerShell, Bash e Zsh"
+              "Identificar ambientes CMD, Windows PowerShell 5.1, PowerShell 7, Bash e Zsh, distinguindo Git Bash e WSL como ambientes, sem presumir compatibilidade testada"
             ],
             "es": [
-              "Identificar entornos CMD, PowerShell, Bash y Zsh"
+              "Identificar entornos CMD, Windows PowerShell 5.1, PowerShell 7, Bash y Zsh, distinguiendo Git Bash y WSL como entornos, sin presuponer compatibilidad probada"
             ]
           },
           "prerequisites": [
