@@ -10,6 +10,8 @@ Each PR: scope approval, verify baseline, authorized branch, implementation/test
 
 ## Sprint 01D candidate
 
+Historical snapshot (as of that stage; superseded by the Sprint 01 closure below).
+
 The planned manifest, schema and validation are implemented in the candidate; no learning content is published. Contracts are preliminary and require the PR gates before acceptance. [Contracts](contracts/README.md).
 
 ## Sprint 01 closure / Sprint 02

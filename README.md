@@ -4,7 +4,7 @@
 
 Study. Understand. Practice.
 
-Free independent guide from Ramon Rodriguez Learning Hub. Foundation closed; M00 lessons available in this candidate, other modules, projects, reference and assessments planned. v1.0.0 remains a target, not a release. No mandatory Python, Git or paid services.
+Free independent guide from Ramon Rodriguez Learning Hub. Foundation closed; M00 lessons available in this repository, other modules, projects, reference and assessments planned. v1.0.0 remains a target, not a release. No mandatory Python, Git or paid services.
 
 [Start M00: Terminal, shell and CLI](modules/m00/terminal-concepts/README.md)
 

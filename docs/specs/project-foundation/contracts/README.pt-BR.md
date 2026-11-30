@@ -4,6 +4,8 @@
 
 Status: 0.2.0, candidato Sprint 02; 0.1.0 aceito na Sprint 01. Sem integração ativa.
 
+Snapshot histórico 0.1.0: as sete seções e o parágrafo de verificação seguintes preservam o desenho da Sprint 01D aceito no encerramento. As afirmações em linguagem de planejamento referem-se apenas àquela etapa. As alterações normativas atuais de publicação curricular estão em Evolução do contrato 0.2.0 abaixo; disposições não alteradas continuam aplicáveis.
+
 ## 1. Manifesto curricular
 Inventário planejado canônico: [manifesto](../../../../curriculum/manifest.json) e [schema](../../../../schemas/curriculum-manifest.schema.json). IDs de módulo M00–M09, IDs estáveis de entrada mNN.slug-semântico, ordens explícitas iniciando em um. IDs independentes dos títulos traduzidos; mudança exige migração revisada. Ordem de entrada é navegação, não afirmação de que toda entrada anterior é obrigatória. Pré-requisitos de módulo são dependências mínimas; os das entradas são IDs anteriores explícitos, podem cruzar módulos e não podem formar ciclos. Títulos e listas de objetivos exigem en, pt-BR e es. Dificuldade e senioridade recomendada são campos independentes. Caminhos planejados são reservados, não documentos existentes; sem placeholders ou aulas na 01D. Schema 0.1.0 aceita apenas status planejado; evolução revisada é necessária antes de materializar aulas.
 
@@ -28,8 +30,10 @@ Consumidor confiável independente, contrato versionado e pin/lock exato aprovad
 ## Verificação
 Executar os três jobs existentes com etapa de validação curricular e todos os testes. Fixtures negativas são mutações sintéticas, não currículo publicado. Review no HEAD exato, auditoria separada, autorização explícita de squash, verificação pós-merge. Sem encerramento automático antes das evidências.
 
-## Contract evolution 0.2.0
+## Evolução do contrato 0.2.0
 
 Contrato 0.2.0 (candidato Sprint 02): status do guia planned para zero entradas publicadas, in-progress para publicação parcial, published para todas; status das entradas planned ou published. Published exige arquivos UTF-8 exatos, rastreados, regulares e não vazios nos três idiomas; aulas exigem seções localizadas ordenadas, objetivos correspondentes e navegação. Caminhos planned permanecem ausentes, inclusive colisões sem distinção de maiúsculas. Pré-requisitos das entradas publicadas devem estar publicados. IDs, caminhos, dependências e inventário Standard preservados. Published significa disponibilidade no repositório, não release. Apenas M00 materializado aqui. Paridade semântica e correção de exemplos exigem revisão.
+
+Markdown didático controlado: título seguido de linha vazia, linha independente de links simples de idioma na ordem en/pt-BR/es e linha vazia. Seguem dez títulos de seções localizadas isolados. Objetivos são linhas de texto simples visível que correspondem exatamente à ordem dos objetivos do manifesto. A seção final de navegação contém uma linha independente de links simples: guia, aula anterior publicada se houver, próxima aula publicada se houver. Rótulos com texto legível; caminhos relativos exatos, separador ` · `, sem invólucros HTML ou Markdown. Cada seção exige prosa visível significativa (rótulos dos links de pré-requisitos/navegação contam); código inline ou em bloco é complementar e não substitui prosa, objetivos, títulos ou navegação. Blocos de crases/til em nível superior com linha vazia antes da abertura são permitidos; HTML bruto/comentários, blocos indentados, citações, definições de referência e escapes com barra invertida fora de código estão fora do modelo. Não é um renderizador Markdown geral. Testes fixos de shell nunca executam Markdown.
 
 Sprint 01 e 01D encerradas, 24/24 aceitos. Três runners aprovados, 22 testes e 16 fixtures cada, seis smoke tests fixos, zero erros. FMA-01–04 e CR-01 encerrados. Resultados históricos. 2026-11-30 · main `12d3ab109893aed1bf93577f2d13339ed177f27a` · [Encerramento oficial](https://github.com/RamonRDR/terminal-cli-study-guide/pull/2#issuecomment-7285826225) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46470039347).

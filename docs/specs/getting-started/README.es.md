@@ -6,7 +6,9 @@ Alcance: ocho lecciones M00, 24 documentos Markdown, contrato 0.2.0, sin cambiar
 
 Secuencia: especificación → pruebas de regresión → evolución del contrato → contenido → pruebas fijas de compatibilidad → CI/Codex → auditoría → squash autorizado → cierre posterior al merge. Ningún gate aceptado sin evidencia.
 
-## Acceptance Criteria
+Markdown didáctico controlado: título seguido de línea vacía, fila independiente de enlaces simples de idioma en orden en/pt-BR/es y línea vacía. Siguen diez encabezados de secciones localizadas aislados. Objetivos son líneas de texto simple visible que coinciden exactamente con el orden de objetivos del manifiesto. La sección final de navegación contiene una fila independiente de enlaces simples: guía, lección anterior publicada si existe, siguiente publicada si existe. Etiquetas con texto legible; rutas relativas exactas, separador ` · `, sin envoltorios HTML ni Markdown. Cada sección necesita prosa visible significativa (cuentan etiquetas de enlaces de prerrequisitos/navegación); código inline o en bloque es complementario y no sustituye prosa, objetivos, encabezados ni navegación. Se permiten bloques de acentos graves/virgulillas de nivel superior con línea vacía antes de abrir; HTML bruto/comentarios, bloques indentados, citas, definiciones de referencia y escapes con barra invertida fuera de código quedan fuera del modelo. No es un renderizador Markdown general. Las pruebas fijas de shell nunca ejecutan Markdown.
+
+## Criterios de aceptación
 
 - [ ] AC-02.01 · Base y evidencia de cierre
 - [ ] AC-02.02 · Gobernanza preservada

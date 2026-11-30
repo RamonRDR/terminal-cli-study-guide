@@ -4,7 +4,7 @@ import re
 import sys
 import posixpath
 
-from scripts.validate import ROOT, tracked_regular_files, LINK
+from scripts.validate import ROOT, tracked_regular_files
 
 MANIFEST = "curriculum/manifest.json"
 SCHEMA = "schemas/curriculum-manifest.schema.json"
@@ -143,6 +143,34 @@ GUIDE_READMES = {"en": "README.md", "pt-BR": "docs/localized/README.pt-BR.md",
                  "es": "docs/localized/README.es.md"}
 
 
+# A controlled lesson template, not a general Markdown renderer. Keep
+# navigation in standalone, plain link rows. No raw HTML, block quotes,
+# indented blocks or reference definitions outside fenced code examples.
+PLAIN_LINK = re.compile(r"\[([^\[\]<>\\\x60\r\n]+)\]\(([^()\s<>\\\x60]+)\)")
+FENCE = re.compile(r"^(\x60{3,}|~{3,})(.*)$")
+INLINE = re.compile(r"(?<!\x60)(\x60+)(?!\x60)(.*?)(?<!\x60)\1(?!\x60)")
+
+
+def plain_link_row(line, expected):
+    parts = line.split(" · ")
+    matches = [PLAIN_LINK.fullmatch(part) for part in parts]
+    return (all(match and any(c.isalnum() for c in match[1]) for match in matches)
+            and [match[2] for match in matches] == expected)
+
+
+def visible_prose(line):
+    # Inline code is supplementary, not a substitute for required prose.
+    return INLINE.sub("", line)
+
+
+def meaningful_prose(line):
+    text = visible_prose(line)
+    # Image markup and link destinations are not prose; link labels are.
+    text = re.sub(r"!\[[^\]\n]*\]\([^)]+\)", "", text)
+    text = re.sub(r"\[([^\]\n]*)\]\([^)]+\)", r"\1", text)
+    return any(c.isalnum() for c in text)
+
+
 def lesson_errors(entry, locale, content, neighbors):
     path = entry["localizedPaths"][locale]
     if not isinstance(content, str) or not content.strip():
@@ -151,32 +179,62 @@ def lesson_errors(entry, locale, content, neighbors):
     lines = content.splitlines()
     if lines[0] != "# " + entry["titles"][locale]:
         errors.append(path + ": lesson title mismatch")
-    # This controlled template uses exactly ten level-two headings outside fences.
+    expected = LESSON_SECTIONS[locale]
+    folder = posixpath.dirname(path)
+    locale_targets = [posixpath.relpath(entry["localizedPaths"][loc], folder)
+                      for loc in LOCALES]
+    nav_targets = [posixpath.relpath(GUIDE_READMES[locale], folder)]
+    nav_targets.extend(posixpath.relpath(e["localizedPaths"][locale], folder)
+                       for e in neighbors)
+    # Require an isolated, exact locale row immediately after the title.
+    if (len(lines) < 5 or lines[1] or lines[3]
+            or not plain_link_row(lines[2], locale_targets)):
+        errors.append(path + ": missing lesson locale navigation")
     sections = []
     bodies = {}
     current = None
-    fenced = False
-    for line in lines[1:]:
-        if line.startswith("```"):
-            fenced = not fenced
-        if not fenced and line.startswith("## "):
+    fence = None
+    for index, line in enumerate(lines[4:], 4):
+        marker = FENCE.fullmatch(line)
+        if fence:
+            if re.fullmatch(re.escape(fence[0]) + "{" + str(len(fence)) + ",} *", line):
+                fence = None
+            continue
+        if marker:
+            opening, info = marker.groups()
+            if (index == 0 or lines[index - 1].strip() or
+                    (opening[0] == "\x60" and "\x60" in info)):
+                errors.append(path + ": invalid lesson code fence")
+            fence = opening
+            # Do not count code as an objective, a heading, or prose.
+            continue
+        if not line.strip():
+            continue
+        visible = visible_prose(line)
+        if (line[0].isspace() or line.startswith(">") or
+                "<" in visible or "\x60" in visible or "\\" in visible or
+                re.match(r"^\[[^\]]+\]:", line)):
+            errors.append(path + ": unsupported lesson markup")
+            continue
+        if line.startswith("## "):
+            if lines[index - 1].strip() or index + 1 >= len(lines) or lines[index + 1].strip():
+                errors.append(path + ": lesson heading must be isolated")
             current = line[3:]
             sections.append(current)
             bodies[current] = []
-        elif current is not None:
+        elif line.startswith("#") or current is None:
+            errors.append(path + ": unexpected lesson heading or preamble")
+        else:
             bodies[current].append(line)
-    expected = LESSON_SECTIONS[locale]
-    if fenced or tuple(sections) != expected or any(not "\n".join(bodies.get(h, [])).strip() for h in expected):
+    if fence or tuple(sections) != expected or any(
+            not any(meaningful_prose(line) for line in bodies.get(heading, []))
+            for heading in expected):
         errors.append(path + ": lesson sections missing, empty or out of order")
-    objective = "\n".join(bodies.get(expected[0], []))
-    if any(text not in objective.splitlines() for text in entry["objectives"][locale]):
+    objective = bodies.get(expected[0], [])
+    if objective != entry["objectives"][locale] or any(visible_prose(line) != line for line in objective):
         errors.append(path + ": lesson objective mismatch")
-    folder = posixpath.dirname(path)
-    targets = set(LINK.findall(content))
-    required = {posixpath.relpath(p, folder) for p in entry["localizedPaths"].values()}
-    required.add(posixpath.relpath(GUIDE_READMES[locale], folder))
-    required.update(posixpath.relpath(e["localizedPaths"][locale], folder) for e in neighbors)
-    if not required <= targets:
+    nav = bodies.get(expected[-1], [])
+    if len(nav) != 1 or not plain_link_row(nav[0], nav_targets):
         errors.append(path + ": missing lesson navigation")
     return errors
 

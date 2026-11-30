@@ -10,6 +10,8 @@ Cada PR: aprobar alcance, verificar base, rama autorizada, implementar/probar, P
 
 ## Candidato de Sprint 01D
 
+Registro histórico (en aquella etapa; sustituido por el cierre de Sprint 01 abajo).
+
 El manifiesto planificado, esquema y validación están implementados en el candidato; no hay contenido didáctico publicado. Contratos preliminares requieren gates del PR antes de aceptación. [Contratos](contracts/README.es.md).
 
 ## Cierre Sprint 01 / Sprint 02

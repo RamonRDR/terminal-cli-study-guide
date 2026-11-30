@@ -2,6 +2,10 @@
 
 [English](audit.md) · [Português](audit.pt-BR.md) · [Español](audit.es.md)
 
+Estado atual: Sprint 01 aceita (24/24), Sprint 02 candidata, contrato 0.2.0. As seções históricas abaixo documentam o snapshot anterior 0.1.0, não o estado atual.
+
+Registro histórico (naquele estágio; superado pelo encerramento da Sprint 01 abaixo).
+
 Baseline verificada 30/11/2026: público MIT, commit raiz main assinado pelo GitHub, apenas README e LICENSE, 20 topics planejados, zero PRs/runs/releases antes do bootstrap. Governança inicial desprotegida conforme esperado. Consulta de refs de tags retornou 404, sem verificação exaustiva. Topics serão reconciliados antes da publicação. Sem autorização de administração, merge, release, ativação de consumidor ou mudanças externas. CI, revisão, auditoria pré-merge e evidências pós-merge pendentes; sem alegar varredura exaustiva de segredos ou compatibilidade de shell.
 
 - Base: `5a362169fc77c1f40d8684813107e81ccd641d66`
@@ -12,6 +16,8 @@ Baseline verificada 30/11/2026: público MIT, commit raiz main assinado pelo Git
 Bootstrap usa Python stdlib apenas para mantenedores. Comandos smoke do CI são fixos e isolados; WSL, Git Bash, emuladores e todas as versões de shell não são certificados.
 
 ## Encerramento do PR #1
+
+Registro histórico (naquele estágio; superado pelo encerramento da Sprint 01 abaixo).
 
 01B e 01C encerradas em 30/11/2026; FMA-01/02 encerrados. Squash assinado na main, árvore aprovada exata; CI pós-merge com três jobs aprovados, 12 testes por SO, 77 Markdown/0 erros, seis smoke tests. Governança ativa, três checks estritos, sem bypass. PR #2 permanece pendente de revisão.
 

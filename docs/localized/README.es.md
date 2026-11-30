@@ -4,7 +4,7 @@
 
 Estudia. Comprende. Practica.
 
-Guía gratuita e independiente de Ramon Rodriguez Learning Hub. Fundación cerrada; lecciones M00 disponibles en este candidato, demás módulos, proyectos, referencia y evaluaciones planificados. v1.0.0 sigue siendo meta, no release. Sin Python, Git ni servicios de pago obligatorios.
+Guía gratuita e independiente de Ramon Rodriguez Learning Hub. Fundación cerrada; lecciones M00 disponibles en este repositorio, demás módulos, proyectos, referencia y evaluaciones planificados. v1.0.0 sigue siendo meta, no release. Sin Python, Git ni servicios de pago obligatorios.
 
 [Iniciar M00: Terminal, shell y CLI](../../modules/m00/terminal-concepts/README.es.md)
 

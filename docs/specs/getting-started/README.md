@@ -6,6 +6,8 @@ Scope: eight M00 lessons, 24 Markdown documents, contract 0.2.0, no change to st
 
 Sequence: specification → regression tests → contract evolution → content → fixed compatibility checks → CI/Codex → audit → authorized squash → post-merge closure. No claim of a gate before evidence.
 
+Controlled lesson Markdown: the title is followed by a blank line, a standalone plain locale-link row in en/pt-BR/es order and a blank line. Ten isolated localized section headings follow. Objectives are plain visible lines exactly matching the ordered manifest objectives. The final navigation section contains one standalone plain link row: guide, published previous lesson if present, published next lesson if present. Link labels contain readable text; exact relative paths, separator ` · `, no HTML or Markdown wrappers. Each section needs meaningful visible prose (prerequisite/navigation link labels count); inline and fenced code are supplementary and cannot replace required prose, objectives, headings or navigation. Top-level backtick/tilde fences with a blank line before opening are allowed; raw HTML/comments, indented blocks, block quotes, reference definitions and raw backslash escapes outside code are outside this controlled template. This is not a general Markdown renderer. Fixed shell tests never execute Markdown.
+
 ## Acceptance Criteria
 
 - [ ] AC-02.01 · Baseline and closure evidence

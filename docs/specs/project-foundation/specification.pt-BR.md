@@ -38,6 +38,8 @@ Local Application Runner terá alternativa independente de Python e evidência p
 
 ## Candidato da Sprint 01D
 
+Registro histórico (naquele estágio; superado pelo encerramento da Sprint 01 abaixo).
+
 O manifesto planejado, schema e validação estão implementados no candidato; nenhum conteúdo didático está publicado. Contratos preliminares exigem gates do PR antes do aceite. [Contratos](contracts/README.pt-BR.md).
 
 ## Encerramento Sprint 01 / Sprint 02
