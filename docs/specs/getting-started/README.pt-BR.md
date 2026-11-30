@@ -36,3 +36,7 @@ Linhas físicas usam apenas LF ou CRLF; CR isolado, outros separadores de contro
 - [ ] AC-02.22 · Auditoria independente registrada
 - [ ] AC-02.23 · Somente squash autorizado
 - [ ] AC-02.24 · Encerramento pós-merge
+
+## Encerramento oficial
+
+Sprint 02 encerrada, 24/24 aceitos. Main `0c65587cac83dfffc755c9b7772760420d4a097e`; tree aprovada `31f7140fb766b595685694fcaa4405ad3cadffb7`. Três runners pós-merge aprovados, 108 execuções de testes unitários, 54 fixtures negativas, 1440 mutações FMA-05, 468 subcasos negativos e 54 positivos FMA-07, seis smoke tests de shell e 17 casos fixos M00. Contagens de subcasos derivadas do código e métodos agregados aprovados. FMA-01–07 e CR-01–02 encerrados. [Encerramento oficial](https://github.com/RamonRDR/terminal-cli-study-guide/pull/3#issuecomment-7289258737) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46490832072).

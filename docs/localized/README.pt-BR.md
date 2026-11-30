@@ -4,9 +4,11 @@
 
 Estude. Entenda. Pratique.
 
-Guia gratuito e independente do Ramon Rodriguez Learning Hub. Fundação encerrada; aulas M00 disponíveis neste repositório, demais módulos, projetos, referência e avaliações planejados. v1.0.0 permanece meta, não release. Sem Python, Git ou serviços pagos obrigatórios.
+Guia gratuito e independente do Ramon Rodriguez Learning Hub. Fundação encerrada; aulas M00 e M01 disponíveis neste repositório, demais módulos, projetos, referência e avaliações planejados. v1.0.0 permanece meta, não release. Sem Python, Git ou serviços pagos obrigatórios.
 
 [Iniciar M00: Terminal, shell e CLI](../../modules/m00/terminal-concepts/README.pt-BR.md)
+
+[Iniciar M01: Caminhos e localizações](../../modules/m01/paths/README.pt-BR.md)
 
 [Roadmap](../roadmap.pt-BR.md) · [Especificação](../specs/project-foundation/specification.pt-BR.md) · [ADR](../adr/README.pt-BR.md)
 
