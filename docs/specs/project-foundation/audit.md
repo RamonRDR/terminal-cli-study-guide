@@ -10,3 +10,13 @@ Baseline verified 2026-11-30: public MIT, main root commit signed by GitHub, onl
 - Profile: Standard
 
 Bootstrap uses Python stdlib for maintainers only. CI smoke commands are fixed and isolated; WSL, Git Bash, terminal emulators and all shell versions are not certified.
+
+## PR #1 closure
+
+01B and 01C closed 2026-11-30; FMA-01/02 closed. Main signed squash, exact approved tree; post-merge CI three jobs passed, 12 tests per OS, 77 Markdown/0 errors, six shell smokes. Governance active, strict three checks, no bypass. PR #2 remains pending review.
+
+- Main: `219a64dd891f4d1955a6aead462adc6c32a61c55`
+- Tree: `b470ae8afd82c039c007cd834ea895492aab055b`
+- Ruleset: `28407104`
+- [PR #1](https://github.com/RamonRDR/terminal-cli-study-guide/pull/1#issuecomment-7284595171)
+- [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46461189576)

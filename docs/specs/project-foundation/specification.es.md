@@ -35,3 +35,7 @@ Total: 88 entradas planificadas, no completadas.
 - Senior: Resilient Automation Pipeline
 
 Local Application Runner tendrá alternativa independiente de Python y evidencia para la ruta Junior Python Backend. Todos los proyectos requieren datos ficticios, instrucciones, validación y rúbrica.
+
+## Candidato de Sprint 01D
+
+El manifiesto planificado, esquema y validación están implementados en el candidato; no hay contenido didáctico publicado. Contratos preliminares requieren gates del PR antes de aceptación. [Contratos](contracts/README.es.md).

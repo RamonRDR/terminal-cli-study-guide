@@ -35,3 +35,7 @@ Total: 88 planned entries, not completed.
 - Senior: Resilient Automation Pipeline
 
 Local Application Runner must include a Python-independent alternative and evidence for the Junior Python Backend path. All projects require fictional data, instructions, validation and a rubric.
+
+## Sprint 01D candidate
+
+The planned manifest, schema and validation are implemented in the candidate; no learning content is published. Contracts are preliminary and require the PR gates before acceptance. [Contracts](contracts/README.md).
