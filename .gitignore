@@ -1,0 +1,16 @@
+# Local QA and disposable workspaces
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+.local/
+.scratch/
+.env
+.env.*
+!.env.example
+*.local.log
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+.idea/
