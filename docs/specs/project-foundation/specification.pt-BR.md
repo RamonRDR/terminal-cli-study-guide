@@ -1,0 +1,37 @@
+# Especificação
+
+[English](specification.md) · [Português](specification.pt-BR.md) · [Español](specification.es.md)
+
+Meta v1.0.0, público MIT, ID `terminal-cli-study-guide`. O aluno poderá configurar terminal, navegar arquivos, processar texto, gerir ambientes e diagnosticar erros, escrever scripts seguros e reproduzir a execução local de uma aplicação. Windows CMD, Windows PowerShell 5.1, PowerShell 7, Bash, Zsh, Git Bash, WSL, Windows Terminal e terminal do VS Code estão no escopo. Diferenciar SO, shell, CLI, console e emulador; comparar sintaxe, parâmetros, efeitos, aliases, saídas (objetos ou texto), quoting, caminhos, encoding e exit codes; GNU e BSD quando pertinente. Nunca equiparar aliases nem alegar compatibilidade não testada. Exemplos descartáveis, sem credenciais reais nem elevação obrigatória. Sem simulador web, shell no servidor, correção ou entrevista por IA, serviço pago, Python/Git obrigatório ou alteração de outros guias.
+
+Arquitetura: Markdown localizado é a fonte didática; manifesto estruturado (Sprint 01D) descreverá IDs, ordem, objetivos e pré-requisitos. Catálogo JSON canônico (120 operações lógicas em 14 categorias), bancos de avaliações, schemas e validadores evoluem nas respectivas sprints. Consumidor confiável independente, versões exatas e lock externo na Sprint 14; rejeitar caminhos inseguros, conteúdo ausente/extra/modificado, chaves JSON duplicadas, symlinks/submódulos, versões não suportadas, IDs inválidos e referências quebradas. Nunca executar código do snapshot; usar staging, validar, ativar apenas pins aprovados; manter pin anterior e testar rollback. Prática local; marcar compatibilidade não verificada e distinguir evidência por shell/versão/SO.
+
+Standard: 36 quizzes (12/12/12), 12 desafios (4/4/4), 24 perguntas técnicas (8/8/8), 8 projetos (3/3/2), 3 simulados (1/1/1; 30/45/60 minutos), na ordem Junior/Mid-level/Senior. 75 registros de avaliação mais 8 projetos; idiomas e variantes de shell não multiplicam contagens. Dificuldade e senioridade recomendada são distintas.
+
+## Currículo planejado
+
+- M00 Primeiros passos e fundamentos: 8
+- M01 Sistema de arquivos e navegação: 8
+- M02 Pipelines, redirecionamento e texto: 7
+- M03 Ambiente e configuração: 7
+- M04 Processos, permissões e diagnóstico: 9
+- M05 Scripts de shell e automação: 10
+- M06 Ferramentas de desenvolvimento e CLI profissional: 9
+- M07 Projetos práticos: 8
+- M08 Referência de comandos: 14
+- M09 Prática e entrevistas técnicas: 8
+
+Total: 88 entradas planejadas, não concluídas.
+
+## Projetos práticos
+
+- Junior: Workspace Builder
+- Junior: File Inventory Reporter
+- Junior: Environment Inspector
+- Mid-level: Log Analyzer
+- Mid-level: Backup & Restore Utility
+- Mid-level: Local Application Runner
+- Senior: Cross-platform Health Check
+- Senior: Resilient Automation Pipeline
+
+Local Application Runner terá alternativa independente de Python e evidência para a trilha Junior Python Backend. Todos os projetos exigem dados fictícios, instruções, validação e rubrica.
