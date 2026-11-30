@@ -1,4 +1,5 @@
 """Test the fixed M01 harness without executing arbitrary shell input."""
+import os
 from pathlib import Path
 import stat
 import sys
@@ -119,26 +120,26 @@ class FilesystemSmokeTests(unittest.TestCase):
             self.assertIn(flag, commands[0])
             self.assertIn(flag, commands[2])
             self.assertNotIn("-L", commands[2])
-            self.assertEqual(commands[3], "readlink workspace/link.txt")
+            self.assertEqual(commands[3], "readlink -n workspace/link.txt")
 
     def test_link_output_exact_type_and_target(self):
         for system, mode in (("linux", "a1ff"), ("darwin", "120777")):
             record = "workspace/link.txt|" + mode
-            verify_link_output(record, "note.txt", system)
+            verify_link_output(record, b"note.txt", system)
             for wrong_mode, wrong_target in (
-                (record, "other workspace/link.txt -> note.txt"),
-                (record, "note.txt\n"),
-                (record, "note.txt "),
-                (record, "../note.txt"),
-                (record, "other-note.txt"),
-                (record, ""),
-                ("workspace/other-link.txt|" + mode, "note.txt"),
-                ("other workspace/link.txt|" + mode, "note.txt"),
-                (record + "\n" + record, "note.txt"),
-                (record + "\n", "note.txt"),
-                ("workspace/link.txt|0" + mode, "note.txt"),
-                ("workspace/link.txt|" + ("81a4" if system == "linux" else "100644"), "note.txt"),
-                ("lrwxrwxrwx 1 runner runner 8 workspace/link.txt -> note.txt", "note.txt"),
+                (record, b"other workspace/link.txt -> note.txt"),
+                (record, b"note.txt\n"),
+                (record, b"note.txt "),
+                (record, b"../note.txt"),
+                (record, b"other-note.txt"),
+                (record, b""),
+                ("workspace/other-link.txt|" + mode, b"note.txt"),
+                ("other workspace/link.txt|" + mode, b"note.txt"),
+                (record + "\n" + record, b"note.txt"),
+                (record + "\n", b"note.txt"),
+                ("workspace/link.txt|0" + mode, b"note.txt"),
+                ("workspace/link.txt|" + ("81a4" if system == "linux" else "100644"), b"note.txt"),
+                ("lrwxrwxrwx 1 runner runner 8 workspace/link.txt -> note.txt", b"note.txt"),
             ):
                 with self.subTest(system=system, mode=wrong_mode, target=wrong_target):
                     with self.assertRaisesRegex(RuntimeError, "link evidence"):
@@ -236,30 +237,57 @@ class FilesystemSmokeTests(unittest.TestCase):
                 prefix = ["bash", "--noprofile", "--norc", "-c"]
                 for target in ("note.txt", "note.txt\r", "note.txt\n", "note.txt\r\n",
                                "note.txt ", " note.txt", "other workspace/link.txt -> note.txt",
-                               "../note.txt", "./note.txt"):
+                               "../note.txt", "./note.txt", "note.txt\t", "note.txt\n\n",
+                               "note.txt\x7f", "noté.txt", "a//note.txt"):
                     with self.subTest(target=target):
-                        link.symlink_to(target)
+                        os.symlink(target, link)
                         try:
                             mode = invoke("Bash", prefix, commands[2], root, exact_output=True)
+                            raw = invoke("Bash", prefix, commands[3], root, raw_target=True)
+                            self.assertEqual(raw, os.fsencode(target))
+                            self.assertEqual(snapshot(root)["workspace/link.txt"], ("link", target))
+                            expected = expected_fixture()
+                            expected["workspace/link.txt"] = ("link", "note.txt")
                             if target == "note.txt":
-                                verify_link_output(mode, invoke("Bash", prefix, commands[3], root,
-                                                                exact_output=True))
+                                verify_link_output(mode, raw)
+                                require_state(root, expected)
                             else:
-                                with self.assertRaises(RuntimeError):
-                                    verify_link_output(mode, invoke("Bash", prefix, commands[3],
-                                                                    root, exact_output=True))
+                                with self.assertRaisesRegex(RuntimeError, "link evidence"):
+                                    verify_link_output(mode, raw)
+                                with self.assertRaisesRegex(RuntimeError, "filesystem state"):
+                                    require_state(root, expected)
                         finally:
                             link.unlink()
                 require_state(root, expected_fixture())
-                print("M01 exact transport: nine real POSIX symlink target controls")
+                print("M01 exact transport: fourteen real POSIX symlink target controls")
             else:
                 print("M01 exact transport: real byte writer; POSIX symlink targets not applicable")
+
+    def test_raw_target_transport_is_literal(self):
+        for raw in (b"note.txt", b"note.txt\n", b"note.txt\r", b"note.txt\r\n",
+                    b"note.txt ", b" note.txt", b"", b"\xff", b"note.txt\x00",
+                    b"./note.txt", b"note.txt\n\n"):
+            with self.subTest(raw=raw):
+                result = SimpleNamespace(returncode=0, stdout=raw, stderr=b"")
+                with patch("scripts.m01_smoke.subprocess.run", return_value=result) as run:
+                    actual = invoke("Bash", ["shell", "-c"], "readlink -n workspace/link.txt",
+                                    Path("."), raw_target=True)
+                    self.assertEqual(actual, raw)
+                    self.assertIs(run.call_args.kwargs["text"], False)
+                if raw == b"note.txt":
+                    verify_link_output("workspace/link.txt|a1ff", actual, "linux")
+                else:
+                    with self.assertRaisesRegex(RuntimeError, "link evidence"):
+                        verify_link_output("workspace/link.txt|a1ff", actual, "linux")
+        with self.assertRaisesRegex(ValueError, "mutually exclusive"):
+            invoke("Bash", ["shell", "-c"], "fixed", Path("."),
+                   exact_output=True, raw_target=True)
 
     def test_bsd_mode_bounds(self):
         for mode in ("100644", "107777"):
             verify_metadata("Bash", "workspace/note.txt|15|" + mode, "darwin")
         for mode in ("120755", "120777"):
-            verify_link_output("workspace/link.txt|" + mode, "note.txt", "darwin")
+            verify_link_output("workspace/link.txt|" + mode, b"note.txt", "darwin")
         for mode in ("300644", "500644", "700644", "200644", "400644", "600644"):
             with self.subTest(mode=mode):
                 with self.assertRaisesRegex(RuntimeError, "metadata evidence"):
@@ -267,7 +295,7 @@ class FilesystemSmokeTests(unittest.TestCase):
         for mode in ("320755", "520755", "720755", "220755", "420755", "620755"):
             with self.subTest(mode=mode):
                 with self.assertRaisesRegex(RuntimeError, "link evidence"):
-                    verify_link_output("workspace/link.txt|" + mode, "note.txt", "darwin")
+                    verify_link_output("workspace/link.txt|" + mode, b"note.txt", "darwin")
 
     def test_directory_substitution_blocks_deletion(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -320,7 +348,7 @@ class FilesystemSmokeTests(unittest.TestCase):
                                             st_file_attributes=0, st_reparse_tag=0)
                             if path == target else real_lstat(path))
                 with patch.object(Path, "lstat", fake_lstat), \
-                     patch.object(Path, "readlink", return_value=outside):
+                     patch("scripts.m01_smoke.os.readlink", return_value=str(outside)):
                     print("M01 symlink regression: mocked classification (creation unavailable)")
                     check()
             else:

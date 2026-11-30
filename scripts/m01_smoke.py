@@ -1,4 +1,5 @@
 """Fixed M01 filesystem cases; disposable fixtures only, never execute Markdown."""
+import os
 import platform
 from pathlib import Path
 import re
@@ -75,7 +76,7 @@ def fixed_commands(label, platform_name=None):
             "delete-safely": ("ls -l workspace/disposable.txt", "rm workspace/disposable.txt"),
             "search-files": ("find workspace -type f -name '*.txt'",),
             "metadata-links": (metadata, "ln -s note.txt workspace/link.txt",
-                               link_mode, "readlink workspace/link.txt"),
+                               link_mode, "readlink -n workspace/link.txt"),
         }
     raise ValueError("unknown shell: " + label)
 
@@ -107,7 +108,7 @@ def snapshot(root):
             if reparse_point(info):
                 raise RuntimeError("unexpected fixture reparse point: " + name)
             if stat.S_ISLNK(info.st_mode):
-                result[name] = ("link", str(path.readlink()))
+                result[name] = ("link", os.readlink(path))
             elif stat.S_ISDIR(info.st_mode):
                 result[name] = ("dir", None)
                 walk(path)
@@ -157,15 +158,20 @@ def decode_exact_output(label, raw):
         raise RuntimeError("non-ASCII metadata record: " + repr(raw)) from error
 
 
-def invoke(label, prefix, command, root, *, exact_output=False):
+def invoke(label, prefix, command, root, *, exact_output=False, raw_target=False):
+    if exact_output and raw_target:
+        raise ValueError("record and literal target output are mutually exclusive")
     if label in ("Windows PowerShell", "PowerShell 7"):
         command = "$ErrorActionPreference = 'Stop'; " + command
     argv = [*prefix, command]
     result = subprocess.run(argv, cwd=root, stdin=subprocess.DEVNULL,
-                            capture_output=True, text=not exact_output, timeout=15)
+                            capture_output=True, text=not (exact_output or raw_target), timeout=15)
     print(f"M01 {label} command={argv!r}; code={result.returncode}; stdout={result.stdout!r}")
     if result.returncode or result.stderr.strip():
         raise RuntimeError(f"fixed M01 command failed: {result.returncode}, {result.stderr!r}")
+    if raw_target:
+        # readlink -n emits the target itself, not a delimited record.
+        return result.stdout
     if exact_output:
         return decode_exact_output(label, result.stdout)
     return result.stdout.strip()
@@ -224,11 +230,11 @@ def verify_metadata(label, output, platform_name=None):
 
 
 def verify_link_output(mode_output, target_output, platform_name=None):
-    """Check the non-dereferenced stat record and the separate readlink target."""
+    """Check the non-dereferenced stat record and the literal target bytes."""
     platform_name = sys.platform if platform_name is None else platform_name
     mode_pattern, radix = posix_mode_format(platform_name)
     match = re.fullmatch(r"workspace/link\.txt\|(" + mode_pattern + r")", mode_output)
-    if not (match and stat.S_ISLNK(int(match[1], radix)) and target_output == "note.txt"):
+    if not (match and stat.S_ISLNK(int(match[1], radix)) and target_output == b"note.txt"):
         raise RuntimeError("incorrect link evidence: " + repr((mode_output, target_output)))
 
 
@@ -241,6 +247,8 @@ def verify_case(label, prefix, name, root):
     def step(index):
         require_state(root, state)
         if name == "metadata-links":
+            if label in ("Bash", "Zsh") and index == 3:
+                return invoke(label, prefix, commands[index], root, raw_target=True)
             return invoke(label, prefix, commands[index], root, exact_output=True)
         return invoke(label, prefix, commands[index], root)
 
