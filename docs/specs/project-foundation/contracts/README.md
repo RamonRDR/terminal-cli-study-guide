@@ -2,7 +2,9 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-Status: draft 0.1.0, candidate for Sprint 01D. The contracts describe planned content, not an active integration or a published curriculum.
+Status: 0.2.0, Sprint 02 candidate; 0.1.0 accepted in Sprint 01. No active integration.
+
+Historical 0.1.0 snapshot: the following seven sections and verification paragraph retain the Sprint 01D design as accepted at closure. Their planning-language statements refer to that stage only. The current normative changes to curriculum publication are in Contract evolution 0.2.0 below; unchanged provisions remain applicable.
 
 ## 1. Curriculum manifest
 Canonical planned inventory: [manifest](../../../../curriculum/manifest.json) and [schema](../../../../schemas/curriculum-manifest.schema.json). Module IDs M00–M09, stable entry IDs mNN.semantic-slug, explicit one-based orders. IDs are independent of translated titles; changing an ID requires reviewed migration. Entry order is navigation order, not an assertion that every earlier entry is required. Module prerequisites represent minimum module-level dependencies; entry prerequisites are explicit earlier entry IDs, may cross modules, and cannot form cycles. Titles and objective arrays require en, pt-BR and es. Difficulty and recommended seniority are independent fields. Planned paths are reserved, not existing documents; no placeholders or lessons are shipped in 01D. The 0.1.0 schema accepts planned status only; a reviewed evolution is required before materializing lessons.
@@ -27,3 +29,13 @@ Independent trusted consumer, versioned contract and exact approved pin/lock; st
 
 ## Verification
 Run the existing three runner jobs with the added curriculum validation step and all tests. Negative fixtures are synthetic mutation cases, not published curriculum. Review on exact HEAD, separate audit, explicit squash authorization, post-merge verification. No automatic closure before evidence.
+
+## Contract evolution 0.2.0
+
+Contract 0.2.0 (Sprint 02 candidate): guide status planned for zero published entries, in-progress for partial publication, published for all entries; entry status planned or published. Published requires exact tracked regular nonempty UTF-8 files for three locales; lessons require ordered localized headings, matching objectives and navigation. Planned paths must remain absent, including case-insensitive collisions. Published prerequisites must be published. Stable IDs, paths, dependencies and Standard inventory preserved. Published describes repository availability, not a release. Only M00 is materialized here. Semantic parity and example correctness require review.
+
+Controlled lesson Markdown: the title is followed by a blank line, a standalone plain locale-link row in en/pt-BR/es order and a blank line. Ten isolated localized section headings follow. Objectives are plain visible lines exactly matching the ordered manifest objectives. The final navigation section contains one standalone plain link row: guide, published previous lesson if present, published next lesson if present. Link labels contain readable text; exact relative paths, separator ` · `, no HTML or Markdown wrappers. Each section needs meaningful visible prose (prerequisite/navigation link labels count); inline and fenced code are supplementary and cannot replace required prose, objectives, headings or navigation. Top-level backtick/tilde fences with a blank line before opening are allowed; raw HTML/comments, indented blocks, block quotes, reference definitions and raw backslash escapes outside code are outside this controlled template. This is not a general Markdown renderer. Fixed shell tests never execute Markdown.
+
+Physical lines use LF or CRLF only; isolated CR, other control line separators (including NEL, U+2028/U+2029) and C0/C1 control characters other than TAB and LF after CRLF normalization are rejected throughout the lesson, including code blocks. UTF-8 is read without newline translation. For the readable-text check, semicolon-terminated HTML character references are decoded once as text; whitespace, zero-width characters, blank Hangul fillers, empty list/task markers and image/link destinations alone do not satisfy the prose requirement. Readable letters or numbers in visible text or link labels count; genuine multilingual prose, numeric text, populated lists and supplemental code remain supported. This is a structural check, not a semantic-quality assessment or complete Markdown parser.
+
+Sprint 01 and 01D closed, 24/24 accepted. Three runners passed, 22 tests and 16 fixtures each, six fixed shell smokes, zero errors. FMA-01–04 and CR-01 closed. These are historical results. 2026-11-30 · main `12d3ab109893aed1bf93577f2d13339ed177f27a` · [Official closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/2#issuecomment-7285826225) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46470039347).

@@ -2,7 +2,7 @@
 
 [English](acceptance-criteria.md) · [Português](acceptance-criteria.pt-BR.md) · [Español](acceptance-criteria.es.md)
 
-AC-01.01–19 aceptados por PR #1 y evidencia posterior al merge; AC-01.20–24 pendientes de gates de PR #2 y cierre autorizado.
+Sprint 01 y 01D cerradas, 24/24 aceptados. 2026-11-30 · main `12d3ab109893aed1bf93577f2d13339ed177f27a` · [Cierre oficial](https://github.com/RamonRDR/terminal-cli-study-guide/pull/2#issuecomment-7285826225) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46470039347).
 
 - [x] AC-01.01 · Repositorio público y slug correcto
 - [x] AC-01.02 · Licencia MIT y rama main
@@ -23,8 +23,8 @@ AC-01.01–19 aceptados por PR #1 y evidencia posterior al merge; AC-01.20–24 
 - [x] AC-01.17 · Ruleset y comprobaciones estrictas verificadas
 - [x] AC-01.18 · Solo squash y demás protecciones
 - [x] AC-01.19 · Gates posteriores a la fusión aprobados
-- [ ] AC-01.20 · Manifiesto con 10 módulos y 88 entradas previstas
-- [ ] AC-01.21 · IDs, objetivos y prerrequisitos curriculares
-- [ ] AC-01.22 · Perfil Standard e inventario objetivo
-- [ ] AC-01.23 · Contratos preliminares y límites de ejecución
-- [ ] AC-01.24 · Auditoría final y cierre autorizado
+- [x] AC-01.20 · Manifiesto con 10 módulos y 88 entradas previstas
+- [x] AC-01.21 · IDs, objetivos y prerrequisitos curriculares
+- [x] AC-01.22 · Perfil Standard e inventario objetivo
+- [x] AC-01.23 · Contratos preliminares y límites de ejecución
+- [x] AC-01.24 · Auditoría final y cierre autorizado
