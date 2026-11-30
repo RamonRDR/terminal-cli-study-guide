@@ -139,19 +139,35 @@ def require_state(root, expected):
         raise RuntimeError("unexpected filesystem state: " + repr(actual))
 
 
+def decode_exact_output(label, raw):
+    """Decode a single fixed ASCII record without universal-newline translation."""
+    if not raw:
+        return ""
+    if label in ("CMD", "Windows PowerShell", "PowerShell 7") and raw.endswith(b"\r\n"):
+        payload = raw[:-2]
+    elif raw.endswith(b"\n"):
+        payload = raw[:-1]
+    else:
+        raise RuntimeError("missing metadata record terminator: " + repr(raw))
+    if b"\r" in payload or b"\n" in payload:
+        raise RuntimeError("invalid metadata record boundary: " + repr(raw))
+    try:
+        return payload.decode("ascii")
+    except UnicodeDecodeError as error:
+        raise RuntimeError("non-ASCII metadata record: " + repr(raw)) from error
+
+
 def invoke(label, prefix, command, root, *, exact_output=False):
     if label in ("Windows PowerShell", "PowerShell 7"):
         command = "$ErrorActionPreference = 'Stop'; " + command
     argv = [*prefix, command]
     result = subprocess.run(argv, cwd=root, stdin=subprocess.DEVNULL,
-                            capture_output=True, text=True, timeout=15)
+                            capture_output=True, text=not exact_output, timeout=15)
     print(f"M01 {label} command={argv!r}; code={result.returncode}; stdout={result.stdout!r}")
     if result.returncode or result.stderr.strip():
         raise RuntimeError(f"fixed M01 command failed: {result.returncode}, {result.stderr!r}")
     if exact_output:
-        # Remove at most the command's single record terminator; do not
-        # strip whitespace from names, targets or malformed extra records.
-        return result.stdout.removesuffix("\n")
+        return decode_exact_output(label, result.stdout)
     return result.stdout.strip()
 
 
@@ -175,7 +191,8 @@ def verify_search(output, root):
 
 def posix_mode_format(platform_name):
     if platform_name == "darwin":
-        return r"[0-7]{6}", 8
+        # mode_t is 16 bits on the supported BSD runner (0o177777 max).
+        return r"[01][0-7]{5}", 8
     if platform_name.startswith("linux"):
         return r"[0-9a-fA-F]{4}", 16
     raise ValueError("unsupported POSIX metadata platform: " + platform_name)

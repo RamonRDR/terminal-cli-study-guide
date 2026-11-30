@@ -166,16 +166,108 @@ class FilesystemSmokeTests(unittest.TestCase):
                         verify_metadata(label, "workspace/note.txt|15|" + invalid, system)
 
     def test_exact_output_preserves_target_whitespace(self):
-        for raw, expected in (("note.txt\n", "note.txt"),
-                              ("note.txt\n\n", "note.txt\n"),
-                              ("note.txt \n", "note.txt "),
-                              (" note.txt\n", " note.txt"),
-                              ("note.txt", "note.txt")):
-            with self.subTest(raw=raw):
-                result = SimpleNamespace(returncode=0, stdout=raw, stderr="")
+        positives = (
+            ("Bash", b"note.txt\n", "note.txt"),
+            ("Bash", b"note.txt \n", "note.txt "),
+            ("Bash", b" note.txt\n", " note.txt"),
+            ("Bash", b"", ""),
+            ("CMD", b"note.txt\r\n", "note.txt"),
+            ("CMD", b"note.txt\n", "note.txt"),
+            ("Windows PowerShell", b"note.txt\r\n", "note.txt"),
+            ("PowerShell 7", b"note.txt\n", "note.txt"),
+        )
+        negatives = (
+            ("Bash", b"note.txt\r\n"),
+            ("Bash", b"note.txt\n\n"),
+            ("Bash", b"note.txt\r\n\n"),
+            ("Bash", b"note.txt\r"),
+            ("Bash", b"note.txt"),
+            ("Bash", b"\xff\n"),
+            ("Bash", b"note.txt\rinside\n"),
+            ("CMD", b"note.txt\r\r\n"),
+            ("CMD", b"note.txt\r\n\r\n"),
+            ("CMD", b"note.txt\n\n"),
+            ("Windows PowerShell", b"note.txt\r"),
+            ("PowerShell 7", b"note.txt\rinside\n"),
+            ("PowerShell 7", b"\xff\r\n"),
+        )
+        for label, raw, expected in positives:
+            with self.subTest(label=label, raw=raw):
+                result = SimpleNamespace(returncode=0, stdout=raw, stderr=b"")
+                with patch("scripts.m01_smoke.subprocess.run", return_value=result) as run:
+                    self.assertEqual(invoke(label, ["shell", "-c"], "fixed", Path("."),
+                                            exact_output=True), expected)
+                    self.assertIs(run.call_args.kwargs["text"], False)
+        for label, raw in negatives:
+            with self.subTest(label=label, raw=raw):
+                result = SimpleNamespace(returncode=0, stdout=raw, stderr=b"")
                 with patch("scripts.m01_smoke.subprocess.run", return_value=result):
-                    self.assertEqual(invoke("Bash", ["bash", "-c"], "readlink workspace/link.txt",
-                                            Path("."), exact_output=True), expected)
+                    with self.assertRaises(RuntimeError):
+                        invoke(label, ["shell", "-c"], "fixed", Path("."), exact_output=True)
+
+    def test_real_exact_output_transport(self):
+        # Use Python as a literal byte writer: exercise subprocess transport,
+        # not mocked text output, on every CI operating system.
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            for label in ("Bash", "CMD"):
+                for raw in (b"note.txt\n", b"note.txt\r\n", b"note.txt\r\r\n",
+                            b"note.txt\n\n", b"note.txt", b"\xff\n", b"",
+                            b"note.txt \n"):
+                    with self.subTest(label=label, raw=raw):
+                        command = "import sys; sys.stdout.buffer.write(" + repr(raw) + ")"
+                        prefix = [sys.executable, "-c"]
+                        if raw in (b"note.txt\n", b"", b"note.txt \n") or (
+                                label == "CMD" and raw == b"note.txt\r\n"):
+                            self.assertEqual(invoke(label, prefix, command, root,
+                                                    exact_output=True),
+                                             raw.rstrip(b"\r\n").decode("ascii"))
+                        else:
+                            with self.assertRaises(RuntimeError):
+                                invoke(label, prefix, command, root, exact_output=True)
+            # Non-metadata text-mode behavior must remain unchanged.
+            self.assertEqual(invoke("Bash", [sys.executable, "-c"],
+                                    "import sys; sys.stdout.buffer.write(b' text \\r\\n')",
+                                    root), "text")
+            if sys.platform == "darwin" or sys.platform.startswith("linux"):
+                prepare(root)
+                link = root / "workspace/link.txt"
+                commands = fixed_commands("Bash")["metadata-links"]
+                prefix = ["bash", "--noprofile", "--norc", "-c"]
+                for target in ("note.txt", "note.txt\r", "note.txt\n", "note.txt\r\n",
+                               "note.txt ", " note.txt", "other workspace/link.txt -> note.txt",
+                               "../note.txt", "./note.txt"):
+                    with self.subTest(target=target):
+                        link.symlink_to(target)
+                        try:
+                            mode = invoke("Bash", prefix, commands[2], root, exact_output=True)
+                            if target == "note.txt":
+                                verify_link_output(mode, invoke("Bash", prefix, commands[3], root,
+                                                                exact_output=True))
+                            else:
+                                with self.assertRaises(RuntimeError):
+                                    verify_link_output(mode, invoke("Bash", prefix, commands[3],
+                                                                    root, exact_output=True))
+                        finally:
+                            link.unlink()
+                require_state(root, expected_fixture())
+                print("M01 exact transport: nine real POSIX symlink target controls")
+            else:
+                print("M01 exact transport: real byte writer; POSIX symlink targets not applicable")
+
+    def test_bsd_mode_bounds(self):
+        for mode in ("100644", "107777"):
+            verify_metadata("Bash", "workspace/note.txt|15|" + mode, "darwin")
+        for mode in ("120755", "120777"):
+            verify_link_output("workspace/link.txt|" + mode, "note.txt", "darwin")
+        for mode in ("300644", "500644", "700644", "200644", "400644", "600644"):
+            with self.subTest(mode=mode):
+                with self.assertRaisesRegex(RuntimeError, "metadata evidence"):
+                    verify_metadata("Bash", "workspace/note.txt|15|" + mode, "darwin")
+        for mode in ("320755", "520755", "720755", "220755", "420755", "620755"):
+            with self.subTest(mode=mode):
+                with self.assertRaisesRegex(RuntimeError, "link evidence"):
+                    verify_link_output("workspace/link.txt|" + mode, "note.txt", "darwin")
 
     def test_directory_substitution_blocks_deletion(self):
         with tempfile.TemporaryDirectory() as folder:
