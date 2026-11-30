@@ -1,7 +1,7 @@
 {
-  "schemaVersion": "0.1.0",
+  "schemaVersion": "0.2.0",
   "guideId": "terminal-cli-study-guide",
-  "status": "planned",
+  "status": "in-progress",
   "locales": [
     "en",
     "pt-BR",
@@ -83,7 +83,7 @@
           "prerequisites": [],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/terminal-concepts/README.md",
             "pt-BR": "modules/m00/terminal-concepts/README.pt-BR.md",
@@ -116,7 +116,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/shell-selection/README.md",
             "pt-BR": "modules/m00/shell-selection/README.pt-BR.md",
@@ -149,7 +149,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/terminal-setup/README.md",
             "pt-BR": "modules/m00/terminal-setup/README.pt-BR.md",
@@ -182,7 +182,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/command-anatomy/README.md",
             "pt-BR": "modules/m00/command-anatomy/README.pt-BR.md",
@@ -215,7 +215,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/help-discovery/README.md",
             "pt-BR": "modules/m00/help-discovery/README.pt-BR.md",
@@ -248,7 +248,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/quoting-escaping/README.md",
             "pt-BR": "modules/m00/quoting-escaping/README.pt-BR.md",
@@ -281,7 +281,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/exit-status/README.md",
             "pt-BR": "modules/m00/exit-status/README.pt-BR.md",
@@ -314,7 +314,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/safe-workspace/README.md",
             "pt-BR": "modules/m00/safe-workspace/README.pt-BR.md",

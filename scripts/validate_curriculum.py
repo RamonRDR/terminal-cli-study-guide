@@ -1,9 +1,10 @@
-"""Stdlib-only validation of the planned curriculum contract (not a runtime consumer)."""
+"""Stdlib-only curriculum and localized lesson validation (not a runtime consumer)."""
 import json
 import re
 import sys
+import posixpath
 
-from scripts.validate import ROOT, tracked_regular_files
+from scripts.validate import ROOT, tracked_regular_files, LINK
 
 MANIFEST = "curriculum/manifest.json"
 SCHEMA = "schemas/curriculum-manifest.schema.json"
@@ -130,7 +131,57 @@ def path_prefixes(paths):
     return {parent for path in paths for parent in ancestors(path)}
 
 
-def validate_manifest(manifest, schema, tracked_paths=()):
+LESSON_SECTIONS = {
+    "en": ("Objective", "Prerequisites", "Concepts", "Examples", "Expected results",
+           "Common errors", "Safety", "Guided activity", "Summary", "Navigation"),
+    "pt-BR": ("Objetivo", "Pré-requisitos", "Conceitos", "Exemplos", "Resultados esperados",
+              "Erros comuns", "Segurança", "Atividade guiada", "Resumo", "Navegação"),
+    "es": ("Objetivo", "Prerrequisitos", "Conceptos", "Ejemplos", "Resultados esperados",
+           "Errores comunes", "Seguridad", "Actividad guiada", "Resumen", "Navegación"),
+}
+GUIDE_READMES = {"en": "README.md", "pt-BR": "docs/localized/README.pt-BR.md",
+                 "es": "docs/localized/README.es.md"}
+
+
+def lesson_errors(entry, locale, content, neighbors):
+    path = entry["localizedPaths"][locale]
+    if not isinstance(content, str) or not content.strip():
+        return [path + ": empty or unreadable lesson"]
+    errors = []
+    lines = content.splitlines()
+    if lines[0] != "# " + entry["titles"][locale]:
+        errors.append(path + ": lesson title mismatch")
+    # This controlled template uses exactly ten level-two headings outside fences.
+    sections = []
+    bodies = {}
+    current = None
+    fenced = False
+    for line in lines[1:]:
+        if line.startswith("```"):
+            fenced = not fenced
+        if not fenced and line.startswith("## "):
+            current = line[3:]
+            sections.append(current)
+            bodies[current] = []
+        elif current is not None:
+            bodies[current].append(line)
+    expected = LESSON_SECTIONS[locale]
+    if fenced or tuple(sections) != expected or any(not "\n".join(bodies.get(h, [])).strip() for h in expected):
+        errors.append(path + ": lesson sections missing, empty or out of order")
+    objective = "\n".join(bodies.get(expected[0], []))
+    if any(text not in objective.splitlines() for text in entry["objectives"][locale]):
+        errors.append(path + ": lesson objective mismatch")
+    folder = posixpath.dirname(path)
+    targets = set(LINK.findall(content))
+    required = {posixpath.relpath(p, folder) for p in entry["localizedPaths"].values()}
+    required.add(posixpath.relpath(GUIDE_READMES[locale], folder))
+    required.update(posixpath.relpath(e["localizedPaths"][locale], folder) for e in neighbors)
+    if not required <= targets:
+        errors.append(path + ": missing lesson navigation")
+    return errors
+
+
+def validate_manifest(manifest, schema, tracked_paths=(), contents=None):
     errors = schema_errors(manifest, schema)
     if errors:
         return errors
@@ -149,10 +200,20 @@ def validate_manifest(manifest, schema, tracked_paths=()):
     ids = [e["id"] for e in entries]
     if len(entries) != 88 or len(set(ids)) != len(ids):
         errors.append("entry count or duplicate ID")
+    published = [e for e in entries if e["status"] == "published"]
+    expected_status = "planned" if not published else "published" if len(published) == len(entries) else "in-progress"
+    if manifest["status"] != expected_status:
+        errors.append("guide status mismatch")
+    published_ids = {e["id"] for e in published}
+    contents = {} if contents is None else contents
     seen_modules = set()
     seen_entries = set()
     paths = set()
-    tracked = {path.casefold() for path in tracked_paths}
+    tracked_names = set(tracked_paths)
+    tracked_by_fold = {}
+    for name in tracked_names:
+        tracked_by_fold.setdefault(name.casefold(), set()).add(name)
+    tracked = set(tracked_by_fold)
     tracked_directories = path_prefixes(tracked)
     planned_directories = set()
     reference_total = 0
@@ -178,6 +239,8 @@ def validate_manifest(manifest, schema, tracked_paths=()):
             if not set(entry["prerequisites"]) <= seen_entries:
                 errors.append(eid + ": unknown, self or forward entry dependency (cycle forbidden)")
             seen_entries.add(eid)
+            if entry["status"] == "published" and not set(entry["prerequisites"]) <= published_ids:
+                errors.append(eid + ": unpublished prerequisite")
             if any(not entry["titles"][loc].strip() or
                    any(not objective.strip() for objective in entry["objectives"][loc])
                    for loc in LOCALES):
@@ -213,8 +276,20 @@ def validate_manifest(manifest, schema, tracked_paths=()):
                     errors.append(eid + ": duplicate localized path")
                 if parents & paths or folded in planned_directories:
                     errors.append(eid + ": planned file/directory conflict: " + path)
-                if folded in tracked:
-                    errors.append(eid + ": planned path already tracked (case-insensitive): " + path)
+                if entry["status"] == "planned":
+                    if folded in tracked:
+                        errors.append(eid + ": planned path already tracked (case-insensitive): " + path)
+                else:
+                    if path not in tracked_names:
+                        errors.append(eid + ": published path missing or wrong case: " + path)
+                    elif tracked_by_fold[folded] != {path}:
+                        errors.append(eid + ": published path case collision: " + path)
+                    elif entry["type"] == "lesson":
+                        neighbors = [e for e in module["entries"][max(0, j-1):j+2]
+                                     if e is not entry and e["status"] == "published"]
+                        errors.extend(lesson_errors(entry, locale, contents.get(path), neighbors))
+                    elif not isinstance(contents.get(path), str) or not contents[path].strip():
+                        errors.append(eid + ": empty published file: " + path)
                 if parents & tracked or folded in tracked_directories:
                     errors.append(eid + ": tracked file/directory conflict: " + path)
                 paths.add(folded)
@@ -233,7 +308,9 @@ def validate_repository(root=ROOT):
     try:
         manifest = parse_json(paths[MANIFEST].read_text(encoding="utf-8"))
         schema = parse_json(paths[SCHEMA].read_text(encoding="utf-8"))
-        return validate_manifest(manifest, schema, paths)
+        contents = {name: path.read_text(encoding="utf-8") for name, path in paths.items()
+                    if name.endswith(".md")}
+        return validate_manifest(manifest, schema, paths, contents)
     except (ValueError, OSError, KeyError, TypeError, IndexError, re.error) as exc:
         return ["curriculum contract error: " + str(exc)]
 
@@ -242,5 +319,5 @@ if __name__ == "__main__":
     errors = validate_repository()
     for error in errors:
         print(error, file=sys.stderr)
-    print(f"Curriculum: {0 if errors else 10} modules; {0 if errors else 88} planned entries; {len(errors)} errors.")
+    print(f"Curriculum: {0 if errors else 10} modules; {0 if errors else 88} entries; {len(errors)} errors.")
     raise SystemExit(bool(errors))

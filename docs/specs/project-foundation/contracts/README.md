@@ -2,7 +2,7 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-Status: draft 0.1.0, candidate for Sprint 01D. The contracts describe planned content, not an active integration or a published curriculum.
+Status: 0.2.0, Sprint 02 candidate; 0.1.0 accepted in Sprint 01. No active integration.
 
 ## 1. Curriculum manifest
 Canonical planned inventory: [manifest](../../../../curriculum/manifest.json) and [schema](../../../../schemas/curriculum-manifest.schema.json). Module IDs M00–M09, stable entry IDs mNN.semantic-slug, explicit one-based orders. IDs are independent of translated titles; changing an ID requires reviewed migration. Entry order is navigation order, not an assertion that every earlier entry is required. Module prerequisites represent minimum module-level dependencies; entry prerequisites are explicit earlier entry IDs, may cross modules, and cannot form cycles. Titles and objective arrays require en, pt-BR and es. Difficulty and recommended seniority are independent fields. Planned paths are reserved, not existing documents; no placeholders or lessons are shipped in 01D. The 0.1.0 schema accepts planned status only; a reviewed evolution is required before materializing lessons.
@@ -27,3 +27,9 @@ Independent trusted consumer, versioned contract and exact approved pin/lock; st
 
 ## Verification
 Run the existing three runner jobs with the added curriculum validation step and all tests. Negative fixtures are synthetic mutation cases, not published curriculum. Review on exact HEAD, separate audit, explicit squash authorization, post-merge verification. No automatic closure before evidence.
+
+## Contract evolution 0.2.0
+
+Contract 0.2.0 (Sprint 02 candidate): guide status planned for zero published entries, in-progress for partial publication, published for all entries; entry status planned or published. Published requires exact tracked regular nonempty UTF-8 files for three locales; lessons require ordered localized headings, matching objectives and navigation. Planned paths must remain absent, including case-insensitive collisions. Published prerequisites must be published. Stable IDs, paths, dependencies and Standard inventory preserved. Published describes repository availability, not a release. Only M00 is materialized here. Semantic parity and example correctness require review.
+
+Sprint 01 and 01D closed, 24/24 accepted. Three runners passed, 22 tests and 16 fixtures each, six fixed shell smokes, zero errors. FMA-01–04 and CR-01 closed. These are historical results. 2026-11-30 · main `12d3ab109893aed1bf93577f2d13339ed177f27a` · [Official closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/2#issuecomment-7285826225) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46470039347).

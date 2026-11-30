@@ -2,7 +2,7 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-Status: rascunho 0.1.0, candidato da Sprint 01D. Os contratos descrevem conteúdo planejado, não integração ativa nem currículo publicado.
+Status: 0.2.0, candidato Sprint 02; 0.1.0 aceito na Sprint 01. Sem integração ativa.
 
 ## 1. Manifesto curricular
 Inventário planejado canônico: [manifesto](../../../../curriculum/manifest.json) e [schema](../../../../schemas/curriculum-manifest.schema.json). IDs de módulo M00–M09, IDs estáveis de entrada mNN.slug-semântico, ordens explícitas iniciando em um. IDs independentes dos títulos traduzidos; mudança exige migração revisada. Ordem de entrada é navegação, não afirmação de que toda entrada anterior é obrigatória. Pré-requisitos de módulo são dependências mínimas; os das entradas são IDs anteriores explícitos, podem cruzar módulos e não podem formar ciclos. Títulos e listas de objetivos exigem en, pt-BR e es. Dificuldade e senioridade recomendada são campos independentes. Caminhos planejados são reservados, não documentos existentes; sem placeholders ou aulas na 01D. Schema 0.1.0 aceita apenas status planejado; evolução revisada é necessária antes de materializar aulas.
@@ -27,3 +27,9 @@ Consumidor confiável independente, contrato versionado e pin/lock exato aprovad
 
 ## Verificação
 Executar os três jobs existentes com etapa de validação curricular e todos os testes. Fixtures negativas são mutações sintéticas, não currículo publicado. Review no HEAD exato, auditoria separada, autorização explícita de squash, verificação pós-merge. Sem encerramento automático antes das evidências.
+
+## Contract evolution 0.2.0
+
+Contrato 0.2.0 (candidato Sprint 02): status do guia planned para zero entradas publicadas, in-progress para publicação parcial, published para todas; status das entradas planned ou published. Published exige arquivos UTF-8 exatos, rastreados, regulares e não vazios nos três idiomas; aulas exigem seções localizadas ordenadas, objetivos correspondentes e navegação. Caminhos planned permanecem ausentes, inclusive colisões sem distinção de maiúsculas. Pré-requisitos das entradas publicadas devem estar publicados. IDs, caminhos, dependências e inventário Standard preservados. Published significa disponibilidade no repositório, não release. Apenas M00 materializado aqui. Paridade semântica e correção de exemplos exigem revisão.
+
+Sprint 01 e 01D encerradas, 24/24 aceitos. Três runners aprovados, 22 testes e 16 fixtures cada, seis smoke tests fixos, zero erros. FMA-01–04 e CR-01 encerrados. Resultados históricos. 2026-11-30 · main `12d3ab109893aed1bf93577f2d13339ed177f27a` · [Encerramento oficial](https://github.com/RamonRDR/terminal-cli-study-guide/pull/2#issuecomment-7285826225) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46470039347).
