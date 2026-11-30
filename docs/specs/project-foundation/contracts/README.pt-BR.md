@@ -1,0 +1,29 @@
+# Contratos preliminares da fundação
+
+[English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
+
+Status: rascunho 0.1.0, candidato da Sprint 01D. Os contratos descrevem conteúdo planejado, não integração ativa nem currículo publicado.
+
+## 1. Manifesto curricular
+Inventário planejado canônico: [manifesto](../../../../curriculum/manifest.json) e [schema](../../../../schemas/curriculum-manifest.schema.json). IDs de módulo M00–M09, IDs estáveis de entrada mNN.slug-semântico, ordens explícitas iniciando em um. IDs independentes dos títulos traduzidos; mudança exige migração revisada. Ordem de entrada é navegação, não afirmação de que toda entrada anterior é obrigatória. Pré-requisitos de módulo são dependências mínimas; os das entradas são IDs anteriores explícitos, podem cruzar módulos e não podem formar ciclos. Títulos e listas de objetivos exigem en, pt-BR e es. Dificuldade e senioridade recomendada são campos independentes. Caminhos planejados são reservados, não documentos existentes; sem placeholders ou aulas na 01D. Schema 0.1.0 aceita apenas status planejado; evolução revisada é necessária antes de materializar aulas.
+
+## 2. Localização
+Uma entrada semântica, três caminhos reservados; sem contagem extra por idioma ou shell. Inglês é canônico para IDs estruturais, não substituto do conteúdo traduzido. Preservar sentido e ordem, usar títulos e objetivos localizados e depois conferir arquivos reais antes de marcá-los disponíveis. Caminhos POSIX relativos canônicos, unicidade sem distinguir maiúsculas para portabilidade. Sem links privados do Drive públicos.
+
+## 3. Referência de comandos
+14 categorias e meta total de 120 operações lógicas; distribuição por categoria é orçamento provisório, não 120 comandos implementados. Registros futuros terão IDs estáveis por intenção e variantes explícitas por shell, sintaxe, parâmetros, efeitos, tipos de saída, erros, segurança e evidência de compatibilidade; sem equivalência por aliases apenas. Catálogo e IDs de operações concretas ficam na Sprint 10.
+
+## 4. Avaliação
+Inventário Standard: quizzes 12/12/12, desafios 4/4/4, perguntas técnicas 8/8/8, projetos 3/3/2, simulados 1/1/1 de 30/45/60 minutos. Níveis Junior/Mid-level/Senior. 75 registros de avaliação e oito projetos, distintos das oito entradas de navegação de avaliação. Objetivos de projetos exigem dados descartáveis e depois instruções, validação e rubricas; Local Application Runner inclui alternativa independente de Python e evidência para a trilha Junior Python Backend. Bancos, tarefas e rubricas são entregas futuras.
+
+## 5. Compatibilidade
+Registrar SO, executável resolvido, versão do shell, comando fixo exato e resultado nos smoke tests. CMD usa build do Windows. Nome do runner ou prova de versão não certifica toda sintaxe, Git Bash, WSL ou emuladores. Variantes não testadas permanecem não verificadas. Exemplos reais exigem evidência específica; preservar diferenças GNU/BSD e texto/objetos.
+
+## 6. Limites de execução
+Prática local em ambientes descartáveis com dados fictícios, sem elevação obrigatória, credenciais reais, serviço pago, execução arbitrária no servidor, simulador web, correção ou entrevista por IA. Python/Git não são dependências obrigatórias do aluno. Validadores de bootstrap usam biblioteca padrão Python para mantenedores. Apenas comandos fixos nos smoke tests. Avaliador do schema curricular implementa somente o subconjunto de palavras-chave documentado, não um motor JSON Schema completo. Preflight pressupõe checkout confiável e isolado; sem varredura exaustiva de segredos ou certificação de segurança.
+
+## 7. Integração Learning Hub
+Consumidor confiável independente, contrato versionado e pin/lock exato aprovado; usar staging e rejeitar IDs inválidos, chaves JSON duplicadas, caminhos inseguros, symlinks/submódulos, conteúdo ausente/extra/alterado, versões incompatíveis e referências quebradas. Não executar código do snapshot. Manter último pin aceito e testar rollback. Schema final, consumidor, lock de hashes e ativação ficam na Sprint 14 ou depois; sem alteração de registry, outro guia, site ou release aqui.
+
+## Verificação
+Executar os três jobs existentes com etapa de validação curricular e todos os testes. Fixtures negativas são mutações sintéticas, não currículo publicado. Review no HEAD exato, auditoria separada, autorização explícita de squash, verificação pós-merge. Sem encerramento automático antes das evidências.

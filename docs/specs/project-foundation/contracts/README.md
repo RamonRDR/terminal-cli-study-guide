@@ -1,0 +1,29 @@
+# Preliminary foundation contracts
+
+[English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
+
+Status: draft 0.1.0, candidate for Sprint 01D. The contracts describe planned content, not an active integration or a published curriculum.
+
+## 1. Curriculum manifest
+Canonical planned inventory: [manifest](../../../../curriculum/manifest.json) and [schema](../../../../schemas/curriculum-manifest.schema.json). Module IDs M00–M09, stable entry IDs mNN.semantic-slug, explicit one-based orders. IDs are independent of translated titles; changing an ID requires reviewed migration. Entry order is navigation order, not an assertion that every earlier entry is required. Module prerequisites represent minimum module-level dependencies; entry prerequisites are explicit earlier entry IDs, may cross modules, and cannot form cycles. Titles and objective arrays require en, pt-BR and es. Difficulty and recommended seniority are independent fields. Planned paths are reserved, not existing documents; no placeholders or lessons are shipped in 01D. The 0.1.0 schema accepts planned status only; a reviewed evolution is required before materializing lessons.
+
+## 2. Localization
+One semantic entry, three reserved paths; no extra counts by locale or shell. English is canonical for structural identifiers, not a substitute for translated learning content. Preserve meaning and ordering, use locale-specific titles and objectives, and later verify actual files before marking them available. Paths are canonical relative POSIX paths, case-insensitive uniqueness enforced for portability. No public private-Drive links.
+
+## 3. Command reference
+14 reference categories and a total target of 120 logical operations; category allocation is a provisional planning budget, not 120 implemented commands. Future records will use stable intent IDs and explicit shell variants, syntax, parameters, effects, output types, errors, safety notes and compatibility evidence; no equivalence claim based on aliases alone. Catalog and concrete operation IDs are deferred to Sprint 10.
+
+## 4. Assessment
+Standard inventory: quizzes 12/12/12, challenges 4/4/4, technical questions 8/8/8, projects 3/3/2, mocks 1/1/1 of 30/45/60 minutes. Levels Junior/Mid-level/Senior. 75 assessment records and eight projects, distinct from eight assessment navigation entries. Project objectives require disposable data and later instructions, validation and rubrics; Local Application Runner includes a Python-independent alternative and evidence for the Junior Python Backend path. Banks, tasks and rubrics are future deliverables.
+
+## 5. Compatibility
+Record OS, resolved executable, shell version, exact fixed command and outcome for smoke evidence. CMD uses Windows build. A runner label or version probe does not certify all syntax, Git Bash, WSL or emulators. Untested variants remain unverified. Real examples require specific evidence; preserve GNU/BSD and text/object distinctions.
+
+## 6. Runtime boundaries
+Practice locally in disposable workspaces with fictional data, no mandatory elevated permissions, real credentials, paid service, arbitrary server execution, browser simulator, AI grader or interviewer. Python/Git are not compulsory learner dependencies. Bootstrap validators use Python standard library for maintainers. Fixed smoke commands only. The curriculum schema evaluator implements only its documented keyword subset, not a complete JSON Schema engine. Preflight assumes an isolated trusted checkout; no comprehensive secret scanning or security certification.
+
+## 7. Learning Hub integration
+Independent trusted consumer, versioned contract and exact approved pin/lock; stage and reject invalid IDs, duplicate JSON keys, unsafe paths, symlinks/submodules, missing/extra/changed content, unsupported versions and broken references. Do not execute code from a snapshot. Keep last accepted pin and test rollback. Final schema, consumer, hash lock and activation are Sprint 14 or later; no registry, other guide, website or release change here.
+
+## Verification
+Run the existing three runner jobs with the added curriculum validation step and all tests. Negative fixtures are synthetic mutation cases, not published curriculum. Review on exact HEAD, separate audit, explicit squash authorization, post-merge verification. No automatic closure before evidence.
