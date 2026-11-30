@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from scripts.m01_smoke import (CASE_NAMES, DATA, expected_fixture, fixed_commands,
-                               prepare, require_state, snapshot, verify_case,
+                               invoke, prepare, require_state, snapshot, verify_case,
                                verify_search, verify_metadata, verify_link_output)
 
 
@@ -111,22 +111,71 @@ class FilesystemSmokeTests(unittest.TestCase):
                         verify_metadata(label, output, system)
 
     def test_posix_metadata_command_dialects(self):
-        self.assertIn("stat -c", fixed_commands("Bash", "linux")["metadata-links"][0])
-        for label in ("Bash", "Zsh"):
-            self.assertIn("stat -f", fixed_commands(label, "darwin")["metadata-links"][0])
+        for label, system, flag in (("Bash", "linux", "stat -c"),
+                                    ("Bash", "darwin", "stat -f"),
+                                    ("Zsh", "darwin", "stat -f")):
+            commands = fixed_commands(label, system)["metadata-links"]
+            self.assertEqual(len(commands), 4)
+            self.assertIn(flag, commands[0])
+            self.assertIn(flag, commands[2])
+            self.assertNotIn("-L", commands[2])
+            self.assertEqual(commands[3], "readlink workspace/link.txt")
 
     def test_link_output_exact_type_and_target(self):
-        for output in ("lrwxrwxrwx 1 runner runner 8 Nov 30 19:36 workspace/link.txt -> note.txt",
-                       "lrwxr-xr-x  1 runner  staff  8 Nov 30 19:36 workspace/link.txt -> note.txt"):
-            verify_link_output(output)
-        for output in ("link.txt note.txt",
-                       "-rw-r--r-- 1 runner runner 8 Nov 30 19:36 workspace/link.txt -> note.txt",
-                       "lrwxrwxrwx 1 runner runner 8 Nov 30 19:36 workspace/link.txt -> other-note.txt",
-                       "lrwxrwxrwx 1 runner runner 8 Nov 30 19:36 workspace/other-link.txt -> note.txt",
-                       "lrwxrwxrwx 1 runner runner 8 Nov 30 19:36 workspace/link.txt -> ../note.txt"):
+        for system, mode in (("linux", "a1ff"), ("darwin", "120777")):
+            record = "workspace/link.txt|" + mode
+            verify_link_output(record, "note.txt", system)
+            for wrong_mode, wrong_target in (
+                (record, "other workspace/link.txt -> note.txt"),
+                (record, "note.txt\n"),
+                (record, "note.txt "),
+                (record, "../note.txt"),
+                (record, "other-note.txt"),
+                (record, ""),
+                ("workspace/other-link.txt|" + mode, "note.txt"),
+                ("other workspace/link.txt|" + mode, "note.txt"),
+                (record + "\n" + record, "note.txt"),
+                (record + "\n", "note.txt"),
+                ("workspace/link.txt|0" + mode, "note.txt"),
+                ("workspace/link.txt|" + ("81a4" if system == "linux" else "100644"), "note.txt"),
+                ("lrwxrwxrwx 1 runner runner 8 workspace/link.txt -> note.txt", "note.txt"),
+            ):
+                with self.subTest(system=system, mode=wrong_mode, target=wrong_target):
+                    with self.assertRaisesRegex(RuntimeError, "link evidence"):
+                        verify_link_output(wrong_mode, wrong_target, system)
+
+    def test_fixed_metadata_format_rejects_malformed_attributes(self):
+        verify_metadata("CMD", "note.txt 15 -----------", "win32")
+        for output in ("note.txt 15 -garbage", "note.txt 15 --a-------",
+                       "note.txt 15 --a---------", "note.txt 15 --------l--",
+                       "note.txt 15 --a--------\n", "note.txt 15 --a-------- "):
             with self.subTest(output=output):
-                with self.assertRaisesRegex(RuntimeError, "link evidence"):
-                    verify_link_output(output)
+                with self.assertRaisesRegex(RuntimeError, "metadata evidence"):
+                    verify_metadata("CMD", output, "win32")
+        for label in ("Windows PowerShell", "PowerShell 7"):
+            for attrs in ("0", "8", "64", "160", "2147483648", "32\n", "32 "):
+                with self.subTest(label=label, attrs=attrs):
+                    with self.assertRaisesRegex(RuntimeError, "metadata evidence"):
+                        verify_metadata(label, "note.txt|15|False|" + attrs, "win32")
+        for label, system, mode in (("Bash", "linux", "81a4"),
+                                    ("Bash", "darwin", "100644"),
+                                    ("Zsh", "darwin", "100644")):
+            for invalid in ("0" + mode, mode + "\n", mode + " "):
+                with self.subTest(label=label, system=system, invalid=invalid):
+                    with self.assertRaisesRegex(RuntimeError, "metadata evidence"):
+                        verify_metadata(label, "workspace/note.txt|15|" + invalid, system)
+
+    def test_exact_output_preserves_target_whitespace(self):
+        for raw, expected in (("note.txt\n", "note.txt"),
+                              ("note.txt\n\n", "note.txt\n"),
+                              ("note.txt \n", "note.txt "),
+                              (" note.txt\n", " note.txt"),
+                              ("note.txt", "note.txt")):
+            with self.subTest(raw=raw):
+                result = SimpleNamespace(returncode=0, stdout=raw, stderr="")
+                with patch("scripts.m01_smoke.subprocess.run", return_value=result):
+                    self.assertEqual(invoke("Bash", ["bash", "-c"], "readlink workspace/link.txt",
+                                            Path("."), exact_output=True), expected)
 
     def test_directory_substitution_blocks_deletion(self):
         with tempfile.TemporaryDirectory() as folder:

@@ -59,8 +59,10 @@ def fixed_commands(label, platform_name=None):
         # BSD stat uses octal mode; GNU stat uses hexadecimal raw mode.
         if platform_name == "darwin":
             metadata = "stat -f '%N|%z|%Op' workspace/note.txt"
+            link_mode = "stat -f '%N|%Op' workspace/link.txt"
         elif platform_name.startswith("linux"):
             metadata = "stat -c '%n|%s|%f' workspace/note.txt"
+            link_mode = "stat -c '%n|%f' workspace/link.txt"
         else:
             raise ValueError("unsupported POSIX metadata platform: " + platform_name)
         return {
@@ -73,7 +75,7 @@ def fixed_commands(label, platform_name=None):
             "delete-safely": ("ls -l workspace/disposable.txt", "rm workspace/disposable.txt"),
             "search-files": ("find workspace -type f -name '*.txt'",),
             "metadata-links": (metadata, "ln -s note.txt workspace/link.txt",
-                               "ls -ld workspace/link.txt"),
+                               link_mode, "readlink workspace/link.txt"),
         }
     raise ValueError("unknown shell: " + label)
 
@@ -137,7 +139,7 @@ def require_state(root, expected):
         raise RuntimeError("unexpected filesystem state: " + repr(actual))
 
 
-def invoke(label, prefix, command, root):
+def invoke(label, prefix, command, root, *, exact_output=False):
     if label in ("Windows PowerShell", "PowerShell 7"):
         command = "$ErrorActionPreference = 'Stop'; " + command
     argv = [*prefix, command]
@@ -146,6 +148,10 @@ def invoke(label, prefix, command, root):
     print(f"M01 {label} command={argv!r}; code={result.returncode}; stdout={result.stdout!r}")
     if result.returncode or result.stderr.strip():
         raise RuntimeError(f"fixed M01 command failed: {result.returncode}, {result.stderr!r}")
+    if exact_output:
+        # Remove at most the command's single record terminator; do not
+        # strip whitespace from names, targets or malformed extra records.
+        return result.stdout.removesuffix("\n")
     return result.stdout.strip()
 
 
@@ -167,31 +173,31 @@ def verify_search(output, root):
         raise RuntimeError("unexpected search membership: " + repr(actual))
 
 
+def posix_mode_format(platform_name):
+    if platform_name == "darwin":
+        return r"[0-7]{6}", 8
+    if platform_name.startswith("linux"):
+        return r"[0-9a-fA-F]{4}", 16
+    raise ValueError("unsupported POSIX metadata platform: " + platform_name)
+
+
 def verify_metadata(label, output, platform_name=None):
-    """Validate shell-reported identity, byte length and type/attributes."""
+    """Validate exact fixed-fixture identity, size and regular-file metadata."""
     platform_name = sys.platform if platform_name is None else platform_name
     size = len(DATA["workspace/note.txt"])
     valid = False
     if label == "CMD":
-        # FOR expansions report basename, byte count and attribute string.
-        # A leading d is a directory; l denotes a reparse/link attribute.
-        match = re.fullmatch(r"note\.txt ([0-9]+) (-[a-zA-Z-]+)", output)
-        valid = bool(match and int(match[1]) == size and
-                     not {"d", "l"}.intersection(match[2].lower()))
+        # Only the 11-position normal/archive formats of the fixed Windows
+        # fixture are supported. Do not accept arbitrary letters or widths.
+        match = re.fullmatch(r"note\.txt ([0-9]+) (--a--------|-----------)", output)
+        valid = bool(match and int(match[1]) == size)
     elif label in ("Windows PowerShell", "PowerShell 7"):
-        match = re.fullmatch(r"note\.txt\|([0-9]+)\|False\|([0-9]+)", output)
-        if match:
-            attrs = int(match[2])
-            valid = (int(match[1]) == size and attrs > 0 and
-                     not attrs & (stat.FILE_ATTRIBUTE_DIRECTORY |
-                                  stat.FILE_ATTRIBUTE_REPARSE_POINT))
+        # Fresh ordinary files: Archive (32) or Normal (128, valid alone).
+        # Reject all other flags rather than accepting unknown/reserved bits.
+        match = re.fullmatch(r"note\.txt\|([0-9]+)\|False\|(32|128)", output)
+        valid = bool(match and int(match[1]) == size)
     elif label in ("Bash", "Zsh"):
-        if platform_name == "darwin":
-            mode_pattern, radix = r"[0-7]+", 8
-        elif platform_name.startswith("linux"):
-            mode_pattern, radix = r"[0-9a-fA-F]+", 16
-        else:
-            raise ValueError("unsupported POSIX metadata platform: " + platform_name)
+        mode_pattern, radix = posix_mode_format(platform_name)
         match = re.fullmatch(r"workspace/note\.txt\|([0-9]+)\|(" +
                              mode_pattern + r")", output)
         valid = bool(match and int(match[1]) == size and
@@ -200,11 +206,13 @@ def verify_metadata(label, output, platform_name=None):
         raise RuntimeError("incorrect metadata evidence: " + repr(output))
 
 
-def verify_link_output(output):
-    """Require a symbolic-link listing of the exact entry and relative target."""
-    if not re.fullmatch(r"l[rwxstST-]{9}[+@.]?\s+[^\r\n]+\s+"
-                        r"workspace/link\.txt -> note\.txt", output):
-        raise RuntimeError("incorrect link evidence: " + repr(output))
+def verify_link_output(mode_output, target_output, platform_name=None):
+    """Check the non-dereferenced stat record and the separate readlink target."""
+    platform_name = sys.platform if platform_name is None else platform_name
+    mode_pattern, radix = posix_mode_format(platform_name)
+    match = re.fullmatch(r"workspace/link\.txt\|(" + mode_pattern + r")", mode_output)
+    if not (match and stat.S_ISLNK(int(match[1], radix)) and target_output == "note.txt"):
+        raise RuntimeError("incorrect link evidence: " + repr((mode_output, target_output)))
 
 
 def verify_case(label, prefix, name, root):
@@ -215,6 +223,8 @@ def verify_case(label, prefix, name, root):
 
     def step(index):
         require_state(root, state)
+        if name == "metadata-links":
+            return invoke(label, prefix, commands[index], root, exact_output=True)
         return invoke(label, prefix, commands[index], root)
 
     out = step(0)
@@ -256,8 +266,9 @@ def verify_case(label, prefix, name, root):
         if label in ("Bash", "Zsh"):
             step(1)
             state["workspace/link.txt"] = ("link", "note.txt")
-            link_output = step(2)
-            verify_link_output(link_output)
+            link_mode = step(2)
+            link_target = step(3)
+            verify_link_output(link_mode, link_target)
     else:
         raise ValueError("unknown case")
     require_state(root, state)
