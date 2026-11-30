@@ -1,4 +1,5 @@
 """Stdlib-only curriculum and localized lesson validation (not a runtime consumer)."""
+import html
 import json
 import re
 import sys
@@ -151,10 +152,26 @@ FENCE = re.compile(r"^(\x60{3,}|~{3,})(.*)$")
 INLINE = re.compile(r"(?<!\x60)(\x60+)(?!\x60)(.*?)(?<!\x60)\1(?!\x60)")
 
 
+# Match semicolon-terminated character references in the controlled subset.
+# Decode once, after stripping structural markup, as rendered text rather
+# than re-interpreting decoded characters as Markdown syntax.
+ENTITY = re.compile(r"&(?:#[0-9]{1,7}|#[xX][0-9a-fA-F]{1,6}|[A-Za-z][A-Za-z0-9]{1,31});")
+EMPTY_LIST_PREFIX = re.compile(r"^(?:(?:[0-9]{1,9}[.)]|[-+*])(?:[ \t]+|$))+")
+TASK_PREFIX = re.compile(r"^\[[ xX]\](?:[ \t]+|$)")
+UNSUPPORTED_LINE = re.compile(r"[\x00-\x08\x0b-\x1f\x7f-\x9f\u2028\u2029]")
+# These Unicode letters are blank Hangul filler glyphs, not readable labels.
+BLANK_LETTERS = frozenset("\u115f\u1160\u3164\uffa0")
+
+
+def readable_text(text):
+    decoded = ENTITY.sub(lambda match: html.unescape(match[0]), text)
+    return any(c.isalnum() and c not in BLANK_LETTERS for c in decoded)
+
+
 def plain_link_row(line, expected):
     parts = line.split(" · ")
     matches = [PLAIN_LINK.fullmatch(part) for part in parts]
-    return (all(match and any(c.isalnum() for c in match[1]) for match in matches)
+    return (all(match and readable_text(match[1]) for match in matches)
             and [match[2] for match in matches] == expected)
 
 
@@ -168,7 +185,13 @@ def meaningful_prose(line):
     # Image markup and link destinations are not prose; link labels are.
     text = re.sub(r"!\[[^\]\n]*\]\([^)]+\)", "", text)
     text = re.sub(r"\[([^\]\n]*)\]\([^)]+\)", r"\1", text)
-    return any(c.isalnum() for c in text)
+    # An empty list/task marker is structural syntax, not visible prose.
+    # Strip markers before decoding entities to avoid treating an encoded
+    # literal number as a list marker.
+    if EMPTY_LIST_PREFIX.match(text):
+        text = EMPTY_LIST_PREFIX.sub("", text, count=1)
+        text = TASK_PREFIX.sub("", text, count=1)
+    return readable_text(text)
 
 
 def lesson_errors(entry, locale, content, neighbors):
@@ -176,7 +199,12 @@ def lesson_errors(entry, locale, content, neighbors):
     if not isinstance(content, str) or not content.strip():
         return [path + ": empty or unreadable lesson"]
     errors = []
-    lines = content.splitlines()
+    # Preserve physical Markdown lines. Python splitlines() also treats
+    # Unicode separators and several control characters as line breaks.
+    content = content.replace("\r\n", "\n")
+    if UNSUPPORTED_LINE.search(content):
+        return [path + ": unsupported lesson line separator or control"]
+    lines = content.split("\n")
     if lines[0] != "# " + entry["titles"][locale]:
         errors.append(path + ": lesson title mismatch")
     expected = LESSON_SECTIONS[locale]
@@ -366,7 +394,7 @@ def validate_repository(root=ROOT):
     try:
         manifest = parse_json(paths[MANIFEST].read_text(encoding="utf-8"))
         schema = parse_json(paths[SCHEMA].read_text(encoding="utf-8"))
-        contents = {name: path.read_text(encoding="utf-8") for name, path in paths.items()
+        contents = {name: path.read_bytes().decode("utf-8") for name, path in paths.items()
                     if name.endswith(".md")}
         return validate_manifest(manifest, schema, paths, contents)
     except (ValueError, OSError, KeyError, TypeError, IndexError, re.error) as exc:

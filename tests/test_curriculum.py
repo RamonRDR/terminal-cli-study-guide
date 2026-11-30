@@ -259,6 +259,89 @@ class CurriculumTests(unittest.TestCase):
             self.assertEqual(validate_manifest(self.published, self.schema, paths,
                                              dict(contents, **{path: changed})), [])
 
+    def test_fma07_invisible_prose_and_empty_lists(self):
+        _, contents = self.publication_data()
+        entries = self.published["modules"][0]["entries"]
+        headings = {"en": "Concepts", "pt-BR": "Conceitos", "es": "Conceptos"}
+        next_headings = {"en": "Examples", "pt-BR": "Exemplos", "es": "Ejemplos"}
+        entry = entries[0]
+        for locale, path in entry["localizedPaths"].items():
+            original = contents[path]
+            start = "## " + headings[locale] + "\n\n"
+            end = "\n\n## " + next_headings[locale]
+            body = original.split(start, 1)[1].split(end, 1)[0]
+            for replacement in (
+                "&nbsp;", "&#32;", "&#x200B;", "&#8203;", "&ZeroWidthSpace;",
+                "&shy;", "\u00a0\u200b\u2060", "\u3164", "1.", "2)",
+                "1. \x60only code\x60", "1. &nbsp;", "- [x]", "1. 2.",
+                "[&nbsp;](README.md)", "![](README.md)",
+            ):
+                with self.subTest(locale=locale, replacement=replacement):
+                    changed = original.replace(start + body, start + replacement, 1)
+                    errors = lesson_errors(entry, locale, changed, [entries[1]])
+                    self.assertTrue(any("lesson sections" in e for e in errors), errors)
+
+    def test_fma07_readable_link_labels(self):
+        import re
+        _, contents = self.publication_data()
+        entries = self.published["modules"][0]["entries"]
+        entry = entries[0]
+        for locale, path in entry["localizedPaths"].items():
+            original = contents[path]
+            lines = original.splitlines()
+            for row in (lines[2], lines[-1]):
+                for label in ("&nbsp;", "&#32;", "&#8203;", "&#x200B;",
+                              "&ZeroWidthSpace;", "\u200b", "\u3164", " . "):
+                    with self.subTest(locale=locale, label=label, row=row):
+                        replacement = re.sub(r"\[[^\]]+\]", "[" + label + "]", row, count=1)
+                        errors = lesson_errors(entry, locale,
+                            original.replace(row, replacement, 1), [entries[1]])
+                        self.assertTrue(any("lesson" in e and "navigation" in e
+                                            for e in errors), errors)
+
+    def test_fma07_physical_line_endings(self):
+        _, contents = self.publication_data()
+        entries = self.published["modules"][0]["entries"]
+        entry = entries[0]
+        headings = {"en": "Concepts", "pt-BR": "Conceitos", "es": "Conceptos"}
+        for locale, path in entry["localizedPaths"].items():
+            original = contents[path]
+            heading = "## " + headings[locale]
+            for separator in ("\u2028", "\u2029", "\x85", "\x0b", "\x0c",
+                              "\x1c", "\x1d", "\x1e", "\r", "\x00"):
+                for changed in (original.replace(heading + "\n\n",
+                                                 heading + separator * 2, 1),
+                                original.replace("\n", separator)):
+                    with self.subTest(locale=locale, separator=repr(separator)):
+                        errors = lesson_errors(entry, locale, changed, [entries[1]])
+                        self.assertTrue(any("lesson line" in e for e in errors), errors)
+            self.assertEqual(lesson_errors(entry, locale, original.replace("\n", "\r\n"),
+                                            [entries[1]]), [])
+
+    def test_fma07_legitimate_visible_content(self):
+        _, contents = self.publication_data()
+        entries = self.published["modules"][0]["entries"]
+        entry = entries[0]
+        headings = {"en": ("Concepts", "Examples"), "pt-BR": ("Conceitos", "Exemplos"),
+                    "es": ("Conceptos", "Ejemplos")}
+        prose = {"en": "1. Read the shell &amp; CLI.",
+                 "pt-BR": "1. Leia a documentação &amp; os exemplos.",
+                 "es": "1. Lee la documentación &amp; los ejemplos."}
+        labels = {"en": "Gu&#105;de", "pt-BR": "Gu&#105;a", "es": "Gu&#237;a"}
+        for locale, path in entry["localizedPaths"].items():
+            original = contents[path]
+            start = "## " + headings[locale][0] + "\n\n"
+            end = "\n\n## " + headings[locale][1]
+            body = original.split(start, 1)[1].split(end, 1)[0]
+            nav = original.splitlines()[-1]
+            new_nav = "[" + labels[locale] + "]" + nav[nav.index("]") + 1:]
+            for replacement in (prose[locale], "2026", "&#65;", "Text \x60&amp;\x60",
+                                "Text\n\n~~~text\n&nbsp;\n1.\n~~~"):
+                with self.subTest(locale=locale, replacement=replacement):
+                    changed = original.replace(start + body, start + replacement, 1)
+                    changed = changed.replace(nav, new_nav, 1)
+                    self.assertEqual(lesson_errors(entry, locale, changed, [entries[1]]), [])
+
     def test_unknown_schema_keyword(self):
         self.assertTrue(schema_errors({}, {"unsupported": True}))
 
