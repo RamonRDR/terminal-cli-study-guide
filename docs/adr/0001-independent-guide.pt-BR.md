@@ -2,7 +2,7 @@
 
 [English](0001-independent-guide.md) · [Português](0001-independent-guide.pt-BR.md) · [Español](0001-independent-guide.es.md)
 
-Status: proposto para aceite do PR; sem alegação de implementação.
+Status: aceito no PR #1; alegações de implementação limitadas às evidências verificadas.
 
 Este repositório é fonte canônica; outros guias opcionais. Custo: pré-requisitos mínimos repetidos, não aulas copiadas.
 

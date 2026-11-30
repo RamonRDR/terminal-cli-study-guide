@@ -36,7 +36,9 @@ jobs:
           python --version
       - name: Foundation, locale links and heuristic secret checks
         run: python scripts/validate.py
-      - name: Bootstrap unit tests
+      - name: Planned curriculum contract
+        run: python -m scripts.validate_curriculum
+      - name: Bootstrap and curriculum unit tests
         run: python -m unittest discover -s tests -v
       - name: Fixed shell smoke tests
         run: python scripts/shell_smoke.py

@@ -2,7 +2,7 @@
 
 [English](0004-safe-execution.md) · [Português](0004-safe-execution.pt-BR.md) · [Español](0004-safe-execution.es.md)
 
-Status: proposed for PR acceptance; no implementation claim.
+Status: accepted in PR #1; implementation claims remain limited to verified evidence.
 
 Use disposable directories and fictional data; document destructive effects and safe alternatives. Fixed smoke tests, no arbitrary learner code in CI or server; no mandatory admin.
 

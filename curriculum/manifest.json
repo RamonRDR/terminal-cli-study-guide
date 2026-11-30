@@ -1,0 +1,3094 @@
+{
+  "schemaVersion": "0.1.0",
+  "guideId": "terminal-cli-study-guide",
+  "status": "planned",
+  "locales": [
+    "en",
+    "pt-BR",
+    "es"
+  ],
+  "profile": "Standard",
+  "inventory": {
+    "quizzes": [
+      12,
+      12,
+      12
+    ],
+    "challenges": [
+      4,
+      4,
+      4
+    ],
+    "technicalQuestions": [
+      8,
+      8,
+      8
+    ],
+    "projects": [
+      3,
+      3,
+      2
+    ],
+    "mocks": [
+      1,
+      1,
+      1
+    ],
+    "mockMinutes": [
+      30,
+      45,
+      60
+    ],
+    "seniorityOrder": [
+      "junior",
+      "mid-level",
+      "senior"
+    ],
+    "assessmentRecords": 75,
+    "referenceOperations": 120,
+    "referenceCategories": 14
+  },
+  "modules": [
+    {
+      "id": "M00",
+      "order": 1,
+      "titles": {
+        "en": "Getting Started & Fundamentals",
+        "pt-BR": "Primeiros passos e fundamentos",
+        "es": "Primeros pasos y fundamentos"
+      },
+      "prerequisites": [],
+      "entries": [
+        {
+          "id": "m00.terminal-concepts",
+          "moduleId": "M00",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Terminal, shell and CLI",
+            "pt-BR": "Terminal, shell e CLI",
+            "es": "Terminal, shell y CLI"
+          },
+          "objectives": {
+            "en": [
+              "Distinguish OS, shell, CLI, console and emulator"
+            ],
+            "pt-BR": [
+              "Diferenciar SO, shell, CLI, console e emulador"
+            ],
+            "es": [
+              "Distinguir SO, shell, CLI, consola y emulador"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/terminal-concepts/README.md",
+            "pt-BR": "modules/m00/terminal-concepts/README.pt-BR.md",
+            "es": "modules/m00/terminal-concepts/README.es.md"
+          }
+        },
+        {
+          "id": "m00.shell-selection",
+          "moduleId": "M00",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Choosing a shell",
+            "pt-BR": "Escolha do shell",
+            "es": "Elección del shell"
+          },
+          "objectives": {
+            "en": [
+              "Identify CMD, Windows PowerShell 5.1, PowerShell 7, Bash and Zsh environments, distinguishing Git Bash and WSL as environments rather than assuming tested compatibility"
+            ],
+            "pt-BR": [
+              "Identificar ambientes CMD, Windows PowerShell 5.1, PowerShell 7, Bash e Zsh, distinguindo Git Bash e WSL como ambientes, sem presumir compatibilidade testada"
+            ],
+            "es": [
+              "Identificar entornos CMD, Windows PowerShell 5.1, PowerShell 7, Bash y Zsh, distinguiendo Git Bash y WSL como entornos, sin presuponer compatibilidad probada"
+            ]
+          },
+          "prerequisites": [
+            "m00.terminal-concepts"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/shell-selection/README.md",
+            "pt-BR": "modules/m00/shell-selection/README.pt-BR.md",
+            "es": "modules/m00/shell-selection/README.es.md"
+          }
+        },
+        {
+          "id": "m00.terminal-setup",
+          "moduleId": "M00",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Terminal setup",
+            "pt-BR": "Configuração do terminal",
+            "es": "Configuración del terminal"
+          },
+          "objectives": {
+            "en": [
+              "Open and identify local terminals including VS Code and Windows Terminal"
+            ],
+            "pt-BR": [
+              "Abrir e identificar terminais locais incluindo VS Code e Windows Terminal"
+            ],
+            "es": [
+              "Abrir e identificar terminales locales incluidos VS Code y Windows Terminal"
+            ]
+          },
+          "prerequisites": [
+            "m00.shell-selection"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/terminal-setup/README.md",
+            "pt-BR": "modules/m00/terminal-setup/README.pt-BR.md",
+            "es": "modules/m00/terminal-setup/README.es.md"
+          }
+        },
+        {
+          "id": "m00.command-anatomy",
+          "moduleId": "M00",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Command anatomy",
+            "pt-BR": "Anatomia de comandos",
+            "es": "Anatomía de comandos"
+          },
+          "objectives": {
+            "en": [
+              "Distinguish command names, arguments and options"
+            ],
+            "pt-BR": [
+              "Distinguir nomes de comandos, argumentos e opções"
+            ],
+            "es": [
+              "Distinguir nombres de comandos, argumentos y opciones"
+            ]
+          },
+          "prerequisites": [
+            "m00.terminal-setup"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/command-anatomy/README.md",
+            "pt-BR": "modules/m00/command-anatomy/README.pt-BR.md",
+            "es": "modules/m00/command-anatomy/README.es.md"
+          }
+        },
+        {
+          "id": "m00.help-discovery",
+          "moduleId": "M00",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Help and discovery",
+            "pt-BR": "Ajuda e descoberta",
+            "es": "Ayuda y descubrimiento"
+          },
+          "objectives": {
+            "en": [
+              "Find native help and identify available commands"
+            ],
+            "pt-BR": [
+              "Encontrar ajuda nativa e identificar comandos disponíveis"
+            ],
+            "es": [
+              "Encontrar ayuda nativa e identificar comandos disponibles"
+            ]
+          },
+          "prerequisites": [
+            "m00.command-anatomy"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/help-discovery/README.md",
+            "pt-BR": "modules/m00/help-discovery/README.pt-BR.md",
+            "es": "modules/m00/help-discovery/README.es.md"
+          }
+        },
+        {
+          "id": "m00.quoting-escaping",
+          "moduleId": "M00",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Quoting and escaping",
+            "pt-BR": "Aspas e escape",
+            "es": "Comillas y escape"
+          },
+          "objectives": {
+            "en": [
+              "Predict literal and expanded arguments across shells"
+            ],
+            "pt-BR": [
+              "Prever argumentos literais e expandidos entre shells"
+            ],
+            "es": [
+              "Predecir argumentos literales y expandidos entre shells"
+            ]
+          },
+          "prerequisites": [
+            "m00.help-discovery"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/quoting-escaping/README.md",
+            "pt-BR": "modules/m00/quoting-escaping/README.pt-BR.md",
+            "es": "modules/m00/quoting-escaping/README.es.md"
+          }
+        },
+        {
+          "id": "m00.exit-status",
+          "moduleId": "M00",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Exit status",
+            "pt-BR": "Status de saída",
+            "es": "Estado de salida"
+          },
+          "objectives": {
+            "en": [
+              "Read and interpret exit status without assuming identical syntax"
+            ],
+            "pt-BR": [
+              "Ler e interpretar status de saída sem assumir sintaxe idêntica"
+            ],
+            "es": [
+              "Leer e interpretar estados de salida sin asumir sintaxis idéntica"
+            ]
+          },
+          "prerequisites": [
+            "m00.quoting-escaping"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/exit-status/README.md",
+            "pt-BR": "modules/m00/exit-status/README.pt-BR.md",
+            "es": "modules/m00/exit-status/README.es.md"
+          }
+        },
+        {
+          "id": "m00.safe-workspace",
+          "moduleId": "M00",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Safe practice workspace",
+            "pt-BR": "Ambiente seguro de prática",
+            "es": "Entorno seguro de práctica"
+          },
+          "objectives": {
+            "en": [
+              "Prepare a disposable workspace and verify its boundaries"
+            ],
+            "pt-BR": [
+              "Preparar um ambiente descartável e verificar seus limites"
+            ],
+            "es": [
+              "Preparar un entorno desechable y verificar sus límites"
+            ]
+          },
+          "prerequisites": [
+            "m00.exit-status"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/safe-workspace/README.md",
+            "pt-BR": "modules/m00/safe-workspace/README.pt-BR.md",
+            "es": "modules/m00/safe-workspace/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M01",
+      "order": 2,
+      "titles": {
+        "en": "Filesystem & Navigation",
+        "pt-BR": "Sistema de arquivos e navegação",
+        "es": "Sistema de archivos y navegación"
+      },
+      "prerequisites": [
+        "M00"
+      ],
+      "entries": [
+        {
+          "id": "m01.paths",
+          "moduleId": "M01",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Paths and locations",
+            "pt-BR": "Caminhos e localizações",
+            "es": "Rutas y ubicaciones"
+          },
+          "objectives": {
+            "en": [
+              "Distinguish relative and absolute paths across platforms"
+            ],
+            "pt-BR": [
+              "Distinguir caminhos relativos e absolutos entre plataformas"
+            ],
+            "es": [
+              "Distinguir rutas relativas y absolutas entre plataformas"
+            ]
+          },
+          "prerequisites": [
+            "m00.safe-workspace"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/paths/README.md",
+            "pt-BR": "modules/m01/paths/README.pt-BR.md",
+            "es": "modules/m01/paths/README.es.md"
+          }
+        },
+        {
+          "id": "m01.navigation",
+          "moduleId": "M01",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Directory navigation",
+            "pt-BR": "Navegação em diretórios",
+            "es": "Navegación en directorios"
+          },
+          "objectives": {
+            "en": [
+              "Navigate and confirm the current directory"
+            ],
+            "pt-BR": [
+              "Navegar e confirmar o diretório atual"
+            ],
+            "es": [
+              "Navegar y confirmar el directorio actual"
+            ]
+          },
+          "prerequisites": [
+            "m01.paths"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/navigation/README.md",
+            "pt-BR": "modules/m01/navigation/README.pt-BR.md",
+            "es": "modules/m01/navigation/README.es.md"
+          }
+        },
+        {
+          "id": "m01.listing",
+          "moduleId": "M01",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Directory listing",
+            "pt-BR": "Listagem de diretórios",
+            "es": "Listado de directorios"
+          },
+          "objectives": {
+            "en": [
+              "Inspect visible and hidden entries with platform-aware options"
+            ],
+            "pt-BR": [
+              "Inspecionar entradas visíveis e ocultas com opções por plataforma"
+            ],
+            "es": [
+              "Inspeccionar entradas visibles y ocultas con opciones por plataforma"
+            ]
+          },
+          "prerequisites": [
+            "m01.navigation"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/listing/README.md",
+            "pt-BR": "modules/m01/listing/README.pt-BR.md",
+            "es": "modules/m01/listing/README.es.md"
+          }
+        },
+        {
+          "id": "m01.create-files",
+          "moduleId": "M01",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Creating files and directories",
+            "pt-BR": "Criação de arquivos e diretórios",
+            "es": "Creación de archivos y directorios"
+          },
+          "objectives": {
+            "en": [
+              "Create fictional files and directory trees locally"
+            ],
+            "pt-BR": [
+              "Criar arquivos fictícios e árvores de diretórios localmente"
+            ],
+            "es": [
+              "Crear archivos ficticios y árboles de directorios localmente"
+            ]
+          },
+          "prerequisites": [
+            "m01.listing"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/create-files/README.md",
+            "pt-BR": "modules/m01/create-files/README.pt-BR.md",
+            "es": "modules/m01/create-files/README.es.md"
+          }
+        },
+        {
+          "id": "m01.copy-move",
+          "moduleId": "M01",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Copying and moving",
+            "pt-BR": "Cópia e movimentação",
+            "es": "Copia y movimiento"
+          },
+          "objectives": {
+            "en": [
+              "Copy, move and rename disposable files with verification"
+            ],
+            "pt-BR": [
+              "Copiar, mover e renomear arquivos descartáveis com verificação"
+            ],
+            "es": [
+              "Copiar, mover y renombrar archivos desechables con verificación"
+            ]
+          },
+          "prerequisites": [
+            "m01.create-files"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/copy-move/README.md",
+            "pt-BR": "modules/m01/copy-move/README.pt-BR.md",
+            "es": "modules/m01/copy-move/README.es.md"
+          }
+        },
+        {
+          "id": "m01.delete-safely",
+          "moduleId": "M01",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Safe deletion",
+            "pt-BR": "Exclusão segura",
+            "es": "Eliminación segura"
+          },
+          "objectives": {
+            "en": [
+              "Identify destructive effects and preview target selection"
+            ],
+            "pt-BR": [
+              "Identificar efeitos destrutivos e conferir a seleção de alvos"
+            ],
+            "es": [
+              "Identificar efectos destructivos y comprobar la selección de destinos"
+            ]
+          },
+          "prerequisites": [
+            "m01.copy-move"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/delete-safely/README.md",
+            "pt-BR": "modules/m01/delete-safely/README.pt-BR.md",
+            "es": "modules/m01/delete-safely/README.es.md"
+          }
+        },
+        {
+          "id": "m01.search-files",
+          "moduleId": "M01",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "File discovery",
+            "pt-BR": "Busca de arquivos",
+            "es": "Búsqueda de archivos"
+          },
+          "objectives": {
+            "en": [
+              "Find files using names and attributes without assuming equivalent globbing"
+            ],
+            "pt-BR": [
+              "Encontrar arquivos por nomes e atributos sem assumir globbing equivalente"
+            ],
+            "es": [
+              "Encontrar archivos por nombres y atributos sin asumir globbing equivalente"
+            ]
+          },
+          "prerequisites": [
+            "m01.delete-safely"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/search-files/README.md",
+            "pt-BR": "modules/m01/search-files/README.pt-BR.md",
+            "es": "modules/m01/search-files/README.es.md"
+          }
+        },
+        {
+          "id": "m01.metadata-links",
+          "moduleId": "M01",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Metadata and links",
+            "pt-BR": "Metadados e links",
+            "es": "Metadatos y enlaces"
+          },
+          "objectives": {
+            "en": [
+              "Inspect metadata and distinguish links from regular files"
+            ],
+            "pt-BR": [
+              "Inspecionar metadados e distinguir links de arquivos regulares"
+            ],
+            "es": [
+              "Inspeccionar metadatos y distinguir enlaces de archivos regulares"
+            ]
+          },
+          "prerequisites": [
+            "m01.search-files"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/metadata-links/README.md",
+            "pt-BR": "modules/m01/metadata-links/README.pt-BR.md",
+            "es": "modules/m01/metadata-links/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "order": 3,
+      "titles": {
+        "en": "Pipelines, Redirection & Text Processing",
+        "pt-BR": "Pipelines, redirecionamento e texto",
+        "es": "Pipelines, redirección y texto"
+      },
+      "prerequisites": [
+        "M01"
+      ],
+      "entries": [
+        {
+          "id": "m02.streams",
+          "moduleId": "M02",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Input and output streams",
+            "pt-BR": "Fluxos de entrada e saída",
+            "es": "Flujos de entrada y salida"
+          },
+          "objectives": {
+            "en": [
+              "Distinguish standard input, output and error"
+            ],
+            "pt-BR": [
+              "Distinguir entrada, saída e erro padrão"
+            ],
+            "es": [
+              "Distinguir entrada, salida y error estándar"
+            ]
+          },
+          "prerequisites": [
+            "m01.metadata-links"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/streams/README.md",
+            "pt-BR": "modules/m02/streams/README.pt-BR.md",
+            "es": "modules/m02/streams/README.es.md"
+          }
+        },
+        {
+          "id": "m02.redirection",
+          "moduleId": "M02",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Redirection",
+            "pt-BR": "Redirecionamento",
+            "es": "Redirección"
+          },
+          "objectives": {
+            "en": [
+              "Route output and distinguish append from overwrite"
+            ],
+            "pt-BR": [
+              "Redirecionar saída e distinguir anexar de sobrescrever"
+            ],
+            "es": [
+              "Redirigir salida y distinguir anexar de sobrescribir"
+            ]
+          },
+          "prerequisites": [
+            "m02.streams"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/redirection/README.md",
+            "pt-BR": "modules/m02/redirection/README.pt-BR.md",
+            "es": "modules/m02/redirection/README.es.md"
+          }
+        },
+        {
+          "id": "m02.pipelines",
+          "moduleId": "M02",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Pipelines and objects",
+            "pt-BR": "Pipelines e objetos",
+            "es": "Pipelines y objetos"
+          },
+          "objectives": {
+            "en": [
+              "Compare text pipelines and PowerShell object pipelines"
+            ],
+            "pt-BR": [
+              "Comparar pipelines de texto e objetos do PowerShell"
+            ],
+            "es": [
+              "Comparar pipelines de texto y objetos de PowerShell"
+            ]
+          },
+          "prerequisites": [
+            "m02.redirection"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/pipelines/README.md",
+            "pt-BR": "modules/m02/pipelines/README.pt-BR.md",
+            "es": "modules/m02/pipelines/README.es.md"
+          }
+        },
+        {
+          "id": "m02.read-text",
+          "moduleId": "M02",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Reading text",
+            "pt-BR": "Leitura de texto",
+            "es": "Lectura de texto"
+          },
+          "objectives": {
+            "en": [
+              "Inspect text files and selected portions safely"
+            ],
+            "pt-BR": [
+              "Inspecionar arquivos de texto e trechos com segurança"
+            ],
+            "es": [
+              "Inspeccionar archivos de texto y fragmentos con seguridad"
+            ]
+          },
+          "prerequisites": [
+            "m02.pipelines"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/read-text/README.md",
+            "pt-BR": "modules/m02/read-text/README.pt-BR.md",
+            "es": "modules/m02/read-text/README.es.md"
+          }
+        },
+        {
+          "id": "m02.filter-text",
+          "moduleId": "M02",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Filtering text",
+            "pt-BR": "Filtragem de texto",
+            "es": "Filtrado de texto"
+          },
+          "objectives": {
+            "en": [
+              "Select matching lines or objects using appropriate patterns"
+            ],
+            "pt-BR": [
+              "Selecionar linhas ou objetos usando padrões adequados"
+            ],
+            "es": [
+              "Seleccionar líneas u objetos con patrones adecuados"
+            ]
+          },
+          "prerequisites": [
+            "m02.read-text"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/filter-text/README.md",
+            "pt-BR": "modules/m02/filter-text/README.pt-BR.md",
+            "es": "modules/m02/filter-text/README.es.md"
+          }
+        },
+        {
+          "id": "m02.transform-text",
+          "moduleId": "M02",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Sorting and transformation",
+            "pt-BR": "Ordenação e transformação",
+            "es": "Ordenación y transformación"
+          },
+          "objectives": {
+            "en": [
+              "Sort, count and transform sample records"
+            ],
+            "pt-BR": [
+              "Ordenar, contar e transformar registros de exemplo"
+            ],
+            "es": [
+              "Ordenar, contar y transformar registros de ejemplo"
+            ]
+          },
+          "prerequisites": [
+            "m02.filter-text"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/transform-text/README.md",
+            "pt-BR": "modules/m02/transform-text/README.pt-BR.md",
+            "es": "modules/m02/transform-text/README.es.md"
+          }
+        },
+        {
+          "id": "m02.encoding",
+          "moduleId": "M02",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Encoding and line endings",
+            "pt-BR": "Codificação e finais de linha",
+            "es": "Codificación y finales de línea"
+          },
+          "objectives": {
+            "en": [
+              "Recognize encoding and line-ending differences"
+            ],
+            "pt-BR": [
+              "Reconhecer diferenças de codificação e finais de linha"
+            ],
+            "es": [
+              "Reconocer diferencias de codificación y finales de línea"
+            ]
+          },
+          "prerequisites": [
+            "m02.transform-text"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/encoding/README.md",
+            "pt-BR": "modules/m02/encoding/README.pt-BR.md",
+            "es": "modules/m02/encoding/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "order": 4,
+      "titles": {
+        "en": "Environment & Configuration",
+        "pt-BR": "Ambiente e configuração",
+        "es": "Entorno y configuración"
+      },
+      "prerequisites": [
+        "M00"
+      ],
+      "entries": [
+        {
+          "id": "m03.environment",
+          "moduleId": "M03",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Environment variables",
+            "pt-BR": "Variáveis de ambiente",
+            "es": "Variables de entorno"
+          },
+          "objectives": {
+            "en": [
+              "Read environment variables without disclosing secrets"
+            ],
+            "pt-BR": [
+              "Ler variáveis de ambiente sem expor segredos"
+            ],
+            "es": [
+              "Leer variables de entorno sin exponer secretos"
+            ]
+          },
+          "prerequisites": [
+            "m00.safe-workspace"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/environment/README.md",
+            "pt-BR": "modules/m03/environment/README.pt-BR.md",
+            "es": "modules/m03/environment/README.es.md"
+          }
+        },
+        {
+          "id": "m03.path-variable",
+          "moduleId": "M03",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "PATH and resolution",
+            "pt-BR": "PATH e resolução",
+            "es": "PATH y resolución"
+          },
+          "objectives": {
+            "en": [
+              "Explain executable discovery and PATH precedence"
+            ],
+            "pt-BR": [
+              "Explicar descoberta de executáveis e precedência do PATH"
+            ],
+            "es": [
+              "Explicar descubrimiento de ejecutables y precedencia de PATH"
+            ]
+          },
+          "prerequisites": [
+            "m03.environment"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/path-variable/README.md",
+            "pt-BR": "modules/m03/path-variable/README.pt-BR.md",
+            "es": "modules/m03/path-variable/README.es.md"
+          }
+        },
+        {
+          "id": "m03.variable-scope",
+          "moduleId": "M03",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Variables and scope",
+            "pt-BR": "Variáveis e escopo",
+            "es": "Variables y alcance"
+          },
+          "objectives": {
+            "en": [
+              "Distinguish shell-local and inherited variables"
+            ],
+            "pt-BR": [
+              "Distinguir variáveis locais do shell e herdadas"
+            ],
+            "es": [
+              "Distinguir variables locales del shell y heredadas"
+            ]
+          },
+          "prerequisites": [
+            "m03.path-variable"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/variable-scope/README.md",
+            "pt-BR": "modules/m03/variable-scope/README.pt-BR.md",
+            "es": "modules/m03/variable-scope/README.es.md"
+          }
+        },
+        {
+          "id": "m03.profiles",
+          "moduleId": "M03",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Profiles and startup",
+            "pt-BR": "Perfis e inicialização",
+            "es": "Perfiles e inicio"
+          },
+          "objectives": {
+            "en": [
+              "Identify startup files and safe temporary changes"
+            ],
+            "pt-BR": [
+              "Identificar arquivos de inicialização e alterações temporárias seguras"
+            ],
+            "es": [
+              "Identificar archivos de inicio y cambios temporales seguros"
+            ]
+          },
+          "prerequisites": [
+            "m03.variable-scope"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/profiles/README.md",
+            "pt-BR": "modules/m03/profiles/README.pt-BR.md",
+            "es": "modules/m03/profiles/README.es.md"
+          }
+        },
+        {
+          "id": "m03.aliases",
+          "moduleId": "M03",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Aliases and functions",
+            "pt-BR": "Aliases e funções",
+            "es": "Alias y funciones"
+          },
+          "objectives": {
+            "en": [
+              "Distinguish aliases, functions and native executables"
+            ],
+            "pt-BR": [
+              "Distinguir aliases, funções e executáveis nativos"
+            ],
+            "es": [
+              "Distinguir alias, funciones y ejecutables nativos"
+            ]
+          },
+          "prerequisites": [
+            "m03.profiles"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/aliases/README.md",
+            "pt-BR": "modules/m03/aliases/README.pt-BR.md",
+            "es": "modules/m03/aliases/README.es.md"
+          }
+        },
+        {
+          "id": "m03.shell-history",
+          "moduleId": "M03",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "History and privacy",
+            "pt-BR": "Histórico e privacidade",
+            "es": "Historial y privacidad"
+          },
+          "objectives": {
+            "en": [
+              "Use history while avoiding secret and personal data exposure"
+            ],
+            "pt-BR": [
+              "Usar histórico evitando exposição de segredos e dados pessoais"
+            ],
+            "es": [
+              "Usar historial evitando exposición de secretos y datos personales"
+            ]
+          },
+          "prerequisites": [
+            "m03.aliases"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/shell-history/README.md",
+            "pt-BR": "modules/m03/shell-history/README.pt-BR.md",
+            "es": "modules/m03/shell-history/README.es.md"
+          }
+        },
+        {
+          "id": "m03.environment-diagnostics",
+          "moduleId": "M03",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Environment diagnostics",
+            "pt-BR": "Diagnóstico de ambiente",
+            "es": "Diagnóstico del entorno"
+          },
+          "objectives": {
+            "en": [
+              "Compare isolated environment settings and identify configuration differences"
+            ],
+            "pt-BR": [
+              "Comparar configurações isoladas e identificar diferenças de ambiente"
+            ],
+            "es": [
+              "Comparar configuraciones aisladas e identificar diferencias de entorno"
+            ]
+          },
+          "prerequisites": [
+            "m03.shell-history"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/environment-diagnostics/README.md",
+            "pt-BR": "modules/m03/environment-diagnostics/README.pt-BR.md",
+            "es": "modules/m03/environment-diagnostics/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "order": 5,
+      "titles": {
+        "en": "Processes, Permissions & Troubleshooting",
+        "pt-BR": "Processos, permissões e diagnóstico",
+        "es": "Procesos, permisos y diagnóstico"
+      },
+      "prerequisites": [
+        "M01",
+        "M03"
+      ],
+      "entries": [
+        {
+          "id": "m04.processes",
+          "moduleId": "M04",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Process inspection",
+            "pt-BR": "Inspeção de processos",
+            "es": "Inspección de procesos"
+          },
+          "objectives": {
+            "en": [
+              "Identify processes and their identifiers"
+            ],
+            "pt-BR": [
+              "Identificar processos e seus identificadores"
+            ],
+            "es": [
+              "Identificar procesos y sus identificadores"
+            ]
+          },
+          "prerequisites": [
+            "m01.metadata-links",
+            "m03.environment-diagnostics"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/processes/README.md",
+            "pt-BR": "modules/m04/processes/README.pt-BR.md",
+            "es": "modules/m04/processes/README.es.md"
+          }
+        },
+        {
+          "id": "m04.jobs",
+          "moduleId": "M04",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Foreground and background jobs",
+            "pt-BR": "Tarefas em primeiro e segundo plano",
+            "es": "Tareas en primer y segundo plano"
+          },
+          "objectives": {
+            "en": [
+              "Distinguish shell jobs from OS processes"
+            ],
+            "pt-BR": [
+              "Distinguir tarefas do shell de processos do SO"
+            ],
+            "es": [
+              "Distinguir tareas del shell de procesos del SO"
+            ]
+          },
+          "prerequisites": [
+            "m04.processes"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/jobs/README.md",
+            "pt-BR": "modules/m04/jobs/README.pt-BR.md",
+            "es": "modules/m04/jobs/README.es.md"
+          }
+        },
+        {
+          "id": "m04.stop-process",
+          "moduleId": "M04",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Stopping disposable processes",
+            "pt-BR": "Encerramento de processos descartáveis",
+            "es": "Finalización de procesos desechables"
+          },
+          "objectives": {
+            "en": [
+              "Stop only a process created for practice and verify termination"
+            ],
+            "pt-BR": [
+              "Encerrar apenas processo criado para prática e verificar término"
+            ],
+            "es": [
+              "Finalizar solo un proceso creado para practicar y comprobar su terminación"
+            ]
+          },
+          "prerequisites": [
+            "m04.jobs"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/stop-process/README.md",
+            "pt-BR": "modules/m04/stop-process/README.pt-BR.md",
+            "es": "modules/m04/stop-process/README.es.md"
+          }
+        },
+        {
+          "id": "m04.permissions",
+          "moduleId": "M04",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Permissions and access",
+            "pt-BR": "Permissões e acesso",
+            "es": "Permisos y acceso"
+          },
+          "objectives": {
+            "en": [
+              "Compare Unix permissions and Windows access concepts"
+            ],
+            "pt-BR": [
+              "Comparar permissões Unix e conceitos de acesso Windows"
+            ],
+            "es": [
+              "Comparar permisos Unix y conceptos de acceso Windows"
+            ]
+          },
+          "prerequisites": [
+            "m04.stop-process"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/permissions/README.md",
+            "pt-BR": "modules/m04/permissions/README.pt-BR.md",
+            "es": "modules/m04/permissions/README.es.md"
+          }
+        },
+        {
+          "id": "m04.identity",
+          "moduleId": "M04",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Identity and least privilege",
+            "pt-BR": "Identidade e privilégio mínimo",
+            "es": "Identidad y mínimo privilegio"
+          },
+          "objectives": {
+            "en": [
+              "Inspect identity without requiring administrative elevation"
+            ],
+            "pt-BR": [
+              "Inspecionar identidade sem exigir elevação administrativa"
+            ],
+            "es": [
+              "Inspeccionar identidad sin exigir elevación administrativa"
+            ]
+          },
+          "prerequisites": [
+            "m04.permissions"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/identity/README.md",
+            "pt-BR": "modules/m04/identity/README.pt-BR.md",
+            "es": "modules/m04/identity/README.es.md"
+          }
+        },
+        {
+          "id": "m04.system-info",
+          "moduleId": "M04",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "System and resource information",
+            "pt-BR": "Informações de sistema e recursos",
+            "es": "Información del sistema y recursos"
+          },
+          "objectives": {
+            "en": [
+              "Inspect OS, disk and resource indicators read-only"
+            ],
+            "pt-BR": [
+              "Inspecionar SO, disco e recursos em modo somente leitura"
+            ],
+            "es": [
+              "Inspeccionar SO, disco y recursos en modo de solo lectura"
+            ]
+          },
+          "prerequisites": [
+            "m04.identity"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/system-info/README.md",
+            "pt-BR": "modules/m04/system-info/README.pt-BR.md",
+            "es": "modules/m04/system-info/README.es.md"
+          }
+        },
+        {
+          "id": "m04.network-diagnostics",
+          "moduleId": "M04",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Basic network diagnostics",
+            "pt-BR": "Diagnóstico básico de rede",
+            "es": "Diagnóstico básico de red"
+          },
+          "objectives": {
+            "en": [
+              "Interpret local network indicators without changing settings"
+            ],
+            "pt-BR": [
+              "Interpretar indicadores locais de rede sem alterar configurações"
+            ],
+            "es": [
+              "Interpretar indicadores locales de red sin cambiar configuraciones"
+            ]
+          },
+          "prerequisites": [
+            "m04.system-info"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/network-diagnostics/README.md",
+            "pt-BR": "modules/m04/network-diagnostics/README.pt-BR.md",
+            "es": "modules/m04/network-diagnostics/README.es.md"
+          }
+        },
+        {
+          "id": "m04.error-diagnostics",
+          "moduleId": "M04",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Error diagnostics",
+            "pt-BR": "Diagnóstico de erros",
+            "es": "Diagnóstico de errores"
+          },
+          "objectives": {
+            "en": [
+              "Classify command-not-found, access and path errors"
+            ],
+            "pt-BR": [
+              "Classificar erros de comando ausente, acesso e caminho"
+            ],
+            "es": [
+              "Clasificar errores de comando ausente, acceso y ruta"
+            ]
+          },
+          "prerequisites": [
+            "m04.network-diagnostics"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/error-diagnostics/README.md",
+            "pt-BR": "modules/m04/error-diagnostics/README.pt-BR.md",
+            "es": "modules/m04/error-diagnostics/README.es.md"
+          }
+        },
+        {
+          "id": "m04.troubleshooting",
+          "moduleId": "M04",
+          "order": 9,
+          "type": "lesson",
+          "titles": {
+            "en": "Troubleshooting workflow",
+            "pt-BR": "Fluxo de diagnóstico",
+            "es": "Flujo de diagnóstico"
+          },
+          "objectives": {
+            "en": [
+              "Use a reproducible hypothesis, evidence and verification sequence"
+            ],
+            "pt-BR": [
+              "Usar sequência reproduzível de hipótese, evidência e verificação"
+            ],
+            "es": [
+              "Usar una secuencia reproducible de hipótesis, evidencia y verificación"
+            ]
+          },
+          "prerequisites": [
+            "m04.error-diagnostics"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/troubleshooting/README.md",
+            "pt-BR": "modules/m04/troubleshooting/README.pt-BR.md",
+            "es": "modules/m04/troubleshooting/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "order": 6,
+      "titles": {
+        "en": "Shell Scripting & Automation",
+        "pt-BR": "Scripts de shell e automação",
+        "es": "Scripts de shell y automatización"
+      },
+      "prerequisites": [
+        "M02",
+        "M03",
+        "M04"
+      ],
+      "entries": [
+        {
+          "id": "m05.script-basics",
+          "moduleId": "M05",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Script structure",
+            "pt-BR": "Estrutura de scripts",
+            "es": "Estructura de scripts"
+          },
+          "objectives": {
+            "en": [
+              "Recognize script entry points and interpreter requirements"
+            ],
+            "pt-BR": [
+              "Reconhecer pontos de entrada e requisitos do interpretador"
+            ],
+            "es": [
+              "Reconocer puntos de entrada y requisitos del intérprete"
+            ]
+          },
+          "prerequisites": [
+            "m02.encoding",
+            "m03.environment-diagnostics",
+            "m04.troubleshooting"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/script-basics/README.md",
+            "pt-BR": "modules/m05/script-basics/README.pt-BR.md",
+            "es": "modules/m05/script-basics/README.es.md"
+          }
+        },
+        {
+          "id": "m05.script-arguments",
+          "moduleId": "M05",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Arguments and input",
+            "pt-BR": "Argumentos e entrada",
+            "es": "Argumentos y entrada"
+          },
+          "objectives": {
+            "en": [
+              "Validate script arguments and handle missing inputs"
+            ],
+            "pt-BR": [
+              "Validar argumentos de scripts e tratar entradas ausentes"
+            ],
+            "es": [
+              "Validar argumentos de scripts y tratar entradas ausentes"
+            ]
+          },
+          "prerequisites": [
+            "m05.script-basics"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/script-arguments/README.md",
+            "pt-BR": "modules/m05/script-arguments/README.pt-BR.md",
+            "es": "modules/m05/script-arguments/README.es.md"
+          }
+        },
+        {
+          "id": "m05.conditions",
+          "moduleId": "M05",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Conditionals",
+            "pt-BR": "Condicionais",
+            "es": "Condicionales"
+          },
+          "objectives": {
+            "en": [
+              "Express decisions with explicit conditions and status checks"
+            ],
+            "pt-BR": [
+              "Expressar decisões com condições explícitas e verificações de status"
+            ],
+            "es": [
+              "Expresar decisiones con condiciones explícitas y comprobaciones de estado"
+            ]
+          },
+          "prerequisites": [
+            "m05.script-arguments"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/conditions/README.md",
+            "pt-BR": "modules/m05/conditions/README.pt-BR.md",
+            "es": "modules/m05/conditions/README.es.md"
+          }
+        },
+        {
+          "id": "m05.loops",
+          "moduleId": "M05",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Loops and iteration",
+            "pt-BR": "Laços e iteração",
+            "es": "Bucles e iteración"
+          },
+          "objectives": {
+            "en": [
+              "Iterate over disposable records with predictable behavior"
+            ],
+            "pt-BR": [
+              "Iterar sobre registros descartáveis com comportamento previsível"
+            ],
+            "es": [
+              "Iterar sobre registros desechables con comportamiento previsible"
+            ]
+          },
+          "prerequisites": [
+            "m05.conditions"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/loops/README.md",
+            "pt-BR": "modules/m05/loops/README.pt-BR.md",
+            "es": "modules/m05/loops/README.es.md"
+          }
+        },
+        {
+          "id": "m05.functions",
+          "moduleId": "M05",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Functions and reuse",
+            "pt-BR": "Funções e reutilização",
+            "es": "Funciones y reutilización"
+          },
+          "objectives": {
+            "en": [
+              "Organize reusable logic with explicit inputs and results"
+            ],
+            "pt-BR": [
+              "Organizar lógica reutilizável com entradas e resultados explícitos"
+            ],
+            "es": [
+              "Organizar lógica reutilizable con entradas y resultados explícitos"
+            ]
+          },
+          "prerequisites": [
+            "m05.loops"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/functions/README.md",
+            "pt-BR": "modules/m05/functions/README.pt-BR.md",
+            "es": "modules/m05/functions/README.es.md"
+          }
+        },
+        {
+          "id": "m05.error-handling",
+          "moduleId": "M05",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Error handling",
+            "pt-BR": "Tratamento de erros",
+            "es": "Gestión de errores"
+          },
+          "objectives": {
+            "en": [
+              "Handle failures without masking exit status"
+            ],
+            "pt-BR": [
+              "Tratar falhas sem mascarar status de saída"
+            ],
+            "es": [
+              "Gestionar fallos sin ocultar el estado de salida"
+            ]
+          },
+          "prerequisites": [
+            "m05.functions"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/error-handling/README.md",
+            "pt-BR": "modules/m05/error-handling/README.pt-BR.md",
+            "es": "modules/m05/error-handling/README.es.md"
+          }
+        },
+        {
+          "id": "m05.logging",
+          "moduleId": "M05",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Logging and observability",
+            "pt-BR": "Logs e observabilidade",
+            "es": "Registros y observabilidad"
+          },
+          "objectives": {
+            "en": [
+              "Record useful diagnostic events without sensitive data"
+            ],
+            "pt-BR": [
+              "Registrar eventos úteis sem dados sensíveis"
+            ],
+            "es": [
+              "Registrar eventos útiles sin datos sensibles"
+            ]
+          },
+          "prerequisites": [
+            "m05.error-handling"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/logging/README.md",
+            "pt-BR": "modules/m05/logging/README.pt-BR.md",
+            "es": "modules/m05/logging/README.es.md"
+          }
+        },
+        {
+          "id": "m05.idempotency",
+          "moduleId": "M05",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Idempotency and dry runs",
+            "pt-BR": "Idempotência e simulação",
+            "es": "Idempotencia y simulación"
+          },
+          "objectives": {
+            "en": [
+              "Design repeatable operations and preview effects"
+            ],
+            "pt-BR": [
+              "Projetar operações repetíveis e prever efeitos"
+            ],
+            "es": [
+              "Diseñar operaciones repetibles y anticipar efectos"
+            ]
+          },
+          "prerequisites": [
+            "m05.logging"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/idempotency/README.md",
+            "pt-BR": "modules/m05/idempotency/README.pt-BR.md",
+            "es": "modules/m05/idempotency/README.es.md"
+          }
+        },
+        {
+          "id": "m05.scheduling",
+          "moduleId": "M05",
+          "order": 9,
+          "type": "lesson",
+          "titles": {
+            "en": "Scheduling concepts",
+            "pt-BR": "Conceitos de agendamento",
+            "es": "Conceptos de programación de tareas"
+          },
+          "objectives": {
+            "en": [
+              "Compare scheduling models without installing persistent jobs"
+            ],
+            "pt-BR": [
+              "Comparar modelos de agendamento sem instalar tarefas persistentes"
+            ],
+            "es": [
+              "Comparar modelos de programación sin instalar tareas persistentes"
+            ]
+          },
+          "prerequisites": [
+            "m05.idempotency"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/scheduling/README.md",
+            "pt-BR": "modules/m05/scheduling/README.pt-BR.md",
+            "es": "modules/m05/scheduling/README.es.md"
+          }
+        },
+        {
+          "id": "m05.portable-automation",
+          "moduleId": "M05",
+          "order": 10,
+          "type": "lesson",
+          "titles": {
+            "en": "Portable automation",
+            "pt-BR": "Automação portável",
+            "es": "Automatización portable"
+          },
+          "objectives": {
+            "en": [
+              "Separate logical intent from shell-specific implementation and test assumptions"
+            ],
+            "pt-BR": [
+              "Separar intenção lógica de implementação por shell e testar premissas"
+            ],
+            "es": [
+              "Separar intención lógica de implementación por shell y probar supuestos"
+            ]
+          },
+          "prerequisites": [
+            "m05.scheduling"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/portable-automation/README.md",
+            "pt-BR": "modules/m05/portable-automation/README.pt-BR.md",
+            "es": "modules/m05/portable-automation/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "order": 7,
+      "titles": {
+        "en": "Developer Tools & Professional CLI",
+        "pt-BR": "Ferramentas de desenvolvimento e CLI profissional",
+        "es": "Herramientas de desarrollo y CLI profesional"
+      },
+      "prerequisites": [
+        "M05"
+      ],
+      "entries": [
+        {
+          "id": "m06.tool-discovery",
+          "moduleId": "M06",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Developer tool discovery",
+            "pt-BR": "Descoberta de ferramentas",
+            "es": "Descubrimiento de herramientas"
+          },
+          "objectives": {
+            "en": [
+              "Identify installed tool versions and invocation requirements"
+            ],
+            "pt-BR": [
+              "Identificar versões instaladas e requisitos de execução"
+            ],
+            "es": [
+              "Identificar versiones instaladas y requisitos de ejecución"
+            ]
+          },
+          "prerequisites": [
+            "m05.portable-automation"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/tool-discovery/README.md",
+            "pt-BR": "modules/m06/tool-discovery/README.pt-BR.md",
+            "es": "modules/m06/tool-discovery/README.es.md"
+          }
+        },
+        {
+          "id": "m06.workspace-layout",
+          "moduleId": "M06",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Workspace organization",
+            "pt-BR": "Organização do workspace",
+            "es": "Organización del workspace"
+          },
+          "objectives": {
+            "en": [
+              "Organize a reproducible local project workspace"
+            ],
+            "pt-BR": [
+              "Organizar um workspace local reproduzível"
+            ],
+            "es": [
+              "Organizar un espacio de trabajo local reproducible"
+            ]
+          },
+          "prerequisites": [
+            "m06.tool-discovery"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/workspace-layout/README.md",
+            "pt-BR": "modules/m06/workspace-layout/README.pt-BR.md",
+            "es": "modules/m06/workspace-layout/README.es.md"
+          }
+        },
+        {
+          "id": "m06.editor-terminal",
+          "moduleId": "M06",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Editor-integrated terminal",
+            "pt-BR": "Terminal integrado ao editor",
+            "es": "Terminal integrado al editor"
+          },
+          "objectives": {
+            "en": [
+              "Identify editor terminal profile and working directory"
+            ],
+            "pt-BR": [
+              "Identificar perfil e diretório do terminal integrado"
+            ],
+            "es": [
+              "Identificar perfil y directorio del terminal integrado"
+            ]
+          },
+          "prerequisites": [
+            "m06.workspace-layout"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/editor-terminal/README.md",
+            "pt-BR": "modules/m06/editor-terminal/README.pt-BR.md",
+            "es": "modules/m06/editor-terminal/README.es.md"
+          }
+        },
+        {
+          "id": "m06.git-cli-context",
+          "moduleId": "M06",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Git CLI context",
+            "pt-BR": "Contexto da CLI do Git",
+            "es": "Contexto de la CLI de Git"
+          },
+          "objectives": {
+            "en": [
+              "Recognize optional Git workflow commands and refer to the independent Git guide"
+            ],
+            "pt-BR": [
+              "Reconhecer comandos opcionais de fluxo Git e referenciar o guia Git independente"
+            ],
+            "es": [
+              "Reconocer comandos opcionales de Git y referenciar la guía Git independiente"
+            ]
+          },
+          "prerequisites": [
+            "m06.editor-terminal"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/git-cli-context/README.md",
+            "pt-BR": "modules/m06/git-cli-context/README.pt-BR.md",
+            "es": "modules/m06/git-cli-context/README.es.md"
+          }
+        },
+        {
+          "id": "m06.runtime-cli",
+          "moduleId": "M06",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Runtime CLI context",
+            "pt-BR": "Contexto de CLI de runtimes",
+            "es": "Contexto de CLI de runtimes"
+          },
+          "objectives": {
+            "en": [
+              "Identify runtime entry points and version-dependent invocation"
+            ],
+            "pt-BR": [
+              "Identificar pontos de entrada de runtimes e execução dependente de versão"
+            ],
+            "es": [
+              "Identificar puntos de entrada de runtimes y ejecución dependiente de versión"
+            ]
+          },
+          "prerequisites": [
+            "m06.git-cli-context"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/runtime-cli/README.md",
+            "pt-BR": "modules/m06/runtime-cli/README.pt-BR.md",
+            "es": "modules/m06/runtime-cli/README.es.md"
+          }
+        },
+        {
+          "id": "m06.local-app",
+          "moduleId": "M06",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Local application lifecycle",
+            "pt-BR": "Ciclo de aplicação local",
+            "es": "Ciclo de aplicación local"
+          },
+          "objectives": {
+            "en": [
+              "Plan start, check and stop steps for a disposable local application"
+            ],
+            "pt-BR": [
+              "Planejar iniciar, verificar e encerrar uma aplicação local descartável"
+            ],
+            "es": [
+              "Planificar inicio, comprobación y parada de una aplicación local desechable"
+            ]
+          },
+          "prerequisites": [
+            "m06.runtime-cli"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/local-app/README.md",
+            "pt-BR": "modules/m06/local-app/README.pt-BR.md",
+            "es": "modules/m06/local-app/README.es.md"
+          }
+        },
+        {
+          "id": "m06.structured-data",
+          "moduleId": "M06",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Structured data at the CLI",
+            "pt-BR": "Dados estruturados na CLI",
+            "es": "Datos estructurados en la CLI"
+          },
+          "objectives": {
+            "en": [
+              "Recognize JSON and CSV handling differences between shells"
+            ],
+            "pt-BR": [
+              "Reconhecer diferenças no tratamento de JSON e CSV entre shells"
+            ],
+            "es": [
+              "Reconocer diferencias en el manejo de JSON y CSV entre shells"
+            ]
+          },
+          "prerequisites": [
+            "m06.local-app"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/structured-data/README.md",
+            "pt-BR": "modules/m06/structured-data/README.pt-BR.md",
+            "es": "modules/m06/structured-data/README.es.md"
+          }
+        },
+        {
+          "id": "m06.reproducibility",
+          "moduleId": "M06",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Reproducible CLI workflows",
+            "pt-BR": "Fluxos CLI reproduzíveis",
+            "es": "Flujos CLI reproducibles"
+          },
+          "objectives": {
+            "en": [
+              "Record inputs, versions, outputs and repeatable steps"
+            ],
+            "pt-BR": [
+              "Registrar entradas, versões, saídas e etapas repetíveis"
+            ],
+            "es": [
+              "Registrar entradas, versiones, salidas y pasos repetibles"
+            ]
+          },
+          "prerequisites": [
+            "m06.structured-data"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/reproducibility/README.md",
+            "pt-BR": "modules/m06/reproducibility/README.pt-BR.md",
+            "es": "modules/m06/reproducibility/README.es.md"
+          }
+        },
+        {
+          "id": "m06.professional-practice",
+          "moduleId": "M06",
+          "order": 9,
+          "type": "lesson",
+          "titles": {
+            "en": "Professional CLI practices",
+            "pt-BR": "Práticas profissionais de CLI",
+            "es": "Prácticas profesionales de CLI"
+          },
+          "objectives": {
+            "en": [
+              "Review a local workflow for safety, clarity and verification"
+            ],
+            "pt-BR": [
+              "Revisar fluxo local quanto a segurança, clareza e verificação"
+            ],
+            "es": [
+              "Revisar un flujo local por seguridad, claridad y verificación"
+            ]
+          },
+          "prerequisites": [
+            "m06.reproducibility"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/professional-practice/README.md",
+            "pt-BR": "modules/m06/professional-practice/README.pt-BR.md",
+            "es": "modules/m06/professional-practice/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "order": 8,
+      "titles": {
+        "en": "Practical Projects",
+        "pt-BR": "Projetos práticos",
+        "es": "Proyectos prácticos"
+      },
+      "prerequisites": [
+        "M01"
+      ],
+      "entries": [
+        {
+          "id": "m07.workspace-builder",
+          "moduleId": "M07",
+          "order": 1,
+          "type": "project",
+          "titles": {
+            "en": "Workspace Builder",
+            "pt-BR": "Construtor de workspace",
+            "es": "Constructor de espacio de trabajo"
+          },
+          "objectives": {
+            "en": [
+              "Build and verify a disposable directory structure"
+            ],
+            "pt-BR": [
+              "Construir e verificar uma estrutura descartável de diretórios"
+            ],
+            "es": [
+              "Construir y verificar una estructura desechable de directorios"
+            ]
+          },
+          "prerequisites": [
+            "m00.safe-workspace",
+            "m01.create-files"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/workspace-builder/README.md",
+            "pt-BR": "projects/workspace-builder/README.pt-BR.md",
+            "es": "projects/workspace-builder/README.es.md"
+          }
+        },
+        {
+          "id": "m07.file-inventory-reporter",
+          "moduleId": "M07",
+          "order": 2,
+          "type": "project",
+          "titles": {
+            "en": "File Inventory Reporter",
+            "pt-BR": "Relatório de inventário de arquivos",
+            "es": "Informe de inventario de archivos"
+          },
+          "objectives": {
+            "en": [
+              "Produce a reproducible inventory of fictional files"
+            ],
+            "pt-BR": [
+              "Produzir inventário reproduzível de arquivos fictícios"
+            ],
+            "es": [
+              "Producir un inventario reproducible de archivos ficticios"
+            ]
+          },
+          "prerequisites": [
+            "m01.listing",
+            "m01.search-files"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/file-inventory-reporter/README.md",
+            "pt-BR": "projects/file-inventory-reporter/README.pt-BR.md",
+            "es": "projects/file-inventory-reporter/README.es.md"
+          }
+        },
+        {
+          "id": "m07.environment-inspector",
+          "moduleId": "M07",
+          "order": 3,
+          "type": "project",
+          "titles": {
+            "en": "Environment Inspector",
+            "pt-BR": "Inspetor de ambiente",
+            "es": "Inspector de entorno"
+          },
+          "objectives": {
+            "en": [
+              "Report selected environment facts without secrets"
+            ],
+            "pt-BR": [
+              "Relatar dados selecionados do ambiente sem segredos"
+            ],
+            "es": [
+              "Informar datos seleccionados del entorno sin secretos"
+            ]
+          },
+          "prerequisites": [
+            "m03.environment",
+            "m03.environment-diagnostics"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/environment-inspector/README.md",
+            "pt-BR": "projects/environment-inspector/README.pt-BR.md",
+            "es": "projects/environment-inspector/README.es.md"
+          }
+        },
+        {
+          "id": "m07.log-analyzer",
+          "moduleId": "M07",
+          "order": 4,
+          "type": "project",
+          "titles": {
+            "en": "Log Analyzer",
+            "pt-BR": "Analisador de logs",
+            "es": "Analizador de registros"
+          },
+          "objectives": {
+            "en": [
+              "Summarize synthetic logs and validate expected results"
+            ],
+            "pt-BR": [
+              "Resumir logs sintéticos e validar resultados esperados"
+            ],
+            "es": [
+              "Resumir registros sintéticos y validar resultados esperados"
+            ]
+          },
+          "prerequisites": [
+            "m02.filter-text",
+            "m02.transform-text",
+            "m05.logging"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/log-analyzer/README.md",
+            "pt-BR": "projects/log-analyzer/README.pt-BR.md",
+            "es": "projects/log-analyzer/README.es.md"
+          }
+        },
+        {
+          "id": "m07.backup-restore-utility",
+          "moduleId": "M07",
+          "order": 5,
+          "type": "project",
+          "titles": {
+            "en": "Backup & Restore Utility",
+            "pt-BR": "Utilitário de backup e restauração",
+            "es": "Utilidad de copia y restauración"
+          },
+          "objectives": {
+            "en": [
+              "Back up and restore fictional data with integrity checks"
+            ],
+            "pt-BR": [
+              "Fazer backup e restaurar dados fictícios com verificações de integridade"
+            ],
+            "es": [
+              "Copiar y restaurar datos ficticios con comprobaciones de integridad"
+            ]
+          },
+          "prerequisites": [
+            "m01.copy-move",
+            "m05.idempotency"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/backup-restore-utility/README.md",
+            "pt-BR": "projects/backup-restore-utility/README.pt-BR.md",
+            "es": "projects/backup-restore-utility/README.es.md"
+          }
+        },
+        {
+          "id": "m07.local-application-runner",
+          "moduleId": "M07",
+          "order": 6,
+          "type": "project",
+          "titles": {
+            "en": "Local Application Runner",
+            "pt-BR": "Executor de aplicação local",
+            "es": "Ejecutor de aplicación local"
+          },
+          "objectives": {
+            "en": [
+              "Reproduce a local application run with a Python-independent alternative"
+            ],
+            "pt-BR": [
+              "Reproduzir execução local com alternativa independente de Python"
+            ],
+            "es": [
+              "Reproducir ejecución local con alternativa independiente de Python"
+            ]
+          },
+          "prerequisites": [
+            "m06.local-app",
+            "m05.error-handling"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/local-application-runner/README.md",
+            "pt-BR": "projects/local-application-runner/README.pt-BR.md",
+            "es": "projects/local-application-runner/README.es.md"
+          }
+        },
+        {
+          "id": "m07.cross-platform-health-check",
+          "moduleId": "M07",
+          "order": 7,
+          "type": "project",
+          "titles": {
+            "en": "Cross-platform Health Check",
+            "pt-BR": "Verificação de saúde multiplataforma",
+            "es": "Comprobación de salud multiplataforma"
+          },
+          "objectives": {
+            "en": [
+              "Compare read-only health evidence across supported environments"
+            ],
+            "pt-BR": [
+              "Comparar evidências de saúde somente leitura entre ambientes suportados"
+            ],
+            "es": [
+              "Comparar evidencias de salud de solo lectura entre entornos soportados"
+            ]
+          },
+          "prerequisites": [
+            "m04.system-info",
+            "m05.portable-automation"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/cross-platform-health-check/README.md",
+            "pt-BR": "projects/cross-platform-health-check/README.pt-BR.md",
+            "es": "projects/cross-platform-health-check/README.es.md"
+          }
+        },
+        {
+          "id": "m07.resilient-automation-pipeline",
+          "moduleId": "M07",
+          "order": 8,
+          "type": "project",
+          "titles": {
+            "en": "Resilient Automation Pipeline",
+            "pt-BR": "Pipeline de automação resiliente",
+            "es": "Pipeline de automatización resiliente"
+          },
+          "objectives": {
+            "en": [
+              "Design a repeatable local workflow with failure handling and verification"
+            ],
+            "pt-BR": [
+              "Projetar fluxo local repetível com tratamento de falhas e verificação"
+            ],
+            "es": [
+              "Diseñar un flujo local repetible con gestión de fallos y verificación"
+            ]
+          },
+          "prerequisites": [
+            "m05.portable-automation",
+            "m06.professional-practice"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/resilient-automation-pipeline/README.md",
+            "pt-BR": "projects/resilient-automation-pipeline/README.pt-BR.md",
+            "es": "projects/resilient-automation-pipeline/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "order": 9,
+      "titles": {
+        "en": "Command Reference",
+        "pt-BR": "Referência de comandos",
+        "es": "Referencia de comandos"
+      },
+      "prerequisites": [],
+      "entries": [
+        {
+          "id": "m08.command-discovery",
+          "moduleId": "M08",
+          "order": 1,
+          "type": "reference-category",
+          "titles": {
+            "en": "Help and command discovery",
+            "pt-BR": "Ajuda e descoberta de comandos",
+            "es": "Ayuda y descubrimiento de comandos"
+          },
+          "objectives": {
+            "en": [
+              "Compare operations for locating commands and help"
+            ],
+            "pt-BR": [
+              "Comparar operações de localização de comandos e ajuda"
+            ],
+            "es": [
+              "Comparar operaciones de localización de comandos y ayuda"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "command-reference/command-discovery/README.md",
+            "pt-BR": "command-reference/command-discovery/README.pt-BR.md",
+            "es": "command-reference/command-discovery/README.es.md"
+          },
+          "targetOperations": 8
+        },
+        {
+          "id": "m08.filesystem-navigation",
+          "moduleId": "M08",
+          "order": 2,
+          "type": "reference-category",
+          "titles": {
+            "en": "Filesystem and navigation",
+            "pt-BR": "Sistema de arquivos e navegação",
+            "es": "Sistema de archivos y navegación"
+          },
+          "objectives": {
+            "en": [
+              "Compare navigation and inspection operations"
+            ],
+            "pt-BR": [
+              "Comparar operações de navegação e inspeção"
+            ],
+            "es": [
+              "Comparar operaciones de navegación e inspección"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "command-reference/filesystem-navigation/README.md",
+            "pt-BR": "command-reference/filesystem-navigation/README.pt-BR.md",
+            "es": "command-reference/filesystem-navigation/README.es.md"
+          },
+          "targetOperations": 12
+        },
+        {
+          "id": "m08.file-management",
+          "moduleId": "M08",
+          "order": 3,
+          "type": "reference-category",
+          "titles": {
+            "en": "File management",
+            "pt-BR": "Gerenciamento de arquivos",
+            "es": "Gestión de archivos"
+          },
+          "objectives": {
+            "en": [
+              "Compare safe file creation, copy, move and removal operations"
+            ],
+            "pt-BR": [
+              "Comparar operações seguras de criação, cópia, movimentação e remoção"
+            ],
+            "es": [
+              "Comparar operaciones seguras de creación, copia, movimiento y eliminación"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "command-reference/file-management/README.md",
+            "pt-BR": "command-reference/file-management/README.pt-BR.md",
+            "es": "command-reference/file-management/README.es.md"
+          },
+          "targetOperations": 10
+        },
+        {
+          "id": "m08.file-search",
+          "moduleId": "M08",
+          "order": 4,
+          "type": "reference-category",
+          "titles": {
+            "en": "File search and metadata",
+            "pt-BR": "Busca e metadados",
+            "es": "Búsqueda y metadatos"
+          },
+          "objectives": {
+            "en": [
+              "Compare search and metadata inspection operations"
+            ],
+            "pt-BR": [
+              "Comparar operações de busca e inspeção de metadados"
+            ],
+            "es": [
+              "Comparar operaciones de búsqueda e inspección de metadatos"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "command-reference/file-search/README.md",
+            "pt-BR": "command-reference/file-search/README.pt-BR.md",
+            "es": "command-reference/file-search/README.es.md"
+          },
+          "targetOperations": 8
+        },
+        {
+          "id": "m08.text-processing",
+          "moduleId": "M08",
+          "order": 5,
+          "type": "reference-category",
+          "titles": {
+            "en": "Text processing",
+            "pt-BR": "Processamento de texto",
+            "es": "Procesamiento de texto"
+          },
+          "objectives": {
+            "en": [
+              "Compare text selection, counting and transformation operations"
+            ],
+            "pt-BR": [
+              "Comparar operações de seleção, contagem e transformação de texto"
+            ],
+            "es": [
+              "Comparar operaciones de selección, conteo y transformación de texto"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "command-reference/text-processing/README.md",
+            "pt-BR": "command-reference/text-processing/README.pt-BR.md",
+            "es": "command-reference/text-processing/README.es.md"
+          },
+          "targetOperations": 10
+        },
+        {
+          "id": "m08.streams-pipelines",
+          "moduleId": "M08",
+          "order": 6,
+          "type": "reference-category",
+          "titles": {
+            "en": "Streams and pipelines",
+            "pt-BR": "Fluxos e pipelines",
+            "es": "Flujos y pipelines"
+          },
+          "objectives": {
+            "en": [
+              "Compare redirection and pipeline operations without assuming equivalent output types"
+            ],
+            "pt-BR": [
+              "Comparar redirecionamento e pipelines sem assumir tipos de saída equivalentes"
+            ],
+            "es": [
+              "Comparar redirección y pipelines sin asumir tipos de salida equivalentes"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "command-reference/streams-pipelines/README.md",
+            "pt-BR": "command-reference/streams-pipelines/README.pt-BR.md",
+            "es": "command-reference/streams-pipelines/README.es.md"
+          },
+          "targetOperations": 8
+        },
+        {
+          "id": "m08.environment-config",
+          "moduleId": "M08",
+          "order": 7,
+          "type": "reference-category",
+          "titles": {
+            "en": "Environment and configuration",
+            "pt-BR": "Ambiente e configuração",
+            "es": "Entorno y configuración"
+          },
+          "objectives": {
+            "en": [
+              "Compare environment and configuration operations"
+            ],
+            "pt-BR": [
+              "Comparar operações de ambiente e configuração"
+            ],
+            "es": [
+              "Comparar operaciones de entorno y configuración"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "command-reference/environment-config/README.md",
+            "pt-BR": "command-reference/environment-config/README.pt-BR.md",
+            "es": "command-reference/environment-config/README.es.md"
+          },
+          "targetOperations": 8
+        },
+        {
+          "id": "m08.process-job-control",
+          "moduleId": "M08",
+          "order": 8,
+          "type": "reference-category",
+          "titles": {
+            "en": "Processes and jobs",
+            "pt-BR": "Processos e tarefas",
+            "es": "Procesos y tareas"
+          },
+          "objectives": {
+            "en": [
+              "Compare process inspection and controlled job operations"
+            ],
+            "pt-BR": [
+              "Comparar inspeção de processos e operações controladas de tarefas"
+            ],
+            "es": [
+              "Comparar inspección de procesos y operaciones controladas de tareas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "command-reference/process-job-control/README.md",
+            "pt-BR": "command-reference/process-job-control/README.pt-BR.md",
+            "es": "command-reference/process-job-control/README.es.md"
+          },
+          "targetOperations": 8
+        },
+        {
+          "id": "m08.permissions-identity",
+          "moduleId": "M08",
+          "order": 9,
+          "type": "reference-category",
+          "titles": {
+            "en": "Permissions and identity",
+            "pt-BR": "Permissões e identidade",
+            "es": "Permisos e identidad"
+          },
+          "objectives": {
+            "en": [
+              "Compare read-only identity and access inspection operations"
+            ],
+            "pt-BR": [
+              "Comparar operações de inspeção de identidade e acesso somente leitura"
+            ],
+            "es": [
+              "Comparar operaciones de inspección de identidad y acceso de solo lectura"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "command-reference/permissions-identity/README.md",
+            "pt-BR": "command-reference/permissions-identity/README.pt-BR.md",
+            "es": "command-reference/permissions-identity/README.es.md"
+          },
+          "targetOperations": 8
+        },
+        {
+          "id": "m08.system-resources",
+          "moduleId": "M08",
+          "order": 10,
+          "type": "reference-category",
+          "titles": {
+            "en": "System and resources",
+            "pt-BR": "Sistema e recursos",
+            "es": "Sistema y recursos"
+          },
+          "objectives": {
+            "en": [
+              "Compare system and resource inspection operations"
+            ],
+            "pt-BR": [
+              "Comparar operações de inspeção de sistema e recursos"
+            ],
+            "es": [
+              "Comparar operaciones de inspección de sistema y recursos"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "command-reference/system-resources/README.md",
+            "pt-BR": "command-reference/system-resources/README.pt-BR.md",
+            "es": "command-reference/system-resources/README.es.md"
+          },
+          "targetOperations": 8
+        },
+        {
+          "id": "m08.network",
+          "moduleId": "M08",
+          "order": 11,
+          "type": "reference-category",
+          "titles": {
+            "en": "Network diagnostics",
+            "pt-BR": "Diagnóstico de rede",
+            "es": "Diagnóstico de red"
+          },
+          "objectives": {
+            "en": [
+              "Compare basic read-only local network diagnostics"
+            ],
+            "pt-BR": [
+              "Comparar diagnóstico básico de rede local somente leitura"
+            ],
+            "es": [
+              "Comparar diagnóstico básico de red local de solo lectura"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "command-reference/network/README.md",
+            "pt-BR": "command-reference/network/README.pt-BR.md",
+            "es": "command-reference/network/README.es.md"
+          },
+          "targetOperations": 8
+        },
+        {
+          "id": "m08.archive-integrity",
+          "moduleId": "M08",
+          "order": 12,
+          "type": "reference-category",
+          "titles": {
+            "en": "Archives and integrity",
+            "pt-BR": "Arquivos compactados e integridade",
+            "es": "Archivos comprimidos e integridad"
+          },
+          "objectives": {
+            "en": [
+              "Compare archive and integrity verification operations"
+            ],
+            "pt-BR": [
+              "Comparar operações de compactação e verificação de integridade"
+            ],
+            "es": [
+              "Comparar operaciones de compresión y verificación de integridad"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "command-reference/archive-integrity/README.md",
+            "pt-BR": "command-reference/archive-integrity/README.pt-BR.md",
+            "es": "command-reference/archive-integrity/README.es.md"
+          },
+          "targetOperations": 8
+        },
+        {
+          "id": "m08.scripting-control",
+          "moduleId": "M08",
+          "order": 13,
+          "type": "reference-category",
+          "titles": {
+            "en": "Scripting and control flow",
+            "pt-BR": "Scripts e fluxo de controle",
+            "es": "Scripts y flujo de control"
+          },
+          "objectives": {
+            "en": [
+              "Compare shell control-flow and automation operations"
+            ],
+            "pt-BR": [
+              "Comparar operações de controle de fluxo e automação"
+            ],
+            "es": [
+              "Comparar operaciones de control de flujo y automatización"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "command-reference/scripting-control/README.md",
+            "pt-BR": "command-reference/scripting-control/README.pt-BR.md",
+            "es": "command-reference/scripting-control/README.es.md"
+          },
+          "targetOperations": 8
+        },
+        {
+          "id": "m08.developer-workflows",
+          "moduleId": "M08",
+          "order": 14,
+          "type": "reference-category",
+          "titles": {
+            "en": "Developer workflows",
+            "pt-BR": "Fluxos de desenvolvimento",
+            "es": "Flujos de desarrollo"
+          },
+          "objectives": {
+            "en": [
+              "Compare local development and diagnostic operations"
+            ],
+            "pt-BR": [
+              "Comparar operações de desenvolvimento local e diagnóstico"
+            ],
+            "es": [
+              "Comparar operaciones de desarrollo local y diagnóstico"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "command-reference/developer-workflows/README.md",
+            "pt-BR": "command-reference/developer-workflows/README.pt-BR.md",
+            "es": "command-reference/developer-workflows/README.es.md"
+          },
+          "targetOperations": 8
+        }
+      ]
+    },
+    {
+      "id": "M09",
+      "order": 10,
+      "titles": {
+        "en": "Practice & Technical Interviews",
+        "pt-BR": "Prática e entrevistas técnicas",
+        "es": "Práctica y entrevistas técnicas"
+      },
+      "prerequisites": [
+        "M00"
+      ],
+      "entries": [
+        {
+          "id": "m09.quiz-junior",
+          "moduleId": "M09",
+          "order": 1,
+          "type": "assessment",
+          "titles": {
+            "en": "Junior quizzes",
+            "pt-BR": "Quizzes Junior",
+            "es": "Cuestionarios Junior"
+          },
+          "objectives": {
+            "en": [
+              "Assess foundational command and safety knowledge"
+            ],
+            "pt-BR": [
+              "Avaliar conhecimentos fundamentais de comandos e segurança"
+            ],
+            "es": [
+              "Evaluar conocimientos fundamentales de comandos y seguridad"
+            ]
+          },
+          "prerequisites": [
+            "m00.safe-workspace"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "quizzes/junior/README.md",
+            "pt-BR": "quizzes/junior/README.pt-BR.md",
+            "es": "quizzes/junior/README.es.md"
+          }
+        },
+        {
+          "id": "m09.quiz-mid",
+          "moduleId": "M09",
+          "order": 2,
+          "type": "assessment",
+          "titles": {
+            "en": "Mid-level quizzes",
+            "pt-BR": "Quizzes Mid-level",
+            "es": "Cuestionarios Mid-level"
+          },
+          "objectives": {
+            "en": [
+              "Assess workflow reasoning and troubleshooting"
+            ],
+            "pt-BR": [
+              "Avaliar raciocínio de fluxos e diagnóstico"
+            ],
+            "es": [
+              "Evaluar razonamiento de flujos y diagnóstico"
+            ]
+          },
+          "prerequisites": [
+            "m04.troubleshooting",
+            "m05.script-basics"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "quizzes/mid/README.md",
+            "pt-BR": "quizzes/mid/README.pt-BR.md",
+            "es": "quizzes/mid/README.es.md"
+          }
+        },
+        {
+          "id": "m09.quiz-senior",
+          "moduleId": "M09",
+          "order": 3,
+          "type": "assessment",
+          "titles": {
+            "en": "Senior quizzes",
+            "pt-BR": "Quizzes Senior",
+            "es": "Cuestionarios Senior"
+          },
+          "objectives": {
+            "en": [
+              "Assess portability, resilience and trade-offs"
+            ],
+            "pt-BR": [
+              "Avaliar portabilidade, resiliência e escolhas técnicas"
+            ],
+            "es": [
+              "Evaluar portabilidad, resiliencia y decisiones técnicas"
+            ]
+          },
+          "prerequisites": [
+            "m05.portable-automation",
+            "m06.professional-practice"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "quizzes/senior/README.md",
+            "pt-BR": "quizzes/senior/README.pt-BR.md",
+            "es": "quizzes/senior/README.es.md"
+          }
+        },
+        {
+          "id": "m09.challenges",
+          "moduleId": "M09",
+          "order": 4,
+          "type": "assessment",
+          "titles": {
+            "en": "Practical challenges",
+            "pt-BR": "Desafios práticos",
+            "es": "Retos prácticos"
+          },
+          "objectives": {
+            "en": [
+              "Validate practical problem-solving across seniority levels"
+            ],
+            "pt-BR": [
+              "Validar resolução prática de problemas por senioridade"
+            ],
+            "es": [
+              "Validar resolución práctica de problemas por senioridad"
+            ]
+          },
+          "prerequisites": [
+            "m00.safe-workspace"
+          ],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "challenges/README.md",
+            "pt-BR": "challenges/README.pt-BR.md",
+            "es": "challenges/README.es.md"
+          }
+        },
+        {
+          "id": "m09.technical-questions",
+          "moduleId": "M09",
+          "order": 5,
+          "type": "assessment",
+          "titles": {
+            "en": "Technical questions",
+            "pt-BR": "Perguntas técnicas",
+            "es": "Preguntas técnicas"
+          },
+          "objectives": {
+            "en": [
+              "Explain CLI behavior and justify technical choices by seniority"
+            ],
+            "pt-BR": [
+              "Explicar comportamento CLI e justificar escolhas por senioridade"
+            ],
+            "es": [
+              "Explicar comportamiento CLI y justificar decisiones por senioridad"
+            ]
+          },
+          "prerequisites": [
+            "m00.safe-workspace"
+          ],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/questions/README.md",
+            "pt-BR": "interviews/questions/README.pt-BR.md",
+            "es": "interviews/questions/README.es.md"
+          }
+        },
+        {
+          "id": "m09.mock-junior",
+          "moduleId": "M09",
+          "order": 6,
+          "type": "assessment",
+          "titles": {
+            "en": "Junior mock interview",
+            "pt-BR": "Simulado Junior",
+            "es": "Simulacro Junior"
+          },
+          "objectives": {
+            "en": [
+              "Demonstrate foundational reasoning in a 30-minute mock"
+            ],
+            "pt-BR": [
+              "Demonstrar raciocínio fundamental em simulado de 30 minutos"
+            ],
+            "es": [
+              "Demostrar razonamiento fundamental en simulacro de 30 minutos"
+            ]
+          },
+          "prerequisites": [
+            "m09.quiz-junior"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/mocks/junior/README.md",
+            "pt-BR": "interviews/mocks/junior/README.pt-BR.md",
+            "es": "interviews/mocks/junior/README.es.md"
+          }
+        },
+        {
+          "id": "m09.mock-mid",
+          "moduleId": "M09",
+          "order": 7,
+          "type": "assessment",
+          "titles": {
+            "en": "Mid-level mock interview",
+            "pt-BR": "Simulado Mid-level",
+            "es": "Simulacro Mid-level"
+          },
+          "objectives": {
+            "en": [
+              "Demonstrate practical diagnosis in a 45-minute mock"
+            ],
+            "pt-BR": [
+              "Demonstrar diagnóstico prático em simulado de 45 minutos"
+            ],
+            "es": [
+              "Demostrar diagnóstico práctico en simulacro de 45 minutos"
+            ]
+          },
+          "prerequisites": [
+            "m09.quiz-mid"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/mocks/mid/README.md",
+            "pt-BR": "interviews/mocks/mid/README.pt-BR.md",
+            "es": "interviews/mocks/mid/README.es.md"
+          }
+        },
+        {
+          "id": "m09.mock-senior",
+          "moduleId": "M09",
+          "order": 8,
+          "type": "assessment",
+          "titles": {
+            "en": "Senior mock interview",
+            "pt-BR": "Simulado Senior",
+            "es": "Simulacro Senior"
+          },
+          "objectives": {
+            "en": [
+              "Demonstrate architecture and trade-off reasoning in a 60-minute mock"
+            ],
+            "pt-BR": [
+              "Demonstrar raciocínio de arquitetura e escolhas em simulado de 60 minutos"
+            ],
+            "es": [
+              "Demostrar razonamiento de arquitectura y decisiones en simulacro de 60 minutos"
+            ]
+          },
+          "prerequisites": [
+            "m09.quiz-senior"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/mocks/senior/README.md",
+            "pt-BR": "interviews/mocks/senior/README.pt-BR.md",
+            "es": "interviews/mocks/senior/README.es.md"
+          }
+        }
+      ]
+    }
+  ]
+}
