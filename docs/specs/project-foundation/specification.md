@@ -55,3 +55,9 @@ Contract 0.2.0 (Sprint 02 candidate): guide status planned for zero published en
 Sprint 02 closed, 24/24 accepted. Main `0c65587cac83dfffc755c9b7772760420d4a097e`; approved tree `31f7140fb766b595685694fcaa4405ad3cadffb7`. Three post-merge runners passed, 108 unit test executions, 54 negative fixtures, 1440 FMA-05 mutations, 468 negative and 54 positive FMA-07 subcases, six shell smoke tests and 17 M00 fixed cases. Subcase counts come from test source and passing aggregate methods. FMA-01–07 and CR-01–02 closed. [Official closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/3#issuecomment-7289258737) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46490832072).
 
 Sprint 03 candidate: M00 and M01 materialized (16 entries, 48 lesson files), 72 entries remain planned. Contract 0.2.0 accepted in Sprint 02 remains normative; no version change. Sprint 03 gates and closure pending.
+
+## Sprint 03 closure / Sprint 04 candidate
+
+Sprint 03 closed, 24/24 accepted, FMA-01–09 and CR-01–02 closed. Post-merge CI: 171 unit executions, 48 M01 cases, 39 steps. Main `63eb3e889862c903fd938e2cb096cfd53dfc74ea` · Tree `239cc2441e2b32e63403573f3cad4f72c5b41319` · [Closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/4#issuecomment-7296747370) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46547968414).
+
+Sprint 04 candidate: seven M02 lessons, 21 localized files, 23 published entries and 65 planned. Contract 0.2.0 and Standard unchanged; gates pending. [M02](../pipelines-redirection-text/README.md).
