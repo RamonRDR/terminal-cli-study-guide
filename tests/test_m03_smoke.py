@@ -36,6 +36,83 @@ def result(stdout=b"", stderr=b"", code=0):
     return SimpleNamespace(stdout=stdout, stderr=stderr, returncode=code)
 
 
+
+# Fixed, separately counted FMA-14 controls. The legacy pair is retained
+# only to diagnose CI-05.02 on native CMD, never as an acceptance oracle.
+def cmd_marker_cases(legacy=False):
+    if legacy:
+        reset = 'set "M03_VALUE="& set "M03_LOCAL="& set "M03_SHARED="& '
+        body = ('if defined M03_VALUE (echo inherited) else echo unset'
+                '& set "M03_SHARED=child"& "%M03_SHELL%" /d /c '
+                '"if defined M03_LOCAL (echo inherited) else echo unset"')
+        records = (("inherited", "inherited"), ("unset", "unset"))
+    else:
+        # Explicit /s at both CMD boundaries, grouped IF branches, no
+        # whitespace before command separators, and exact child shared value.
+        reset = 'set "M03_VALUE="&set "M03_LOCAL="&set "M03_SHARED="&'
+        body = ('if defined M03_VALUE (echo inherited) else (echo unset)'
+                '&set "M03_SHARED=child"&&"%M03_SHELL%" /d /v:off /s /c '
+                '"set M03_SHARED&&if defined M03_LOCAL (echo inherited) else (echo unset)"')
+        records = (("inherited", "M03_SHARED=child", "inherited"),
+                   ("unset", "M03_SHARED=child", "unset"))
+    return ((body, records[0]), (reset + body, records[1]))
+
+
+def cmd_marker_transport(executable, command, legacy=False):
+    if command not in [item[0] for item in cmd_marker_cases(legacy)]:
+        raise ValueError("not a fixed CMD marker command")
+    path = str(executable)
+    if not path or any(c in path for c in ('"', "\r", "\n", "\0")):
+        raise ValueError("invalid CMD executable path")
+    prefix = " /d /s /c " if legacy else " /d /v:off /s /c "
+    return '"' + path + '"' + prefix + '"' + command + '"'
+
+
+def marker_stream_flags(label, records, got):
+    """Exact comparison flags; whitespace contrast is diagnostic only."""
+    expected = [b"".join(x.encode("ascii") + b"\n" for x in records)]
+    if label not in ("Bash", "Zsh"):
+        expected.append(b"".join(x.encode("ascii") + b"\r\n" for x in records))
+    matched = got.stdout in expected
+    # Detect a trailing-space-only difference without exposing the stream.
+    # Do not use the transformed bytes to accept a result.
+    trimmed = re.sub(rb"[ \t]+(?=\r?\n)", b"", got.stdout)
+    return (got.returncode, matched, got.stderr == b"",
+            not matched and trimmed in expected)
+
+
+def marker_probe(root, label, executable, smoke, env, command, records, index,
+                 legacy=False):
+    mode = "legacy" if legacy else "acceptance"
+    if label == "CMD":
+        argv = cmd_marker_transport(executable, command, legacy)
+        options = {"executable": str(executable)}
+    else:
+        argv = [str(executable), *smoke[1:-1],
+                (PS_SETUP if label in ("Windows PowerShell", "PowerShell 7") else "") + command]
+        options = {}
+    print(f"M03 FMA-14 {label} {mode} case={index}: START", flush=True)
+    require_state(root, label)
+    try:
+        got = subprocess.run(argv, cwd=root / "work", env=env,
+                             stdin=subprocess.DEVNULL, capture_output=True,
+                             timeout=PS_TIMEOUT if label in ("Windows PowerShell", "PowerShell 7") else DEFAULT_TIMEOUT,
+                             **options)
+    except (OSError, subprocess.TimeoutExpired):
+        raise RuntimeError(f"M03 FMA-14 {label} {mode} case={index}: launch-or-timeout") from None
+    finally:
+        require_state(root, label)
+    status, stdout_match, stderr_empty, trailing_space_only = marker_stream_flags(label, records, got)
+    print(f"M03 FMA-14 {label} {mode} case={index}: status={status}; "
+          f"stdout_match={stdout_match}; stderr_empty={stderr_empty}; "
+          f"trailing_space_only={trailing_space_only}", flush=True)
+    if not legacy:
+        # Same strict oracle as the original suite: no normalization.
+        verify_result(label, Step("fixed marker reset", records), got)
+        print(f"M03 FMA-14 {label} acceptance case={index}: VERIFIED", flush=True)
+    return status, stdout_match, stderr_empty, trailing_space_only
+
+
 class EnvironmentTests(unittest.TestCase):
     def test_fixed_inventory(self):
         for label in LABELS:
@@ -469,11 +546,12 @@ class EnvironmentTests(unittest.TestCase):
                             ' -c \'printf "%s\\n" "${M03_SHARED-unset}|${M03_LOCAL-unset}"\'')
                     records = (("fictional-inherited", "child|local"), ("unset", "child|unset"))
                 elif label == "CMD":
-                    reset = 'set "M03_VALUE="& set "M03_LOCAL="& set "M03_SHARED="& '
-                    body = ('if defined M03_VALUE (echo inherited) else echo unset'
-                            '& set "M03_SHARED=child"& "%M03_SHELL%" /d /c '
-                            '"if defined M03_LOCAL (echo inherited) else echo unset"')
-                    records = (("inherited", "inherited"), ("unset", "unset"))
+                    # Both controls verify M03_SHARED inside the nested child,
+                    # and compare local marker presence/absence independently.
+                    for index, (command, expected) in enumerate(cmd_marker_cases(), 1):
+                        marker_probe(root, label, executable, smoke, env, command, expected, index)
+                    print(f"M03 FMA-14 {label}: 1 inherited contrast, 1 reset control, 2 nested children")
+                    continue
                 else:
                     reset = ("Remove-Item Env:M03_VALUE -ErrorAction Stop; "
                              "Remove-Item Env:M03_LOCAL -ErrorAction Stop; ")
@@ -483,25 +561,8 @@ class EnvironmentTests(unittest.TestCase):
                             "'$env:PSModulePath = $env:M03_MODULES; "
                             "Write-Output $env:M03_SHARED; Write-Output (Test-Path Env:M03_LOCAL)'")
                     records = (("inherited", "child", "True"), ("unset", "child", "False"))
-                for index, command in enumerate((body, reset + body)):
-                    if label == "CMD":
-                        argv = '"' + str(executable) + '" /d /s /c "' + command + '"'
-                        options = {"executable": str(executable)}
-                    else:
-                        argv = [str(executable), *smoke[1:-1],
-                                (PS_SETUP if label in ("Windows PowerShell", "PowerShell 7") else "") + command]
-                        options = {}
-                    require_state(root, label)
-                    try:
-                        got = subprocess.run(argv, cwd=root / "work", env=env,
-                                             stdin=subprocess.DEVNULL, capture_output=True,
-                                             timeout=PS_TIMEOUT if label in ("Windows PowerShell", "PowerShell 7") else DEFAULT_TIMEOUT,
-                                             **options)
-                    except (OSError, subprocess.TimeoutExpired):
-                        raise RuntimeError("M03 fixed marker reset launch failed") from None
-                    finally:
-                        require_state(root, label)
-                    verify_result(label, Step("fixed marker reset", records[index]), got)
+                for index, command in enumerate((body, reset + body), 1):
+                    marker_probe(root, label, executable, smoke, env, command, records[index - 1], index)
                 print(f"M03 FMA-14 {label}: 1 inherited contrast, 1 reset control, 2 nested children")
 
 
@@ -594,6 +655,84 @@ class EnvironmentTests(unittest.TestCase):
                 self.assertTrue(includes(data, tokens), str(path))
                 removed = data.replace(b"\x60" + tokens[0].encode("ascii") + b"\x60", b"")
                 self.assertFalse(includes(removed, tokens), str(path))
+
+
+    def test_cmd_marker_transport_exact(self):
+        executable = r"C:\Program Files\Fixed CMD\cmd.exe"
+        for legacy in (False, True):
+            for command, records in cmd_marker_cases(legacy):
+                prefix = " /d /s /c " if legacy else " /d /v:off /s /c "
+                self.assertEqual(cmd_marker_transport(executable, command, legacy),
+                                 '"' + executable + '"' + prefix + '"' + command + '"')
+                self.assertTrue(records)
+                with self.assertRaises(ValueError):
+                    cmd_marker_transport(executable, command + " ", legacy)
+                for invalid in ('bad"path', "bad\npath", "bad\rpath", "bad\0path", ""):
+                    with self.assertRaises(ValueError):
+                        cmd_marker_transport(invalid, command, legacy)
+        for command, records in cmd_marker_cases():
+            self.assertIn(' /d /v:off /s /c "set M03_SHARED&&if defined M03_LOCAL', command)
+            self.assertEqual(records[1], "M03_SHARED=child")
+            self.assertNotIn(" &", command)
+            self.assertNotIn("& ", command)
+
+    def test_marker_diagnostic_preserves_strict_oracle(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        for label in LABELS:
+            records = ("unset", "M03_SHARED=child", "unset")
+            good = b"unset\nM03_SHARED=child\nunset\n"
+            self.assertEqual(marker_stream_flags(label, records, result(good)),
+                             (0, True, True, False))
+            verify_result(label, Step("fixed", records), result(good))
+            negatives = (
+                (result(b"unset \nM03_SHARED=child\nunset\n"), (0, False, True, True)),
+                (result(b"unset\nunset\n"), (0, False, True, False)),
+                (result(b"unset\nM03_SHARED=wrong\nunset\n"), (0, False, True, False)),
+                (result(good, b"fictional-private-error"), (0, True, False, False)),
+                (result(good, code=1), (1, True, True, False)),
+                (result(b"fictional-private-output"), (0, False, True, False)),
+            )
+            for bad, flags in negatives:
+                self.assertEqual(marker_stream_flags(label, records, bad), flags)
+                with self.assertRaises(RuntimeError):
+                    verify_result(label, Step("fixed", records), bad)
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            prepare(root, "Bash")
+            step = fixed_cases("Bash")["environment"][1]
+            log = StringIO()
+            with patch("subprocess.run", return_value=result(b"fictional-private-output",
+                                                              b"fictional-private-error")), redirect_stdout(log):
+                with self.assertRaises(RuntimeError):
+                    marker_probe(root, "Bash", "/bin/bash",
+                                 ["bash", "--noprofile", "--norc", "-c", "fixed"],
+                                 {}, step.command, step.records, 1)
+            self.assertIn("case=1: status=0; stdout_match=False; stderr_empty=False", log.getvalue())
+            self.assertNotIn("fictional-private", log.getvalue())
+            self.assertNotIn(str(root), log.getvalue())
+
+    def test_native_cmd_legacy_marker_diagnostic(self):
+        if sys.platform != "win32":
+            return
+        label, smoke, _ = cases(sys.platform)[0]
+        self.assertEqual(label, "CMD")
+        executable = Path(shutil.which(smoke[0])).resolve(strict=True)
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            prepare(root, label)
+            env = child_environment(root, label, executable,
+                                    fixed_cases(label)["environment"][1],
+                                    os.environ.get("SystemRoot"))
+            env.update({"M03_VALUE": "fictional-inherited", "M03_LOCAL": "fictional-inherited"})
+            # Exact previous commands and environment. A mismatch here is
+            # historical diagnostic evidence, not a waived acceptance check.
+            # The separate acceptance method must still pass both new cases.
+            for index, (command, expected) in enumerate(cmd_marker_cases(legacy=True), 1):
+                marker_probe(root, label, executable, smoke, env, command, expected, index,
+                             legacy=True)
+            print("M03 RC05-02 CMD: 2 legacy diagnostic invocations (non-acceptance)", flush=True)
+
 
 
 if __name__ == "__main__":
