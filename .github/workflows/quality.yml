@@ -46,3 +46,5 @@ jobs:
         run: python -m scripts.m00_smoke
       - name: Fixed M01 filesystem examples
         run: python -m scripts.m01_smoke
+      - name: Fixed M02 pipeline and text examples
+        run: python -m scripts.m02_smoke
