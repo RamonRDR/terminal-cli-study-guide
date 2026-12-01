@@ -16,7 +16,9 @@ El inicio Bash login e interactivo difiere (.bash_profile, .profile, .bashrc); B
 
 ## Ejemplos
 
-Crea profile.txt en laboratorio desechable con línea ficticia M03_PROFILE=loaded. Inspecciona como texto, nunca ejecutes. Los comandos de inicio limpio son didácticos: usa solo hijo controlado con HOME/ZDOTDIR temporales y sin BASH_ENV, no sesión personal real. CI usa opciones limpias no interactivas y comprueba marcador ausente, no ejecución arbitraria de archivos de inicio.
+Crea profile.txt en entorno desechable nuevo y comprobado con la única línea ficticia M03_PROFILE=loaded usando editor de texto. Inspecciona como texto, nunca ejecutes. Los comandos de inicio ilustran opciones, no una receta segura autónoma. No los ejecutes directamente desde sesión personal. Para practicar inicio usa solo la preparación comprobada de hijo desechable de la [lección de entorno](../environment/README.es.md), incluyendo home/historial POSIX temporales y cuenta de entrenamiento desechable Windows. Si no está disponible, haz solo la actividad textual en sesión existente confiable, sin abrir nuevo shell interactivo.
+
+Antes de probar ausencia del marcador, elimina solo M03_PROFILE en el hijo desechable sin mostrar el valor anterior. POSIX: `unset M03_PROFILE`; CMD: `set "M03_PROFILE="`; PowerShell: `if (Test-Path Env:M03_PROFILE) { Remove-Item Env:M03_PROFILE -ErrorAction Stop }`. Comprueba ausencia: POSIX `test "${M03_PROFILE+x}" != x` (estado 0); CMD `if defined M03_PROFILE (echo STOP) else echo ready`; PowerShell `Test-Path Env:M03_PROFILE` (False). Detente si falla o hay presencia inesperada. Opciones limpias no eliminan variables heredadas; CI usa opciones no interactivas y entorno explícito.
 
 Bash: `bash --noprofile --norc`; Zsh: `zsh -f`; CMD: `cmd.exe /d`; Windows PowerShell: `powershell.exe -NoProfile`; PowerShell 7: `pwsh -NoProfile`.
 

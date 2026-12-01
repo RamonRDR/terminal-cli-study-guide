@@ -16,7 +16,9 @@ Inicialização Bash login e interativa difere (.bash_profile, .profile, .bashrc
 
 ## Exemplos
 
-Crie profile.txt em laboratório descartável com linha fictícia M03_PROFILE=loaded. Inspecione como texto, nunca execute. Comandos de inicialização limpa abaixo são didáticos: use somente filho controlado com HOME/ZDOTDIR temporários e sem BASH_ENV, não sessão pessoal real. CI usa flags limpas não interativas e confere marcador ausente, não execução arbitrária de arquivos de inicialização.
+Crie profile.txt em ambiente descartável novo e conferido com a única linha fictícia M03_PROFILE=loaded usando editor de texto. Inspecione como texto, nunca execute. Os comandos de inicialização abaixo ilustram flags, não constituem receita segura autônoma. Não os execute diretamente de sessão pessoal. Para praticar inicialização, use somente a preparação conferida de filho descartável da [aula de ambiente](../environment/README.pt-BR.md), incluindo home/histórico POSIX temporários e conta de treinamento descartável Windows. Se indisponível, faça apenas a atividade textual em sessão existente confiável, sem abrir novo shell interativo.
+
+Antes de testar ausência do marcador, remova somente M03_PROFILE no filho descartável, sem mostrar valor antigo. POSIX: `unset M03_PROFILE`; CMD: `set "M03_PROFILE="`; PowerShell: `if (Test-Path Env:M03_PROFILE) { Remove-Item Env:M03_PROFILE -ErrorAction Stop }`. Confira ausência: POSIX `test "${M03_PROFILE+x}" != x` (status 0); CMD `if defined M03_PROFILE (echo STOP) else echo ready`; PowerShell `Test-Path Env:M03_PROFILE` (False). Pare se falhar ou houver presença inesperada. Flags limpas não removem variáveis herdadas; CI usa flags não interativas e ambiente explícito.
 
 Bash: `bash --noprofile --norc`; Zsh: `zsh -f`; CMD: `cmd.exe /d`; Windows PowerShell: `powershell.exe -NoProfile`; PowerShell 7: `pwsh -NoProfile`.
 

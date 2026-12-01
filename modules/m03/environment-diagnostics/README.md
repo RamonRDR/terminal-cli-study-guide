@@ -16,6 +16,8 @@ Diagnose differences by isolating one factor: shell/version, working directory, 
 
 ## Examples
 
+Use the verified disposable child setup in the [environment lesson](../environment/README.md). Before reading M03_SETTING overwrite it with the fixed fictional value, never inspect an inherited value. POSIX: `export M03_SETTING=alpha`; CMD: `set "M03_SETTING=alpha"`; PowerShell: `$env:M03_SETTING = 'alpha'`. In a separate child repeat with beta in place of alpha. For lookup use the full verified [PATH lab](../path-variable/README.md), including collision and selected-path checks before execution.
+
 In two independent disposable environments set only M03_SETTING to alpha and beta respectively. Read the marker below. For a resolution investigation use the verified fixture from the PATH lesson; the lookup is instructional and must use a verified system path for where.exe if necessary.
 
 POSIX: `printf '%s\n' "${M03_SETTING-unset}"`; CMD: `if defined M03_SETTING (echo %M03_SETTING%) else echo unset`; PowerShell: `if (Test-Path Env:M03_SETTING) { $env:M03_SETTING } else { 'unset' }`.

@@ -19,6 +19,7 @@ POWERSHELL = ("Windows PowerShell", "PowerShell 7")
 PS_SETUP = "$ErrorActionPreference = 'Stop'; $env:PSModulePath = $env:M03_MODULES; "
 PS_TIMEOUT = 40
 DEFAULT_TIMEOUT = 20
+RUNTIME_DIRS = ("home", "tmp", "appdata", "localappdata", "cache", "config", "data")
 
 
 @dataclass(frozen=True)
@@ -141,8 +142,38 @@ def plain(path, directory=False, single_link=True):
         raise RuntimeError("unsafe fixture type or alias")
 
 
-def require_state(root, label):
+def require_runtime(root):
+    """Check writable runtime paths without following or reading their leaves.
+
+    Runtime files may vary in content. Inspect types and aliases, not bytes.
+    No concurrent-adversary guarantee; check before and after each invocation.
+    """
     plain(root, directory=True)
+    for name in RUNTIME_DIRS:
+        folder = root / name
+        plain(folder, directory=True)
+        # Walk only real directories. Reject any alias/reparse or special file
+        # before descent, including runtime-generated cache and history leaves.
+        pending = [folder]
+        while pending:
+            directory = pending.pop()
+            for path in directory.iterdir():
+                info = path.lstat()
+                is_dir = stat.S_ISDIR(info.st_mode)
+                plain(path, directory=is_dir)
+                if is_dir:
+                    pending.append(path)
+    # The named writable leaves may be absent; existing directories at these
+    # paths are invalid even though ordinary runtime subdirectories are allowed.
+    for path in (root / "cache" / "ModuleAnalysisCache", root / "home" / "history"):
+        try:
+            plain(path)
+        except FileNotFoundError:
+            pass
+
+
+def require_state(root, label):
+    require_runtime(root)
     for name, files in fixture(label).items():
         folder = root / name
         plain(folder, directory=True)
@@ -162,7 +193,7 @@ def prepare(root, label):
     plain(root, directory=True)
     if any(root.iterdir()):
         raise RuntimeError("nonempty disposable root")
-    for name in ("home", "tmp", "appdata", "localappdata", "cache", "config", "data"):
+    for name in RUNTIME_DIRS:
         (root / name).mkdir()
     for directory, files in fixture(label).items():
         folder = root / directory
@@ -181,7 +212,8 @@ def child_environment(root, label, executable, step, system_root=None):
         raise ValueError("not a fixed M03 step")
     # Do not copy or enumerate os.environ; only the caller's required Windows
     # system path is accepted. Every other value is constructed explicitly.
-    for name in ("home", "tmp", "appdata", "localappdata", "cache", "config", "data", "first", "second"):
+    require_runtime(root)
+    for name in ("first", "second"):
         plain(root / name, directory=True)
     first, second = ("second", "first") if step.reverse else ("first", "second")
     windows = label not in ("Bash", "Zsh")
@@ -278,8 +310,11 @@ def checked_step(root, label, executable, prefix, name, index, step, system_root
     print(f"M03 {label} {name} step={index}: START", flush=True)
     try:
         require_state(root, label)
-        result = invoke(root, label, executable, prefix, step, system_root)
-        require_state(root, label)
+        try:
+            result = invoke(root, label, executable, prefix, step, system_root)
+        finally:
+            # Even a failed or timed-out process must not leave unsafe state.
+            require_state(root, label)
         verify_result(label, step, result)
     except (OSError, ValueError, RuntimeError) as error:
         # Classification is fixed; exception text can contain private paths.

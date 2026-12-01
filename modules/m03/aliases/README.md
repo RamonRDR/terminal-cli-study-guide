@@ -16,6 +16,8 @@ Aliases expand or redirect names, functions contain shell code, and executables 
 
 ## Examples
 
+Use the verified disposable child setup in the [environment lesson](../environment/README.md). For CMD first complete the [PATH lab](../path-variable/README.md) with first selected; stop on any unexpected resolution or macro. Run the fixture name in the verified noninteractive CMD as described there. Do not inspect existing personal aliases or DOSKEY history.
+
 Use unique fictional names in an isolated shell. Inspect an alias and invoke a fixed function separately. CMD demonstrates an internal command and the fixture executable from PATH; DOSKEY behavior is instructional only.
 
 Bash/Zsh: `alias m03alias='printf alias-marker'`; `alias m03alias`; `m03func() { printf '%s\n' function-marker; }`; `m03func`.

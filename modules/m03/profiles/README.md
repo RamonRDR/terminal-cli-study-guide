@@ -16,7 +16,9 @@ Bash login and interactive startup differ (.bash_profile, .profile, .bashrc); no
 
 ## Examples
 
-Create profile.txt in a disposable lab with the single fictional line M03_PROFILE=loaded. Inspect it as text, never execute it. The clean-start commands below are instructional: use only a controlled child with temporary HOME/ZDOTDIR and no BASH_ENV, not a real personal session. CI uses noninteractive clean flags and checks an absent marker, not arbitrary startup-file execution.
+Create profile.txt in a new verified disposable workspace with the single fictional line M03_PROFILE=loaded using a text editor. Inspect it as text, never execute it. The startup commands below are illustrations of flags, not a standalone safe-launch recipe. Do not run them directly from a personal session. For hands-on startup use only the verified disposable child setup in the [environment lesson](../environment/README.md), including temporary POSIX home/history and the Windows disposable training account. If unavailable, do only the text-fixture activity using a trusted existing session without opening a new interactive shell.
+
+Before testing marker absence, remove only M03_PROFILE in the disposable child without displaying its old value. POSIX: `unset M03_PROFILE`; CMD: `set "M03_PROFILE="`; PowerShell: `if (Test-Path Env:M03_PROFILE) { Remove-Item Env:M03_PROFILE -ErrorAction Stop }`. Check absence: POSIX `test "${M03_PROFILE+x}" != x` (status 0); CMD `if defined M03_PROFILE (echo STOP) else echo ready`; PowerShell `Test-Path Env:M03_PROFILE` (False). Stop on a failed reset or unexpected presence. Clean-start flags alone do not remove inherited variables; CI uses noninteractive flags and an explicit environment.
 
 Bash: `bash --noprofile --norc`; Zsh: `zsh -f`; CMD: `cmd.exe /d`; Windows PowerShell: `powershell.exe -NoProfile`; PowerShell 7: `pwsh -NoProfile`.
 

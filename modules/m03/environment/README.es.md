@@ -16,7 +16,13 @@ Las variables de entorno son pares nombre/valor del proceso heredados por hijos.
 
 ## Ejemplos
 
-Usa un shell nuevo desechable. Los dos ejemplos leen solo M03_VALUE y asignan un marcador ficticio. Repite la lectura después de asignar.
+Usa el entorno comprobado de M00. Un hijo nuevo hereda el entorno del padre; las opciones de inicio limpio no son sandbox. Trabaja solo desde una sesión/cuenta de entrenamiento confiable y desechable, sin secretos reales ni perfil/historial personal. Si no puedes establecer esa condición, detente y usa la actividad textual ficticia de la lección de perfiles. No inicies PowerShell o CMD interactivo desde una cuenta personal para este laboratorio.
+
+Crea con el gestor de archivos un directorio home ordinario dentro del entorno comprobado, o comprueba el ya preparado. Debe estar vacío antes del primer hijo; los hijos anidados posteriores solo pueden reutilizarlo si contiene exclusivamente datos ficticios de este laboratorio. En el entorno inicia un hijo desechable usando solo el shell correspondiente; comprueba estos ejecutables del sistema antes de invocarlos. En POSIX, home/historial temporales y eliminación de BASH_ENV/ENV se aplican solo al hijo; código de inicio del sistema aún puede ejecutarse. En Windows se requiere la cuenta de entrenamiento desechable, porque opciones limpias no aíslan la cuenta del SO ni historial del host.
+
+Bash: `/usr/bin/env -u BASH_ENV -u ENV HOME="$PWD/home" ZDOTDIR="$PWD/home" HISTFILE="$PWD/home/history" /bin/bash --noprofile --norc`; Zsh en macOS: `/usr/bin/env -u BASH_ENV -u ENV HOME="$PWD/home" ZDOTDIR="$PWD/home" HISTFILE="$PWD/home/history" /bin/zsh -f`. CMD: `"%SystemRoot%\System32\cmd.exe" /d /v:off`. Desde el motor PowerShell correspondiente: Windows PowerShell `& "$PSHOME\powershell.exe" -NoProfile`; PowerShell 7 `& "$PSHOME\pwsh.exe" -NoProfile`.
+
+Dentro del hijo elimina solo el marcador del ejercicio antes de leer; no muestres el valor anterior. Detente si falla el reset. POSIX: `unset M03_VALUE`; CMD: `set "M03_VALUE="`; PowerShell: `if (Test-Path Env:M03_VALUE) { Remove-Item Env:M03_VALUE -ErrorAction Stop }`. Comprueba ausencia sin mostrar valor: POSIX `test "${M03_VALUE+x}" != x` (estado 0); CMD `if defined M03_VALUE (echo STOP) else echo ready`; PowerShell `Test-Path Env:M03_VALUE` (False). Continúa solo si está ausente. Después usa los ejemplos de lectura y asignación; repite la lectura tras definir el marcador ficticio.
 
 POSIX: `printf '%s\n' "${M03_VALUE-unset}"`; CMD: `if defined M03_VALUE (echo %M03_VALUE%) else echo unset`; PowerShell: `if (Test-Path Env:M03_VALUE) { $env:M03_VALUE } else { 'unset' }`.
 

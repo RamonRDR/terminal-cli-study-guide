@@ -12,7 +12,9 @@ from unittest.mock import patch
 
 from scripts.m03_smoke import (CASE_NAMES, LABELS, Step, child_environment, fixed_cases,
                                 fixture, invoke, prepare, require_state, run_group, verify_result,
-                                startup_cases, PS_SETUP, PS_TIMEOUT, DEFAULT_TIMEOUT)
+                                startup_cases, PS_SETUP, PS_TIMEOUT, DEFAULT_TIMEOUT,
+                                require_runtime, RUNTIME_DIRS)
+from scripts.shell_smoke import cases
 
 
 DOC_PRINTF = {
@@ -307,6 +309,291 @@ class EnvironmentTests(unittest.TestCase):
             self.assertEqual((bad.returncode, bad.stdout, bad.stderr), (0, b"fictional\\n", b""))
             require_state(root, "Bash")
             print("M03 documentary Bash controls: 7 positive, 1 negative")
+
+
+    def test_runtime_cache_regular_and_absent(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            prepare(root, "Bash")
+            require_runtime(root)
+            for name in RUNTIME_DIRS:
+                nested = root / name / "nested"
+                nested.mkdir()
+                (nested / "ordinary").write_bytes(b"runtime data")
+            cache = root / "cache" / "ModuleAnalysisCache"
+            cache.write_bytes(b"cache bytes may change")
+            (root / "home" / "history").write_bytes(b"fictional history")
+            require_state(root, "Bash")
+            cache.write_bytes(b"new ordinary cache")
+            require_state(root, "Bash")
+            cache.unlink()
+            require_state(root, "Bash")
+
+    def test_runtime_cache_alias_and_type_rejections(self):
+        with tempfile.TemporaryDirectory() as folder:
+            top = Path(folder).resolve()
+            outside = top / "outside"
+            outside.write_bytes(b"fictional sentinel")
+            root = top / "lab"
+            root.mkdir()
+            prepare(root, "Bash")
+            cache = root / "cache" / "ModuleAnalysisCache"
+            cache.mkdir()
+            with self.assertRaises(RuntimeError):
+                require_runtime(root)
+            cache.rmdir()
+            os.link(outside, cache)
+            with self.assertRaises(RuntimeError):
+                require_runtime(root)
+            cache.unlink()
+            if sys.platform != "win32":
+                cache.symlink_to(outside)
+                with self.assertRaises(RuntimeError):
+                    require_runtime(root)
+                cache.unlink()
+                cache.symlink_to(top / "missing")
+                with self.assertRaises(RuntimeError):
+                    require_runtime(root)
+                cache.unlink()
+            # Simulated reparse metadata for an otherwise regular file.
+            cache.write_bytes(b"ordinary")
+            original = Path.lstat
+            def reparse(path, *args, **kwargs):
+                info = original(path, *args, **kwargs)
+                if path == cache:
+                    return SimpleNamespace(st_mode=info.st_mode, st_nlink=info.st_nlink,
+                                           st_file_attributes=0x400)
+                return info
+            with patch.object(type(cache), "lstat", reparse):
+                with self.assertRaises(RuntimeError):
+                    require_runtime(root)
+            cache.unlink()
+            self.assertEqual(outside.read_bytes(), b"fictional sentinel")
+
+    def test_runtime_directory_alias_rejections(self):
+        with tempfile.TemporaryDirectory() as folder:
+            top = Path(folder).resolve()
+            outside = top / "outside"
+            outside.mkdir()
+            sentinel = outside / "sentinel"
+            sentinel.write_bytes(b"fictional sentinel")
+            root = top / "lab"
+            root.mkdir()
+            prepare(root, "Bash")
+            for name in RUNTIME_DIRS:
+                target = root / name
+                target.rmdir()
+                target.write_bytes(b"not a directory")
+                with self.assertRaises(RuntimeError):
+                    require_runtime(root)
+                target.unlink()
+                if sys.platform != "win32":
+                    target.symlink_to(outside, target_is_directory=True)
+                    with self.assertRaises(RuntimeError):
+                        require_runtime(root)
+                    target.unlink()
+                target.mkdir()
+                # Simulate a junction without touching an actual user path.
+                with patch.object(type(target), "is_junction", create=True,
+                                  new=lambda path: path == target):
+                    with self.assertRaises(RuntimeError):
+                        require_runtime(root)
+            if sys.platform == "win32":
+                # Native Windows junction in the disposable lab; no elevation.
+                import _winapi
+                target = root / "cache" / "junction"
+                _winapi.CreateJunction(str(outside), str(target))
+                try:
+                    with self.assertRaises(RuntimeError):
+                        require_runtime(root)
+                finally:
+                    target.rmdir()
+            self.assertEqual(sentinel.read_bytes(), b"fictional sentinel")
+
+    def test_runtime_alias_stops_before_launch(self):
+        with tempfile.TemporaryDirectory() as folder:
+            top = Path(folder).resolve()
+            root = top / "lab"
+            root.mkdir()
+            prepare(root, "Bash")
+            outside = top / "outside"
+            outside.write_bytes(b"fictional sentinel")
+            os.link(outside, root / "cache" / "ModuleAnalysisCache")
+            with patch("scripts.m03_smoke.invoke") as run:
+                with self.assertRaises(RuntimeError):
+                    run_group(root, "Bash", "/bin/bash", (), "environment")
+                run.assert_not_called()
+            self.assertEqual(outside.read_bytes(), b"fictional sentinel")
+
+    def test_runtime_mutation_first_and_last_step(self):
+        for mutation_step in (1, 2):
+            for fail in (False, True):
+                with self.subTest(step=mutation_step, failed=fail), tempfile.TemporaryDirectory() as folder:
+                    top = Path(folder).resolve()
+                    root = top / "lab"
+                    root.mkdir()
+                    prepare(root, "Bash")
+                    outside = top / "outside"
+                    outside.write_bytes(b"fictional sentinel")
+                    calls = []
+                    def change(*args):
+                        calls.append(1)
+                        if len(calls) == mutation_step:
+                            os.link(outside, root / "cache" / "ModuleAnalysisCache")
+                            if fail:
+                                raise RuntimeError("fictional launch failure")
+                        return result(b"fictional\n" if len(calls) == 1 else b"unset\n")
+                    with patch("scripts.m03_smoke.invoke", side_effect=change) as run:
+                        with self.assertRaisesRegex(RuntimeError, "validation-or-launch"):
+                            run_group(root, "Bash", "/bin/bash", (), "environment")
+                        self.assertEqual(run.call_count, mutation_step)
+                    self.assertEqual(outside.read_bytes(), b"fictional sentinel")
+
+    def test_native_inherited_marker_reset(self):
+        # Fixed independent commands, never extracted from learner Markdown.
+        # Seed only fictional markers, demonstrate inherited state and cleanup.
+        for label, smoke, _ in cases(sys.platform):
+            executable = Path(shutil.which(smoke[0])).resolve(strict=True)
+            with tempfile.TemporaryDirectory() as folder:
+                root = Path(folder).resolve()
+                prepare(root, label)
+                env = child_environment(root, label, executable,
+                                        fixed_cases(label)["environment"][1],
+                                        os.environ.get("SystemRoot") if sys.platform == "win32" else None)
+                env.update({"M03_VALUE": "fictional-inherited", "M03_LOCAL": "fictional-inherited"})
+                if label in ("Bash", "Zsh"):
+                    flags = "--noprofile --norc" if label == "Bash" else "-f"
+                    reset = "set +a; unset M03_VALUE M03_LOCAL M03_SHARED || exit 1; "
+                    body = ('printf "%s\\n" "${M03_VALUE-unset}"; M03_LOCAL=local; export M03_SHARED=child; '
+                            '"$M03_SHELL" ' + flags +
+                            ' -c \'printf "%s\\n" "${M03_SHARED-unset}|${M03_LOCAL-unset}"\'')
+                    records = (("fictional-inherited", "child|local"), ("unset", "child|unset"))
+                elif label == "CMD":
+                    reset = 'set "M03_VALUE="& set "M03_LOCAL="& set "M03_SHARED="& '
+                    body = ('if defined M03_VALUE (echo inherited) else echo unset'
+                            '& set "M03_SHARED=child"& "%M03_SHELL%" /d /c '
+                            '"if defined M03_LOCAL (echo inherited) else echo unset"')
+                    records = (("inherited", "inherited"), ("unset", "unset"))
+                else:
+                    reset = ("Remove-Item Env:M03_VALUE -ErrorAction Stop; "
+                             "Remove-Item Env:M03_LOCAL -ErrorAction Stop; ")
+                    body = ("if (Test-Path Env:M03_VALUE) { 'inherited' } else { 'unset' }; "
+                            "$M03_LOCAL = 'local'; $env:M03_SHARED = 'child'; "
+                            "& $env:M03_SHELL -NoProfile -NonInteractive -Command "
+                            "'$env:PSModulePath = $env:M03_MODULES; "
+                            "Write-Output $env:M03_SHARED; Write-Output (Test-Path Env:M03_LOCAL)'")
+                    records = (("inherited", "child", "True"), ("unset", "child", "False"))
+                for index, command in enumerate((body, reset + body)):
+                    if label == "CMD":
+                        argv = '"' + str(executable) + '" /d /s /c "' + command + '"'
+                        options = {"executable": str(executable)}
+                    else:
+                        argv = [str(executable), *smoke[1:-1],
+                                (PS_SETUP if label in ("Windows PowerShell", "PowerShell 7") else "") + command]
+                        options = {}
+                    require_state(root, label)
+                    try:
+                        got = subprocess.run(argv, cwd=root / "work", env=env,
+                                             stdin=subprocess.DEVNULL, capture_output=True,
+                                             timeout=PS_TIMEOUT if label in ("Windows PowerShell", "PowerShell 7") else DEFAULT_TIMEOUT,
+                                             **options)
+                    except (OSError, subprocess.TimeoutExpired):
+                        raise RuntimeError("M03 fixed marker reset launch failed") from None
+                    finally:
+                        require_state(root, label)
+                    verify_result(label, Step("fixed marker reset", records[index]), got)
+                print(f"M03 FMA-14 {label}: 1 inherited contrast, 1 reset control, 2 nested children")
+
+
+    def test_native_path_resolution(self):
+        # Inspect actual lookup, without executing Markdown or printing paths.
+        for label, smoke, _ in cases(sys.platform):
+            executable = Path(shutil.which(smoke[0])).resolve(strict=True)
+            with tempfile.TemporaryDirectory() as folder:
+                root = Path(folder).resolve()
+                prepare(root, label)
+                for step in fixed_cases(label)["path-variable"]:
+                    env = child_environment(root, label, executable, step,
+                                            os.environ.get("SystemRoot") if sys.platform == "win32" else None)
+                    order = ("second", "first") if step.reverse else ("first", "second")
+                    name = "m03-probe" if label in ("Bash", "Zsh") else "m03-probe.cmd"
+                    expected = [root / order[0] / name]
+                    options = {}
+                    if label == "CMD":
+                        command = '"%SystemRoot%\\System32\\where.exe" m03-probe.cmd'
+                        argv = '"' + str(executable) + '" /d /s /c "' + command + '"'
+                        options["executable"] = str(executable)
+                        expected.append(root / order[1] / name)
+                    elif label in ("Bash", "Zsh"):
+                        argv = [str(executable), *smoke[1:-1], "command -v m03-probe"]
+                    else:
+                        command = ("[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); "
+                                   "$c = Get-Command m03-probe.cmd -ErrorAction Stop; "
+                                   "if ($c.CommandType -ne 'Application') { exit 1 }; $c.Path")
+                        argv = [str(executable), *smoke[1:-1], PS_SETUP + command]
+                    require_state(root, label)
+                    try:
+                        got = subprocess.run(argv, cwd=root / "work", env=env,
+                                             stdin=subprocess.DEVNULL, capture_output=True,
+                                             timeout=PS_TIMEOUT if label in ("Windows PowerShell", "PowerShell 7") else DEFAULT_TIMEOUT,
+                                             **options)
+                    except (OSError, subprocess.TimeoutExpired):
+                        raise RuntimeError("M03 fixed lookup launch failed") from None
+                    finally:
+                        require_state(root, label)
+                    self.assertEqual(got.returncode, 0)
+                    self.assertTrue(got.stderr == b"", "lookup emitted unexpected stderr")
+                    # CI lab paths are ASCII; decode Windows output using the
+                    # active OEM code page when available, POSIX filesystem otherwise.
+                    if label == "CMD":
+                        import ctypes
+                        encoding = "cp" + str(ctypes.windll.kernel32.GetOEMCP())
+                    elif label in ("Windows PowerShell", "PowerShell 7"):
+                        encoding = "utf-8"
+                    else:
+                        encoding = sys.getfilesystemencoding()
+                    actual = got.stdout.decode(encoding).splitlines()
+                    normalize = lambda p: os.path.normcase(os.path.normpath(str(p)))
+                    self.assertTrue([normalize(p) for p in actual] ==
+                                    [normalize(p) for p in expected], "unexpected lookup candidates")
+                print(f"M03 FMA-15 {label}: 2 native lookup orders")
+
+    def test_documentary_lab_preconditions(self):
+        root = Path(__file__).resolve().parents[1]
+        expected = {
+            "environment": ('unset M03_VALUE', 'set "M03_VALUE="',
+                            'if (Test-Path Env:M03_VALUE) { Remove-Item Env:M03_VALUE -ErrorAction Stop }',
+                            'test "${M03_VALUE+x}" != x', 'Test-Path Env:M03_VALUE'),
+            "variable-scope": ('unset M03_LOCAL M03_SHARED', 'set "M03_LOCAL="',
+                               'set "M03_SHARED="',
+                               'if (Test-Path Env:M03_LOCAL) { Remove-Item Env:M03_LOCAL -ErrorAction Stop }',
+                               'test "${M03_LOCAL+x}" != x'),
+            "profiles": ('unset M03_PROFILE', 'set "M03_PROFILE="',
+                         'if (Test-Path Env:M03_PROFILE) { Remove-Item Env:M03_PROFILE -ErrorAction Stop }',
+                         'test "${M03_PROFILE+x}" != x'),
+            "path-variable": ('#!/bin/sh', 'echo first', 'echo second', '@echo off',
+                              'chmod u+x first/m03-probe second/m03-probe',
+                              'export PATH="$M03_LAB/first:$M03_LAB/second"',
+                              'export PATH="$M03_LAB/second:$M03_LAB/first"',
+                              'set "PATH=%M03_LAB%\\first;%M03_LAB%\\second"',
+                              'set "PATH=%M03_LAB%\\second;%M03_LAB%\\first"',
+                              '$env:Path = "$M03_LAB\\first;$M03_LAB\\second;$env:SystemRoot\\System32"',
+                              '$env:Path = "$M03_LAB\\second;$M03_LAB\\first;$env:SystemRoot\\System32"',
+                              'test "$(command -v m03-probe)" = "$M03_LAB/first/m03-probe"',
+                              '"%SystemRoot%\\System32\\where.exe" m03-probe.cmd',
+                              "$c = Get-Command m03-probe.cmd -ErrorAction Stop",
+                              '$c.CommandType -eq \'Application\' -and $c.Path -eq "$M03_LAB\\first\\m03-probe.cmd"'),
+        }
+        def includes(data, tokens):
+            snippets = set(re.findall(rb"\x60([^\x60\r\n]+)\x60", data))
+            return all(token.encode("ascii") in snippets for token in tokens)
+        for lesson, tokens in expected.items():
+            for suffix in ("", ".pt-BR", ".es"):
+                path = root / "modules" / "m03" / lesson / ("README" + suffix + ".md")
+                data = path.read_bytes()
+                self.assertTrue(includes(data, tokens), str(path))
+                removed = data.replace(b"\x60" + tokens[0].encode("ascii") + b"\x60", b"")
+                self.assertFalse(includes(removed, tokens), str(path))
 
 
 if __name__ == "__main__":

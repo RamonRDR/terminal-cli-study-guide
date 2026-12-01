@@ -16,6 +16,8 @@ Los alias expanden o redirigen nombres, funciones contienen código del shell y 
 
 ## Ejemplos
 
+Usa la preparación comprobada de hijo desechable de la [lección de entorno](../environment/README.es.md). Para CMD completa primero el [laboratorio PATH](../path-variable/README.es.md) con first seleccionado; detente ante resolución o macro inesperada. Ejecuta el nombre del fixture en CMD no interactivo comprobado como se describe allí. No inspecciones alias personales ni historial DOSKEY.
+
 Usa nombres ficticios únicos en shell aislado. Inspecciona alias y ejecuta función fija por separado. CMD demuestra comando interno y ejecutable ficticio de PATH; comportamiento DOSKEY es solo didáctico.
 
 Bash/Zsh: `alias m03alias='printf alias-marker'`; `alias m03alias`; `m03func() { printf '%s\n' function-marker; }`; `m03func`.

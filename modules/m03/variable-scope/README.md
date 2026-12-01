@@ -16,7 +16,11 @@ Shell-local variables are not necessarily inherited. Exported POSIX variables an
 
 ## Examples
 
-In a disposable shell define the fictional variables below, open a child of that shell and read M03_SHARED. In another independent clean shell repeat the read. For POSIX and PowerShell also inspect whether the unexported M03_LOCAL reached the child.
+Start a disposable child with the verified setup in the [environment lesson](../environment/README.md). Reset only the named markers before assignment; never display their previous values. A previously exported POSIX variable remains exported after ordinary reassignment, so unset it first. Stop on a failed reset.
+
+POSIX: `set +a`; `unset M03_LOCAL M03_SHARED`; CMD: `set "M03_LOCAL="`, then `set "M03_SHARED="`; PowerShell: `if (Test-Path Env:M03_LOCAL) { Remove-Item Env:M03_LOCAL -ErrorAction Stop }`, `if (Test-Path Env:M03_SHARED) { Remove-Item Env:M03_SHARED -ErrorAction Stop }`, `if (Test-Path Variable:M03_LOCAL) { Remove-Variable M03_LOCAL -ErrorAction Stop }`.
+
+Define the fictional variables below in the child, which is the parent for the next step. Use the matching verified child-launch command from the environment lesson again (in the same verified workspace). This nested child inherits M03_SHARED; read it using the second example below. POSIX: `test "${M03_LOCAL+x}" != x` (status 0 if absent); PowerShell: `Test-Path Env:M03_LOCAL` (False). CMD has no equivalent unexported local variable. Close the nested child, then the exercise parent. From the original trusted disposable session start a separate child, repeat the reset and verify absence before the read; do not start it from the parent containing child. Verify M03_SHARED is absent without reading its value: POSIX `test "${M03_SHARED+x}" != x` (status 0); CMD `if defined M03_SHARED (echo STOP) else echo ready`; PowerShell `Test-Path Env:M03_SHARED` (False). Stop otherwise. Compare the two results.
 
 POSIX: `M03_LOCAL=local; export M03_SHARED=child`; CMD: `set M03_SHARED=child`; PowerShell: `$M03_LOCAL = 'local'; $env:M03_SHARED = 'child'`.
 

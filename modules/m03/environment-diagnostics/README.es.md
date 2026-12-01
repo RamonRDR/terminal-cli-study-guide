@@ -16,6 +16,8 @@ Diagnostica diferencias aislando un factor: shell/versión, directorio actual, m
 
 ## Ejemplos
 
+Usa la preparación comprobada de hijo desechable de la [lección de entorno](../environment/README.es.md). Antes de leer M03_SETTING sobrescribe con valor ficticio fijo, nunca inspecciones valor heredado. POSIX: `export M03_SETTING=alpha`; CMD: `set "M03_SETTING=alpha"`; PowerShell: `$env:M03_SETTING = 'alpha'`. En hijo separado repite con beta en lugar de alpha. Para búsqueda usa el [laboratorio PATH](../path-variable/README.es.md) completo, incluida comprobación de colisión y ruta seleccionada antes de ejecutar.
+
 En dos entornos desechables independientes define solo M03_SETTING como alpha y beta. Lee marcador abajo. Para investigar resolución usa fixture comprobado de lección PATH; búsqueda es didáctica y debe usar ruta del sistema comprobada para where.exe si es necesario.
 
 POSIX: `printf '%s\n' "${M03_SETTING-unset}"`; CMD: `if defined M03_SETTING (echo %M03_SETTING%) else echo unset`; PowerShell: `if (Test-Path Env:M03_SETTING) { $env:M03_SETTING } else { 'unset' }`.
