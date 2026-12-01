@@ -55,3 +55,9 @@ Contrato 0.2.0 (candidato Sprint 02): status do guia planned para zero entradas 
 Sprint 02 encerrada, 24/24 aceitos. Main `0c65587cac83dfffc755c9b7772760420d4a097e`; tree aprovada `31f7140fb766b595685694fcaa4405ad3cadffb7`. Três runners pós-merge aprovados, 108 execuções de testes unitários, 54 fixtures negativas, 1440 mutações FMA-05, 468 subcasos negativos e 54 positivos FMA-07, seis smoke tests de shell e 17 casos fixos M00. Contagens de subcasos derivadas do código e métodos agregados aprovados. FMA-01–07 e CR-01–02 encerrados. [Encerramento oficial](https://github.com/RamonRDR/terminal-cli-study-guide/pull/3#issuecomment-7289258737) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46490832072).
 
 Candidato Sprint 03: M00 e M01 materializados (16 entradas, 48 arquivos de aulas), 72 entradas planejadas. Contrato 0.2.0 aceito na Sprint 02 permanece normativo; sem mudar versão. Gates e encerramento Sprint 03 pendentes.
+
+## Encerramento Sprint 03 / candidato Sprint 04
+
+Sprint 03 encerrada, 24/24 aceitos, FMA-01–09 e CR-01–02 encerrados. CI pós-merge: 171 execuções unitárias, 48 casos M01, 39 steps. Main `63eb3e889862c903fd938e2cb096cfd53dfc74ea` · Tree `239cc2441e2b32e63403573f3cad4f72c5b41319` · [Closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/4#issuecomment-7296747370) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46547968414).
+
+Candidato Sprint 04: sete aulas M02, 21 arquivos localizados, 23 entradas publicadas e 65 planejadas. Contrato 0.2.0 e Standard intactos; gates pendentes. [M02](../pipelines-redirection-text/README.pt-BR.md).
