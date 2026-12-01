@@ -20,9 +20,35 @@ Use laboratório M00 novo, conferido e descartável, sem links/junções ou saí
 
 POSIX: `grep -Fx beta records.txt`; `grep -Fx absent records.txt`. CMD: `findstr /x /l /c:"beta" records.txt`; repita com absent. PowerShell: `Get-Content -LiteralPath records.txt | Where-Object { $_ -ceq 'beta' }`; repita com absent. Opcional `Select-String -LiteralPath records.txt -SimpleMatch -Pattern 'beta' | ForEach-Object { $_.Line }`.
 
+Crie contrast.txt separado com as 13 linhas abaixo, na ordem (mesma codificação e finais de linha):
+
+```text
+beta
+alpha
+beta
+gamma
+Beta
+betamax
+prebeta
+a.*
+aZ
+za
+betabeta
+Alpha
+a.*
+```
+
+POSIX: `grep -Fx beta contrast.txt`; `grep -F beta contrast.txt`; `grep -Fix beta contrast.txt`; `grep -Fx 'a.*' contrast.txt`; `grep -Ex 'a.*' contrast.txt`; `grep -Fx bet contrast.txt`; `grep -E 'a.*' contrast.txt`; `grep -F bet contrast.txt`.
+
+CMD: `findstr /x /l /c:"beta" contrast.txt`; `findstr /l /c:"beta" contrast.txt`; `findstr /i /x /l /c:"beta" contrast.txt`; `findstr /x /l /c:"a.*" contrast.txt`; `findstr /x /r /c:"a.*" contrast.txt`; `findstr /x /l /c:"bet" contrast.txt`; `findstr /r /c:"a.*" contrast.txt`; `findstr /l /c:"bet" contrast.txt`.
+
+PowerShell: `Get-Content -LiteralPath contrast.txt | Where-Object { $_ -ceq 'beta' }`; `Get-Content -LiteralPath contrast.txt | Where-Object { $_ -clike '*beta*' }`; `Get-Content -LiteralPath contrast.txt | Where-Object { $_ -ieq 'beta' }`; `Get-Content -LiteralPath contrast.txt | Where-Object { $_ -ceq 'a.*' }`; `Get-Content -LiteralPath contrast.txt | Where-Object { $_ -cmatch '^a.*$' }`; `Get-Content -LiteralPath contrast.txt | Where-Object { $_ -ceq 'bet' }`; `Get-Content -LiteralPath contrast.txt | Where-Object { $_ -cmatch 'a.*' }`; `Get-Content -LiteralPath contrast.txt | Where-Object { $_ -clike '*bet*' }`.
+
 ## Resultados esperados
 
 Duas linhas beta; absent não emite nada. grep/findstr retornam 1 nesses casos sem correspondência; predicado PowerShell tem sucesso sem objetos.
+
+Resultados na ordem dos comandos: beta exato → beta, beta; substring → beta, beta, betamax, prebeta, betabeta; ignorando caixa → beta, beta, Beta; a.* literal → a.*, a.*; regex de linha inteira → alpha, a.*, aZ, a.*; bet exato → nenhum registro; regex sem âncoras → todas as 13 linhas; substring bet → os mesmos cinco registros de substring. Preserve ordem e duplicatas. Imediatamente após cada filtro (antes de outro comando), consulte `echo $?` em Bash/Zsh, `echo %ERRORLEVEL%` no CMD (comando separado, fora de bloco composto) ou `$?` no pipeline de cmdlets PowerShell. grep/findstr retornam 0 com correspondência e 1 nestes exemplos sem correspondência; PowerShell retorna True no pipeline vazio bem-sucedido. `$LASTEXITCODE` de comando nativo não é o status do pipeline de cmdlets.
 
 ## Erros comuns
 
@@ -34,7 +60,7 @@ Confira localização absoluta, arquivos regulares e destinos ausentes antes de 
 
 ## Atividade guiada
 
-Preveja a quantidade de correspondências e explique status sem correspondência.
+Preveja cada resultado ordenado antes de executar; compare exato e substring, caixa, literal e regex, ancorado e sem âncoras, bet exato e substring bet. Explique por que mudar uma opção altera a saída sem modificar o arquivo.
 
 ## Resumo
 

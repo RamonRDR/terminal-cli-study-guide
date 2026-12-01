@@ -20,6 +20,30 @@ Usa laboratorio M00 nuevo, comprobado y desechable, sin enlaces/uniones ni salid
 
 POSIX: `grep -Fx beta records.txt`; `grep -Fx absent records.txt`. CMD: `findstr /x /l /c:"beta" records.txt`; repite con absent. PowerShell: `Get-Content -LiteralPath records.txt | Where-Object { $_ -ceq 'beta' }`; repite con absent. Opcional `Select-String -LiteralPath records.txt -SimpleMatch -Pattern 'beta' | ForEach-Object { $_.Line }`.
 
+Crea contrast.txt separado con estas 13 líneas en orden (misma codificación y finales de línea):
+
+```text
+beta
+alpha
+beta
+gamma
+Beta
+betamax
+prebeta
+a.*
+aZ
+za
+betabeta
+Alpha
+a.*
+```
+
+POSIX: `grep -Fx beta contrast.txt`; `grep -F beta contrast.txt`; `grep -Fix beta contrast.txt`; `grep -Fx 'a.*' contrast.txt`; `grep -Ex 'a.*' contrast.txt`; `grep -Fx bet contrast.txt`; `grep -E 'a.*' contrast.txt`; `grep -F bet contrast.txt`.
+
+CMD: `findstr /x /l /c:"beta" contrast.txt`; `findstr /l /c:"beta" contrast.txt`; `findstr /i /x /l /c:"beta" contrast.txt`; `findstr /x /l /c:"a.*" contrast.txt`; `findstr /x /r /c:"a.*" contrast.txt`; `findstr /x /l /c:"bet" contrast.txt`; `findstr /r /c:"a.*" contrast.txt`; `findstr /l /c:"bet" contrast.txt`.
+
+PowerShell: `Get-Content -LiteralPath contrast.txt | Where-Object { $_ -ceq 'beta' }`; `Get-Content -LiteralPath contrast.txt | Where-Object { $_ -clike '*beta*' }`; `Get-Content -LiteralPath contrast.txt | Where-Object { $_ -ieq 'beta' }`; `Get-Content -LiteralPath contrast.txt | Where-Object { $_ -ceq 'a.*' }`; `Get-Content -LiteralPath contrast.txt | Where-Object { $_ -cmatch '^a.*$' }`; `Get-Content -LiteralPath contrast.txt | Where-Object { $_ -ceq 'bet' }`; `Get-Content -LiteralPath contrast.txt | Where-Object { $_ -cmatch 'a.*' }`; `Get-Content -LiteralPath contrast.txt | Where-Object { $_ -clike '*bet*' }`.
+
 ## Resultados esperados
 
 Dos líneas beta; absent no emite nada. grep/findstr devuelven 1 en esos casos sin coincidencia; el predicado PowerShell tiene éxito sin objetos.
@@ -34,7 +58,7 @@ Comprueba ubicación absoluta, archivos normales y destinos ausentes antes de cr
 
 ## Actividad guiada
 
-Predice el número de coincidencias y explica el estado sin coincidencia.
+Predice cada resultado ordenado antes de ejecutar; compara exacto y subcadena, mayúsculas, literal y regex, anclado y sin anclas, bet exacto y subcadena bet. Explica por qué cambiar una opción altera la salida sin modificar el archivo.
 
 ## Resumen
 

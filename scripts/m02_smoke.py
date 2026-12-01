@@ -4,17 +4,20 @@ from pathlib import Path
 import platform
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
 
-from scripts.m01_smoke import require_state
+from scripts import m01_smoke
 from scripts.shell_smoke import cases
 
 CASE_NAMES = ("streams", "redirection", "pipelines", "read-text",
               "filter-text", "transform-text", "encoding")
 RECORDS = ("beta", "alpha", "beta", "gamma")
 SORTED = ("alpha", "beta", "beta", "gamma")
+CONTRAST = ("beta", "alpha", "beta", "gamma", "Beta", "betamax",
+            "prebeta", "a.*", "aZ", "za", "betabeta", "Alpha", "a.*")
 UTF8 = "café\n".encode("utf-8")
 BOM = b"\xef\xbb\xbf" + UTF8
 CRLF = UTF8[:-1] + b"\r\n"
@@ -24,6 +27,7 @@ def fixture(label):
     eol = b"\n" if label in ("Bash", "Zsh") else b"\r\n"
     return {name: ("file", content) for name, content in {
         "records.txt": eol.join(x.encode("ascii") for x in RECORDS) + eol,
+        "contrast.txt": eol.join(x.encode("ascii") for x in CONTRAST) + eol,
         "fields.txt": eol.join((b"name,value", b"a,1", b"b,2")) + eol,
         "sentinel.txt": b"untouched fictional sentinel\n",
         "utf8.txt": UTF8, "utf8-copy.txt": UTF8,
@@ -57,7 +61,7 @@ def redirection_steps(label, first, append, diagnostic, err_bytes):
     )
 
 
-def fixed_cases(label):
+def original_cases(label):
     if label in ("Bash", "Zsh"):
         return {
             "streams": (
@@ -176,6 +180,94 @@ def fixed_cases(label):
     raise ValueError("unknown shell: " + label)
 
 
+def contrast_cases(label):
+    # Explicit ordered outputs, not computed by the command under test.
+    exact = ("beta", "beta")
+    substring = ("beta", "beta", "betamax", "prebeta", "betabeta")
+    folded = ("beta", "beta", "Beta")
+    literal = ("a.*", "a.*")
+    regex = ("alpha", "a.*", "aZ", "a.*")
+    all_a = ("beta", "alpha", "beta", "gamma", "Beta", "betamax",
+             "prebeta", "a.*", "aZ", "za", "betabeta", "Alpha", "a.*")
+    if label in ("Bash", "Zsh"):
+        return {
+            "pipelines": (Step("cat contrast.txt | grep -Fx beta", exact),),
+            "filter-text": (
+                Step("grep -Fx beta contrast.txt", exact),
+                Step("grep -F beta contrast.txt", substring),
+                Step("grep -Fix beta contrast.txt", folded),
+                Step("grep -Fx 'a.*' contrast.txt", literal),
+                Step("grep -Ex 'a.*' contrast.txt", regex),
+                Step("grep -Fx bet contrast.txt", code=1),
+                Step("grep -E 'a.*' contrast.txt", all_a),
+                Step("grep -F bet contrast.txt", substring),
+            ),
+            "transform-text": (Step("grep -c -Fx beta contrast.txt", ("2",)),),
+        }
+    if label == "CMD":
+        return {
+            "pipelines": (Step('type contrast.txt | findstr /x /l /c:"beta"', exact),),
+            "filter-text": (
+                Step('findstr /x /l /c:"beta" contrast.txt', exact),
+                Step('findstr /l /c:"beta" contrast.txt', substring),
+                Step('findstr /i /x /l /c:"beta" contrast.txt', folded),
+                Step('findstr /x /l /c:"a.*" contrast.txt', literal),
+                Step('findstr /x /r /c:"a.*" contrast.txt', regex),
+                Step('findstr /x /l /c:"bet" contrast.txt', code=1),
+                Step('findstr /r /c:"a.*" contrast.txt', all_a),
+                Step('findstr /l /c:"bet" contrast.txt', substring),
+            ),
+            "transform-text": (Step('find /c "beta" < contrast.txt', ("5",)),),
+        }
+    if label in ("Windows PowerShell", "PowerShell 7"):
+        read = "Get-Content -LiteralPath contrast.txt"
+        def where(predicate):
+            return read + " | Where-Object { " + predicate + " }"
+        return {
+            "pipelines": (Step(where("$_ -ceq 'beta'"), exact),),
+            "filter-text": (
+                Step(where("$_ -ceq 'beta'"), exact),
+                Step(where("$_ -clike '*beta*'"), substring),
+                Step(where("$_ -ieq 'beta'"), folded),
+                Step(where("$_ -ceq 'a.*'"), literal),
+                Step(where("$_ -cmatch '^a.*$'"), regex),
+                Step(where("$_ -ceq 'bet'")),
+                Step(where("$_ -cmatch 'a.*'"), all_a),
+                Step(where("$_ -clike '*bet*'"), substring),
+            ),
+            "transform-text": (Step("(" + where("$_ -ceq 'beta'") +
+                                    " | Measure-Object).Count", ("2",)),),
+        }
+    raise ValueError("unknown shell: " + label)
+
+
+def fixed_cases(label):
+    original = original_cases(label)
+    extra = contrast_cases(label)
+    return {name: steps + extra.get(name, ()) for name, steps in original.items()}
+
+
+def require_state(root, expected):
+    """M02 flat regular-file fixtures: reject aliases before reading bytes."""
+    info = root.lstat()
+    if (not stat.S_ISDIR(info.st_mode) or root.is_symlink()
+            or m01_smoke.junction(root) or m01_smoke.reparse_point(info)):
+        raise RuntimeError("invalid fixture root")
+    actual = {}
+    for path in root.iterdir():
+        info = path.lstat()
+        if (path.name not in expected or not stat.S_ISREG(info.st_mode)
+                or m01_smoke.junction(path) or m01_smoke.reparse_point(info)):
+            raise RuntimeError("unexpected filesystem state: " + path.name)
+        # Use Path.lstat rather than DirEntry.stat for native Windows metadata.
+        # Fail closed on missing or zero link count.
+        if getattr(info, "st_nlink", 0) != 1:
+            raise RuntimeError("unexpected filesystem state: hard link or unknown link count: " + path.name)
+        actual[path.name] = ("file", path.read_bytes())
+    if actual != expected:
+        raise RuntimeError("unexpected filesystem state: " + repr(actual))
+
+
 def prepare(root, label):
     require_state(root, {})
     expected = fixture(label)
@@ -250,13 +342,26 @@ def invoke(label, prefix, step, root):
 def verify_case(label, prefix, name, root):
     steps = fixed_cases(label)[name]
     state = fixture(label)
+    observed = []
     for step in steps:
         require_state(root, state)
         result = invoke(label, prefix, step, root)
-        verify_result(label, step, result)
         for path, content in step.writes:
             state[path] = ("file", content)
         require_state(root, state)
+        verify_result(label, step, result)
+        observed.append(result)
+    if name == "filter-text":
+        offset = len(original_cases(label)[name])
+        extra = steps[offset:]
+        for intended, mutant in ((0, 1), (0, 2), (3, 4), (4, 6), (5, 7)):
+            try:
+                verify_result(label, extra[intended], observed[offset + mutant])
+            except RuntimeError:
+                pass
+            else:
+                raise RuntimeError("filter semantic mutation survived")
+        print(f"M02 {label} semantic contrasts: 5 rejected")
     print(f"M02 {label} {name}: PASS")
 
 

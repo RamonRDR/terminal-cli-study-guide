@@ -32,6 +32,8 @@ No redirijas a la entrada. Espacios antes del operador CMD pueden ser parte de l
 
 Comprueba ubicación absoluta, archivos normales y destinos ausentes antes de crear. Nunca redirijas a entrada, sistema o archivos personales; sin elevación. Conserva origen y centinela separado.
 
+Antes de la primera escritura, comprueba ruta absoluta del laboratorio y ausencia de out.txt y err.txt (incluidas entradas ocultas y enlaces colgantes). Antes de agregar o repetir sobrescritura, vuelve a inspeccionar: el destino debe ser archivo regular esperado dentro del laboratorio, no enlace simbólico, unión ni enlace físico. En GNU/Linux comprueba el número de enlaces con `stat -c %h -- out.txt`; en macOS usa `stat -f %l out.txt`. Exige 1. En Windows inspecciona atributos reparse/tipo de enlace (CMD `dir /a:l`, PowerShell `Get-Item -LiteralPath out.txt -Force`); esto solo no descarta enlaces físicos. Donde sea compatible y permitido, `fsutil hardlink list out.txt` debe listar exactamente el nombre previsto del laboratorio. Repite las comprobaciones para err.txt si existe. No eleves privilegios ni continúes si no puedes establecer identidad/tipo/número de enlaces. Bytes iguales no prueban identidad. Comprueba origen y centinela separado tras cada etapa. Verificación secuencial en laboratorio desechable, sin garantía frente a sustitución concurrente.
+
 ## Actividad guiada
 
 Predice e inspecciona los tres estados de out.txt; comprueba los bytes originales.
