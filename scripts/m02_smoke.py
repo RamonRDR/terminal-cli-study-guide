@@ -199,28 +199,49 @@ def verify_lines(label, observed, expected):
         raise RuntimeError("incorrect stream records: " + repr((observed, expected)))
 
 
-def verify_result(label, step, result):
+def verify_result(label, step, result, platform_id=None):
+    platform_id = sys.platform if platform_id is None else platform_id
     if result.returncode != step.code:
         raise RuntimeError("incorrect exit status: " + repr(result.returncode))
     verify_lines(label, result.stderr, step.stderr)
     if step.hex_bytes is None:
         verify_lines(label, result.stdout, step.stdout)
     else:
-        # od uses implementation-specific horizontal spacing. The fixed
-        # short fixtures fit on one line; no extra records are accepted.
-        if (not re.fullmatch(rb"[ \t]*[0-9a-fA-F]{2}(?:[ \t]+[0-9a-fA-F]{2})*[ \t]*\n",
-                            result.stdout)
+        # A fixed short fixture has exactly one hexadecimal data row.
+        # Darwin BSD od may add one empty final line after its padded row.
+        # Allow that presentation only on Darwin; do not strip raw data.
+        ending = rb"\n(?:\n)?" if platform_id == "darwin" else rb"\n"
+        if (label not in ("Bash", "Zsh")
+                or not re.fullmatch(rb"[ \t]*[0-9a-fA-F]{2}(?:[ \t]+[0-9a-fA-F]{2})*[ \t]*" + ending,
+                                    result.stdout)
                 or bytes.fromhex(result.stdout.decode("ascii")) != step.hex_bytes):
             raise RuntimeError("incorrect hex evidence: " + repr(result.stdout))
 
 
+def cmd_command_line(prefix, step):
+    """Build a raw CMD command line, not an MS C-runtime argument sequence."""
+    if (len(prefix) != 3 or tuple(prefix[1:]) != ("/d", "/c")
+            or not prefix[0] or any(c in prefix[0] for c in ('"', "\r", "\n", "\x00"))):
+        raise ValueError("invalid fixed CMD prefix")
+    if not any(step == fixed for group in fixed_cases("CMD").values() for fixed in group):
+        raise ValueError("command is not a fixed M02 CMD step")
+    # /s removes exactly the wrapper quotes after /c. The interior quotes
+    # belong to CMD syntax; list2cmdline would introduce backslash escapes.
+    return '"' + prefix[0] + '" /d /s /c "' + step.command + '"'
+
+
 def invoke(label, prefix, step, root):
     command = step.command
-    if label in ("Windows PowerShell", "PowerShell 7"):
-        command = "$ErrorActionPreference = 'Stop'; " + command
-    argv = [*prefix, command]
+    options = {}
+    if label == "CMD":
+        argv = cmd_command_line(prefix, step)
+        options["executable"] = prefix[0]
+    else:
+        if label in ("Windows PowerShell", "PowerShell 7"):
+            command = "$ErrorActionPreference = 'Stop'; " + command
+        argv = [*prefix, command]
     result = subprocess.run(argv, cwd=root, stdin=subprocess.DEVNULL,
-                            capture_output=True, timeout=15)
+                            capture_output=True, timeout=15, **options)
     print(f"M02 {label} command={argv!r}; code={result.returncode}; "
           f"stdout={result.stdout!r}; stderr={result.stderr!r}")
     return result

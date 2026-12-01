@@ -1,5 +1,6 @@
 """Regression controls for fixed M02 cases; no arbitrary learner commands."""
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -7,9 +8,10 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+from scripts.m01_smoke import require_state
 from scripts.m02_smoke import (
     CASE_NAMES, BOM, CRLF, UTF8, Step, fixture, fixed_cases, prepare,
-    redirected_bytes, verify_case, verify_lines, verify_result,
+    cmd_command_line, invoke, redirected_bytes, verify_case, verify_lines, verify_result,
 )
 
 LABELS = ("Bash", "Zsh", "CMD", "Windows PowerShell", "PowerShell 7")
@@ -59,13 +61,89 @@ class TextProcessingTests(unittest.TestCase):
         for raw, expected in ((b" 63 61 66 c3 a9 0a\n", UTF8),
                               (b"ef bb bf 63 61 66 C3 A9 0A \n", BOM),
                               (b"\t63 61 66 c3 a9 0d 0a\n", CRLF)):
-            verify_result("Bash", Step("fixed", hex_bytes=expected), result(raw))
+            verify_result("Bash", Step("fixed", hex_bytes=expected), result(raw), "linux")
         for raw in (b"63 61 66 c3 a9 0a", b"63 61 66 c3 a9 0a\n\n",
                     b"636166c3a90a\n", b"63 61 66 c3 a9 0d 0a\n",
                     b"63 61 66 c3 a9 zz\n", b"63 61 66 c3 a9 0a\n00\n",
                     b"prefix 63 61 66 c3 a9 0a\n"):
             with self.assertRaises(RuntimeError):
-                verify_result("Bash", Step("fixed", hex_bytes=UTF8), result(raw))
+                verify_result("Bash", Step("fixed", hex_bytes=UTF8), result(raw), "linux")
+
+    def test_bsd_hex_presentation(self):
+        # Exact raw output observed in the failed macOS job, plus both
+        # other fixed fixture byte sequences with BSD presentation.
+        observed = b"           63  61  66  c3  a9  0a                                        \n\n"
+        for label in ("Bash", "Zsh"):
+            for raw, expected in (
+                (observed, UTF8),
+                (b"    ef  bb  bf  63  61  66  c3  a9  0a    \n\n", BOM),
+                (b"    63  61  66  c3  a9  0d  0a    \n\n", CRLF),
+            ):
+                with self.subTest(label=label, raw=raw):
+                    step = Step("fixed", hex_bytes=expected)
+                    verify_result(label, step, result(raw), "darwin")
+                    with self.assertRaisesRegex(RuntimeError, "hex evidence"):
+                        verify_result(label, step, result(raw), "linux")
+            for raw in (observed + b"\n", observed[:-1] + b" \n",
+                        observed[:-1] + b"00\n", observed.replace(b"0a", b"0b"),
+                        observed.replace(b"\n\n", b"\r\n\n"),
+                        observed.replace(b"63", b"zz"), observed.rstrip(b"\n"),
+                        b"\n" + observed, observed.replace(b"  61", b"\n61")):
+                with self.subTest(label=label, raw=raw):
+                    with self.assertRaisesRegex(RuntimeError, "hex evidence"):
+                        verify_result(label, Step("fixed", hex_bytes=UTF8),
+                                      result(raw), "darwin")
+
+    def test_cmd_transport_preserves_fixed_quotes(self):
+        prefix = [r"C:\Program Files\Fixed CMD\cmd.exe", "/d", "/c"]
+        for group in fixed_cases("CMD").values():
+            for step in group:
+                with self.subTest(command=step.command):
+                    expected = '"' + prefix[0] + '" /d /s /c "' + step.command + '"'
+                    self.assertEqual(cmd_command_line(prefix, step), expected)
+                    with patch("scripts.m02_smoke.subprocess.run", return_value=result()) as run:
+                        invoke("CMD", prefix, step, Path("."))
+                        args, kwargs = run.call_args
+                        self.assertEqual(args, (expected,))
+                        self.assertEqual(kwargs["executable"], prefix[0])
+                        self.assertTrue(kwargs["capture_output"])
+                        self.assertEqual(kwargs["stdin"], subprocess.DEVNULL)
+                        self.assertNotIn("shell", kwargs)
+                        self.assertNotIn("text", kwargs)
+                    if '"' in step.command:
+                        self.assertNotEqual(subprocess.list2cmdline([*prefix, step.command]),
+                                            expected)
+        for invalid in ([], [prefix[0], "/c"], [prefix[0], "/d", "/k"],
+                        ['bad"exe', "/d", "/c"], ["bad\nexe", "/d", "/c"]):
+            with self.assertRaisesRegex(ValueError, "prefix"):
+                cmd_command_line(invalid, fixed_cases("CMD")["streams"][0])
+        with patch("scripts.m02_smoke.subprocess.run") as run:
+            with self.assertRaisesRegex(ValueError, "fixed M02 CMD step"):
+                invoke("CMD", prefix, Step("echo not a fixed step"), Path("."))
+            run.assert_not_called()
+
+    def test_native_cmd_quoted_commands(self):
+        if sys.platform != "win32":
+            print("M02 native CMD quotation regression: not applicable on this runner")
+            return
+        executable = shutil.which("cmd.exe")
+        self.assertIsNotNone(executable, "required native CMD missing")
+        prefix = [str(Path(executable).resolve(strict=True)), "/d", "/c"]
+        groups = fixed_cases("CMD")
+        # Exercise the original failure, literal/regex and no-match
+        # cases, both quoted FOR /F forms, FIND count and quoted pipes.
+        steps = (groups["streams"][0], *groups["pipelines"],
+                 groups["read-text"][1], *groups["filter-text"],
+                 groups["transform-text"][1], groups["transform-text"][2])
+        with tempfile.TemporaryDirectory(prefix="m02-native-cmd-") as folder:
+            root = Path(folder).resolve(strict=True)
+            expected = prepare(root, "CMD")
+            for step in steps:
+                with self.subTest(command=step.command):
+                    require_state(root, expected)
+                    verify_result("CMD", step, invoke("CMD", prefix, step, root))
+                    require_state(root, expected)
+        print("M02 native CMD quotation regression: nine fixed subprocess controls")
 
     def test_redirected_byte_contract(self):
         expected = {
