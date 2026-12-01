@@ -38,4 +38,22 @@ POSIX: `grep -c -Fx beta contrast.txt`. CMD: `find /c "beta" < contrast.txt`. Po
 
 Ordenado: alpha, beta, beta, gamma; recuento beta 2; únicos tras ordenar: alpha, beta, gamma. Proyección textual (cut y FOR /F) devuelve name, a, b en orden, incluida la cabecera; Import-Csv usa la cabecera como nombres de propiedades y devuelve a, b. En contrast.txt los recuentos de línea completa son 2 en POSIX y PowerShell, mientras FIND /C devuelve 5 líneas que contienen beta (betabeta cuenta como una línea, no dos ocurrencias).
 
+## Errores comunes
 
+No confundas ordenación con deduplicación ni delimitador simple con parser CSV. Recuento CMD por subcadena no equivale a línea completa.
+
+## Seguridad
+
+Comprueba ubicación absoluta, archivos normales y destinos ausentes antes de crear. Nunca redirijas a entrada, sistema o archivos personales; sin elevación. Conserva origen y centinela separado.
+
+## Actividad guiada
+
+Predice registros ordenados, recuento y únicos; compara la proyección textual con cabecera con la proyección de propiedades del CSV estructurado y explica los dos recuentos de contrast.txt. Comprueba los bytes originales.
+
+## Resumen
+
+Valida orden, multiplicidad, recuento y campos por separado.
+
+## Navegación
+
+[Guía](../../../docs/localized/README.es.md) · [Anterior: Filtrado de texto](../filter-text/README.es.md) · [Siguiente: Codificación y finales de línea](../encoding/README.es.md)

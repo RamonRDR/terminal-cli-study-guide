@@ -48,6 +48,8 @@ PowerShell: `Get-Content -LiteralPath contrast.txt | Where-Object { $_ -ceq 'bet
 
 Dos líneas beta; absent no emite nada. grep/findstr devuelven 1 en esos casos sin coincidencia; el predicado PowerShell tiene éxito sin objetos.
 
+Resultados de contrast.txt en el orden de los comandos: beta exacto → beta, beta; subcadena → beta, beta, betamax, prebeta, betabeta; ignorando mayúsculas y minúsculas → beta, beta, Beta; a.* literal → a.*, a.*; regex de línea completa → alpha, a.*, aZ, a.*; bet exacto → ningún registro; regex sin anclas → las 13 líneas; subcadena bet → los mismos cinco registros de subcadena. Conserva el orden y los duplicados. Inmediatamente después de cada filtro (antes de cualquier otro comando), consulta `echo $?` en Bash/Zsh, `echo %ERRORLEVEL%` en CMD (en un comando separado, fuera de un bloque compuesto) o `$?` para el pipeline de cmdlets de PowerShell. Los comandos nativos grep/findstr devuelven 0 si hay coincidencias y 1 en estos ejemplos sin coincidencia; PowerShell devuelve True en el pipeline vacío exitoso. `$LASTEXITCODE` de un comando nativo no es el estado del pipeline de cmdlets.
+
 ## Errores comunes
 
 Subcadena no es línea completa; Select-String ignora mayúsculas por defecto.
