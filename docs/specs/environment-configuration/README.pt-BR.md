@@ -1,0 +1,40 @@
+# Sprint 05 · Ambiente e configuração
+
+[English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
+
+Sprint 04 encerrada, 24/24 aceitos. FMA-01–12, CR-01–04 e CI-04.01–04 encerrados. CI pós-merge: 225 execuções unitárias, 42 grupos M02, 193 comandos fixos, 42 steps; zero erros. Main `4d8076afcf59dc7bed1d190fffb236c48a68ab53` · Tree `9cfd094a6f1dfa101e5ed112e67f5c2725206e03` · [Closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/5#issuecomment-7317290662) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46688455933).
+
+Escopo: sete IDs M03 existentes, 21 aulas localizadas, 210 seções obrigatórias; 30 publicados / 58 planejados; 69 blobs anteriores intactos. Standard e contrato 0.2.0 intactos. 05A especificação, 05B aulas, 05C harness/testes, 05D CI real/Codex/auditoria independente, 05E squash explícito e encerramento pós-merge.
+
+Cobertura fixa: sete grupos por shell nativo, dois subprocessos principais por grupo (14 por shell, 84 no total em 42 grupos), mais um filho aninhado no caso de escopo por shell (seis filhos). Linux Bash; macOS Bash/Zsh; Windows CMD/PowerShell 5.1/PowerShell 7. Compare stdout, stderr e status exatos. Precedência PATH usa dois executáveis controlados e duas ordens; diretório atual não contém executável homônimo. Escopo testa herança real de filho e processo independente novo. Perfis testam ausência de marcador em inicialização limpa e leitura de texto fictício, não execução de perfil real. Aliases/funções testam classificação específica e execução de função; CMD testa interno e executável fictício, não DOSKEY. Histórico testa leitura de texto fictício, não histórico interativo. Diagnóstico compara dois marcadores conhecidos.
+
+Isolamento: ambiente filho mínimo explícito, somente caminho de sistema Windows necessário do host, HOME/ZDOTDIR/USERPROFILE/APPDATA/TEMP temporários, PATH fixo, sem BASH_ENV/ENV, sem segredos herdados ou leitura de perfil pessoal. Shells resolvidos antes da restrição; sem imprimir ambiente do host ou caminhos brutos. Sem configuração persistente, elevação, scripts baixados, rede, execução arbitrária de Markdown ou garantia contra concorrência adversarial. Confira nomes/tipos/bytes exatos e hard link único antes/depois, sem symlinks/junções/reparse points. Falhe fechado em divergência. Arquivos temporários de home/cache criados pelo runtime ficam fora dos diretórios conferidos e são removidos com laboratório. Flags limpas não eliminam todo código de inicialização do sistema. Comportamento interativo, WSL/Git Bash/emuladores e compatibilidade geral não testados. Contagens planejadas, pendentes de CI real.
+
+Inventário de regressões: 11 novos métodos M03 e um curricular; meta de 87 métodos unitários por runner (261 total). Método de transporte Windows retorna sem asserções nativas nos demais SOs. Oráculo de fluxos, ambiente explícito, ordem PATH, entrada inesperada, hard link de conteúdo idêntico, mutação, raiz vazia e rejeição de comando/prefixo cobertos. Métodos agregados não equivalem a casos nativos.
+
+## Critérios de aceite
+
+- [ ] AC-05.01 · Encerramento Sprint 04 e baseline exata
+- [ ] AC-05.02 · Governança preservada
+- [ ] AC-05.03 · Especificação trilíngue
+- [ ] AC-05.04 · Sete aulas canônicas M03
+- [ ] AC-05.05 · 21 documentos localizados
+- [ ] AC-05.06 · 69 blobs anteriores preservados
+- [ ] AC-05.07 · Paridade estrutural e semântica
+- [ ] AC-05.08 · Objetivos, IDs e dependências canônicos
+- [ ] AC-05.09 · 264 caminhos preservados
+- [ ] AC-05.10 · Inventário Standard preservado
+- [ ] AC-05.11 · Contrato 0.2.0 preservado
+- [ ] AC-05.12 · 30 publicados / 58 planejados
+- [ ] AC-05.13 · Variáveis de ambiente
+- [ ] AC-05.14 · PATH e resolução de executáveis
+- [ ] AC-05.15 · Escopo e herança
+- [ ] AC-05.16 · Perfis e inicialização
+- [ ] AC-05.17 · Aliases e funções
+- [ ] AC-05.18 · Histórico e privacidade
+- [ ] AC-05.19 · Diagnóstico de ambiente
+- [ ] AC-05.20 · Isolamento, segurança e regressões
+- [ ] AC-05.21 · CI real em três runners e regressões anteriores
+- [ ] AC-05.22 · Codex no HEAD exato e auditoria independente
+- [ ] AC-05.23 · Squash explicitamente autorizado
+- [ ] AC-05.24 · Pós-merge e encerramento

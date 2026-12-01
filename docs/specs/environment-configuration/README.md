@@ -1,0 +1,40 @@
+# Sprint 05 · Environment & Configuration
+
+[English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
+
+Sprint 04 closed, 24/24 accepted. FMA-01–12, CR-01–04 and CI-04.01–04 closed. Post-merge CI: 225 unit executions, 42 M02 groups, 193 fixed commands, 42 steps; zero errors. Main `4d8076afcf59dc7bed1d190fffb236c48a68ab53` · Tree `9cfd094a6f1dfa101e5ed112e67f5c2725206e03` · [Closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/5#issuecomment-7317290662) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46688455933).
+
+Scope: seven existing M03 IDs, 21 localized lessons, 210 required sections; 30 published / 58 planned; all 69 prior lesson blobs unchanged. Standard and contract 0.2.0 unchanged. 05A specification, 05B lessons, 05C harness/tests, 05D real CI/Codex/independent audit, 05E explicit squash and post-merge closure.
+
+Fixed coverage: seven groups per native shell, two top-level shell subprocesses per group (14 per shell, 84 total in 42 groups), plus one nested child in the scope case per shell (six nested children). Linux Bash; macOS Bash/Zsh; Windows CMD/PowerShell 5.1/PowerShell 7. Compare exact stdout, stderr and status. PATH precedence uses two controlled fixture executables and two orders; working directory contains no executable of the same name. Scope tests actual child inheritance and a fresh independent process. Profiles test clean-start marker absence and read fictional profile text, not real profile execution. Aliases/functions test shell-specific classification and function invocation; CMD tests internal command and fixture executable, not DOSKEY. History tests fictional text reading, not interactive history. Diagnostics compare two known marker values.
+
+Isolation: explicit minimal child environment, only required Windows system path from host, temporary HOME/ZDOTDIR/USERPROFILE/APPDATA/TEMP, fixed PATH, no BASH_ENV/ENV, no inherited secrets or user profile reads. Shells resolved before restriction; no printing host environment or raw paths. No persistent configuration, elevation, downloaded scripts, network, arbitrary Markdown execution or concurrent-adversary guarantee. Check exact fixture names/types/bytes and single hard links before/after, no symlinks/junctions/reparse points. Fail closed on mismatch. Runtime-created temporary home/cache files are outside checked fixture directories and removed with lab. Clean flags do not eliminate all system startup code. Interactive behavior, WSL/Git Bash/emulators and generic compatibility remain untested. Counts are planned, pending actual CI.
+
+Regression inventory: 11 new M03 unit methods and one new curriculum method; target 87 unit-method executions per runner (261 total). Windows transport method returns without native assertions on other OSes. Fixed stream oracle, explicit environment, PATH order, unexpected entry, same-content hard link, mutation, empty root and command/prefix rejection are covered. Aggregate method counts are distinct from native shell cases.
+
+## Acceptance criteria
+
+- [ ] AC-05.01 · Sprint 04 closure and exact baseline
+- [ ] AC-05.02 · Governance unchanged
+- [ ] AC-05.03 · Trilingual specification
+- [ ] AC-05.04 · Seven canonical M03 lessons
+- [ ] AC-05.05 · 21 localized documents
+- [ ] AC-05.06 · 69 prior lesson blobs preserved
+- [ ] AC-05.07 · Structural and semantic parity
+- [ ] AC-05.08 · Canonical objectives, IDs and dependencies
+- [ ] AC-05.09 · 264 paths unchanged
+- [ ] AC-05.10 · Standard inventory unchanged
+- [ ] AC-05.11 · Contract 0.2.0 unchanged
+- [ ] AC-05.12 · 30 published / 58 planned
+- [ ] AC-05.13 · Environment variables
+- [ ] AC-05.14 · PATH and executable resolution
+- [ ] AC-05.15 · Variable scope and inheritance
+- [ ] AC-05.16 · Profiles and startup
+- [ ] AC-05.17 · Aliases and functions
+- [ ] AC-05.18 · History and privacy
+- [ ] AC-05.19 · Environment diagnostics
+- [ ] AC-05.20 · Isolation, safety and regressions
+- [ ] AC-05.21 · Real three-runner CI and prior regressions
+- [ ] AC-05.22 · Codex exact HEAD and independent audit
+- [ ] AC-05.23 · Explicit authorized squash
+- [ ] AC-05.24 · Post-merge validation and closure

@@ -12,27 +12,31 @@ Correcciones FMA-10–12: M02 usa su propio validador de estado plano, preservan
 
 ## Criterios de aceptación
 
-- [ ] AC-04.01 · Cierre Sprint 03 y baseline exacta
-- [ ] AC-04.02 · Gobernanza preservada
-- [ ] AC-04.03 · Especificación trilingüe
-- [ ] AC-04.04 · Siete lecciones canónicas M02
-- [ ] AC-04.05 · 21 documentos localizados
-- [ ] AC-04.06 · 48 blobs M00/M01 preservados
-- [ ] AC-04.07 · Paridad estructural y semántica
-- [ ] AC-04.08 · Objetivos, IDs y dependencias canónicos
-- [ ] AC-04.09 · 264 rutas preservadas
-- [ ] AC-04.10 · Inventario Standard preservado
-- [ ] AC-04.11 · Contrato 0.2.0 preservado
-- [ ] AC-04.12 · 23 publicados / 65 planificados
-- [ ] AC-04.13 · Flujos de entrada y salida
-- [ ] AC-04.14 · Redirección segura y efectos exactos
-- [ ] AC-04.15 · Pipelines de texto y objetos
-- [ ] AC-04.16 · Lectura completa y parcial
-- [ ] AC-04.17 · Filtrado y coincidencias
-- [ ] AC-04.18 · Ordenación, recuento y transformación
-- [ ] AC-04.19 · Codificación, BOM y finales de línea
-- [ ] AC-04.20 · Fixtures seguros y validación independiente
-- [ ] AC-04.21 · Regresiones anteriores y CI real en tres runners
-- [ ] AC-04.22 · Codex en HEAD exacto y auditoría independiente
-- [ ] AC-04.23 · Squash autorizado explícitamente
-- [ ] AC-04.24 · Validación posterior al merge y cierre
+- [x] AC-04.01 · Cierre Sprint 03 y baseline exacta
+- [x] AC-04.02 · Gobernanza preservada
+- [x] AC-04.03 · Especificación trilingüe
+- [x] AC-04.04 · Siete lecciones canónicas M02
+- [x] AC-04.05 · 21 documentos localizados
+- [x] AC-04.06 · 48 blobs M00/M01 preservados
+- [x] AC-04.07 · Paridad estructural y semántica
+- [x] AC-04.08 · Objetivos, IDs y dependencias canónicos
+- [x] AC-04.09 · 264 rutas preservadas
+- [x] AC-04.10 · Inventario Standard preservado
+- [x] AC-04.11 · Contrato 0.2.0 preservado
+- [x] AC-04.12 · 23 publicados / 65 planificados
+- [x] AC-04.13 · Flujos de entrada y salida
+- [x] AC-04.14 · Redirección segura y efectos exactos
+- [x] AC-04.15 · Pipelines de texto y objetos
+- [x] AC-04.16 · Lectura completa y parcial
+- [x] AC-04.17 · Filtrado y coincidencias
+- [x] AC-04.18 · Ordenación, recuento y transformación
+- [x] AC-04.19 · Codificación, BOM y finales de línea
+- [x] AC-04.20 · Fixtures seguros y validación independiente
+- [x] AC-04.21 · Regresiones anteriores y CI real en tres runners
+- [x] AC-04.22 · Codex en HEAD exacto y auditoría independiente
+- [x] AC-04.23 · Squash autorizado explícitamente
+- [x] AC-04.24 · Validación posterior al merge y cierre
+
+## Cierre oficial
+
+Sprint 04 cerrada, 24/24 aceptados. FMA-01–12, CR-01–04 y CI-04.01–04 cerrados. CI posterior: 225 ejecuciones unitarias, 42 grupos M02, 193 comandos fijos, 42 pasos; cero errores. Main `4d8076afcf59dc7bed1d190fffb236c48a68ab53` · Tree `9cfd094a6f1dfa101e5ed112e67f5c2725206e03` · [Closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/5#issuecomment-7317290662) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46688455933).
