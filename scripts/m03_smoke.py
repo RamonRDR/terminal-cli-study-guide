@@ -7,6 +7,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+import time
 
 from scripts.shell_smoke import cases
 
@@ -14,6 +15,10 @@ CASE_NAMES = ("environment", "path-variable", "variable-scope", "profiles",
               "aliases", "shell-history", "environment-diagnostics")
 LABELS = ("Bash", "Zsh", "CMD", "Windows PowerShell", "PowerShell 7")
 MARKERS = {"M03_VALUE": ("fictional",), "M03_SETTING": ("alpha", "beta")}
+POWERSHELL = ("Windows PowerShell", "PowerShell 7")
+PS_SETUP = "$ErrorActionPreference = 'Stop'; $env:PSModulePath = $env:M03_MODULES; "
+PS_TIMEOUT = 40
+DEFAULT_TIMEOUT = 20
 
 
 @dataclass(frozen=True)
@@ -22,6 +27,18 @@ class Step:
     records: tuple
     marker: tuple = ()
     reverse: bool = False
+
+
+def startup_cases(label):
+    """Two additional probes per PowerShell runtime, outside curricular counts."""
+    if label not in POWERSHELL:
+        return ()
+    major = "5" if label == "Windows PowerShell" else "7"
+    return (
+        Step("$PSVersionTable.PSVersion.Major.ToString()", (major,)),
+        Step("if (Test-Path Env:M03_VALUE) { 'provider-ok' } else { 'provider-missing' }",
+             ("provider-ok",), ("M03_VALUE", "fictional")),
+    )
 
 
 def fixed_cases(label):
@@ -77,7 +94,8 @@ def fixed_cases(label):
         read = lambda name: ("if (Test-Path Env:" + name + ") { $env:" + name + " } else { 'unset' }")
         child = ("$M03_LOCAL = 'local'; $env:M03_SHARED = 'child'; "
                  "& $env:M03_SHELL -NoProfile -NonInteractive -Command "
-                 "'Write-Output $env:M03_SHARED; Write-Output (Test-Path Env:M03_LOCAL)'")
+                 "'$env:PSModulePath = $env:M03_MODULES; $ErrorActionPreference = ''Stop''; "
+                 "Write-Output $env:M03_SHARED; Write-Output (Test-Path Env:M03_LOCAL)'")
         return {
             "environment": (Step(read("M03_VALUE"), ("fictional",), ("M03_VALUE", "fictional")),
                             Step(read("M03_VALUE"), ("unset",))),
@@ -113,13 +131,13 @@ def fixture(label):
     return files
 
 
-def plain(path, directory=False):
+def plain(path, directory=False, single_link=True):
     info = path.lstat()
     expected = stat.S_ISDIR if directory else stat.S_ISREG
     if (not expected(info.st_mode) or path.is_symlink()
             or getattr(path, "is_junction", lambda: False)()
             or getattr(info, "st_file_attributes", 0) & 0x400
-            or (not directory and getattr(info, "st_nlink", 0) != 1)):
+            or (not directory and single_link and getattr(info, "st_nlink", 0) != 1)):
         raise RuntimeError("unsafe fixture type or alias")
 
 
@@ -158,7 +176,8 @@ def prepare(root, label):
 
 
 def child_environment(root, label, executable, step, system_root=None):
-    if label not in LABELS or not any(step == candidate for steps in fixed_cases(label).values() for candidate in steps):
+    if label not in LABELS or not (step in startup_cases(label) or any(
+            step == candidate for steps in fixed_cases(label).values() for candidate in steps)):
         raise ValueError("not a fixed M03 step")
     # Do not copy or enumerate os.environ; only the caller's required Windows
     # system path is accepted. Every other value is constructed explicitly.
@@ -185,6 +204,25 @@ def child_environment(root, label, executable, step, system_root=None):
                     "USERPROFILE": str(root / "home"),
                     "APPDATA": str(root / "appdata"), "LOCALAPPDATA": str(root / "localappdata"),
                     "HOMEDRIVE": root.drive, "HOMEPATH": str(root / "home")[len(root.drive):]})
+        if label in POWERSHELL:
+            # Derive runtime paths from the already resolved executable and
+            # SystemRoot, not host PATH or host PSModulePath.
+            runtime = Path(executable).parent
+            modules = runtime / "Modules"
+            plain(modules, directory=True)
+            for name in ("Microsoft.PowerShell.Management", "Microsoft.PowerShell.Utility"):
+                module = modules / name
+                plain(module, directory=True)
+                plain(module / (name + ".psd1"), single_link=False)
+            system = base / "System32"
+            if not system.is_dir():
+                raise ValueError("missing Windows system directory")
+            env["PATH"] += ";" + str(system)
+            # Explicit startup path, then reset after startup (some PS versions
+            # prepend default paths). Limit command-time discovery to PSHOME.
+            env.update({"PSModulePath": str(modules), "M03_MODULES": str(modules),
+                        "PSModuleAnalysisCachePath": str(root / "cache" / "ModuleAnalysisCache"),
+                        "POWERSHELL_TELEMETRY_OPTOUT": "1", "POWERSHELL_UPDATECHECK": "Off"})
     else:
         env["LC_ALL"] = "C"
     if step.marker:
@@ -222,18 +260,39 @@ def invoke(root, label, executable, prefix, step, system_root=None):
         options["executable"] = str(executable)
     else:
         if label in ("Windows PowerShell", "PowerShell 7"):
-            command = "$ErrorActionPreference = 'Stop'; " + command
+            command = PS_SETUP + command
         argv = [str(executable), *prefix, command]
-    return subprocess.run(argv, cwd=root / "work", env=env, stdin=subprocess.DEVNULL,
-                          capture_output=True, timeout=20, **options)
+    timeout = PS_TIMEOUT if label in POWERSHELL else DEFAULT_TIMEOUT
+    # Never propagate TimeoutExpired/CalledProcessError with raw argv/output.
+    try:
+        return subprocess.run(argv, cwd=root / "work", env=env, stdin=subprocess.DEVNULL,
+                              capture_output=True, timeout=timeout, **options)
+    except subprocess.TimeoutExpired:
+        raise RuntimeError("M03 subprocess timeout after " + str(timeout) + " seconds") from None
+    except OSError:
+        raise RuntimeError("M03 subprocess launch failed") from None
 
 
-def run_group(root, label, executable, prefix, name, system_root=None):
-    for index, step in enumerate(fixed_cases(label)[name], 1):
+def checked_step(root, label, executable, prefix, name, index, step, system_root=None):
+    started = time.monotonic()
+    print(f"M03 {label} {name} step={index}: START", flush=True)
+    try:
         require_state(root, label)
         result = invoke(root, label, executable, prefix, step, system_root)
         require_state(root, label)
         verify_result(label, step, result)
+    except (OSError, ValueError, RuntimeError) as error:
+        # Classification is fixed; exception text can contain private paths.
+        reason = ("timeout" if str(error).startswith("M03 subprocess timeout")
+                  else "validation-or-launch")
+        raise RuntimeError(f"M03 {label} {name} step={index}: {reason}") from None
+    print(f"M03 {label} {name} step={index}: VERIFIED elapsed={time.monotonic()-started:.3f}s",
+          flush=True)
+
+
+def run_group(root, label, executable, prefix, name, system_root=None):
+    for index, step in enumerate(fixed_cases(label)[name], 1):
+        checked_step(root, label, executable, prefix, name, index, step, system_root)
         # Only fixed expected markers are logged after equality verification.
         print(f"M03 {label} {name} command={index}; code=0; records={step.records!r}")
     print(f"M03 {label} {name}: PASS")
@@ -246,6 +305,14 @@ def run():
             raise RuntimeError("required shell missing: " + label)
         executable = Path(located).resolve(strict=True)
         system_root = os.environ.get("SystemRoot") if sys.platform == "win32" else None
+        if label in POWERSHELL:
+            with tempfile.TemporaryDirectory(prefix="terminal-cli-m03-startup-") as folder:
+                root = Path(folder).resolve(strict=True)
+                prepare(root, label)
+                for index, step in enumerate(startup_cases(label), 1):
+                    checked_step(root, label, executable, smoke[1:-1], "startup-probe",
+                                 index, step, system_root)
+                    print(f"M03 {label} startup-probe={index}: PASS", flush=True)
         for name in CASE_NAMES:
             with tempfile.TemporaryDirectory(prefix="terminal-cli-m03-") as folder:
                 root = Path(folder).resolve(strict=True)
