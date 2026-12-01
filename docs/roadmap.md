@@ -4,8 +4,8 @@
 
 - 00 · Discovery & Planning: approved
 - 01 · Project Foundation & Governance: closed
-- 02 · Getting Started: candidate, gates pending
-- 03 · Filesystem & Navigation: planned
+- 02 · Getting Started: closed
+- 03 · Filesystem & Navigation: candidate, gates pending
 - 04 · Pipelines & Text Processing: planned
 - 05 · Environment & Configuration: planned
 - 06 · Processes & Permissions: planned
@@ -25,3 +25,7 @@
 Integration after release requires separate approval.
 
 Sprint 01 and 01D closed, 24/24 accepted. 2026-11-30 · main `12d3ab109893aed1bf93577f2d13339ed177f27a` · [Official closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/2#issuecomment-7285826225) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46470039347).
+
+Sprint 02 closed, 24/24 accepted. Main `0c65587cac83dfffc755c9b7772760420d4a097e`; approved tree `31f7140fb766b595685694fcaa4405ad3cadffb7`. Three post-merge runners passed, 108 unit test executions, 54 negative fixtures, 1440 FMA-05 mutations, 468 negative and 54 positive FMA-07 subcases, six shell smoke tests and 17 M00 fixed cases. Subcase counts come from test source and passing aggregate methods. FMA-01–07 and CR-01–02 closed. [Official closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/3#issuecomment-7289258737) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46490832072).
+
+[Sprint 03 specification](specs/filesystem-navigation/README.md).

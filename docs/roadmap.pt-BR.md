@@ -4,8 +4,8 @@
 
 - 00 · Descoberta e planejamento: aprovada
 - 01 · Fundação e governança: encerrada
-- 02 · Primeiros passos: candidato, gates pendentes
-- 03 · Arquivos e navegação: planejada
+- 02 · Primeiros passos: encerrada
+- 03 · Arquivos e navegação: candidato, gates pendentes
 - 04 · Pipelines e texto: planejada
 - 05 · Ambiente e configuração: planejada
 - 06 · Processos e permissões: planejada
@@ -25,3 +25,7 @@
 Integração após release exige aprovação separada.
 
 Sprint 01 e 01D encerradas, 24/24 aceitos. 2026-11-30 · main `12d3ab109893aed1bf93577f2d13339ed177f27a` · [Encerramento oficial](https://github.com/RamonRDR/terminal-cli-study-guide/pull/2#issuecomment-7285826225) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46470039347).
+
+Sprint 02 encerrada, 24/24 aceitos. Main `0c65587cac83dfffc755c9b7772760420d4a097e`; tree aprovada `31f7140fb766b595685694fcaa4405ad3cadffb7`. Três runners pós-merge aprovados, 108 execuções de testes unitários, 54 fixtures negativas, 1440 mutações FMA-05, 468 subcasos negativos e 54 positivos FMA-07, seis smoke tests de shell e 17 casos fixos M00. Contagens de subcasos derivadas do código e métodos agregados aprovados. FMA-01–07 e CR-01–02 encerrados. [Encerramento oficial](https://github.com/RamonRDR/terminal-cli-study-guide/pull/3#issuecomment-7289258737) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46490832072).
+
+[Especificação Sprint 03](specs/filesystem-navigation/README.pt-BR.md).

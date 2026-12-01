@@ -38,7 +38,7 @@ class CurriculumTests(unittest.TestCase):
         self.assertTrue(all(e["status"] == "planned" for e in entries))
         actual = [e for m in self.published["modules"] for e in m["entries"]]
         self.assertEqual([e["id"] for e in actual if e["status"] == "published"],
-                         [e["id"] for e in actual if e["moduleId"] == "M00"])
+                         [e["id"] for e in actual if e["moduleId"] in ("M00", "M01")])
         self.assertEqual(self.published["status"], "in-progress")
 
     def test_negative_fixtures(self):
@@ -123,7 +123,7 @@ class CurriculumTests(unittest.TestCase):
 
     def test_published_trilingual_files(self):
         paths, contents = self.publication_data()
-        self.assertEqual(len(paths), 24)
+        self.assertEqual(len(paths), 48)
         self.assertEqual(validate_manifest(self.published, self.schema, paths, contents), [])
 
     def test_missing_published_locale_and_wrong_case(self):
@@ -148,7 +148,7 @@ class CurriculumTests(unittest.TestCase):
 
     def test_planned_collision_after_publication(self):
         paths, contents = self.publication_data()
-        planned = self.published["modules"][1]["entries"][0]["localizedPaths"]["en"]
+        planned = self.published["modules"][2]["entries"][0]["localizedPaths"]["en"]
         self.assertTrue(any("planned path already tracked" in e for e in
                             validate_manifest(self.published, self.schema, paths + [planned], contents)))
 
@@ -341,6 +341,48 @@ class CurriculumTests(unittest.TestCase):
                     changed = original.replace(start + body, start + replacement, 1)
                     changed = changed.replace(nav, new_nav, 1)
                     self.assertEqual(lesson_errors(entry, locale, changed, [entries[1]]), [])
+
+    def test_m01_publication_and_navigation_regression(self):
+        paths, contents = self.publication_data()
+        entries = self.published["modules"][1]["entries"]
+        self.assertEqual(len(entries), 8)
+        self.assertTrue(all(e["status"] == "published" for e in entries))
+        for index, entry in enumerate(entries):
+            neighbors = [e for e in entries[max(0, index-1):index+2] if e is not entry]
+            for locale, path in entry["localizedPaths"].items():
+                original = contents[path]
+                lines = original.splitlines()
+                self.assertEqual(lesson_errors(entry, locale, original, neighbors), [])
+                for row in (lines[2], lines[-1]):
+                    for replacement in ("<!-- " + row + " -->",
+                                        "~~~markdown\n" + row + "\n~~~",
+                                        "\x60\x60\x60markdown\n" + row + "\n\x60\x60\x60",
+                                        "\x60" + row + "\x60", "    " + row,
+                                        "\\" + row, "> " + row,
+                                        "![image](README.md) " + row,
+                                        "<div hidden>\n" + row + "\n</div>",
+                                        row.replace(" · ", " ·  ", 1) if " · " in row else "prefix " + row):
+                        with self.subTest(path=path, replacement=replacement[:30]):
+                            self.assertTrue(lesson_errors(entry, locale,
+                                original.replace(row, replacement, 1), neighbors))
+                objective = entry["objectives"][locale][0]
+                for replacement in ("<!-- " + objective + " -->", "\x60" + objective + "\x60"):
+                    self.assertTrue(lesson_errors(entry, locale,
+                        original.replace(objective, replacement, 1), neighbors))
+                self.assertTrue(lesson_errors(entry, locale,
+                    original.replace("\n", "\u2028"), neighbors))
+                self.assertEqual(lesson_errors(entry, locale,
+                    original.replace("\n", "\r\n"), neighbors), [])
+        first = entries[0]
+        for locale, path in first["localizedPaths"].items():
+            with self.subTest(locale=locale):
+                self.assertTrue(any("published path" in error for error in
+                    validate_manifest(self.published, self.schema,
+                                      [p for p in paths if p != path], contents)))
+        data = copy.deepcopy(self.published)
+        data["modules"][0]["entries"][-1]["status"] = "planned"
+        self.assertTrue(any("unpublished prerequisite" in error for error in
+            validate_manifest(data, self.schema, paths, contents)))
 
     def test_unknown_schema_keyword(self):
         self.assertTrue(schema_errors({}, {"unsupported": True}))

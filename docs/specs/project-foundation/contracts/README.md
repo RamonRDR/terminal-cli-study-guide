@@ -2,7 +2,7 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-Status: 0.2.0, Sprint 02 candidate; 0.1.0 accepted in Sprint 01. No active integration.
+Status: 0.2.0 accepted in Sprint 02; unchanged for Sprint 03 candidate. 0.1.0 accepted in Sprint 01. No active integration.
 
 Historical 0.1.0 snapshot: the following seven sections and verification paragraph retain the Sprint 01D design as accepted at closure. Their planning-language statements refer to that stage only. The current normative changes to curriculum publication are in Contract evolution 0.2.0 below; unchanged provisions remain applicable.
 
@@ -32,6 +32,8 @@ Run the existing three runner jobs with the added curriculum validation step and
 
 ## Contract evolution 0.2.0
 
+Historical Sprint 02 publication snapshot; superseded only in publication counts by the Sprint 03 candidate below.
+
 Contract 0.2.0 (Sprint 02 candidate): guide status planned for zero published entries, in-progress for partial publication, published for all entries; entry status planned or published. Published requires exact tracked regular nonempty UTF-8 files for three locales; lessons require ordered localized headings, matching objectives and navigation. Planned paths must remain absent, including case-insensitive collisions. Published prerequisites must be published. Stable IDs, paths, dependencies and Standard inventory preserved. Published describes repository availability, not a release. Only M00 is materialized here. Semantic parity and example correctness require review.
 
 Controlled lesson Markdown: the title is followed by a blank line, a standalone plain locale-link row in en/pt-BR/es order and a blank line. Ten isolated localized section headings follow. Objectives are plain visible lines exactly matching the ordered manifest objectives. The final navigation section contains one standalone plain link row: guide, published previous lesson if present, published next lesson if present. Link labels contain readable text; exact relative paths, separator ` · `, no HTML or Markdown wrappers. Each section needs meaningful visible prose (prerequisite/navigation link labels count); inline and fenced code are supplementary and cannot replace required prose, objectives, headings or navigation. Top-level backtick/tilde fences with a blank line before opening are allowed; raw HTML/comments, indented blocks, block quotes, reference definitions and raw backslash escapes outside code are outside this controlled template. This is not a general Markdown renderer. Fixed shell tests never execute Markdown.
@@ -39,3 +41,9 @@ Controlled lesson Markdown: the title is followed by a blank line, a standalone 
 Physical lines use LF or CRLF only; isolated CR, other control line separators (including NEL, U+2028/U+2029) and C0/C1 control characters other than TAB and LF after CRLF normalization are rejected throughout the lesson, including code blocks. UTF-8 is read without newline translation. For the readable-text check, semicolon-terminated HTML character references are decoded once as text; whitespace, zero-width characters, blank Hangul fillers, empty list/task markers and image/link destinations alone do not satisfy the prose requirement. Readable letters or numbers in visible text or link labels count; genuine multilingual prose, numeric text, populated lists and supplemental code remain supported. This is a structural check, not a semantic-quality assessment or complete Markdown parser.
 
 Sprint 01 and 01D closed, 24/24 accepted. Three runners passed, 22 tests and 16 fixtures each, six fixed shell smokes, zero errors. FMA-01–04 and CR-01 closed. These are historical results. 2026-11-30 · main `12d3ab109893aed1bf93577f2d13339ed177f27a` · [Official closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/2#issuecomment-7285826225) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46470039347).
+
+## Sprint 02 closure / Sprint 03 candidate
+
+Sprint 02 closed, 24/24 accepted. Main `0c65587cac83dfffc755c9b7772760420d4a097e`; approved tree `31f7140fb766b595685694fcaa4405ad3cadffb7`. Three post-merge runners passed, 108 unit test executions, 54 negative fixtures, 1440 FMA-05 mutations, 468 negative and 54 positive FMA-07 subcases, six shell smoke tests and 17 M00 fixed cases. Subcase counts come from test source and passing aggregate methods. FMA-01–07 and CR-01–02 closed. [Official closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/3#issuecomment-7289258737) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46490832072).
+
+Sprint 03 candidate: M00 and M01 materialized (16 entries, 48 lesson files), 72 entries remain planned. Contract 0.2.0 accepted in Sprint 02 remains normative; no version change. Sprint 03 gates and closure pending.
