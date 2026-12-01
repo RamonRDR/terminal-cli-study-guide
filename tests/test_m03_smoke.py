@@ -13,7 +13,7 @@ from unittest.mock import patch
 from scripts.m03_smoke import (CASE_NAMES, LABELS, Step, child_environment, fixed_cases,
                                 fixture, invoke, prepare, require_state, run_group, verify_result,
                                 startup_cases, PS_SETUP, PS_TIMEOUT, DEFAULT_TIMEOUT,
-                                require_runtime, RUNTIME_DIRS)
+                                require_runtime, RUNTIME_DIRS, plain)
 from scripts.shell_smoke import cases
 
 
@@ -82,8 +82,8 @@ def marker_stream_flags(label, records, got):
 
 
 def marker_probe(root, label, executable, smoke, env, command, records, index,
-                 legacy=False):
-    mode = "legacy" if legacy else "acceptance"
+                 legacy=False, observe=False):
+    mode = "legacy" if legacy else "prior-inline" if observe else "acceptance"
     if label == "CMD":
         argv = cmd_marker_transport(executable, command, legacy)
         options = {"executable": str(executable)}
@@ -106,11 +106,140 @@ def marker_probe(root, label, executable, smoke, env, command, records, index,
     print(f"M03 FMA-14 {label} {mode} case={index}: status={status}; "
           f"stdout_match={stdout_match}; stderr_empty={stderr_empty}; "
           f"trailing_space_only={trailing_space_only}", flush=True)
-    if not legacy:
+    log_marker_shape(label, mode, index, got, records)
+    if not legacy and not observe:
         # Same strict oracle as the original suite: no normalization.
         verify_result(label, Step("fixed marker reset", records), got)
         print(f"M03 FMA-14 {label} acceptance case={index}: VERIFIED", flush=True)
     return status, stdout_match, stderr_empty, trailing_space_only
+
+
+
+def marker_record_shape(stdout, records):
+    """Bounded positional evidence only, with no unexpected content logged."""
+    crlf = stdout.count(b"\r\n")
+    lf = stdout.count(b"\n") - crlf
+    bare_cr = stdout.count(b"\r") - crlf
+    ending = ("bare-cr" if bare_cr else "mixed" if crlf and lf else
+              "CRLF" if crlf else "LF" if lf else "none")
+    lines = stdout.split(b"\n") if stdout else []
+    if stdout.endswith(b"\n"):
+        lines.pop()
+    known = {b"inherited": "inherited", b"unset": "unset",
+             b"M03_SHARED=child": "shared-child", b"shared-unset": "shared-unset",
+             b"fictional-inherited": "fictional-marker", b"True": "true",
+             b"False": "false", b"child|local": "child-local",
+             b"child|unset": "child-unset", b"child": "child"}
+    codes = []
+    for index, raw in enumerate(lines[:8]):
+        # Strip CR only for diagnostic record classification, not acceptance.
+        item = raw[:-1] if raw.endswith(b"\r") else raw
+        code = ("match" if index < len(records) and
+                item == records[index].encode("ascii") else known.get(item, "other"))
+        codes.append(code)
+    return (len(lines), len(records), ending, stdout.endswith(b"\n"), tuple(codes))
+
+
+def log_marker_shape(label, mode, index, got, records):
+    count, expected_count, ending, terminated, codes = marker_record_shape(got.stdout, records)
+    print(f"M03 FMA-14 {label} {mode} case={index}: records={count}/{expected_count}; "
+          f"ending={ending}; final_newline={terminated}; positions={','.join(codes)}",
+          flush=True)
+
+
+def cmd_fixture_specs():
+    """Fixed ASCII/CRLF bytes, never derived from an environment or Markdown."""
+    header = ('@echo off', 'setlocal EnableExtensions DisableDelayedExpansion')
+    def encode(lines):
+        return ("\r\n".join(header + tuple(lines)) + "\r\n").encode("ascii")
+    def presence(name):
+        return (f'if not defined {name} goto absent', 'echo inherited', 'exit /b 0',
+                ':absent', 'echo unset', 'exit /b 0')
+    def launch(name):
+        return (f'"%M03_SHELL%" /d /e:on /v:off /s /c .\\{name}',
+                'exit /b %errorlevel%')
+    def shared_prefix(reset):
+        return ('set "M03_SHARED="' if reset else 'set "M03_SHARED=child"',)
+    def cleanup(reset):
+        return ('set "M03_VALUE="', 'set "M03_LOCAL="', 'set "M03_SHARED="') if reset else ()
+    files = {
+        "child-shared.cmd": encode(('if not defined M03_SHARED goto absent',
+                                    'set M03_SHARED', 'exit /b %errorlevel%',
+                                    ':absent', 'echo shared-unset', 'exit /b 0')),
+        "child-local.cmd": encode(presence("M03_LOCAL")),
+        "child-full.cmd": encode(('set M03_SHARED', 'if errorlevel 1 exit /b 1')
+                                 + presence("M03_LOCAL")),
+    }
+    for index in (1, 2):
+        reset = index == 2
+        files[f"parent-value-{index}.cmd"] = encode(cleanup(reset) + presence("M03_VALUE"))
+        files[f"parent-shared-{index}.cmd"] = encode(shared_prefix(reset) + launch("child-shared.cmd"))
+        files[f"parent-local-{index}.cmd"] = encode(cleanup(reset) + launch("child-local.cmd"))
+        # Full parent emits its own fixed record, then invokes one verified child.
+        files[f"parent-full-{index}.cmd"] = encode(
+            cleanup(reset) + ('if not defined M03_VALUE goto absent', 'echo inherited',
+                              'goto shared', ':absent', 'echo unset', ':shared',
+                              'set "M03_SHARED=child"') + launch("child-full.cmd"))
+    return files
+
+
+def cmd_fixture_state(root, label="CMD"):
+    require_state(root, label)
+    folder = root / "config" / "marker-fixtures"
+    plain(folder, directory=True)
+    specs = cmd_fixture_specs()
+    if {path.name for path in folder.iterdir()} != set(specs):
+        raise RuntimeError("unexpected marker fixture inventory")
+    for name, data in specs.items():
+        path = folder / name
+        plain(path)
+        if path.read_bytes() != data:
+            raise RuntimeError("unexpected marker fixture bytes")
+    return folder
+
+
+def prepare_cmd_fixtures(root):
+    require_state(root, "CMD")
+    folder = root / "config" / "marker-fixtures"
+    folder.mkdir()
+    for name, data in cmd_fixture_specs().items():
+        # Exclusive creation; never overwrite an existing leaf.
+        with (folder / name).open("xb") as handle:
+            handle.write(data)
+    return cmd_fixture_state(root)
+
+
+def cmd_fixture_probe(root, executable, env, kind, index):
+    if kind not in ("value", "shared", "local", "full") or index not in (1, 2):
+        raise ValueError("invalid fixed marker fixture selector")
+    mode = "acceptance" if kind == "full" else "component-" + kind
+    flag = "inherited" if index == 1 else "unset"
+    records = ((flag, "M03_SHARED=child", flag) if kind == "full" else
+               (("M03_SHARED=child" if index == 1 else "shared-unset"),)
+               if kind == "shared" else (flag,))
+    path = str(executable)
+    if not path or any(c in path for c in ('"', "\r", "\n", "\0")):
+        raise ValueError("invalid CMD executable path")
+    print(f"M03 FMA-14 CMD {mode} case={index}: START", flush=True)
+    try:
+        folder = cmd_fixture_state(root)
+        # Fixed relative script name, verified cwd, no nested inline command.
+        argv = '"' + path + '" /d /e:on /v:off /s /c .\\parent-' + kind + f'-{index}.cmd'
+        try:
+            got = subprocess.run(argv, executable=path, cwd=folder, env=env,
+                                 stdin=subprocess.DEVNULL, capture_output=True,
+                                 timeout=DEFAULT_TIMEOUT)
+        finally:
+            cmd_fixture_state(root)
+    except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired):
+        raise RuntimeError(f"M03 FMA-14 CMD {mode} case={index}: fixture-or-launch") from None
+    status, stdout_match, stderr_empty, trailing_space_only = marker_stream_flags("CMD", records, got)
+    print(f"M03 FMA-14 CMD {mode} case={index}: status={status}; "
+          f"stdout_match={stdout_match}; stderr_empty={stderr_empty}; "
+          f"trailing_space_only={trailing_space_only}", flush=True)
+    log_marker_shape("CMD", mode, index, got, records)
+    verify_result("CMD", Step("fixed marker fixture", records), got)
+    print(f"M03 FMA-14 CMD {mode} case={index}: VERIFIED", flush=True)
 
 
 class EnvironmentTests(unittest.TestCase):
@@ -530,40 +659,42 @@ class EnvironmentTests(unittest.TestCase):
         # Fixed independent commands, never extracted from learner Markdown.
         # Seed only fictional markers, demonstrate inherited state and cleanup.
         for label, smoke, _ in cases(sys.platform):
-            executable = Path(shutil.which(smoke[0])).resolve(strict=True)
-            with tempfile.TemporaryDirectory() as folder:
-                root = Path(folder).resolve()
-                prepare(root, label)
-                env = child_environment(root, label, executable,
-                                        fixed_cases(label)["environment"][1],
-                                        os.environ.get("SystemRoot") if sys.platform == "win32" else None)
-                env.update({"M03_VALUE": "fictional-inherited", "M03_LOCAL": "fictional-inherited"})
-                if label in ("Bash", "Zsh"):
-                    flags = "--noprofile --norc" if label == "Bash" else "-f"
-                    reset = "set +a; unset M03_VALUE M03_LOCAL M03_SHARED || exit 1; "
-                    body = ('printf "%s\\n" "${M03_VALUE-unset}"; M03_LOCAL=local; export M03_SHARED=child; '
-                            '"$M03_SHELL" ' + flags +
-                            ' -c \'printf "%s\\n" "${M03_SHARED-unset}|${M03_LOCAL-unset}"\'')
-                    records = (("fictional-inherited", "child|local"), ("unset", "child|unset"))
-                elif label == "CMD":
-                    # Both controls verify M03_SHARED inside the nested child,
-                    # and compare local marker presence/absence independently.
-                    for index, (command, expected) in enumerate(cmd_marker_cases(), 1):
-                        marker_probe(root, label, executable, smoke, env, command, expected, index)
-                    print(f"M03 FMA-14 {label}: 1 inherited contrast, 1 reset control, 2 nested children")
-                    continue
-                else:
-                    reset = ("Remove-Item Env:M03_VALUE -ErrorAction Stop; "
-                             "Remove-Item Env:M03_LOCAL -ErrorAction Stop; ")
-                    body = ("if (Test-Path Env:M03_VALUE) { 'inherited' } else { 'unset' }; "
-                            "$M03_LOCAL = 'local'; $env:M03_SHARED = 'child'; "
-                            "& $env:M03_SHELL -NoProfile -NonInteractive -Command "
-                            "'$env:PSModulePath = $env:M03_MODULES; "
-                            "Write-Output $env:M03_SHARED; Write-Output (Test-Path Env:M03_LOCAL)'")
-                    records = (("inherited", "child", "True"), ("unset", "child", "False"))
-                for index, command in enumerate((body, reset + body), 1):
+            completed = 0
+            for index in (1, 2):
+                with self.subTest(shell=label, case=index), tempfile.TemporaryDirectory() as folder:
+                    executable = Path(shutil.which(smoke[0])).resolve(strict=True)
+                    root = Path(folder).resolve()
+                    prepare(root, label)
+                    env = child_environment(root, label, executable,
+                                            fixed_cases(label)["environment"][1],
+                                            os.environ.get("SystemRoot") if sys.platform == "win32" else None)
+                    env.update({"M03_VALUE": "fictional-inherited", "M03_LOCAL": "fictional-inherited"})
+                    if label in ("Bash", "Zsh"):
+                        flags = "--noprofile --norc" if label == "Bash" else "-f"
+                        reset = "set +a; unset M03_VALUE M03_LOCAL M03_SHARED || exit 1; "
+                        body = ('printf "%s\\n" "${M03_VALUE-unset}"; M03_LOCAL=local; export M03_SHARED=child; '
+                                '"$M03_SHELL" ' + flags +
+                                ' -c \'printf "%s\\n" "${M03_SHARED-unset}|${M03_LOCAL-unset}"\'')
+                        records = (("fictional-inherited", "child|local"), ("unset", "child|unset"))
+                    elif label == "CMD":
+                        prepare_cmd_fixtures(root)
+                        cmd_fixture_probe(root, executable, env, "full", index)
+                        completed += 1
+                        continue
+                    else:
+                        reset = ("Remove-Item Env:M03_VALUE -ErrorAction Stop; "
+                                 "Remove-Item Env:M03_LOCAL -ErrorAction Stop; ")
+                        body = ("if (Test-Path Env:M03_VALUE) { 'inherited' } else { 'unset' }; "
+                                "$M03_LOCAL = 'local'; $env:M03_SHARED = 'child'; "
+                                "& $env:M03_SHELL -NoProfile -NonInteractive -Command "
+                                "'$env:PSModulePath = $env:M03_MODULES; "
+                                "Write-Output $env:M03_SHARED; Write-Output (Test-Path Env:M03_LOCAL)'")
+                        records = (("inherited", "child", "True"), ("unset", "child", "False"))
+                    command = (body, reset + body)[index - 1]
                     marker_probe(root, label, executable, smoke, env, command, records[index - 1], index)
-                print(f"M03 FMA-14 {label}: 1 inherited contrast, 1 reset control, 2 nested children")
+                    completed += 1
+            if completed == 2:
+                print(f"M03 FMA-14 {label}: 1 inherited contrast, 1 reset control, 2 nested children", flush=True)
 
 
     def test_native_path_resolution(self):
@@ -728,10 +859,109 @@ class EnvironmentTests(unittest.TestCase):
             # Exact previous commands and environment. A mismatch here is
             # historical diagnostic evidence, not a waived acceptance check.
             # The separate acceptance method must still pass both new cases.
-            for index, (command, expected) in enumerate(cmd_marker_cases(legacy=True), 1):
-                marker_probe(root, label, executable, smoke, env, command, expected, index,
-                             legacy=True)
-            print("M03 RC05-02 CMD: 2 legacy diagnostic invocations (non-acceptance)", flush=True)
+            for legacy in (True, False):
+                for index, (command, expected) in enumerate(cmd_marker_cases(legacy), 1):
+                    with self.subTest(legacy=legacy, case=index):
+                        marker_probe(root, label, executable, smoke, env, command, expected, index,
+                                     legacy=legacy, observe=True)
+            print("M03 RC05-03 CMD: 2 legacy and 2 prior-inline observations (non-acceptance)", flush=True)
+
+
+
+    def test_marker_record_shape_diagnostics(self):
+        records = ("inherited", "M03_SHARED=child", "inherited")
+        self.assertEqual(marker_record_shape(b"inherited\r\nM03_SHARED=child\r\ninherited\r\n", records),
+                         (3, 3, "CRLF", True, ("match", "match", "match")))
+        self.assertEqual(marker_record_shape(b"unset\nM03_SHARED=child\r\nprivate\n", records),
+                         (3, 3, "mixed", True, ("unset", "match", "other")))
+        self.assertEqual(marker_record_shape(b"inherited\n", records),
+                         (1, 3, "LF", True, ("match",)))
+        self.assertEqual(marker_record_shape(b"private\r", records),
+                         (1, 3, "bare-cr", False, ("other",)))
+        self.assertEqual(marker_record_shape(b"", records), (0, 3, "none", False, ()))
+        self.assertEqual(marker_record_shape(b"private\n" * 10, records),
+                         (10, 3, "LF", True, ("other",) * 8))
+        self.assertEqual(marker_record_shape(b"inherited", records),
+                         (1, 3, "none", False, ("match",)))
+        self.assertNotIn("private", str(marker_record_shape(b"private", records)))
+        for bad in (b"inherited\n", b"inherited\r\nM03_SHARED=child\ninherited\n",
+                    b"inherited\nM03_SHARED=child\ninherited",
+                    b"inherited\nM03_SHARED=child\ninherited\nextra\n"):
+            with self.assertRaises(RuntimeError):
+                verify_result("CMD", Step("fixed", records), result(bad))
+
+    def test_cmd_fixture_contract(self):
+        with tempfile.TemporaryDirectory() as folder:
+            top = Path(folder).resolve()
+            root = top / "lab"
+            root.mkdir()
+            prepare(root, "CMD")
+            target = prepare_cmd_fixtures(root)
+            specs = cmd_fixture_specs()
+            self.assertEqual(len(specs), 11)
+            for data in specs.values():
+                self.assertTrue(data.startswith(b"@echo off\r\n"))
+                self.assertNotIn(b"\n", data.replace(b"\r\n", b""))
+                self.assertTrue(data.isascii())
+            self.assertEqual(cmd_fixture_state(root), target)
+            path = target / "parent-full-1.cmd"
+            original = specs[path.name]
+            path.write_bytes(original + b"extra\r\n")
+            with self.assertRaises(RuntimeError):
+                cmd_fixture_state(root)
+            path.write_bytes(original)
+            extra = target / "unexpected.cmd"
+            extra.write_bytes(b"fictional")
+            with self.assertRaises(RuntimeError):
+                cmd_fixture_state(root)
+            extra.unlink()
+            path.unlink()
+            outside = top / "sentinel"
+            with outside.open("xb") as handle:
+                handle.write(original)
+            os.link(outside, path)
+            with self.assertRaises(RuntimeError):
+                cmd_fixture_state(root)
+            self.assertEqual(outside.read_bytes(), original)
+            path.unlink()
+            path.write_bytes(original)
+            self.assertEqual(cmd_fixture_state(root), target)
+
+    def test_cmd_fixture_postflight(self):
+        for mutate in ("before", "after"):
+            with self.subTest(mutate=mutate), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder).resolve()
+                prepare(root, "CMD")
+                target = prepare_cmd_fixtures(root)
+                path = target / "child-full.cmd"
+                if mutate == "before":
+                    path.write_bytes(b"fictional changed")
+                def run(*args, **kwargs):
+                    path.write_bytes(b"fictional changed")
+                    return result(b"inherited\r\nM03_SHARED=child\r\ninherited\r\n")
+                with patch("subprocess.run", side_effect=run) as launch:
+                    with self.assertRaisesRegex(RuntimeError, "fixture-or-launch"):
+                        cmd_fixture_probe(root, "fixed-cmd.exe", {}, "full", 1)
+                    self.assertEqual(launch.call_count, 0 if mutate == "before" else 1)
+
+    def test_native_cmd_component_probes(self):
+        if sys.platform != "win32":
+            return
+        label, smoke, _ = cases(sys.platform)[0]
+        self.assertEqual(label, "CMD")
+        executable = Path(shutil.which(smoke[0])).resolve(strict=True)
+        for kind in ("value", "shared", "local"):
+            for index in (1, 2):
+                with self.subTest(component=kind, case=index), tempfile.TemporaryDirectory() as folder:
+                    root = Path(folder).resolve()
+                    prepare(root, label)
+                    prepare_cmd_fixtures(root)
+                    env = child_environment(root, label, executable,
+                                            fixed_cases(label)["environment"][1],
+                                            os.environ.get("SystemRoot"))
+                    env.update({"M03_VALUE": "fictional-inherited",
+                                "M03_LOCAL": "fictional-inherited"})
+                    cmd_fixture_probe(root, executable, env, kind, index)
 
 
 
