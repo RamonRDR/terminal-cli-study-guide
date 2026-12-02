@@ -61,3 +61,9 @@ Sprint 03 candidate: M00 and M01 materialized (16 entries, 48 lesson files), 72 
 Sprint 03 closed, 24/24 accepted, FMA-01–09 and CR-01–02 closed. Post-merge CI: 171 unit executions, 48 M01 cases, 39 steps. Main `63eb3e889862c903fd938e2cb096cfd53dfc74ea` · Tree `239cc2441e2b32e63403573f3cad4f72c5b41319` · [Closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/4#issuecomment-7296747370) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46547968414).
 
 Sprint 04 candidate: seven M02 lessons, 21 localized files, 23 published entries and 65 planned. Contract 0.2.0 and Standard unchanged; gates pending. [M02](../pipelines-redirection-text/README.md).
+
+## Sprint 04 closure / Sprint 05 candidate
+
+Sprint 04 closed, 24/24 accepted. FMA-01–12, CR-01–04 and CI-04.01–04 closed. Post-merge CI: 225 unit executions, 42 M02 groups, 193 fixed commands, 42 steps; zero errors. Main `4d8076afcf59dc7bed1d190fffb236c48a68ab53` · Tree `9cfd094a6f1dfa101e5ed112e67f5c2725206e03` · [Closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/5#issuecomment-7317290662) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46688455933).
+
+Scope: seven existing M03 IDs, 21 localized lessons, 210 required sections; 30 published / 58 planned; all 69 prior lesson blobs unchanged. Standard and contract 0.2.0 unchanged. 05A specification, 05B lessons, 05C harness/tests, 05D real CI/Codex/independent audit, 05E explicit squash and post-merge closure. [M03](../environment-configuration/README.md).

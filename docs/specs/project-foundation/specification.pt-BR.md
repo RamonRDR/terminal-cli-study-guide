@@ -61,3 +61,9 @@ Candidato Sprint 03: M00 e M01 materializados (16 entradas, 48 arquivos de aulas
 Sprint 03 encerrada, 24/24 aceitos, FMA-01–09 e CR-01–02 encerrados. CI pós-merge: 171 execuções unitárias, 48 casos M01, 39 steps. Main `63eb3e889862c903fd938e2cb096cfd53dfc74ea` · Tree `239cc2441e2b32e63403573f3cad4f72c5b41319` · [Closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/4#issuecomment-7296747370) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46547968414).
 
 Candidato Sprint 04: sete aulas M02, 21 arquivos localizados, 23 entradas publicadas e 65 planejadas. Contrato 0.2.0 e Standard intactos; gates pendentes. [M02](../pipelines-redirection-text/README.pt-BR.md).
+
+## Encerramento Sprint 04 / candidato Sprint 05
+
+Sprint 04 encerrada, 24/24 aceitos. FMA-01–12, CR-01–04 e CI-04.01–04 encerrados. CI pós-merge: 225 execuções unitárias, 42 grupos M02, 193 comandos fixos, 42 steps; zero erros. Main `4d8076afcf59dc7bed1d190fffb236c48a68ab53` · Tree `9cfd094a6f1dfa101e5ed112e67f5c2725206e03` · [Closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/5#issuecomment-7317290662) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46688455933).
+
+Escopo: sete IDs M03 existentes, 21 aulas localizadas, 210 seções obrigatórias; 30 publicados / 58 planejados; 69 blobs anteriores intactos. Standard e contrato 0.2.0 intactos. 05A especificação, 05B aulas, 05C harness/testes, 05D CI real/Codex/auditoria independente, 05E squash explícito e encerramento pós-merge. [M03](../environment-configuration/README.pt-BR.md).

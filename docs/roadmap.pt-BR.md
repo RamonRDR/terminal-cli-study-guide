@@ -6,8 +6,8 @@
 - 01 · Fundação e governança: encerrada
 - 02 · Primeiros passos: encerrada
 - 03 · Arquivos e navegação: encerrada
-- 04 · Pipelines e texto: candidato, gates pendentes
-- 05 · Ambiente e configuração: planejada
+- 04 · Pipelines e texto: encerrada
+- 05 · Ambiente e configuração: candidato, gates pendentes
 - 06 · Processos e permissões: planejada
 - 07 · Scripts e automação: planejada
 - 08 · CLI profissional: planejada
@@ -33,3 +33,7 @@ Sprint 02 encerrada, 24/24 aceitos. Main `0c65587cac83dfffc755c9b7772760420d4a09
 Sprint 03 encerrada, 24/24 aceitos; 171 execuções unitárias, 48 casos M01, 39 steps, FMA-01–09 e CR-01–02 encerrados. Main `63eb3e889862c903fd938e2cb096cfd53dfc74ea` · Tree `239cc2441e2b32e63403573f3cad4f72c5b41319` · [Closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/4#issuecomment-7296747370) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46547968414).
 
 [Especificação Sprint 04](specs/pipelines-redirection-text/README.pt-BR.md).
+
+Sprint 04 encerrada, 24/24 aceitos. FMA-01–12, CR-01–04 e CI-04.01–04 encerrados. CI pós-merge: 225 execuções unitárias, 42 grupos M02, 193 comandos fixos, 42 steps; zero erros. Main `4d8076afcf59dc7bed1d190fffb236c48a68ab53` · Tree `9cfd094a6f1dfa101e5ed112e67f5c2725206e03` · [Closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/5#issuecomment-7317290662) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46688455933).
+
+[Sprint 05 · Variáveis de ambiente](specs/environment-configuration/README.pt-BR.md).
