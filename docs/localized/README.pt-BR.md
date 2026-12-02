@@ -4,13 +4,15 @@
 
 Estude. Entenda. Pratique.
 
-Guia gratuito e independente do Ramon Rodriguez Learning Hub. Fundação encerrada; aulas M00, M01 e M02 disponíveis neste repositório, demais módulos, projetos, referência e avaliações planejados. v1.0.0 permanece meta, não release. Sem Python, Git ou serviços pagos obrigatórios.
+Guia gratuito e independente do Ramon Rodriguez Learning Hub. Fundação encerrada; aulas M00, M01, M02 e M03 disponíveis neste repositório, demais módulos, projetos, referência e avaliações planejados. v1.0.0 permanece meta, não release. Sem Python, Git ou serviços pagos obrigatórios.
 
 [Iniciar M00: Terminal, shell e CLI](../../modules/m00/terminal-concepts/README.pt-BR.md)
 
 [Iniciar M01: Caminhos e localizações](../../modules/m01/paths/README.pt-BR.md)
 
 [Iniciar M02: Fluxos de entrada e saída](../../modules/m02/streams/README.pt-BR.md)
+
+[Iniciar M03: Variáveis de ambiente](../../modules/m03/environment/README.pt-BR.md)
 
 [Roadmap](../roadmap.pt-BR.md) · [Especificação](../specs/project-foundation/specification.pt-BR.md) · [ADR](../adr/README.pt-BR.md)
 

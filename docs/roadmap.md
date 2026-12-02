@@ -6,8 +6,8 @@
 - 01 · Project Foundation & Governance: closed
 - 02 · Getting Started: closed
 - 03 · Filesystem & Navigation: closed
-- 04 · Pipelines & Text Processing: candidate, gates pending
-- 05 · Environment & Configuration: planned
+- 04 · Pipelines & Text Processing: closed
+- 05 · Environment & Configuration: candidate, gates pending
 - 06 · Processes & Permissions: planned
 - 07 · Shell Scripting & Automation: planned
 - 08 · Professional Developer CLI: planned
@@ -33,3 +33,7 @@ Sprint 02 closed, 24/24 accepted. Main `0c65587cac83dfffc755c9b7772760420d4a097e
 Sprint 03 closed, 24/24 accepted; 171 unit executions, 48 M01 cases, 39 steps, FMA-01–09 and CR-01–02 closed. Main `63eb3e889862c903fd938e2cb096cfd53dfc74ea` · Tree `239cc2441e2b32e63403573f3cad4f72c5b41319` · [Closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/4#issuecomment-7296747370) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46547968414).
 
 [Sprint 04 specification](specs/pipelines-redirection-text/README.md).
+
+Sprint 04 closed, 24/24 accepted. FMA-01–12, CR-01–04 and CI-04.01–04 closed. Post-merge CI: 225 unit executions, 42 M02 groups, 193 fixed commands, 42 steps; zero errors. Main `4d8076afcf59dc7bed1d190fffb236c48a68ab53` · Tree `9cfd094a6f1dfa101e5ed112e67f5c2725206e03` · [Closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/5#issuecomment-7317290662) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46688455933).
+
+[Sprint 05 · Environment variables](specs/environment-configuration/README.md).

@@ -12,27 +12,31 @@ FMA-10–12 correction candidate: M02 now uses its own flat-fixture state valida
 
 ## Acceptance criteria
 
-- [ ] AC-04.01 · Official Sprint 03 closure and exact baseline
-- [ ] AC-04.02 · Governance unchanged
-- [ ] AC-04.03 · Trilingual specification
-- [ ] AC-04.04 · Seven canonical M02 lessons
-- [ ] AC-04.05 · 21 localized documents
-- [ ] AC-04.06 · 48 M00/M01 blobs preserved
-- [ ] AC-04.07 · Structural and semantic parity
-- [ ] AC-04.08 · Canonical objectives, IDs and dependencies
-- [ ] AC-04.09 · 264 paths unchanged
-- [ ] AC-04.10 · Standard inventory unchanged
-- [ ] AC-04.11 · Contract 0.2.0 unchanged
-- [ ] AC-04.12 · 23 published / 65 planned
-- [ ] AC-04.13 · Input/output streams
-- [ ] AC-04.14 · Safe redirection and exact file effects
-- [ ] AC-04.15 · Text and object pipelines
-- [ ] AC-04.16 · Full and partial reading
-- [ ] AC-04.17 · Filtering and matching
-- [ ] AC-04.18 · Sorting, counting and transformation
-- [ ] AC-04.19 · Encoding, BOM and line endings
-- [ ] AC-04.20 · Safe fixtures and independent validation
-- [ ] AC-04.21 · Prior regressions and real three-runner CI
-- [ ] AC-04.22 · Codex exact HEAD and independent audit
-- [ ] AC-04.23 · Explicit authorized squash
-- [ ] AC-04.24 · Post-merge validation and closure
+- [x] AC-04.01 · Official Sprint 03 closure and exact baseline
+- [x] AC-04.02 · Governance unchanged
+- [x] AC-04.03 · Trilingual specification
+- [x] AC-04.04 · Seven canonical M02 lessons
+- [x] AC-04.05 · 21 localized documents
+- [x] AC-04.06 · 48 M00/M01 blobs preserved
+- [x] AC-04.07 · Structural and semantic parity
+- [x] AC-04.08 · Canonical objectives, IDs and dependencies
+- [x] AC-04.09 · 264 paths unchanged
+- [x] AC-04.10 · Standard inventory unchanged
+- [x] AC-04.11 · Contract 0.2.0 unchanged
+- [x] AC-04.12 · 23 published / 65 planned
+- [x] AC-04.13 · Input/output streams
+- [x] AC-04.14 · Safe redirection and exact file effects
+- [x] AC-04.15 · Text and object pipelines
+- [x] AC-04.16 · Full and partial reading
+- [x] AC-04.17 · Filtering and matching
+- [x] AC-04.18 · Sorting, counting and transformation
+- [x] AC-04.19 · Encoding, BOM and line endings
+- [x] AC-04.20 · Safe fixtures and independent validation
+- [x] AC-04.21 · Prior regressions and real three-runner CI
+- [x] AC-04.22 · Codex exact HEAD and independent audit
+- [x] AC-04.23 · Explicit authorized squash
+- [x] AC-04.24 · Post-merge validation and closure
+
+## Official closure
+
+Sprint 04 closed, 24/24 accepted. FMA-01–12, CR-01–04 and CI-04.01–04 closed. Post-merge CI: 225 unit executions, 42 M02 groups, 193 fixed commands, 42 steps; zero errors. Main `4d8076afcf59dc7bed1d190fffb236c48a68ab53` · Tree `9cfd094a6f1dfa101e5ed112e67f5c2725206e03` · [Closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/5#issuecomment-7317290662) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46688455933).
