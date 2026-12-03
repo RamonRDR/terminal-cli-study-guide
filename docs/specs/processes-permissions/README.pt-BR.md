@@ -1,0 +1,154 @@
+# Sprint 06 · Processos, permissões e diagnóstico
+
+[English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
+
+## Escopo e baseline
+
+Sprint 05 encerrada em 03/12/2026, 24/24 aceitos. FMA-01–15, CR-01–06, CI-04.01–04 e CI-05.01–02 encerrados (27); HOLD operacional macOS superado pela reexecução aprovada. Squash PR #6, assinatura válida, parent único, tree aprovada intacta, branch excluída, Ruleset 28407104 intacto. 30 publicados / 58 planejados, 90 arquivos de aulas, 88 IDs, 264 caminhos, Standard e 0.2.0 intactos.
+
+Main `0647296e67c624315d83456fb3a124a9c1692f1d` · Tree `97e6befb2a40659ac5770e6caaf0f4c3d316ffb7` · Parent `4d8076afcf59dc7bed1d190fffb236c48a68ab53` · Manifest `896e76f6c292c2a98c6c67f396083299d8e60aec`.
+
+[Closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/6#issuecomment-7380125111) · [Squash](https://github.com/RamonRDR/terminal-cli-study-guide/pull/6#issuecomment-7358360576) · [Gates](https://github.com/RamonRDR/terminal-cli-study-guide/pull/6#issuecomment-7332262994) · [Reaudit](https://github.com/RamonRDR/terminal-cli-study-guide/pull/6#issuecomment-7353476011) · [HOLD](https://github.com/RamonRDR/terminal-cli-study-guide/pull/6#issuecomment-7360516984) · [Retry](https://github.com/RamonRDR/terminal-cli-study-guide/pull/6#issuecomment-7380042839) · [CI attempt 2](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46967226174/attempts/2).
+
+Sprint 06A: somente escopo aprovado: nove IDs M04 existentes, 27 futuros arquivos localizados, 270 seções, 54 grupos/108 casos principais em seis ambientes nativos. Meta 39 publicados / 49 planejados após publicação, não estado atual. Preservar 90 blobs anteriores, manifesto, contrato 0.2.0 e Standard. 18 novos métodos M04 mais um curricular estimam 126 por runner / 378 agregados; contagens reais sujeitas à implementação e revisão. 06B aulas, 06C harness/testes e PR candidato, 06D CI/Codex/auditoria independente, 06E squash autorizado separadamente e encerramento pós-merge pendentes.
+
+Referências normativas: AGENTS, constituição, especificação, contrato 0.2.0, ADRs 0003/0004/0007/0008/0009 e roadmap. Arquitetura Learning Hub v1.17, Curriculum v1.1, Checklist v1.3, README v1.16 e Brand Book v1.13 consultados; sem URLs privadas Drive no repo. Inventário Standard intacto: 36 quizzes 12/12/12, 12 desafios 4/4/4, 24 perguntas técnicas 8/8/8, 8 projetos 3/3/2, 3 mocks 1/1/1 de 30/45/60 min, 75 registros avaliativos mais 8 projetos, 120 operações/14 categorias. 10 módulos, 88 IDs, 264 caminhos reservados. M04 depende M01 e M03; entradas foundational/Junior. Manifesto exato é autoritativo.
+
+[Manifest](../../../curriculum/manifest.json) · [Constitution](../project-foundation/constitution.pt-BR.md) · [Contract](../project-foundation/contracts/README.pt-BR.md) · [Roadmap](../../roadmap.pt-BR.md) · [M03](../environment-configuration/README.pt-BR.md).
+
+## Aulas canônicas e casos planejados
+
+### m04.processes · Inspeção de processos
+
+Identificar processos e seus identificadores
+
+Pré-requisitos: `m01.metadata-links`, `m03.environment-diagnostics`. Caminhos reservados: `modules/m04/processes/README.md`, `modules/m04/processes/README.pt-BR.md`, `modules/m04/processes/README.es.md`.
+
+A: inspecionar somente worker próprio ativo, PID e identidade esperados; B: inspecionar segundo worker próprio independente e distinguir relação pai/filho ou independente com vida limitada. POSIX ps com campos GNU/BSD específicos; CMD tasklist com filtro PID fixo e parsing estruturado; PowerShell Get-Process por Id verificado.
+
+### m04.jobs · Tarefas em primeiro e segundo plano
+
+Distinguir tarefas do shell de processos do SO
+
+Pré-requisitos: `m04.processes`. Caminhos reservados: `modules/m04/jobs/README.md`, `modules/m04/jobs/README.pt-BR.md`, `modules/m04/jobs/README.es.md`.
+
+A: conclusão em primeiro plano limitada; B: tarefa própria em segundo plano com handshake ready/done e espera. Bash/Zsh background e wait; CMD start /wait versus worker separado limitado (sem alegar tabela de jobs CMD); PowerShell Start-Job/Wait-Job/Receive-Job com Remove-Job e limpeza verificada. fg/bg interativo apenas ilustrativo.
+
+### m04.stop-process · Encerramento de processos descartáveis
+
+Encerrar apenas processo criado para prática e verificar término
+
+Pré-requisitos: `m04.jobs`. Caminhos reservados: `modules/m04/stop-process/README.md`, `modules/m04/stop-process/README.pt-BR.md`, `modules/m04/stop-process/README.es.md`.
+
+A: conclusão cooperativa e saída verificada; B: parada controlada de worker próprio ativo, validar identidade imediatamente antes do efeito e comprovar término/reap. POSIX TERM só em filho próprio; CMD taskkill por PID exato verificado, PowerShell Stop-Process ou Stop-Job em objeto próprio. Sem força, árvore recursiva ou PID arbitrário por padrão; caminho inseguro/inviável falha fechado.
+
+### m04.permissions · Permissões e acesso
+
+Comparar permissões Unix e conceitos de acesso Windows
+
+Pré-requisitos: `m04.stop-process`. Caminhos reservados: `modules/m04/permissions/README.md`, `modules/m04/permissions/README.pt-BR.md`, `modules/m04/permissions/README.es.md`.
+
+A: inspecionar arquivo descartável regular e propriedades esperadas de modo/atributo/ACL; B: POSIX alteração reversível de permissão do dono, conferir modo original e restaurado, Windows atributo somente leitura reversível em fixture própria com inspeção de ACL somente leitura. Sem editar ACL Windows ou propriedade. Sintaxe GNU/BSD separada. Atributos não são ACLs; metadado não prova acesso efetivo.
+
+### m04.identity · Identidade e privilégio mínimo
+
+Inspecionar identidade sem exigir elevação administrativa
+
+Pré-requisitos: `m04.permissions`. Caminhos reservados: `modules/m04/identity/README.md`, `modules/m04/identity/README.pt-BR.md`, `modules/m04/identity/README.es.md`.
+
+A: conferir propriedades da identidade atual com identidade esperada obtida privadamente; B: verificar política de não elevação/privilégio mínimo ou relatar contexto elevado real sem fingir o contrário. POSIX id/whoami; CMD whoami; PowerShell identidade Windows. Sem saída bruta de usuário, SID ou grupo; sem impersonação.
+
+### m04.system-info · Informações de sistema e recursos
+
+Inspecionar SO, disco e recursos em modo somente leitura
+
+Pré-requisitos: `m04.identity`. Caminhos reservados: `modules/m04/system-info/README.md`, `modules/m04/system-info/README.pt-BR.md`, `modules/m04/system-info/README.es.md`.
+
+A: inspecionar família/arquitetura do SO, comparar campos semânticos limitados com oráculo do host; B: verificar tamanho de arquivo próprio e relação de capacidade de disco somente leitura, sem valor fixo de espaço livre. POSIX uname/df/du; CMD ver/dir (systeminfo só ilustrativo); PowerShell Get-PSDrive ou consulta de SO verificada. Sem inventário bruto do host.
+
+### m04.network-diagnostics · Diagnóstico básico de rede
+
+Interpretar indicadores locais de rede sem alterar configurações
+
+Pré-requisitos: `m04.system-info`. Caminhos reservados: `modules/m04/network-diagnostics/README.md`, `modules/m04/network-diagnostics/README.pt-BR.md`, `modules/m04/network-diagnostics/README.es.md`.
+
+A: interpretar registros fictícios fixos de rede/interfaces com contraste loopback conhecido; B: endpoint loopback próprio limitado e estado porta/conexão local verificado quando interface nativa viável, senão variante offline aprovada explicitamente e sem alegação de rede real. Linux ip/ss; macOS ifconfig/netstat; CMD ipconfig/netstat; PowerShell Get-NetIPAddress/Get-NetTCPConnection quando disponíveis. Filtrar em memória, sem alvos externos, DNS, scans ou mudanças de configuração.
+
+### m04.error-diagnostics · Diagnóstico de erros
+
+Classificar erros de comando ausente, acesso e caminho
+
+Pré-requisitos: `m04.network-diagnostics`. Caminhos reservados: `modules/m04/error-diagnostics/README.md`, `modules/m04/error-diagnostics/README.pt-BR.md`, `modules/m04/error-diagnostics/README.es.md`.
+
+A: controles de comando ausente fixo e caminho ausente com status/classificação explícitos; B: acesso negado controlado se determinístico sem elevação ou mudança de ACL, senão erro de acesso fictício rotulado separadamente e contraste nativo; comparar status/categoria, não mensagens localizadas. POSIX status/stderr, CMD errorlevel imediato, PS erro terminante/não terminante e exit code nativo. Negação sintética não prova negação do SO.
+
+### m04.troubleshooting · Fluxo de diagnóstico
+
+Usar sequência reproduzível de hipótese, evidência e verificação
+
+Pré-requisitos: `m04.error-diagnostics`. Caminhos reservados: `modules/m04/troubleshooting/README.md`, `modules/m04/troubleshooting/README.pt-BR.md`, `modules/m04/troubleshooting/README.es.md`.
+
+A: reproduzir sintoma fixo de caminho ausente/resolução incorreta, corrigir só fixture/caminho descartável, reconferir marcador exato; B: contraste independente de diagnóstico de acesso/saída, correção mínima e resultado verificado. Registrar hipótese, evidência, causa, correção e verificação; sem alterar máquina.
+
+## Cobertura e evidências
+
+Seis ambientes nativos planejados: Linux Bash 9 grupos/18 casos principais; Windows CMD, Windows PowerShell 5.1 e PowerShell 7 27/54; macOS Bash e Zsh 18/36. Total 54/108, dois casos independentes por aula e ambiente. Cada caso principal é execução fixa de shell com oráculo explícito; launches auxiliares, filhos aninhados, sockets, negativos sintéticos e exemplos interativos contados à parte. Interpretar fixture offline em shell real não é observação real de rede. Registrar SO/versão/executável resolvido, diferenças GNU/BSD, comandos exatos, status e resultados sanitizados. Git Bash, WSL, Windows Terminal, terminal VS Code e job control interativo não verificados; emuladores não são shells. Sem elevação, serviço externo ou Python/Git obrigatórios ao aluno. Métricas M04 planejadas, não atingidas.
+
+## Controles de risco e isolamento
+
+Usar raiz temporária nova por caso independente, diretórios regulares verificados e nomes fixos, criação exclusiva de fixtures, ambiente mínimo explícito e executável absoluto de shell/sistema verificado. Reutilizar princípios M03, não estado mutável; sem execução de Markdown arbitrário, scripts baixados, segredos herdados, perfis/histórico reais, serviços externos, elevação ou Python/Git obrigatórios ao aluno. Inspecionar cada componente por lstat antes de acesso/descida e após execução; rejeitar symlinks, junctions, reparse points, objetos não regulares, inventário inesperado, hard links múltiplos, bytes incorretos e substituição. Verificações pré/pós não são sandbox atômica contra adversário concorrente.
+
+Supervisor: criar somente workers finitos não daemon a partir de comandos fixos; reter Popen/relação de filho direto ou handle estável nativo de processo/job, identidade de criação esperada e handshake privado ready/nonce. Nunca aceitar PID informado pelo aluno, busca por nome, wildcard, PID de sistema, grupo arbitrário ou árvore recursiva. POSIX: manter vínculo de filho direto sem reap até conclusão; distinguir terminado/zumbi e wait/reap, usar identidade de criação quando disponível; não alegar que checagem isolada de PID elimina corrida de reutilização. Windows: validar handle/identidade de criação e vida antes de operação por PID; se não puder vincular identidade à ação com segurança, não emitir parada por PID. Preferir saída cooperativa, depois término controlado só de filho/handle ainda próprio, espera limitada e limpeza em finally; sem escalonamento cego, kill amplo ou repetir sobre identidade alterada. Rastrear cada worker/job aninhado, confirmar nenhum filho próprio vivo, fechar handles e sockets. Limpeza inesperada ou não comprovável é falha, não PASS. Captura limitada e deadlines menores que timeout CI; workers expiram por si mesmo se supervisor falhar. Ensino interativo requer sessão explicitamente descartável, filho finito dedicado e vínculo verificado; sem condições seguras, ler transcrição fictícia, nunca substituir por processos reais.
+
+Permissões: apenas arquivos regulares descartáveis fixos; conferir link count e identidade pré/pós, usar verificação/mutação por descritor quando disponível e rejeitar substituição insegura. Guardar modo/atributo inicial exato, testar modo POSIX reversível só do dono ou atributo Windows somente leitura, restaurar antes de remover; sem chmod recursivo, editar ACL, mudar proprietário/contas, caminhos de sistema ou admin. ACL e acesso efetivo diferem; não alegar negação de acesso em conta privilegiada ou apenas por atributo Windows. Rejeitar alvo inseguro antes do efeito; usar hard link de mesmo conteúdo e sentinela externa em raiz descartável maior para provar ausência de mutação externa. Sem garantia contra trocas adversariais concorrentes.
+
+Rede: registros fictícios offline e, se suportado, bind apenas a 127.0.0.1 ou ::1 numéricos (sem wildcard), porta efêmera do SO, endpoint próprio, conexão limitada e payload exato; verificar endereço vinculado e fechar ambos os lados em finally. Sem DNS externo, sondagem de hostname, scan, ping público, mudanças de firewall ou adaptador. Diagnósticos somente leitura podem expor host: filtrar antes de emitir, sem dumps completos, nomes/SIDs/IPs/PIDs/caminhos/argumentos reais, credenciais ou stderr inesperado bruto. Logs só rótulos fixos, booleanos, contagens, durações e categorias sanitizadas. Falhar fechado em caso nativo obrigatório inseguro/inviável; casos ilustrativos e sintéticos rotulados, sem substituição silenciosa ou skip contado como PASS nativo. Exceção material de cobertura exige aprovação antes do aceite.
+
+## Oráculos e plano de regressão
+
+Para saída fictícia, exigir registros ASCII exatos, LF/CRLF consistente conforme ambiente, newline final, status esperado e stderr (vazio salvo erro controlado explícito); sem trim ou normalização ampla. Para campos variáveis, interpretar só esquema limitado esperado, rejeitar registros extras/ausentes/duplicados e tipos desconhecidos, comparar PID/identidade de criação esperados privados, modo/atributo, tamanho ou tupla socket e relações semânticas (capacidade não negativa, disponível não superior à capacidade), emitir só vereditos sanitizados. Para erros intencionais, conferir categoria discriminante, status fixo exato onde portátil, senão status documentado por plataforma e tipo estruturado, mais sentinela intacta e contraste positivo. Verificar ciclo de vida e restauração pré/pós inclusive invocação falha. START/VERIFIED com rótulo/caso exato, status e duração; VERIFIED só após oráculo e limpeza aprovados. Distinguir processo real observado, interpretação de fixture, negativo simulado, execução de método unitário e contagem de subprocessos filhos.
+
+18 novos métodos M04 provisórios: (1) casos fixos/allowlist de transporte, (2) raiz/inventário/bytes, (3) symlink/junction/reparse, (4) hardlink/sentinela, (5) substituição pré/pós, (6) divergência de vínculo/identidade e reutilização de PID simulada, (7) rejeitar alvo não próprio antes de chamada, (8) conclusão cooperativa, (9) término limitado e reap, (10) limpeza em falha/timeout, (11) limpeza job/filhos, (12) restauração modo/atributo, (13) ACL somente leitura e distinção de acesso, (14) oráculo identidade/campos sistema, (15) endpoint só loopback e limpeza socket, (16) discriminação de erros, (17) streams/forma/sanitização exatos, (18) precondições documentais e paridade de comandos. Incluir positivos e negativos pertinentes, separar asserções nativas de mocks sintéticos; simular chamadas proibidas e afirmar zero invocações; sentinela externa intacta no sucesso/falha. Acrescentar um método curricular com 27 documentos positivos, mutações navegação/seção/objetivo/caminho e rejeição de pré-requisito; preservar teste histórico de colisão de caminho planejado usando próximo módulo ainda planejado em 06B/C, sem excluir o controle. Não reduzir oráculos anteriores. Contagens provisórias; reconciliar código, logs reais, aplicabilidade e subcasos antes dos gates.
+
+Pós-merge: 321 execuções de métodos unitários (107 por runner; 31 M03 cada, 93 agregados), 45/45 etapas, 42 grupos M03/84 comandos/6 filhos, 4 sondagens PowerShell, 88 pares START/VERIFIED; 12 aceites FMA-14/12 filhos, 6 componentes CMD/4 filhos, 11 fixtures batch, 4 observações históricas (legacy herdado 1/2, prior-inline herdado 1/3, reset 2/2 e 3/3), 12 ordens FMA-15, 16 subprocessos Bash documentais, 72 subcasos de bytes CR-05 e 72 estruturais, 15 classificações positivas/90 negativas e 3 controles de sanitização. Cinco métodos de runtime por runner. 202 blobs, 182 Markdown, 90 aulas, 21 documentos M03/210 seções/183 links locais, 69 blobs anteriores preservados. Regressões: seis smokes originais, 17 M00, 48 M01, 42 grupos M02/193 comandos (133 originais preservados), 30 rejeições semânticas reais, 18 cenários nativos hard link/36 escritas adicionais, 9 controles nativos de aspas CMD, 90 controles GNU/BSD, 87 construções CMD, 18 rejeições de transporte, 75 rejeições semânticas sintéticas, 3 controles de aliases de origem.
+
+Workflow 46967226174 tentativa 1: Ubuntu 143771484134 e Windows 143771484509 aprovados; macOS 143771484178 cancelado sem etapas, log 404 BlobNotFound. Tentativa 2: Ubuntu 144288946220 e Windows 144289020618 com logs normalizados idênticos aos originais (672/942 linhas), novo macOS 144288943472 aprovado (807 linhas), todos na main exata. Contar cada runner uma vez. Causa do cancelamento e mecanismo exato histórico do parser CMD não comprovados. Filhos derivados de código fixo e registros pais; subcasos sintéticos derivados do código e métodos agregados aprovados, não telemetria individual. Sem alegar segurança ou compatibilidade universal. Seções candidatas históricas descrevem suas etapas, não findings atuais abertos.
+
+## Plano de implementação e tarefas
+
+06A: somente documentação aprovada, branch feat/processes-permissions da baseline exata; consolidar Sprint 05 e preparar esta especificação, plano, tarefas e matriz. Sem alterar aulas M04, manifesto, código, workflow ou governança. 06B: aprovação separada, materializar exatamente 27 caminhos reservados, dez seções localizadas, linha de idiomas e navegação intramódulo; preservar títulos/objetivos/pré-requisitos exatos, acrescentar acesso M04 nos READMEs do guia somente após materialização; publicar nove entradas atomicamente com arquivos correspondentes e adaptar testes específicos de publicação na etapa autorizada pertinente. 06C: aprovação separada, implementar scripts/m04_smoke.py e tests/test_m04_smoke.py com stdlib Python, acrescentar regressão curricular e exatamente uma etapa fixa M04 ao quality.yml preservando nomes checks, timeouts, pins actions, permissões e etapas anteriores. Se necessário, incluir trio de locales M04 em required_groups do bootstrap com testes, preservando checks; reconciliar escopo antes de editar. PR candidato feat: publish M04 processes and permissions. Inspecionar diff, parent/tree/autoria, rodar testes disponíveis e declarar limites; PR só após implementação autorizada, sem merge. 06D: CI real 3/3, 16 etapas por runner / 48 agregadas planejadas, merge sintético e checks HEAD exatos, Codex HEAD exato, resolver findings, auditoria independente separada 22/22 pré-merge; verde não autoriza merge. 06E: squash explicitamente autorizado com expected HEAD; conferir commit/tree/parent único/assinatura/exclusão branch/proteção, CI real main, preservar evidências, encerrar 24/24. Parar em drift, caso inseguro ou falha inesperada; correções só na branch autorizada. Rollback pré-merge é não promover; após merge, revert exige PR revisado separado, nunca reset main. Sem release, tag, consumidor/registry, outro guia, web, identidade ou infraestrutura.
+
+- [ ] 06A documentar escopo, conferir baseline e registrar commit/tree; sem implementação.
+- [ ] 06B materializar aulas e conferir paridade, links e nove transições exatas de status.
+- [ ] 06C implementar casos fixos, testes positivos/negativos, etapa CI e PR candidato.
+- [ ] 06D inspecionar logs reais, Codex e auditoria independente, corrigir com aprovação.
+- [ ] 06E squash explícito e conferir main, encerramento 24/24.
+
+## Critérios de aceite
+
+Todos os critérios pendentes de evidência formal; 01–22 pré-merge, 23–24 somente ciclo de vida.
+
+- [ ] AC-06.01 · Encerramento Sprint 05 e baseline exata
+- [ ] AC-06.02 · Governança intacta
+- [ ] AC-06.03 · Especificação, plano e tarefas trilíngues
+- [ ] AC-06.04 · Nove IDs M04 existentes
+- [ ] AC-06.05 · 27 arquivos de aulas localizados
+- [ ] AC-06.06 · 90 blobs anteriores preservados
+- [ ] AC-06.07 · Paridade estrutural e semântica material
+- [ ] AC-06.08 · Títulos, objetivos, ordem e dependências canônicos
+- [ ] AC-06.09 · 264 caminhos intactos
+- [ ] AC-06.10 · Inventário Standard intacto
+- [ ] AC-06.11 · Contrato 0.2.0 intacto
+- [ ] AC-06.12 · 39 publicados / 49 planejados somente após materialização
+- [ ] AC-06.13 · Inspeção e identidade de processos
+- [ ] AC-06.14 · Jobs e encerramento seguro
+- [ ] AC-06.15 · Permissões, atributos e ACLs
+- [ ] AC-06.16 · Identidade e privilégio mínimo
+- [ ] AC-06.17 · Informações de sistema e diagnóstico local de rede
+- [ ] AC-06.18 · Classificação de erros e status
+- [ ] AC-06.19 · Troubleshooting reproduzível
+- [ ] AC-06.20 · Isolamento, oráculos estritos, cleanup e regressões de segurança
+- [ ] AC-06.21 · CI real nos três runners e regressões anteriores
+- [ ] AC-06.22 · Codex no HEAD exato e auditoria final independente
+- [ ] AC-06.23 · Squash explicitamente autorizado
+- [ ] AC-06.24 · Validação pós-merge e encerramento
