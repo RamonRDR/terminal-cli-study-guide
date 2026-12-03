@@ -204,6 +204,85 @@ class ProcessPermissionTests(unittest.TestCase):
             self.assertIsNotNone(spawned[0].returncode)
             lab.check()
 
+    def test_windows_retained_handle_identity_and_native_stop(self):
+        expected = (42, 123, 456)  # synthetic identity, never used for a native effect
+        m._verify_windows_handle(expected, (expected, m.WAIT_LIVE, m.STILL_ACTIVE),
+                                 m.WAIT_LIVE, m.STILL_ACTIVE)
+        for observed in (((43, 123, 456), m.WAIT_LIVE, m.STILL_ACTIVE),
+                         ((42, 124, 456), m.WAIT_LIVE, m.STILL_ACTIVE),
+                         ((42, 123, 457), m.WAIT_LIVE, m.STILL_ACTIVE),
+                         (expected, m.WAIT_SIGNALED, 0),
+                         (expected, m.WAIT_LIVE, 0)):
+            with self.assertRaises(RuntimeError):
+                m._verify_windows_handle(expected, observed, m.WAIT_LIVE, m.STILL_ACTIVE)
+        if os.name == "nt":
+            exe = m.shell_runtime("CMD")
+            with m.laboratory() as lab:
+                self.assertEqual(m.run_case(lab, "CMD", exe, m.Case("stop-process", 2)),
+                                 "native-CMD-inspection+supervised-Windows-handle-stop")
+            print("M04 M04-01 unit native Windows owned handle stop: verified", flush=True)
+        else:
+            print("M04 M04-01 unit identity controls: synthetic only on non-Windows", flush=True)
+
+    def test_windows_retained_handle_failure_and_timeout(self):
+        with m.laboratory() as lab:
+            with patch("scripts.m04_smoke._request_windows_stop") as request:
+                with self.assertRaises(RuntimeError):
+                    m.Worker(lab, {}).terminate_windows_owned()
+                request.assert_not_called()
+            if os.name != "nt":
+                print("M04 M04-01 unit unbound guard: synthetic only on non-Windows", flush=True)
+                return
+            exe = m.shell_runtime("CMD")
+            env = m.environment(lab, "CMD", exe)
+            with m.Worker(lab, env, retain_windows_identity=True) as worker:
+                expected = worker._windows_identity
+                # Mutate only the private expected creation identity, not any
+                # actual handle/PID. A real owned child remains live.
+                worker._windows_identity = (expected[0], expected[1], expected[2] + 1)
+                try:
+                    with patch("scripts.m04_smoke._request_windows_stop") as request:
+                        with self.assertRaises(RuntimeError):
+                            worker.terminate_windows_owned()
+                        request.assert_not_called()
+                finally:
+                    worker._windows_identity = expected
+                # Request and wait are mocked to prove timeout cannot be a
+                # PASS. Context cleanup then uses the actual retained child.
+                with patch("scripts.m04_smoke._request_windows_stop") as request, \
+                        patch.object(worker.process, "wait",
+                                     side_effect=subprocess.TimeoutExpired([], 5)):
+                    with self.assertRaisesRegex(RuntimeError, "termination timeout"):
+                        worker.terminate_windows_owned()
+                    request.assert_called_once_with(worker._windows_handle)
+                self.assertIsNone(worker.process.poll())
+            self.assertIsNotNone(worker.process.returncode)
+            self.assertTrue(worker._windows_handle.closed)
+            lab.check()
+            print("M04 M04-01 unit mismatch/timeout controls and native cleanup: verified",
+                  flush=True)
+
+    def test_windows_native_architecture_independent_oracle(self):
+        for code, machine, architecture in ((0, 0x014c, "x86"), (5, 0x01c4, "arm"),
+                                             (9, 0x8664, "amd64"), (12, 0xaa64, "arm64")):
+            self.assertEqual(m.verify_windows_architecture_codes(code, machine), architecture)
+        for code, machine in ((9, 0xaa64), (12, 0x8664), (65535, 0x8664),
+                              (9, 0), (True, 0x014c)):
+            with self.assertRaises(RuntimeError):
+                m.verify_windows_architecture_codes(code, machine)
+        if os.name == "nt":
+            exe = m.shell_runtime("CMD")
+            with m.laboratory() as lab:
+                self.assertEqual(m.run_case(lab, "CMD", exe, m.Case("system-info", 1)),
+                                 "native-CMD-version+supervised-Windows-architecture")
+            print("M04 M04-02 unit native Windows architecture and CMD version: verified",
+                  flush=True)
+        else:
+            with self.assertRaises(RuntimeError):
+                m.windows_native_architecture()
+            print("M04 M04-02 unit architecture mapping: synthetic only on non-Windows",
+                  flush=True)
+
     def test_permission_restoration(self):
         label = cases(m.sys.platform)[0][0]
         exe = m.shell_runtime(label)

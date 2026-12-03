@@ -1,7 +1,7 @@
 """Fixed M04 cases; never execute learner Markdown or accept external targets.
 
-The supervisor owns all children and sockets. CMD PID-targeted termination is
-an explicit HOLD, not a synthetic PASS. No concurrent-adversary sandbox.
+The supervisor owns all children and sockets. CMD termination uses the
+approved retained Windows child handle, never taskkill. No concurrent-adversary sandbox.
 """
 from contextlib import contextmanager
 import csv
@@ -474,8 +474,68 @@ WORKER = (
 )
 
 
+# M04-01: native Windows operations only on the handle of a direct child
+# created by this supervisor. No OpenProcess, PID-targeted stop, or fallback.
+WINDOWS_STOP_EXIT = 73
+WAIT_SIGNALED = 0
+WAIT_LIVE = 258
+STILL_ACTIVE = 259
+
+
+def _windows_handle_snapshot(handle):
+    """Private identity/state query for an already retained child handle."""
+    require(os.name == "nt" and not handle.closed, "Windows owned handle unavailable")
+    import ctypes as c
+    from ctypes import wintypes as w
+    kernel = c.WinDLL("kernel32", use_last_error=True)
+    kernel.GetProcessId.argtypes = [w.HANDLE]
+    kernel.GetProcessId.restype = w.DWORD
+    kernel.GetProcessTimes.argtypes = [w.HANDLE] + [c.POINTER(w.FILETIME)] * 4
+    kernel.GetProcessTimes.restype = w.BOOL
+    kernel.WaitForSingleObject.argtypes = [w.HANDLE, w.DWORD]
+    kernel.WaitForSingleObject.restype = w.DWORD
+    kernel.GetExitCodeProcess.argtypes = [w.HANDLE, c.POINTER(w.DWORD)]
+    kernel.GetExitCodeProcess.restype = w.BOOL
+    native = w.HANDLE(int(handle))
+    pid = kernel.GetProcessId(native)
+    created, exited, user, system = (w.FILETIME() for _ in range(4))
+    require(pid > 0 and kernel.GetProcessTimes(native, c.byref(created),
+            c.byref(exited), c.byref(system), c.byref(user)), "owned handle identity query failed")
+    ticks = (created.dwHighDateTime << 32) | created.dwLowDateTime
+    require(ticks > 0, "owned handle creation identity missing")
+    state = kernel.WaitForSingleObject(native, 0)
+    require(state in (WAIT_SIGNALED, WAIT_LIVE), "owned handle wait query failed")
+    exit_code = w.DWORD()
+    require(kernel.GetExitCodeProcess(native, c.byref(exit_code)), "owned handle exit query failed")
+    return (int(handle), pid, ticks), state, exit_code.value
+
+
+def _verify_windows_handle(expected, observed, state, exit_code):
+    require(expected is not None and observed[0] == expected
+            and observed[1] == state and observed[2] == exit_code,
+            "owned Windows handle identity or state mismatch")
+
+
+def _request_windows_stop(handle):
+    """Private effect, called only after Worker validates its own live handle."""
+    require(os.name == "nt" and not handle.closed, "Windows owned handle unavailable")
+    import ctypes as c
+    from ctypes import wintypes as w
+    kernel = c.WinDLL("kernel32", use_last_error=True)
+    kernel.TerminateProcess.argtypes = [w.HANDLE, w.UINT]
+    kernel.TerminateProcess.restype = w.BOOL
+    require(kernel.TerminateProcess(w.HANDLE(int(handle)), WINDOWS_STOP_EXIT),
+            "owned Windows termination request failed")
+
+
 class Worker:
-    def __init__(self, lab, env):
+    def __init__(self, lab, env, retain_windows_identity=False):
+        require(type(retain_windows_identity) is bool and
+                (not retain_windows_identity or os.name == "nt"),
+                "invalid Windows handle supervision scope")
+        self._retain_windows_identity = retain_windows_identity
+        self._windows_handle = None
+        self._windows_identity = None
         self.lab = lab
         self.nonce = secrets.token_hex(16)
         self._process = None
@@ -496,6 +556,15 @@ class Worker:
                 cwd=self.lab.work, env=self.env, stdin=subprocess.DEVNULL,
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             self._pid = self.process.pid
+            if self._retain_windows_identity:
+                # CPython Popen retains the original CreateProcess handle.
+                # Bind it immediately, before the private readiness handshake.
+                self._windows_handle = self.process._handle
+                snapshot = _windows_handle_snapshot(self._windows_handle)
+                require(snapshot[0][1] == self._pid and snapshot[0][0] == int(self._windows_handle),
+                        "created child handle mismatch")
+                _verify_windows_handle(snapshot[0], snapshot, WAIT_LIVE, STILL_ACTIVE)
+                self._windows_identity = snapshot[0]
             deadline = time.monotonic() + READY_TIMEOUT
             while not (self.lab.work / "ready.txt").exists():
                 require(self.process.poll() is None and time.monotonic() < deadline,
@@ -514,6 +583,7 @@ class Worker:
         except BaseException:
             if self.process is not None:
                 stop_owned(self.process)
+                self._close_windows_handle()
             raise
 
     def owned_pid(self):
@@ -536,10 +606,48 @@ class Worker:
         require(code == 0, "cooperative exit status")
         self.lab.check()
 
+    def terminate_windows_owned(self):
+        """Terminate only this newly created finite Windows maintenance worker."""
+        require(self._retain_windows_identity and self._windows_handle is not None
+                and self._windows_identity is not None
+                and self.process is not None
+                and self.process._handle is self._windows_handle,
+                "missing retained Windows child handle")
+        pid = self.owned_pid()
+        require(pid == self._windows_identity[1], "Windows worker PID mismatch")
+        handle = self._windows_handle
+        # Recheck creation identity and native unsignaled state immediately
+        # before the effect. The effect uses this same handle, not its PID.
+        _verify_windows_handle(self._windows_identity, _windows_handle_snapshot(handle),
+                               WAIT_LIVE, STILL_ACTIVE)
+        _request_windows_stop(handle)
+        try:
+            code = self.process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            raise GuardError("owned Windows termination timeout") from None
+        require(code == WINDOWS_STOP_EXIT, "owned Windows termination exit mismatch")
+        _verify_windows_handle(self._windows_identity, _windows_handle_snapshot(handle),
+                               WAIT_SIGNALED, WINDOWS_STOP_EXIT)
+        self.lab.check()
+        print("M04 supervised Windows retained handle termination verified; exit=73; signaled=true",
+              flush=True)
+
+    def _close_windows_handle(self):
+        if self._windows_handle is not None:
+            require(self.process.returncode is not None
+                    and self.process._handle is self._windows_handle,
+                    "Windows handle cleanup not confirmed")
+            # Popen's CPython Handle.Close is idempotent and owns this handle.
+            # Do not close a live or unconfirmed process handle.
+            self._windows_handle.Close()
+            require(self._windows_handle.closed, "Windows handle close not confirmed")
+            print("M04 supervised Windows retained handle closed", flush=True)
+
     def __exit__(self, typ, value, traceback):
         if self.process is not None:
             # Cleanup uses retained Popen, never a saved PID or lookup.
             stop_owned(self.process)
+            self._close_windows_handle()
             print(f"M04 supervised worker reaped; status={self.process.returncode}", flush=True)
         self.lab.check()
 
@@ -689,6 +797,60 @@ def verify_identity(label, result, index):
     else:
         records(label, result, (sid if index == 1 else ("True" if role else "False"),))
     return elevated
+
+
+# M04-02: native host architecture is distinct from Python bitness,
+# the CMD shell, the environment and the Windows version string.
+def verify_windows_architecture_codes(processor_arch, native_machine):
+    system_info = {0: "x86", 5: "arm", 9: "amd64", 12: "arm64"}
+    image_machine = {0x014c: "x86", 0x01c4: "arm", 0x8664: "amd64", 0xaa64: "arm64"}
+    require(type(processor_arch) is int and type(native_machine) is int
+            and processor_arch in system_info and native_machine in image_machine,
+            "unsupported native Windows architecture")
+    require(system_info[processor_arch] == image_machine[native_machine],
+            "native Windows architecture disagreement")
+    return image_machine[native_machine]
+
+
+def windows_native_architecture():
+    """Read-only own-process/native OS queries; fail closed on disagreement.
+
+    GetNativeSystemInfo can report an emulated architecture in some ARM
+    configurations. Do not infer native host architecture from that result
+    alone: require IsWow64Process2's native machine result to agree.
+    """
+    require(os.name == "nt", "Windows architecture API outside Windows")
+    import ctypes as c
+    from ctypes import wintypes as w
+
+    class SystemInfo(c.Structure):
+        _fields_ = [
+            ("processor_architecture", w.WORD), ("reserved", w.WORD),
+            ("page_size", w.DWORD), ("minimum_address", c.c_void_p),
+            ("maximum_address", c.c_void_p), ("active_processor_mask", c.c_size_t),
+            ("number_of_processors", w.DWORD), ("processor_type", w.DWORD),
+            ("allocation_granularity", w.DWORD), ("processor_level", w.WORD),
+            ("processor_revision", w.WORD),
+        ]
+
+    kernel = c.WinDLL("kernel32", use_last_error=True)
+    kernel.GetCurrentProcess.argtypes = []
+    kernel.GetCurrentProcess.restype = w.HANDLE
+    kernel.GetNativeSystemInfo.argtypes = [c.POINTER(SystemInfo)]
+    kernel.GetNativeSystemInfo.restype = None
+    probe = getattr(kernel, "IsWow64Process2", None)
+    require(probe is not None, "native Windows architecture API unavailable")
+    probe.argtypes = [w.HANDLE, c.POINTER(w.USHORT), c.POINTER(w.USHORT)]
+    probe.restype = w.BOOL
+    info = SystemInfo()
+    kernel.GetNativeSystemInfo(c.byref(info))
+    require(info.page_size > 0 and info.number_of_processors > 0,
+            "native Windows system info invalid")
+    process_machine, native_machine = w.USHORT(), w.USHORT()
+    require(probe(kernel.GetCurrentProcess(), c.byref(process_machine),
+                  c.byref(native_machine)), "native Windows machine query failed")
+    # Pseudo-handle of the current process: never close it.
+    return verify_windows_architecture_codes(info.processor_architecture, native_machine.value)
 
 
 def verify_os(label, result):
@@ -964,7 +1126,13 @@ def run_case(lab, label, executable, case):
                 worker.finish()
             evidence = "native-shell+supervised-cooperative"
         elif label == "CMD":
-            raise Hold(HOLD_CMD)
+            with Worker(lab, env, retain_windows_identity=True) as worker:
+                pid = worker.owned_pid()
+                verify_inspection(label, invoke(lab, label, executable, "inspect", worker),
+                                  pid, os.getpid())
+                worker.terminate_windows_owned()
+            require(worker._windows_handle.closed, "Windows child handle not closed")
+            evidence = "native-CMD-inspection+supervised-Windows-handle-stop"
         elif label in PS:
             records(label, call("stop-job"), ("stopped",))
         else:
@@ -985,7 +1153,10 @@ def run_case(lab, label, executable, case):
         if index == 1:
             verify_os(label, call("os"))
             if label == "CMD":
-                raise Hold("HOLD M04-02: native CMD OS version verified; architecture not verified")
+                architecture = windows_native_architecture()
+                print(f"M04 supervised Windows native architecture verified; architecture={architecture}",
+                      flush=True)
+                evidence = "native-CMD-version+supervised-Windows-architecture"
         else:
             verify_disk(label, call("disk"), lab)
     elif name == "network-diagnostics":
