@@ -1131,7 +1131,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/processes/README.md",
             "pt-BR": "modules/m04/processes/README.pt-BR.md",
@@ -1164,7 +1164,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/jobs/README.md",
             "pt-BR": "modules/m04/jobs/README.pt-BR.md",
@@ -1197,7 +1197,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/stop-process/README.md",
             "pt-BR": "modules/m04/stop-process/README.pt-BR.md",
@@ -1230,7 +1230,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/permissions/README.md",
             "pt-BR": "modules/m04/permissions/README.pt-BR.md",
@@ -1263,7 +1263,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/identity/README.md",
             "pt-BR": "modules/m04/identity/README.pt-BR.md",
@@ -1296,7 +1296,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/system-info/README.md",
             "pt-BR": "modules/m04/system-info/README.pt-BR.md",
@@ -1329,7 +1329,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/network-diagnostics/README.md",
             "pt-BR": "modules/m04/network-diagnostics/README.pt-BR.md",
@@ -1362,7 +1362,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/error-diagnostics/README.md",
             "pt-BR": "modules/m04/error-diagnostics/README.pt-BR.md",
@@ -1395,7 +1395,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/troubleshooting/README.md",
             "pt-BR": "modules/m04/troubleshooting/README.pt-BR.md",
