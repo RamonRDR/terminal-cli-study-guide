@@ -468,6 +468,42 @@ class CurriculumTests(unittest.TestCase):
         self.assertTrue(any("unpublished prerequisite" in error for error in
             validate_manifest(data, self.schema, paths, contents)))
 
+    def test_m04_publication_and_navigation_regression(self):
+        paths, contents = self.publication_data()
+        entries = self.published["modules"][4]["entries"]
+        self.assertEqual(len(entries), 9)
+        self.assertTrue(all(e["status"] == "published" for e in entries))
+        self.assertEqual(len([p for p in paths if p.startswith("modules/m04/")]), 27)
+        for index, entry in enumerate(entries):
+            neighbors = [e for e in entries[max(0, index-1):index+2] if e is not entry]
+            for locale, path in entry["localizedPaths"].items():
+                original = contents[path]
+                rows = original.splitlines()
+                self.assertEqual(lesson_errors(entry, locale, original, neighbors), [])
+                for row in (rows[2], rows[-1]):
+                    for replacement in ("<!-- " + row + " -->", "    " + row,
+                                        "> " + row, "~~~markdown\n" + row + "\n~~~",
+                                        row.replace(" · ", " ·  ", 1)):
+                        self.assertTrue(lesson_errors(entry, locale,
+                            original.replace(row, replacement, 1), neighbors))
+                objective = entry["objectives"][locale][0]
+                self.assertTrue(lesson_errors(entry, locale,
+                    original.replace(objective, "incorrect objective", 1), neighbors))
+                self.assertTrue(lesson_errors(entry, locale,
+                    original.replace("\n", "\u2028"), neighbors))
+                self.assertEqual(lesson_errors(entry, locale,
+                    original.replace("\n", "\r\n"), neighbors), [])
+                heading = next(line for line in rows if line.startswith("## "))
+                self.assertTrue(lesson_errors(entry, locale,
+                    original.replace(heading, "## Wrong section", 1), neighbors))
+                self.assertTrue(any("published path" in error for error in
+                    validate_manifest(self.published, self.schema,
+                                      [p for p in paths if p != path], contents)))
+        data = copy.deepcopy(self.published)
+        data["modules"][4]["entries"][0]["status"] = "planned"
+        self.assertTrue(any("unpublished prerequisite" in error for error in
+            validate_manifest(data, self.schema, paths, contents)))
+
     def test_unknown_schema_keyword(self):
         self.assertTrue(schema_errors({}, {"unsupported": True}))
 

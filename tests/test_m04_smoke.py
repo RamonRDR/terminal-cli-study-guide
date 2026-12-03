@@ -1,0 +1,300 @@
+"""M04 safety controls; native evidence is separate from synthetic subcases."""
+import os
+from pathlib import Path
+import re
+import socket
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from scripts import m04_smoke as m
+from scripts.shell_smoke import cases
+from scripts.validate import ROOT, required_groups
+
+
+class ProcessPermissionTests(unittest.TestCase):
+    def test_fixed_inventory_and_transport(self):
+        planned = m.planned_cases()
+        self.assertEqual(len(planned), 18)
+        self.assertEqual(len(set(planned)), 18)
+        self.assertEqual(sum(len(m.planned_cases()) * len(cases(p))
+                             for p in ("linux", "win32", "darwin")), 108)
+        for label in m.LABELS:
+            table = m.command_table(label)
+            self.assertIn("inspect", table)
+            self.assertNotIn("arbitrary", table)
+            self.assertFalse(any("taskkill" in text.lower() for text in table.values()))
+        self.assertNotIn("terminate", m.command_table("CMD"))
+        self.assertIn("HOLD", m.HOLD_CMD)
+        with self.assertRaises(ValueError):
+            m.command_table("unknown")
+
+    def test_exclusive_fixture_inventory_and_bytes(self):
+        with m.laboratory() as lab:
+            lab.check()
+            with self.assertRaises(RuntimeError):
+                lab.add("note.txt", b"replacement")
+            with self.assertRaises(RuntimeError):
+                lab.add("../escape.txt", b"x")
+            extra = lab.work / "extra.txt"
+            extra.write_bytes(b"x")
+            try:
+                with self.assertRaises(RuntimeError):
+                    lab.check()
+            finally:
+                extra.unlink()
+            note = lab.work / "note.txt"
+            note.write_bytes(b"wrong")
+            try:
+                with self.assertRaises(RuntimeError):
+                    lab.check()
+            finally:
+                note.write_bytes(m.NOTE)
+
+    def test_reparse_or_nonregular_rejected(self):
+        with m.laboratory() as lab:
+            p = lab.work / "unexpected.txt"
+            p.mkdir()
+            try:
+                with self.assertRaises(RuntimeError):
+                    lab.check(("unexpected.txt",))
+            finally:
+                p.rmdir()
+            # Windows symbolic link creation may need extra privilege;
+            # native hardlink is a separate mandatory test. Model the
+            # metadata rejection without requesting elevation.
+            if os.name != "nt":
+                for target in (lab.sentinel, lab.outer / "absent.txt"):
+                    p.symlink_to(target)
+                    try:
+                        with self.assertRaises(RuntimeError):
+                            lab.check(("unexpected.txt",))
+                    finally:
+                        p.unlink()
+            from types import SimpleNamespace
+            import stat
+            fake = SimpleNamespace(st_mode=stat.S_IFREG | 0o600, st_nlink=1,
+                                   st_file_attributes=0x400)
+            with patch.object(Path, "lstat", return_value=fake), \
+                 patch.object(Path, "is_symlink", return_value=False), \
+                 patch.object(Path, "is_junction", return_value=False, create=True):
+                with self.assertRaises(RuntimeError):
+                    m.plain(p)
+
+    def test_hardlink_external_sentinel(self):
+        with m.laboratory() as lab:
+            path = lab.add("probe.txt", m.SENTINEL)
+            backup = lab.work / "original.txt"
+            path.rename(backup)
+            os.link(lab.sentinel, path)
+            try:
+                with self.assertRaises(RuntimeError):
+                    lab.check(("original.txt",))
+                self.assertEqual(lab.sentinel.read_bytes(), m.SENTINEL)
+            finally:
+                path.unlink()
+                backup.rename(path)
+            lab.check()
+
+    def test_same_bytes_replacement_rejected(self):
+        with m.laboratory() as lab:
+            path = lab.work / "note.txt"
+            backup = lab.work / "original.txt"
+            path.rename(backup)
+            path.write_bytes(m.NOTE)
+            try:
+                with self.assertRaises(RuntimeError):
+                    lab.check(("original.txt",))
+            finally:
+                path.unlink()
+                backup.rename(path)
+            lab.check()
+            label = cases(m.sys.platform)[0][0]
+            exe = m.shell_runtime(label)
+            def mutate(*args, **kwargs):
+                path.rename(backup)
+                path.write_bytes(m.NOTE)
+                return subprocess.CompletedProcess([], 0, b"cooperative\n", b"")
+            try:
+                with patch("scripts.m04_smoke.bounded", side_effect=mutate) as run:
+                    with self.assertRaises(RuntimeError):
+                        m.invoke(lab, label, exe, "cooperative")
+                    run.assert_called_once()
+            finally:
+                if backup.exists():
+                    path.unlink()
+                    backup.rename(path)
+            lab.check()
+
+    def test_worker_identity_precondition(self):
+        with m.laboratory() as lab:
+            worker = m.Worker(lab, {})
+            with self.assertRaises(RuntimeError):
+                worker.owned_pid()
+            self.assertFalse(worker.ready)
+            self.assertIsNone(worker.process)
+
+    def test_unowned_target_rejected_before_native_call(self):
+        with m.laboratory() as lab:
+            label = m.cases(m.sys.platform)[0][0]
+            exe = m.shell_runtime(label)
+            with patch("scripts.m04_smoke.bounded") as run:
+                with self.assertRaises(RuntimeError):
+                    m.invoke(lab, label, exe, "inspect", object())
+                run.assert_not_called()
+                with self.assertRaises(RuntimeError):
+                    m.invoke(lab, label, exe, "inspect")
+                run.assert_not_called()
+
+    def test_cooperative_owned_worker(self):
+        label = cases(m.sys.platform)[0][0]
+        exe = m.shell_runtime(label)
+        with m.laboratory() as lab:
+            with m.Worker(lab, m.environment(lab, label, exe)) as worker:
+                self.assertGreater(worker.owned_pid(), 0)
+                nonce = worker.nonce
+                worker.nonce = "wrong"
+                try:
+                    with self.assertRaises(RuntimeError):
+                        worker.owned_pid()
+                finally:
+                    worker.nonce = nonce
+                worker.finish()
+                self.assertEqual(worker.process.returncode, 0)
+                with self.assertRaises(RuntimeError):
+                    worker.owned_pid()
+            lab.check()
+
+    def test_native_owned_cleanup(self):
+        label = cases(m.sys.platform)[0][0]
+        exe = m.shell_runtime(label)
+        with m.laboratory() as lab:
+            with m.Worker(lab, m.environment(lab, label, exe)) as worker:
+                m.stop_owned(worker.process)
+                self.assertIsNotNone(worker.process.returncode)
+            lab.check()
+
+    def test_worker_cleanup_after_exception(self):
+        label = cases(m.sys.platform)[0][0]
+        exe = m.shell_runtime(label)
+        with m.laboratory() as lab:
+            with self.assertRaisesRegex(RuntimeError, "fictional failure"):
+                with m.Worker(lab, m.environment(lab, label, exe)) as worker:
+                    raise RuntimeError("fictional failure")
+            self.assertIsNotNone(worker.process.returncode)
+
+    def test_timeout_cleanup(self):
+        label = cases(m.sys.platform)[0][0]
+        exe = m.shell_runtime(label)
+        with m.laboratory() as lab:
+            env = m.environment(lab, label, exe)
+            spawned = []
+            real_popen = subprocess.Popen
+            def capture(*args, **kwargs):
+                process = real_popen(*args, **kwargs)
+                spawned.append(process)
+                return process
+            with patch("scripts.m04_smoke.subprocess.Popen", side_effect=capture):
+                with self.assertRaisesRegex(RuntimeError, "shell timeout"):
+                    m.bounded([str(m.verified_executable(m.sys.executable)), "-I", "-S",
+                               "-B", "-c", "import time; time.sleep(3)"],
+                              lab.work, env, timeout=.05)
+            self.assertEqual(len(spawned), 1)
+            self.assertIsNotNone(spawned[0].returncode)
+            lab.check()
+
+    def test_permission_restoration(self):
+        label = cases(m.sys.platform)[0][0]
+        exe = m.shell_runtime(label)
+        with m.laboratory() as lab:
+            p = lab.work / "note.txt"
+            initial = m.readonly(p) if os.name == "nt" else m.mode(p)
+            m.permission_case(lab, label, lambda key: m.invoke(lab, label, exe, key), True)
+            if label in m.POSIX:
+                with p.open("rb") as handle:
+                    with self.assertRaises(RuntimeError):
+                        lab.check(note_fd=handle.fileno())
+                    with self.assertRaises(RuntimeError):
+                        m.invoke(lab, label, exe, "cooperative", note_fd=handle.fileno())
+            self.assertEqual(m.readonly(p) if os.name == "nt" else m.mode(p), initial)
+            self.assertEqual(p.read_bytes(), m.NOTE)
+
+    def test_acl_inspection_is_readonly(self):
+        for label in ("CMD", *m.PS):
+            table = m.command_table(label)
+            self.assertIn("acl", table)
+            self.assertNotRegex(table["acl"].lower(), r"set-acl|/grant|/deny|/reset|/remove")
+            self.assertNotIn("acl", table["restrict"].lower())
+            self.assertNotIn("acl", table["restore"].lower())
+
+    def test_native_identity_and_process_oracle(self):
+        good = subprocess.CompletedProcess([], 0, b"123 456\n", b"")
+        m.verify_inspection("Bash", good, 123, 456)
+        for row in (b"123 999\n", b"124 456\n", b"123 456\n123 456\n"):
+            with self.assertRaises(RuntimeError):
+                m.verify_inspection("Bash", subprocess.CompletedProcess([], 0, row, b""),
+                                    123, 456)
+        label = cases(m.sys.platform)[0][0]
+        exe = m.shell_runtime(label)
+        with m.laboratory() as lab:
+            m.verify_identity(label, m.invoke(lab, label, exe, "uid"), 1)
+
+    def test_owned_loopback_and_cleanup(self):
+        with m.owned_listener() as (listener, address):
+            self.assertEqual(address[0], "127.0.0.1")
+            m.exchange(listener, address)
+            with self.assertRaises(RuntimeError):
+                m.exchange(listener, ("192.0.2.10", address[1]))
+        self.assertEqual(listener.fileno(), -1)
+        m.verify_network_fixture(subprocess.CompletedProcess([], 0, m.NETWORK, b""))
+        with self.assertRaises(RuntimeError):
+            m.verify_network_fixture(subprocess.CompletedProcess([], 0,
+                                     m.NETWORK.replace(b"127.0.0.1", b"192.0.2.11"), b""))
+
+    def test_discriminating_errors(self):
+        label = cases(m.sys.platform)[0][0]
+        exe = m.shell_runtime(label)
+        with m.laboratory() as lab:
+            call = lambda key: m.invoke(lab, label, exe, key)
+            m.records(label, call("missing"), ("absent",))
+            evidence = m.denial_case(lab, label, call, exe)
+            expected = ("native-access-denial+restored-read"
+                        if label in m.POSIX and os.geteuid() != 0 else "fictional-access+native-read")
+            self.assertEqual(evidence, expected)
+            lab.add("missing.txt", b"not absent")
+            with self.assertRaises(RuntimeError):
+                m.records(label, call("missing"), ("absent",))
+
+    def test_stream_oracles_and_privacy(self):
+        for label in m.LABELS:
+            m.records(label, subprocess.CompletedProcess([], 0, b"ready\n", b""), ("ready",))
+            for status, out, err in ((1, b"ready\n", b""), (0, b"ready \n", b""),
+                                     (0, b"ready", b""), (0, b"ready\nextra\n", b""),
+                                     (0, b"ready\n", b"fictional-private-output")):
+                with self.assertRaises(RuntimeError) as caught:
+                    m.records(label, subprocess.CompletedProcess([], status, out, err), ("ready",))
+                self.assertNotIn("fictional-private-output", str(caught.exception))
+        with self.assertRaises(RuntimeError):
+            m.records("Bash", subprocess.CompletedProcess([], 0, b"ready\r\n", b""), ("ready",))
+
+    def test_documentary_preconditions_and_parity(self):
+        specs = ("docs/specs/processes-permissions/README.md",
+                 "docs/specs/processes-permissions/README.pt-BR.md",
+                 "docs/specs/processes-permissions/README.es.md")
+        self.assertIn(list(specs), list(required_groups()))
+        for name in m.NAMES:
+            codes = []
+            for suffix in ("", ".pt-BR", ".es"):
+                body = (ROOT / "modules/m04" / name / ("README" + suffix + ".md")).read_text(
+                    encoding="utf-8")
+                self.assertEqual(len(re.findall(r"^## ", body, re.M)), 10)
+                self.assertIn("docs/specs/processes-permissions/README", body)
+                self.assertIn("PowerShell 5.1/7", body)
+                codes.append(re.findall(r"\x60([^\x60\n]+)\x60", body))
+            self.assertEqual(codes[0], codes[1])
+            self.assertEqual(codes[0], codes[2])
+
+
+if __name__ == "__main__":
+    unittest.main()
