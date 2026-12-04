@@ -132,30 +132,30 @@ Workflow 46967226174 attempt 1: Ubuntu 143771484134 and Windows 143771484509 pas
 
 All criteria pending formal evidence; 01–22 pre-merge, 23–24 lifecycle only.
 
-- [ ] AC-06.01 · Exact Sprint 05 closure and baseline
-- [ ] AC-06.02 · Governance unchanged
-- [ ] AC-06.03 · Trilingual specification, plan and tasks
-- [ ] AC-06.04 · Nine existing M04 lesson IDs
-- [ ] AC-06.05 · 27 localized lesson files
-- [ ] AC-06.06 · 90 prior lesson blobs preserved
-- [ ] AC-06.07 · Structural and material semantic parity
-- [ ] AC-06.08 · Canonical titles, objectives, order and dependencies
-- [ ] AC-06.09 · 264 paths unchanged
-- [ ] AC-06.10 · Standard inventory unchanged
-- [ ] AC-06.11 · Contract 0.2.0 unchanged
-- [ ] AC-06.12 · 39 published / 49 planned only after materialization
-- [ ] AC-06.13 · Process inspection and identity
-- [ ] AC-06.14 · Jobs and safe termination
-- [ ] AC-06.15 · Permissions, attributes and ACLs
-- [ ] AC-06.16 · Identity and least privilege
-- [ ] AC-06.17 · System information and local network diagnosis
-- [ ] AC-06.18 · Error classification and status
-- [ ] AC-06.19 · Reproducible troubleshooting
-- [ ] AC-06.20 · Isolation, strict oracles, cleanup and safety regressions
-- [ ] AC-06.21 · Actual three-runner CI and previous regressions
-- [ ] AC-06.22 · Codex exact HEAD and independent final audit
-- [ ] AC-06.23 · Explicit authorized squash
-- [ ] AC-06.24 · Post-merge validation and closure
+- [x] AC-06.01 · Exact Sprint 05 closure and baseline
+- [x] AC-06.02 · Governance unchanged
+- [x] AC-06.03 · Trilingual specification, plan and tasks
+- [x] AC-06.04 · Nine existing M04 lesson IDs
+- [x] AC-06.05 · 27 localized lesson files
+- [x] AC-06.06 · 90 prior lesson blobs preserved
+- [x] AC-06.07 · Structural and material semantic parity
+- [x] AC-06.08 · Canonical titles, objectives, order and dependencies
+- [x] AC-06.09 · 264 paths unchanged
+- [x] AC-06.10 · Standard inventory unchanged
+- [x] AC-06.11 · Contract 0.2.0 unchanged
+- [x] AC-06.12 · 39 published / 49 planned only after materialization
+- [x] AC-06.13 · Process inspection and identity
+- [x] AC-06.14 · Jobs and safe termination
+- [x] AC-06.15 · Permissions, attributes and ACLs
+- [x] AC-06.16 · Identity and least privilege
+- [x] AC-06.17 · System information and local network diagnosis
+- [x] AC-06.18 · Error classification and status
+- [x] AC-06.19 · Reproducible troubleshooting
+- [x] AC-06.20 · Isolation, strict oracles, cleanup and safety regressions
+- [x] AC-06.21 · Actual three-runner CI and previous regressions
+- [x] AC-06.22 · Codex exact HEAD and independent final audit
+- [x] AC-06.23 · Explicit authorized squash
+- [x] AC-06.24 · Post-merge validation and closure
 
 ## 06C candidate / explicit HOLD M04-01
 
@@ -192,3 +192,9 @@ A comparison operation may be NOT-VERIFIED without principal credit; any laborat
 ## RC06-09 / CR-06.01 corrective simplification
 
 Workflow 47318886048: 417/417 unit executions, 93 M04, 93 M03, 52/54 groups, 106/108 principal cases. Both native HOME/Documents comparisons failed identically; precreation refuted as sufficient correction. First Receive-Job PSArgumentException, InvalidArgument, parent/child Running, fixed Microsoft directory predicate true. CI-06.03 remains open; cause not established. See RC06-09 PR #7 comment 7409373797. Codex P2 finding 4798772255: broad catch swallowed unconfirmed process cleanup. Remove inner exception suppression; any failed invocation, status, exact stream check, or lab cleanup makes the historical comparison fail closed. Retire this disproved comparison from routine CI; retain helper and regressions, no new native comparison launched by run(). No reduction in required 54 groups/108 principal cases or their strict oracles. One new synthetic regression method covers direct cleanup failure, nonzero native result, unexpected stderr, absent completion and positive result. Expected 140 methods/runner, 420 aggregate, 96 M04, 93 M03. CR-06.01 candidate pending CI/Codex; no claim of actual nested exit for failed cases. CI-06.03 remains HOLD; material simplification of legacy native coverage requires explicit approval. No merge or release.
+
+## Official closure RC06-16 (supersedes all historical HOLD and planned records)
+
+Sprint 06 closed on 2026-12-04, 24/24 accepted. Exact signed main `4d9e2ac0f17dea9a7a4807cc4996743758c02833`, tree `a8639a31b0054a44041f83edc32489161844f8d4`, single parent `0647296e67c624315d83456fb3a124a9c1692f1d`, manifest `fe2b530c449ead6ea635b8afe00e741f0a35170c`. PR #7 squash, feature branch deleted, Ruleset 28407104 unchanged. Post-merge CI attempt 1: 426/426 unit executions (142 per runner; 102 M04, 93 M03), 48/48 steps; 108 planned slots, 106/106 mandatory native, exactly two non-executed illustrative Windows PowerShell 5.1 slots (jobs B and stop-process B), 52 full native groups and two mixed, zero failures. CR-06.01 closed, CI-06.01–02 PASS, CI-06.03 authorized coverage exception, not a repaired defect or proven cause; M04-01–02 PASS, M04-03 conditional PASS. The 27 historical findings remain closed. 117 localized lesson files (90 previous blobs identical), 39 published / 49 planned, 88 IDs, 264 paths, Standard and 0.2.0 unchanged. [Closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/7#issuecomment-7411108247) · [Audit](https://github.com/RamonRDR/terminal-cli-study-guide/pull/7#issuecomment-7410255633) · [Squash](https://github.com/RamonRDR/terminal-cli-study-guide/pull/7#issuecomment-7410761533) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/47329622119).
+
+All AC-06.01–24 accepted under the revised proportional scope. Historical records above are retained as history, not current requirements.

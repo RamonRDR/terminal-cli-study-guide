@@ -33,7 +33,8 @@ def required_groups():
                  "docs/specs/getting-started/README", "docs/specs/filesystem-navigation/README",
                  "docs/specs/pipelines-redirection-text/README",
                  "docs/specs/environment-configuration/README",
-                 "docs/specs/processes-permissions/README"] + [
+                 "docs/specs/processes-permissions/README",
+                 "docs/specs/shell-scripting-automation/README"] + [
         "docs/specs/project-foundation/" + n for n in SPEC_DOCS
     ] + ["docs/adr/" + str(i).zfill(4) + "-" + n
          for i, n in enumerate(ADR_SLUGS, 1)]:
