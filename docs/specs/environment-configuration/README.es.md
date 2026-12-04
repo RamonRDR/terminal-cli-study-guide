@@ -14,30 +14,30 @@ Inventario de regresiones: 11 nuevos métodos M03 y uno curricular; meta de 87 m
 
 ## Criterios de aceptación
 
-- [ ] AC-05.01 · Cierre Sprint 04 y baseline exacta
-- [ ] AC-05.02 · Gobernanza preservada
-- [ ] AC-05.03 · Especificación trilingüe
-- [ ] AC-05.04 · Siete lecciones canónicas M03
-- [ ] AC-05.05 · 21 documentos localizados
-- [ ] AC-05.06 · 69 blobs anteriores preservados
-- [ ] AC-05.07 · Paridad estructural y semántica
-- [ ] AC-05.08 · Objetivos, IDs y dependencias canónicos
-- [ ] AC-05.09 · 264 rutas preservadas
-- [ ] AC-05.10 · Inventario Standard preservado
-- [ ] AC-05.11 · Contrato 0.2.0 preservado
-- [ ] AC-05.12 · 30 publicados / 58 planificados
-- [ ] AC-05.13 · Variables de entorno
-- [ ] AC-05.14 · PATH y resolución de ejecutables
-- [ ] AC-05.15 · Alcance y herencia
-- [ ] AC-05.16 · Perfiles e inicio
-- [ ] AC-05.17 · Alias y funciones
-- [ ] AC-05.18 · Historial y privacidad
-- [ ] AC-05.19 · Diagnóstico del entorno
-- [ ] AC-05.20 · Aislamiento, seguridad y regresiones
-- [ ] AC-05.21 · CI real en tres runners y regresiones anteriores
-- [ ] AC-05.22 · Codex en HEAD exacto y auditoría independiente
-- [ ] AC-05.23 · Squash autorizado explícitamente
-- [ ] AC-05.24 · Validación posterior y cierre
+- [x] AC-05.01 · Cierre Sprint 04 y baseline exacta
+- [x] AC-05.02 · Gobernanza preservada
+- [x] AC-05.03 · Especificación trilingüe
+- [x] AC-05.04 · Siete lecciones canónicas M03
+- [x] AC-05.05 · 21 documentos localizados
+- [x] AC-05.06 · 69 blobs anteriores preservados
+- [x] AC-05.07 · Paridad estructural y semántica
+- [x] AC-05.08 · Objetivos, IDs y dependencias canónicos
+- [x] AC-05.09 · 264 rutas preservadas
+- [x] AC-05.10 · Inventario Standard preservado
+- [x] AC-05.11 · Contrato 0.2.0 preservado
+- [x] AC-05.12 · 30 publicados / 58 planificados
+- [x] AC-05.13 · Variables de entorno
+- [x] AC-05.14 · PATH y resolución de ejecutables
+- [x] AC-05.15 · Alcance y herencia
+- [x] AC-05.16 · Perfiles e inicio
+- [x] AC-05.17 · Alias y funciones
+- [x] AC-05.18 · Historial y privacidad
+- [x] AC-05.19 · Diagnóstico del entorno
+- [x] AC-05.20 · Aislamiento, seguridad y regresiones
+- [x] AC-05.21 · CI real en tres runners y regresiones anteriores
+- [x] AC-05.22 · Codex en HEAD exacto y auditoría independiente
+- [x] AC-05.23 · Squash autorizado explícitamente
+- [x] AC-05.24 · Validación posterior y cierre
 
 ## RC05-01 / CR-05
 
@@ -68,3 +68,15 @@ Workflow 46717321422 intento 1 reprodujo fallo CMD del caso heredado 1 en transp
 Conservar ambos pares inline anteriores como cuatro invocaciones observacionales Windows contadas por separado (dos legacy y dos prior-inline, hasta cuatro hijos, no aceptación). Añadir clasificación posicional limitada de registros, cantidad, cantidad esperada, LF/CRLF/mixto/CR aislado/ninguno y newline final, bytes desconocidos clasificados solo como other, hasta ocho posiciones, sin valores inesperados crudos. Oráculo estricto original sin cambios. Usar once fixtures batch fijos ASCII CRLF en nuevo directorio config/marker-fixtures, creación exclusiva, inventario y bytes exactos más metadatos regulares de enlace único comprobados antes y después de cada invocación. Nombres relativos fijos, /d /e:on /v:off /s /c explícitos y CMD anidado con ejecutable comprobado; sin Markdown arbitrario ni cuerpos dinámicos. Separar seis invocaciones nativas de componentes (marcador padre presente/limpio; compartido en hijo presente/ausente; local en hijo presente/limpio), cuatro hijos explícitos y resultados estrictos; observaciones inline compuestas siguen diagnósticas. Dos invocaciones completas de aceptación CMD comprueban presencia en padre, M03_SHARED=child exacto dentro del hijo y presencia/ausencia local. Seis entornos usan subtests independientes y laboratorios nuevos para que un fallo no suprima casos posteriores. Sin afirmar sandbox frente a concurrencia adversarial.
 
 Cuatro métodos nuevos (31 M03, 107 por runner / 321 total planificado): diagnóstico de forma de registros, inventario/bytes/rechazo de alias de fixtures fijos, rechazo de mutación previa/posterior y seis sondeos nativos de componentes CMD. Conservar 12 invocaciones de aceptación FMA-14/12 hijos explícitos, 12 órdenes FMA-15, 42 grupos curriculares/84 comandos/6 hijos, cuatro sondeos PowerShell, 16 subprocesos Bash documentales, 72 subcasos de bytes CR-05, 72 estructurales y metas anteriores de regresión. Conservar cinco clasificaciones positivas/30 negativas y sanitización por runner. Meta anterior 103/309 no alcanzada (206 ejecuciones, 205 aprobadas). Sin cambios en lecciones, manifiesto, harness curricular o workflow. Evidencia nativa pendiente; CI-05.02 y FMA-13–15 abiertos, CR-01–06 y CI-05.01 cerrados. [RC05-02 HOLD](https://github.com/RamonRDR/terminal-cli-study-guide/pull/6#issuecomment-7322844081).
+
+## Cierre oficial (sustituye estado candidato histórico)
+
+Sprint 05 cerrada el 03/12/2026, 24/24 aceptados. FMA-01–15, CR-01–06, CI-04.01–04 y CI-05.01–02 cerrados (27); HOLD operativo macOS superado por reejecución aprobada. Squash PR #6, firma válida, parent único, tree aprobada intacta, rama eliminada, Ruleset 28407104 intacto. 30 publicados / 58 planificados, 90 archivos de lecciones, 88 IDs, 264 rutas, Standard y 0.2.0 intactos.
+
+Main `0647296e67c624315d83456fb3a124a9c1692f1d` · Tree `97e6befb2a40659ac5770e6caaf0f4c3d316ffb7` · Parent `4d8076afcf59dc7bed1d190fffb236c48a68ab53` · Manifest `896e76f6c292c2a98c6c67f396083299d8e60aec`.
+
+Post-merge: 321 ejecuciones de métodos unitarios (107 por runner; 31 M03 cada uno, 93 agregados), 45/45 pasos, 42 grupos M03/84 comandos/6 hijos, 4 sondeos PowerShell, 88 pares START/VERIFIED; 12 aceptaciones FMA-14/12 hijos, 6 componentes CMD/4 hijos, 11 fixtures batch, 4 observaciones históricas (legacy heredado 1/2, prior-inline heredado 1/3, reset 2/2 y 3/3), 12 órdenes FMA-15, 16 subprocesos Bash documentales, 72 subcasos de bytes CR-05 y 72 estructurales, 15 clasificaciones positivas/90 negativas y 3 controles de sanitización. Cinco métodos de runtime por runner. 202 blobs, 182 Markdown, 90 lecciones, 21 documentos M03/210 secciones/183 enlaces locales, 69 blobs anteriores preservados. Regresiones: seis smokes originales, 17 M00, 48 M01, 42 grupos M02/193 comandos (133 originales conservados), 30 rechazos semánticos reales, 18 escenarios nativos hard link/36 escrituras adicionales, 9 controles nativos de comillas CMD, 90 controles GNU/BSD, 87 construcciones CMD, 18 rechazos de transporte, 75 rechazos semánticos sintéticos, 3 controles de alias de origen.
+
+Workflow 46967226174 intento 1: Ubuntu 143771484134 y Windows 143771484509 aprobados; macOS 143771484178 cancelado sin pasos, log 404 BlobNotFound. Intento 2: Ubuntu 144288946220 y Windows 144289020618 con logs normalizados idénticos a los originales (672/942 líneas), nuevo macOS 144288943472 aprobado (807 líneas), todos en main exacta. Contar cada runner una vez. Causa de cancelación y mecanismo exacto histórico del parser CMD no probados. Hijos derivados de código fijo y registros padres; subcasos sintéticos del código y métodos agregados aprobados, no telemetría individual. Sin afirmar seguridad o compatibilidad universal. Secciones candidatas históricas describen sus etapas, no findings actuales abiertos.
+
+[Closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/6#issuecomment-7380125111) · [Squash](https://github.com/RamonRDR/terminal-cli-study-guide/pull/6#issuecomment-7358360576) · [Gates](https://github.com/RamonRDR/terminal-cli-study-guide/pull/6#issuecomment-7332262994) · [Reaudit](https://github.com/RamonRDR/terminal-cli-study-guide/pull/6#issuecomment-7353476011) · [HOLD](https://github.com/RamonRDR/terminal-cli-study-guide/pull/6#issuecomment-7360516984) · [Retry](https://github.com/RamonRDR/terminal-cli-study-guide/pull/6#issuecomment-7380042839) · [CI attempt 2](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/46967226174/attempts/2).

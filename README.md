@@ -4,7 +4,7 @@
 
 Study. Understand. Practice.
 
-Free independent guide from Ramon Rodriguez Learning Hub. Foundation closed; M00, M01, M02 and M03 lessons available in this repository, remaining modules, projects, reference and assessments planned. v1.0.0 remains a target, not a release. No mandatory Python, Git or paid services.
+Free independent guide from Ramon Rodriguez Learning Hub. Foundation closed; M00, M01, M02, M03 and M04 lessons available in this repository, remaining modules, projects, reference and assessments planned. v1.0.0 remains a target, not a release. No mandatory Python, Git or paid services.
 
 [Start M00: Terminal, shell and CLI](modules/m00/terminal-concepts/README.md)
 
@@ -13,6 +13,8 @@ Free independent guide from Ramon Rodriguez Learning Hub. Foundation closed; M00
 [Start M02: Input and output streams](modules/m02/streams/README.md)
 
 [Start M03: Environment variables](modules/m03/environment/README.md)
+
+[Start M04: Process inspection](modules/m04/processes/README.md)
 
 [Roadmap](docs/roadmap.md) · [Specification](docs/specs/project-foundation/specification.md) · [ADR](docs/adr/README.md)
 
