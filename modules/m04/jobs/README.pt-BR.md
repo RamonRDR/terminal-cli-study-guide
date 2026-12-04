@@ -22,6 +22,8 @@ Linux Bash/macOS Bash ou Zsh: compare `sleep 2` com `sleep 2 &`, imediatamente `
 
 CMD: `start "" /wait "%SystemRoot%\System32\cmd.exe" /d /c exit 0` depois imediatamente `echo %ERRORLEVEL%`. Título vazio entre aspas é intencional. Sem /wait start pode retornar antes do filho sair; contraste conceitual, não PID confiável nem tabela de jobs. Não abra filho de segundo plano ilimitado.
 
+**Limitação de cobertura:** o exemplo de job em segundo plano do Windows PowerShell 5.1 é apenas ilustração legada, sem homologação nativa; leia sem executar no 5.1. Use PowerShell 7 para a atividade prática de job próprio, sob todas as precondições de segurança. Isso não alega execução dos trechos exatos da aula pelo CI.
+
 PowerShell 5.1/7: atribua job retornado com `$m04_job = Start-Job -ScriptBlock { Start-Sleep -Seconds 2; "done" }`. Execute `Wait-Job -Job $m04_job -Timeout 15`, confira privadamente State Completed, depois `Receive-Job -Job $m04_job` e `Remove-Job -Job $m04_job`. Se não concluído, siga limpeza de job próprio na próxima aula; não remova jobs alheios. Não repita início enquanto original permanece.
 
 ## Resultados esperados

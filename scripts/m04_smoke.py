@@ -941,6 +941,8 @@ def powershell_argv(label, executable, key):
 
 
 def invoke(lab, label, executable, key, worker=None, note_fd=None):
+    require(label != "Windows PowerShell" or key not in ("background", "stop-job"),
+            "legacy illustrative operation not executable")
     table = command_table(label)
     require(key in table, "not a fixed M04 operation")
     require((key in ("inspect", "terminate")) == (worker is not None),
@@ -1409,8 +1411,14 @@ def planned_cases():
     return tuple(Case(name, i) for name in NAMES for i in (1, 2))
 
 
+def illustrative_case(label, case):
+    """Only the two approved legacy slots; never native credit."""
+    return label == "Windows PowerShell" and case in (Case("jobs", 2), Case("stop-process", 2))
+
+
 def run_case(lab, label, executable, case):
     require(case in planned_cases(), "not a fixed M04 case")
+    require(not illustrative_case(label, case), "legacy illustrative case not executable")
     name, index = case.name, case.index
     call = lambda key: invoke(lab, label, executable, key)
     env = environment(lab, label, executable)
@@ -1498,7 +1506,7 @@ def run_case(lab, label, executable, case):
 
 
 def ps51_documents_probes(executable):
-    """Historical opt-in comparison; any unverified operation or cleanup fails closed."""
+    """Retired comparison helper retained for synthetic safety regressions only."""
     safe = True
     for variant in ("baseline", "documents"):
         print(f"M04 diagnostic comparison variant={variant}: START", flush=True)
@@ -1541,16 +1549,33 @@ def run():
     failures = 0
     approved = 0
     groups = 0
-    for label, _, _ in cases(sys.platform):
+    partial_groups = 0
+    illustrative = 0
+    matrix = tuple(label for label, _, _ in cases(sys.platform))
+    planned = len(matrix) * len(planned_cases())
+    required = sum(not illustrative_case(label, case)
+                   for label in matrix for case in planned_cases())
+    for label in matrix:
         try:
             executable = shell_runtime(label)
         except Exception:
-            print(f"M04 {label}: HOLD required trusted executable unavailable", flush=True)
-            failures += 18
-            continue
+            executable = None
         for name in NAMES:
             passed = 0
+            required_group = 0
             for index in (1, 2):
+                case = Case(name, index)
+                if illustrative_case(label, case):
+                    illustrative += 1
+                    print(f"M04 {label} {name} case={index}: ILLUSTRATIVE "
+                          "legacy-unverified; not executed; no native credit", flush=True)
+                    continue
+                required_group += 1
+                if executable is None:
+                    print(f"M04 {label} {name} case={index}: HOLD required trusted executable unavailable",
+                          flush=True)
+                    failures += 1
+                    continue
                 started = time.monotonic()
                 print(f"M04 {label} {name} case={index}: START", flush=True)
                 try:
@@ -1579,15 +1604,22 @@ def run():
                           f"evidence={evidence}; case_status=0; elapsed={elapsed:.3f}s", flush=True)
                     passed += 1
                     approved += 1
-            if passed == 2:
+            if passed == required_group == 2:
                 print(f"M04 {label} {name}: PASS", flush=True)
                 groups += 1
+            elif passed == required_group == 1:
+                print(f"M04 {label} {name}: PASS-REQUIRED (1 native; 1 illustrative)", flush=True)
+                partial_groups += 1
             else:
                 print(f"M04 {label} {name}: HOLD", flush=True)
-    print(f"M04 summary: groups={groups}; principal_cases={approved}; failed_or_hold={failures}",
-          flush=True)
+    print(f"M04 summary: planned={planned}; required_native={required}; "
+          f"principal_cases={approved}; illustrative={illustrative}; failed_or_hold={failures}; "
+          f"full_groups={groups}; partial_groups={partial_groups}; "
+          f"planned_groups={len(matrix) * len(NAMES)}", flush=True)
     print("No WSL, Git Bash, interactive job control or universal compatibility claim.")
-    return failures == 0
+    return (failures == 0 and approved == required
+            and illustrative == planned - required
+            and groups + partial_groups == len(matrix) * len(NAMES))
 
 
 if __name__ == "__main__":

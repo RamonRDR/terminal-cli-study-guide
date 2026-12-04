@@ -2,6 +2,10 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
+## Cobertura atual aprovada (RC06-11; substitui metas históricas)
+
+O usuário revisou explicitamente a cobertura educacional: 108 slots planejados, 54 grupos, seis ambientes nativos; 106 casos nativos obrigatórios e exatamente dois slots didáticos legados não executados, Windows PowerShell 5.1 jobs B e stop-process B. Leia esses exemplos sem executar no 5.1; prática nativa de jobs mantida no PowerShell 7. Sem PASS nativo, substituição sintética ou fallback para os dois slots. Linux 18 obrigatórios, macOS 36, Windows 52 mais dois ilustrativos (CMD 18, PS5.1 16, PS7 18). Com todos os obrigatórios aprovados, 52 grupos têm dois PASS nativos e dois grupos um PASS nativo mais um slot ilustrativo, não certificação nativa completa. Toda falha obrigatória, runtime indisponível ou cleanup inseguro bloqueia o gate. Metas anteriores de 108 nativos abaixo são históricas, não requisitos atuais. CI-06.03 é exceção de escopo explicitamente aceita, não defeito PowerShell corrigido; causa não comprovada. Workflow RC06-10 47321314542: 420/420 execuções unitárias, 96 M04, 93 M03; 106/108 casos nativos aprovados, apenas os dois legados falharam. Regressão CR-06.01 passou nos três runners e Codex no HEAD exato d6a2e90 sem novos findings (recibo 7409563981). Comparação histórica permanece descontinuada; regressões de segurança mantidas. Dois novos métodos sintéticos verificam escopo exato, zero launch, falha obrigatória e runtime indisponível; esperados 142 por runner / 426 agregados, 102 M04, 93 M03. Todas as 117 aulas mantidas, apenas seis avisos localizados acrescentados; sem flexibilizar comandos, segurança ou governança. Auditoria final e merge separados.
+
 ## Escopo e baseline
 
 Sprint 05 encerrada em 03/12/2026, 24/24 aceitos. FMA-01–15, CR-01–06, CI-04.01–04 e CI-05.01–02 encerrados (27); HOLD operacional macOS superado pela reexecução aprovada. Squash PR #6, assinatura válida, parent único, tree aprovada intacta, branch excluída, Ruleset 28407104 intacto. 30 publicados / 58 planejados, 90 arquivos de aulas, 88 IDs, 264 caminhos, Standard e 0.2.0 intactos.

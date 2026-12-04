@@ -2,6 +2,10 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
+## Current approved coverage (RC06-11; supersedes historical targets)
+
+The user explicitly revised educational coverage: 108 planned slots, 54 groups, six native environments; 106 mandatory native cases and exactly two non-executed legacy instructional slots, Windows PowerShell 5.1 jobs B and stop-process B. Read those examples without executing on 5.1; native job practice remains on PowerShell 7. No native PASS, synthetic substitute or fallback for either slot. Linux 18 required, macOS 36, Windows 52 plus two illustrative (CMD 18, PS5.1 16, PS7 18). With all required cases passing, 52 groups have two native passes and two groups have one native pass plus one illustrative slot, not full native certification. Any required failure, unavailable runtime or unsafe cleanup blocks the gate. Earlier 108-native targets below are historical, not current requirements. CI-06.03 is an explicitly accepted scope exception, not a repaired PowerShell defect; cause remains unproved. RC06-10 workflow 47321314542: 420/420 unit executions, 96 M04, 93 M03; 106/108 native cases passed, only the two legacy cases failed. CR-06.01 regression passed on all runners and exact HEAD d6a2e90 Codex found no new issues (receipt 7409563981). Historical comparison stays retired; safety regressions retained. Two new synthetic methods check exact scope, zero launch, required failure and unavailable runtime; expected 142 per runner / 426 total, 102 M04, 93 M03. All 117 lessons retained, only six localized lesson notices added; no command, safety or governance relaxation. Final audit and merge separate.
+
 ## Scope and baseline
 
 Sprint 05 closed on 2026-12-03, 24/24 accepted. FMA-01–15, CR-01–06, CI-04.01–04 and CI-05.01–02 closed (27); operational macOS HOLD superseded by successful retry. PR #6 squash, valid signature, single parent, approved tree unchanged, feature branch deleted, Ruleset 28407104 unchanged. 30 published / 58 planned, 90 lesson files, 88 IDs, 264 paths, Standard and 0.2.0 unchanged.

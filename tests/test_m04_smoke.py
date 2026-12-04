@@ -589,6 +589,62 @@ class ProcessPermissionTests(unittest.TestCase):
                 [], 0, b"done\r\n", b"")), redirect_stdout(io.StringIO()):
             self.assertTrue(m.ps51_documents_probes(Path("fixed.exe")))
 
+    def test_approved_legacy_scope_exact_and_nonexecuting(self):
+        slots = [(label, case) for platform in ("linux", "win32", "darwin")
+                 for label, _, _ in cases(platform) for case in m.planned_cases()]
+        excluded = [(label, case) for label, case in slots if m.illustrative_case(label, case)]
+        self.assertEqual(len(slots), 108)
+        self.assertEqual(excluded, [("Windows PowerShell", m.Case("jobs", 2)),
+                                    ("Windows PowerShell", m.Case("stop-process", 2))])
+        self.assertEqual(len(slots) - len(excluded), 106)
+        with patch.object(m, "environment") as env, patch.object(m, "bounded") as launch:
+            for label, case in excluded:
+                with self.assertRaises(m.GuardError):
+                    m.run_case(None, label, None, case)
+                with self.assertRaises(m.GuardError):
+                    m.invoke(None, label, None, "background" if case.name == "jobs" else "stop-job")
+            env.assert_not_called()
+            launch.assert_not_called()
+
+    def test_revised_scope_summary_and_required_failure_gate(self):
+        from contextlib import nullcontext
+        for platform, planned, required, illustrative, full, partial in (
+                ("linux", 18, 18, 0, 9, 0), ("win32", 54, 52, 2, 25, 2),
+                ("darwin", 36, 36, 0, 18, 0)):
+            with patch.object(m, "cases", return_value=cases(platform)), \
+                 patch.object(m, "shell_runtime", return_value=Path("fixed")), \
+                 patch.object(m, "laboratory", side_effect=lambda: nullcontext(object())) as lab, \
+                 patch.object(m, "run_case", return_value="synthetic-control") as run_case, \
+                 patch.object(m, "ps51_documents_probes") as old_probe, \
+                 redirect_stdout(io.StringIO()) as report:
+                self.assertTrue(m.run())
+            self.assertEqual(run_case.call_count, required)
+            self.assertEqual(lab.call_count, required)
+            old_probe.assert_not_called()
+            self.assertEqual(report.getvalue().count(": ILLUSTRATIVE"), illustrative)
+            self.assertEqual(report.getvalue().count(": VERIFIED"), required)
+            self.assertIn(f"planned={planned}; required_native={required}; "
+                          f"principal_cases={required}; illustrative={illustrative}; failed_or_hold=0; "
+                          f"full_groups={full}; partial_groups={partial}", report.getvalue())
+            self.assertTrue(all(not m.illustrative_case(call.args[1], call.args[3])
+                                for call in run_case.call_args_list))
+        def fail_required(lab, label, executable, case):
+            if label == "Windows PowerShell" and case == m.Case("jobs", 1):
+                raise m.GuardError("required failure")
+            return "synthetic-control"
+        with patch.object(m, "cases", return_value=cases("win32")), \
+             patch.object(m, "shell_runtime", return_value=Path("fixed")), \
+             patch.object(m, "laboratory", side_effect=lambda: nullcontext(object())), \
+             patch.object(m, "run_case", side_effect=fail_required), redirect_stdout(io.StringIO()):
+            self.assertFalse(m.run())
+        with patch.object(m, "cases", return_value=cases("win32")), \
+             patch.object(m, "shell_runtime", side_effect=RuntimeError("unavailable")), \
+             patch.object(m, "laboratory") as lab, redirect_stdout(io.StringIO()) as report:
+            self.assertFalse(m.run())
+            lab.assert_not_called()
+        self.assertIn("required_native=52; principal_cases=0; illustrative=2; failed_or_hold=52",
+                      report.getvalue())
+
     def test_documentary_preconditions_and_parity(self):
         specs = ("docs/specs/processes-permissions/README.md",
                  "docs/specs/processes-permissions/README.pt-BR.md",

@@ -22,6 +22,8 @@ Linux Bash/macOS Bash or Zsh: compare `sleep 2` with `sleep 2 &`, immediately `m
 
 CMD: `start "" /wait "%SystemRoot%\System32\cmd.exe" /d /c exit 0` then immediately `echo %ERRORLEVEL%`. The empty quoted title is intentional. Without /wait start may return before the child exits; this is a conceptual contrast, not a reliable PID or job table. Do not open an unbounded background child.
 
+**Coverage limitation:** The Windows PowerShell 5.1 background-job example is a legacy illustration only, not natively verified; read it without executing it on 5.1. Use PowerShell 7 for the owned-job practical activity, subject to all safety preconditions. This does not claim exact lesson snippets were executed by CI.
+
 PowerShell 5.1/7: assign the returned job with `$m04_job = Start-Job -ScriptBlock { Start-Sleep -Seconds 2; "done" }`. Run `Wait-Job -Job $m04_job -Timeout 15`, privately check its State is Completed, then `Receive-Job -Job $m04_job` and `Remove-Job -Job $m04_job`. If it is not completed, follow the owned-job cleanup procedure in the next lesson; do not remove unrelated jobs. Do not repeat the start command while the original job remains.
 
 ## Expected results

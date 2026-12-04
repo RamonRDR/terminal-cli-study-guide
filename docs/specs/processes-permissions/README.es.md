@@ -2,6 +2,10 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
+## Cobertura actual aprobada (RC06-11; sustituye metas históricas)
+
+El usuario revisó explícitamente la cobertura educativa: 108 slots planificados, 54 grupos, seis entornos nativos; 106 casos nativos obligatorios y exactamente dos slots didácticos heredados no ejecutados, Windows PowerShell 5.1 jobs B y stop-process B. Lea esos ejemplos sin ejecutarlos en 5.1; práctica nativa de jobs conservada en PowerShell 7. Sin PASS nativo, sustitución sintética ni fallback para ambos slots. Linux 18 obligatorios, macOS 36, Windows 52 más dos ilustrativos (CMD 18, PS5.1 16, PS7 18). Con todos los obligatorios aprobados, 52 grupos tienen dos PASS nativos y dos grupos un PASS nativo más un slot ilustrativo, no certificación nativa completa. Todo fallo obligatorio, runtime no disponible o limpieza insegura bloquea el gate. Metas anteriores de 108 nativos abajo son históricas, no requisitos actuales. CI-06.03 es excepción de alcance explícitamente aceptada, no defecto PowerShell reparado; causa no comprobada. Workflow RC06-10 47321314542: 420/420 ejecuciones unitarias, 96 M04, 93 M03; 106/108 casos nativos aprobados, solo los dos heredados fallaron. Regresión CR-06.01 pasó en tres runners y Codex en HEAD exacto d6a2e90 sin nuevos findings (recibo 7409563981). Comparación histórica sigue retirada; regresiones de seguridad conservadas. Dos métodos sintéticos nuevos verifican alcance exacto, zero launch, fallo obligatorio y runtime no disponible; esperados 142 por runner / 426 agregados, 102 M04, 93 M03. Todas las 117 lecciones conservadas, solo seis avisos localizados añadidos; sin flexibilizar comandos, seguridad ni gobernanza. Auditoría final y merge separados.
+
 ## Alcance y baseline
 
 Sprint 05 cerrada el 03/12/2026, 24/24 aceptados. FMA-01–15, CR-01–06, CI-04.01–04 y CI-05.01–02 cerrados (27); HOLD operativo macOS superado por reejecución aprobada. Squash PR #6, firma válida, parent único, tree aprobada intacta, rama eliminada, Ruleset 28407104 intacto. 30 publicados / 58 planificados, 90 archivos de lecciones, 88 IDs, 264 rutas, Standard y 0.2.0 intactos.
