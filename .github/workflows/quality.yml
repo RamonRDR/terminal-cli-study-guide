@@ -52,3 +52,5 @@ jobs:
         run: python -m scripts.m03_smoke
       - name: Fixed M04 process and permission examples
         run: python -m scripts.m04_smoke
+      - name: Fixed M05 scripting and automation scenarios
+        run: python -m scripts.m05_smoke

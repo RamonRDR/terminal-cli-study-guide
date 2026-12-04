@@ -132,30 +132,30 @@ Workflow 46967226174 tentativa 1: Ubuntu 143771484134 e Windows 143771484509 apr
 
 Todos os critérios pendentes de evidência formal; 01–22 pré-merge, 23–24 somente ciclo de vida.
 
-- [ ] AC-06.01 · Encerramento Sprint 05 e baseline exata
-- [ ] AC-06.02 · Governança intacta
-- [ ] AC-06.03 · Especificação, plano e tarefas trilíngues
-- [ ] AC-06.04 · Nove IDs M04 existentes
-- [ ] AC-06.05 · 27 arquivos de aulas localizados
-- [ ] AC-06.06 · 90 blobs anteriores preservados
-- [ ] AC-06.07 · Paridade estrutural e semântica material
-- [ ] AC-06.08 · Títulos, objetivos, ordem e dependências canônicos
-- [ ] AC-06.09 · 264 caminhos intactos
-- [ ] AC-06.10 · Inventário Standard intacto
-- [ ] AC-06.11 · Contrato 0.2.0 intacto
-- [ ] AC-06.12 · 39 publicados / 49 planejados somente após materialização
-- [ ] AC-06.13 · Inspeção e identidade de processos
-- [ ] AC-06.14 · Jobs e encerramento seguro
-- [ ] AC-06.15 · Permissões, atributos e ACLs
-- [ ] AC-06.16 · Identidade e privilégio mínimo
-- [ ] AC-06.17 · Informações de sistema e diagnóstico local de rede
-- [ ] AC-06.18 · Classificação de erros e status
-- [ ] AC-06.19 · Troubleshooting reproduzível
-- [ ] AC-06.20 · Isolamento, oráculos estritos, cleanup e regressões de segurança
-- [ ] AC-06.21 · CI real nos três runners e regressões anteriores
-- [ ] AC-06.22 · Codex no HEAD exato e auditoria final independente
-- [ ] AC-06.23 · Squash explicitamente autorizado
-- [ ] AC-06.24 · Validação pós-merge e encerramento
+- [x] AC-06.01 · Encerramento Sprint 05 e baseline exata
+- [x] AC-06.02 · Governança intacta
+- [x] AC-06.03 · Especificação, plano e tarefas trilíngues
+- [x] AC-06.04 · Nove IDs M04 existentes
+- [x] AC-06.05 · 27 arquivos de aulas localizados
+- [x] AC-06.06 · 90 blobs anteriores preservados
+- [x] AC-06.07 · Paridade estrutural e semântica material
+- [x] AC-06.08 · Títulos, objetivos, ordem e dependências canônicos
+- [x] AC-06.09 · 264 caminhos intactos
+- [x] AC-06.10 · Inventário Standard intacto
+- [x] AC-06.11 · Contrato 0.2.0 intacto
+- [x] AC-06.12 · 39 publicados / 49 planejados somente após materialização
+- [x] AC-06.13 · Inspeção e identidade de processos
+- [x] AC-06.14 · Jobs e encerramento seguro
+- [x] AC-06.15 · Permissões, atributos e ACLs
+- [x] AC-06.16 · Identidade e privilégio mínimo
+- [x] AC-06.17 · Informações de sistema e diagnóstico local de rede
+- [x] AC-06.18 · Classificação de erros e status
+- [x] AC-06.19 · Troubleshooting reproduzível
+- [x] AC-06.20 · Isolamento, oráculos estritos, cleanup e regressões de segurança
+- [x] AC-06.21 · CI real nos três runners e regressões anteriores
+- [x] AC-06.22 · Codex no HEAD exato e auditoria final independente
+- [x] AC-06.23 · Squash explicitamente autorizado
+- [x] AC-06.24 · Validação pós-merge e encerramento
 
 ## Candidato 06C / HOLD explícito M04-01
 
@@ -192,3 +192,9 @@ Uma operação comparativa pode ficar NOT-VERIFIED sem crédito curricular; falh
 ## RC06-09 / simplificação corretiva CR-06.01
 
 Workflow 47318886048: 417/417 execuções unitárias, 93 M04, 93 M03, 52/54 grupos, 106/108 casos principais. Ambas as comparações nativas HOME/Documents falharam igualmente; pré-criação refutada como correção suficiente. Primeiro Receive-Job PSArgumentException, InvalidArgument, pai/filho Running, predicado fixo Microsoft verdadeiro. CI-06.03 aberto, causa não estabelecida. Ver RC06-09 PR #7 comentário 7409373797. Finding Codex P2 4798772255: catch amplo absorvia falha de cleanup não comprovado. Remover supressão interna; falha de invocação, status, streams exatos ou cleanup do laboratório reprova comparação histórica. Retirar comparação refutada do CI rotineiro; manter função e regressões, sem nova comparação nativa acionada por run(). Sem reduzir 54 grupos/108 casos obrigatórios ou oráculos estritos. Um novo método sintético cobre falha de cleanup direto, resultado nativo não zero, stderr inesperado, ausência de conclusão e resultado positivo. Esperados 140 métodos/runner, 420 agregados, 96 M04, 93 M03. Candidato CR-06.01 pendente CI/Codex; sem alegar saída aninhada efetiva em falhas. CI-06.03 permanece HOLD; simplificação material da cobertura nativa legada exige aprovação explícita. Sem merge ou release.
+
+## Encerramento oficial RC06-16 (substitui todos os registros históricos HOLD e planejados)
+
+Sprint 06 encerrada em 04/12/2026, 24/24 aceitos. Main exata assinada `4d9e2ac0f17dea9a7a4807cc4996743758c02833`, tree `a8639a31b0054a44041f83edc32489161844f8d4`, parent único `0647296e67c624315d83456fb3a124a9c1692f1d`, manifesto `fe2b530c449ead6ea635b8afe00e741f0a35170c`. Squash PR #7, branch feature excluída, Ruleset 28407104 intacto. CI pós-merge tentativa 1: 426/426 execuções unitárias (142 por runner; 102 M04, 93 M03), 48/48 etapas; 108 slots planejados, 106/106 nativos obrigatórios, exatamente dois slots ilustrativos Windows PowerShell 5.1 não executados (jobs B e stop-process B), 52 grupos integralmente nativos e dois mistos, zero falhas. CR-06.01 encerrado, CI-06.01–02 PASS, CI-06.03 exceção de cobertura autorizada, não defeito corrigido nem causa comprovada; M04-01–02 PASS, M04-03 PASS condicional. Os 27 findings históricos permanecem encerrados. 117 arquivos de aulas localizadas (90 blobs anteriores idênticos), 39 publicados / 49 planejados, 88 IDs, 264 caminhos, Standard e 0.2.0 intactos. [Encerramento](https://github.com/RamonRDR/terminal-cli-study-guide/pull/7#issuecomment-7411108247) · [Auditoria](https://github.com/RamonRDR/terminal-cli-study-guide/pull/7#issuecomment-7410255633) · [Squash](https://github.com/RamonRDR/terminal-cli-study-guide/pull/7#issuecomment-7410761533) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/47329622119).
+
+Todos os AC-06.01–24 aceitos sob o escopo proporcional revisado. Registros anteriores são preservados como histórico, não requisitos atuais.
