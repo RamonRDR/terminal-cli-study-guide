@@ -499,6 +499,73 @@ class ProcessPermissionTests(unittest.TestCase):
                 unknown.rmdir()
                 other.unlink()
 
+    def test_ps51_readiness_substages_and_context_privacy(self):
+        for key in ("background", "stop-job"):
+            command = m.command_table("Windows PowerShell")[key]
+            for stage in ("readiness-deadline", "readiness-first-receive",
+                          "readiness-repeat-receive", "readiness-count",
+                          "readiness-sleep", "readiness-condition"):
+                self.assertIn("$m04Stage = '" + stage + "'", command)
+            self.assertIn("M04-JOB-CONTEXT", command)
+            self.assertNotIn("M04-JOB-CONTEXT", m.command_table("PowerShell 7")[key])
+        valid = (b"M04-JOB-CONTEXT origin=child-match command=Set-Location "
+                 b"parent=Failed child=Failed")
+        private = b"private-fictional-value"
+        invalid = b"M04-JOB-CONTEXT origin=child-match command=" + private + b" parent=Failed child=Failed"
+        reports, bad, overflow = m.job_context_diagnostics(valid + b"\r\n" + invalid + b"\n")
+        self.assertEqual(reports, (("child-match", "Set-Location", "Failed", "Failed"),))
+        self.assertEqual((bad, overflow), (1, 0))
+        self.assertNotIn(private.decode(), repr(reports))
+        self.assertEqual(m.job_context_diagnostics((valid + b"\n") * 10)[1:], (0, 2))
+        dotted = (b"M04-JOB-DIAG stage=readiness-first-receive category=InvalidArgument "
+                  b"kind=PSArgumentNullException id=System.Management.Automation.PSArgumentNullException")
+        self.assertEqual(m.job_failure_diagnostics(dotted)[0][0][-1],
+                         "System.Management.Automation.PSArgumentNullException")
+
+    def test_documents_probe_fixture_and_unknown_directory_rejection(self):
+        with m.laboratory() as lab:
+            path = lab.root / "home" / "Documents"
+            self.assertEqual(m.inventory_entry_kind(path), "unavailable")
+            lab.prepare_home_documents()
+            self.assertEqual(m.inventory_entry_kind(path), "directory")
+            self.assertIn(path, lab.dirs)
+            with self.assertRaises(m.GuardError):
+                lab.prepare_home_documents()
+            unexpected = lab.work / "Documents"
+            unexpected.mkdir()
+            try:
+                captured = io.StringIO()
+                with redirect_stdout(captured), self.assertRaises(m.GuardError):
+                    lab.check()
+                self.assertIn("documents=1", captured.getvalue())
+                self.assertTrue(unexpected.is_dir())
+                self.assertEqual(lab.sentinel.read_bytes(), m.SENTINEL)
+            finally:
+                unexpected.rmdir()
+
+    def test_ps51_comparison_uses_fresh_labs_and_exact_oracle(self):
+        observations = []
+        def fake_invoke(lab, label, executable, key):
+            observations.append((lab.outer, label, key,
+                                 (lab.root / "home" / "Documents").is_dir()))
+            return subprocess.CompletedProcess([], 0, b"done\r\n",
+                                               b"unexpected" if len(observations) == 1 else b"")
+        captured = io.StringIO()
+        with patch.object(m, "invoke", side_effect=fake_invoke), redirect_stdout(captured):
+            self.assertTrue(m.ps51_documents_probes(Path("fixed.exe")))
+        self.assertEqual(len(observations), 2)
+        self.assertNotEqual(observations[0][0], observations[1][0])
+        self.assertEqual([x[1:] for x in observations],
+                         [("Windows PowerShell", "background", False),
+                          ("Windows PowerShell", "background", True)])
+        self.assertIn("variant=baseline: NOT-VERIFIED", captured.getvalue())
+        self.assertIn("variant=documents: VERIFIED", captured.getvalue())
+        self.assertNotIn(str(observations[0][0]), captured.getvalue())
+        self.assertTrue(all(not x[0].exists() for x in observations))
+        # A failure in the laboratory guard is never accepted as a probe success.
+        with patch.object(m, "laboratory", side_effect=m.GuardError("guarded")), redirect_stdout(io.StringIO()):
+            self.assertFalse(m.ps51_documents_probes(Path("fixed.exe")))
+
     def test_documentary_preconditions_and_parity(self):
         specs = ("docs/specs/processes-permissions/README.md",
                  "docs/specs/processes-permissions/README.pt-BR.md",

@@ -126,6 +126,15 @@ class Lab:
         self.add("access.txt", ACCESS)
         self.check()
 
+    def prepare_home_documents(self):
+        """Create a fixed diagnostic fixture before any child is started."""
+        self.check()
+        path = self.root / "home" / "Documents"
+        require(path not in self.dirs, "duplicate documents fixture")
+        path.mkdir(exist_ok=False)
+        self.dirs[path] = identity(path, True)
+        self.check()
+
     def add(self, name, data):
         require(re.fullmatch(r"[a-z0-9-]+\.(txt|cmd)", name) is not None
                 and name not in self.files, "invalid fixture creation")
@@ -168,6 +177,10 @@ class Lab:
             print("M04 diagnostic inventory-types "
                   + " ".join(f"{kind}={observed.count(kind)}" for kind in types)
                   + f" extensionless={extensionless}", flush=True)
+            fixed_names = ("Documents", "Microsoft", "WindowsPowerShell", "PowerShell")
+            print("M04 diagnostic inventory-known "
+                  + " ".join(f"{name.lower()}={int(any(x.casefold() == name.casefold() for x in extra))}"
+                             for name in fixed_names), flush=True)
         require(expected <= actual <= allowed, "work inventory mismatch")
         for name, (expected, data) in self.files.items():
             p = self.work / name
@@ -374,7 +387,9 @@ def stream_shape(data):
 
 
 # Fixed failure-only categories shared by the PowerShell reporter and Python parser.
-JOB_STAGES = ("create", "readiness", "identity-record", "identity-handle",
+JOB_STAGES = ("create", "readiness", "readiness-deadline", "readiness-first-receive",
+              "readiness-repeat-receive", "readiness-count", "readiness-sleep",
+              "readiness-condition", "identity-record", "identity-handle",
               "wait-complete", "receive", "verify-output", "verify-stop-identity",
               "stop", "wait-stop", "verify-stop", "cleanup-stop",
               "cleanup-remove", "cleanup-verify", "cleanup-host-wait",
@@ -394,7 +409,11 @@ JOB_KINDS = ("RuntimeException", "RemoteException", "PSInvalidOperationException
              "DirectoryNotFoundException", "FileNotFoundException",
              "UnauthorizedAccessException", "CommandNotFoundException",
              "ItemNotFoundException", "ParameterBindingException",
-             "ArgumentException", "NotSupportedException", "TimeoutException",
+             "ArgumentException", "PSArgumentException", "PSArgumentNullException",
+             "PSArgumentOutOfRangeException", "ArgumentNullException",
+             "ArgumentOutOfRangeException", "ParameterBindingValidationException",
+             "ParameterBindingArgumentTransformationException", "RemotingErrorRecord",
+             "NotSupportedException", "TimeoutException",
              "PipelineStoppedException", "ParentContainsErrorRecordException",
              "MethodInvocationException", "ActionPreferenceStopException")
 JOB_IDS = ("CannotStartJob", "CannotStartJobInThisSession", "JobStartFailed",
@@ -407,8 +426,26 @@ JOB_IDS = ("CannotStartJob", "CannotStartJobInThisSession", "JobStartFailed",
            "FileNotFoundException", "UnauthorizedAccess", "AccessDenied",
            "Win32Exception", "InvalidOperation", "ArgumentException",
            "ParameterBindingException", "ParameterArgumentValidationError",
+           "ArgumentNull", "ArgumentOutOfRange", "InvalidArgument",
+           "AmbiguousParameterSet", "CannotConvertArgumentNoMessage",
+           "ParameterArgumentValidationErrorNullNotAllowed", "InputObjectNotBound",
+           "NamedParameterNotFound", "PositionalParameterNotFound",
+           "ParameterArgumentTransformationError", "PSArgumentException",
+           "PSArgumentNullException", "PSArgumentOutOfRangeException",
+           "System.Management.Automation.PSArgumentException",
+           "System.Management.Automation.PSArgumentNullException",
+           "System.Management.Automation.PSArgumentOutOfRangeException",
+           "System.ArgumentException", "System.ArgumentNullException",
            "NativeCommandError", "RuntimeException", "JobWithSpecifiedSessionNotFound",
            "JobWithSpecifiedNameNotFound", "JobWithSpecifiedIdNotFound")
+
+
+JOB_ORIGINS = ("remote-metadata", "child-match", "parent-cmdlet", "undetermined")
+JOB_COMMANDS = ("Receive-Job", "Start-Job", "Start-Sleep", "Set-Location",
+                "Get-Process", "Wait-Job", "Stop-Job", "Remove-Job", "Get-Job")
+JOB_STATES = ("NotStarted", "Running", "Completed", "Failed", "Stopped",
+              "Blocked", "Suspended", "Suspending", "Stopping", "Disconnected",
+              "AtBreakpoint", "absent", "multiple")
 
 
 def ps51_job_reporter():
@@ -426,7 +463,28 @@ def ps51_job_reporter():
         "$errorId = ([string]$failure.FullyQualifiedErrorId).Split(',')[0]; "
         "if ($errorId -cnotin " + literals(JOB_IDS) + ") { $errorId = 'other' }; "
         "[Console]::Error.WriteLine('M04-JOB-DIAG stage=' + $stage + "
-        "' category=' + $category + ' kind=' + $kind + ' id=' + $errorId) }; "
+        "' category=' + $category + ' kind=' + $kind + ' id=' + $errorId); "
+        "try { $origin = 'undetermined'; $command = [string]$failure.InvocationInfo.MyCommand.Name; "
+        "if ($command -cnotin " + literals(JOB_COMMANDS) + ") { $command = 'other' }; "
+        "$parentState = 'absent'; $childState = 'absent'; "
+        "if ($null -ne $j) { $parentState = [string]$j.State; "
+        "if ($j.ChildJobs.Count -eq 1) { $childState = [string]$j.ChildJobs[0].State; "
+        "$m04Seen = 0; foreach ($childError in $j.ChildJobs[0].Error) { "
+        "$m04Seen++; if ($m04Seen -gt 8) { break }; "
+        "if ($childError.FullyQualifiedErrorId -ceq $failure.FullyQualifiedErrorId "
+        "-and $childError.CategoryInfo.Category -eq $failure.CategoryInfo.Category) "
+        "{ $origin = 'child-match'; break } } } "
+        "elseif ($j.ChildJobs.Count -gt 1) { $childState = 'multiple' } }; "
+        "if ($origin -eq 'undetermined' -and "
+        "$null -ne $failure.PSObject.Properties['PSComputerName']) "
+        "{ $origin = 'remote-metadata' }; "
+        "if ($origin -eq 'undetermined' -and $command -eq 'Receive-Job') "
+        "{ $origin = 'parent-cmdlet' }; "
+        "if ($parentState -cnotin " + literals(JOB_STATES) + ") { $parentState = 'other' }; "
+        "if ($childState -cnotin " + literals(JOB_STATES) + ") { $childState = 'other' }; "
+        "[Console]::Error.WriteLine('M04-JOB-CONTEXT origin=' + $origin + "
+        "' command=' + $command + ' parent=' + $parentState + ' child=' + $childState) "
+        "} catch { [Console]::Error.WriteLine('M04-JOB-CONTEXT origin=undetermined command=other parent=other child=other') } }; "
     )
 
 
@@ -440,7 +498,7 @@ def job_failure_diagnostics(data):
         if not line.startswith(b"M04-JOB-DIAG"):
             continue
         match = re.fullmatch(rb"M04-JOB-DIAG stage=([A-Za-z-]+) category=([A-Za-z]+) "
-                             rb"kind=([A-Za-z]+) id=([A-Za-z_]+)", line)
+                             rb"kind=([A-Za-z]+) id=([A-Za-z_.]+)", line)
         if match is None:
             invalid += 1
             continue
@@ -450,6 +508,31 @@ def job_failure_diagnostics(data):
             invalid += 1
             continue
         if len(reports) == 8:
+            overflow += 1
+        else:
+            reports.append(values)
+    return tuple(reports), invalid, overflow
+
+
+def job_context_diagnostics(data):
+    """Strict finite context markers; provenance classes are hints, not proof."""
+    require(type(data) is bytes and len(data) <= MAX_OUTPUT, "diagnostic stream size")
+    reports = []
+    invalid = overflow = 0
+    for line in data.splitlines():
+        if not line.startswith(b"M04-JOB-CONTEXT"):
+            continue
+        match = re.fullmatch(rb"M04-JOB-CONTEXT origin=([A-Za-z-]+) command=([A-Za-z-]+) "
+                             rb"parent=([A-Za-z]+) child=([A-Za-z]+)", line)
+        if match is None:
+            invalid += 1
+            continue
+        values = tuple(part.decode("ascii") for part in match.groups())
+        if not all(value == "other" or value in allowed for value, allowed in zip(
+                values, (JOB_ORIGINS, JOB_COMMANDS, JOB_STATES, JOB_STATES))):
+            invalid += 1
+            continue
+        if len(reports) >= 8:
             overflow += 1
         else:
             reports.append(values)
@@ -561,9 +644,18 @@ def command_table(label):
                      "$env:PSModulePath = $env:M04_MODULES; $ErrorActionPreference = 'Stop'; "
                      "'ready:' + $PID + '|' + (Get-Process -Id $PID).StartTime.ToFileTimeUtc(); "
                      "Start-Sleep -Seconds 6; 'done' }; " + stage("readiness") +
-                     "$deadline = [DateTime]::UtcNow.AddSeconds(12); "
-                     "$ready = @(); do { $ready = @(Receive-Job -Job $j -Keep -ErrorAction Stop); "
-                     "if ($ready.Count -eq 0) { Start-Sleep -Milliseconds 50 } "
+                     stage("readiness-deadline") +
+                     "$deadline = [DateTime]::UtcNow.AddSeconds(12); " +
+                     ("$m04FirstReceive = $true; " if diagnose else "") +
+                     "$ready = @(); do { " +
+                     (("if ($m04FirstReceive) { " + stage("readiness-first-receive") +
+                       "$m04FirstReceive = $false } else { " + stage("readiness-repeat-receive") + "}; ")
+                      if diagnose else "") +
+                     "$ready = @(Receive-Job -Job $j -Keep -ErrorAction Stop); " +
+                     stage("readiness-count") +
+                     "if ($ready.Count -eq 0) { " + stage("readiness-sleep") +
+                     "Start-Sleep -Milliseconds 50 } " +
+                     ("; " + stage("readiness-condition") if diagnose else "") +
                      "} while ($ready.Count -eq 0 -and [DateTime]::UtcNow -lt $deadline); " +
                      stage("identity-record") +
                      "if ($ready.Count -ne 1 -or $ready[0] -notmatch '^ready:([1-9][0-9]*)[|]([1-9][0-9]*)$') "
@@ -892,6 +984,12 @@ def invoke(lab, label, executable, key, worker=None, note_fd=None):
                 for stage, category, kind, error_id in reports:
                     print(f"M04 diagnostic job-stage op={key} stage={stage} "
                           f"category={category} kind={kind} id={error_id}", flush=True)
+                contexts, invalid, overflow = job_context_diagnostics(result.stderr)
+                print(f"M04 diagnostic job-context-report op={key} count={len(contexts)} "
+                      f"invalid={invalid} overflow={overflow}", flush=True)
+                for origin, command_name, parent, child in contexts:
+                    print(f"M04 diagnostic job-context op={key} origin={origin} "
+                          f"command={command_name} parent={parent} child={child}", flush=True)
         return result
     finally:
         primary = sys.exc_info()[0] is not None
@@ -1399,10 +1497,54 @@ def run_case(lab, label, executable, case):
     return evidence
 
 
+def ps51_documents_probes(executable):
+    """Native comparison only; cleanup failure blocks the gate separately."""
+    safe = True
+    for variant in ("baseline", "documents"):
+        print(f"M04 diagnostic comparison variant={variant}: START", flush=True)
+        verified = False
+        try:
+            with laboratory() as lab:
+                if variant == "documents":
+                    lab.prepare_home_documents()
+                path = lab.root / "home" / "Documents"
+                if variant == "baseline":
+                    try:
+                        path.lstat()
+                    except FileNotFoundError:
+                        kind = "absent"
+                    else:
+                        raise GuardError("unexpected documents precondition")
+                else:
+                    kind = inventory_entry_kind(path)
+                    require(kind == "directory", "unexpected documents precondition")
+                print(f"M04 diagnostic comparison variant={variant} "
+                      f"home-documents={kind}", flush=True)
+                try:
+                    result = invoke(lab, "Windows PowerShell", executable, "background")
+                    records("Windows PowerShell", result, ("done",))
+                except Exception:
+                    # A negative operation is diagnostic only; cleanup is mandatory.
+                    pass
+                else:
+                    verified = True
+        except Exception:
+            # Unknown entries remain untouched and block the gate.
+            safe = False
+            verified = False
+            print(f"M04 diagnostic comparison variant={variant} guard=FAILED", flush=True)
+        else:
+            print(f"M04 diagnostic comparison variant={variant} guard=PASS", flush=True)
+        outcome = "VERIFIED" if verified else "NOT-VERIFIED"
+        print(f"M04 diagnostic comparison variant={variant}: {outcome}", flush=True)
+    return safe
+
+
 def run():
     failures = 0
     approved = 0
     groups = 0
+    comparison_safe = True
     for label, _, _ in cases(sys.platform):
         try:
             executable = shell_runtime(label)
@@ -1410,6 +1552,8 @@ def run():
             print(f"M04 {label}: HOLD required trusted executable unavailable", flush=True)
             failures += 18
             continue
+        if label == "Windows PowerShell":
+            comparison_safe = ps51_documents_probes(executable)
         for name in NAMES:
             passed = 0
             for index in (1, 2):
@@ -1449,7 +1593,8 @@ def run():
     print(f"M04 summary: groups={groups}; principal_cases={approved}; failed_or_hold={failures}",
           flush=True)
     print("No WSL, Git Bash, interactive job control or universal compatibility claim.")
-    return failures == 0
+    print(f"M04 diagnostic comparison guards={'PASS' if comparison_safe else 'HOLD'}", flush=True)
+    return failures == 0 and comparison_safe
 
 
 if __name__ == "__main__":
