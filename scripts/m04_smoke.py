@@ -74,6 +74,23 @@ def readonly(path):
     return bool(getattr(path.lstat(), "st_file_attributes", 0) & 1)
 
 
+def inventory_entry_kind(path):
+    """Metadata only; never follow, traverse or read an unexpected entry."""
+    try:
+        info = path.lstat()
+    except OSError:
+        return "unavailable"
+    if stat.S_ISLNK(info.st_mode):
+        return "symlink"
+    if getattr(info, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400):
+        return "reparse"
+    if stat.S_ISDIR(info.st_mode):
+        return "directory"
+    if stat.S_ISREG(info.st_mode):
+        return "regular" if info.st_nlink == 1 else "linked-regular"
+    return "special"
+
+
 class Lab:
     """Fresh outer root and fixed inventory; inspect types before reading.
 
@@ -144,6 +161,13 @@ class Lab:
                   f"missing={len(expected - actual)} extra={len(extra)} "
                   + " ".join(f"{kind}={counts[kind]}" for kind in kinds)
                   + f" other={len(extra) - sum(counts.values())}", flush=True)
+            types = ("unavailable", "symlink", "reparse", "directory",
+                     "regular", "linked-regular", "special")
+            observed = [inventory_entry_kind(self.work / name) for name in extra]
+            extensionless = sum(not Path(name).suffix for name in extra)
+            print("M04 diagnostic inventory-types "
+                  + " ".join(f"{kind}={observed.count(kind)}" for kind in types)
+                  + f" extensionless={extensionless}", flush=True)
         require(expected <= actual <= allowed, "work inventory mismatch")
         for name, (expected, data) in self.files.items():
             p = self.work / name
@@ -349,6 +373,89 @@ def stream_shape(data):
             f"bom={bom} hints={hints}")
 
 
+# Fixed failure-only categories shared by the PowerShell reporter and Python parser.
+JOB_STAGES = ("create", "readiness", "identity-record", "identity-handle",
+              "wait-complete", "receive", "verify-output", "verify-stop-identity",
+              "stop", "wait-stop", "verify-stop", "cleanup-stop",
+              "cleanup-remove", "cleanup-verify", "cleanup-host-wait",
+              "cleanup-host-dispose")
+JOB_CATEGORIES = ("NotSpecified", "OpenError", "CloseError", "DeviceError",
+                  "InvalidArgument", "InvalidData", "InvalidOperation", "InvalidResult",
+                  "InvalidType", "MetadataError", "NotImplemented", "NotInstalled",
+                  "ObjectNotFound", "OperationStopped", "OperationTimeout", "ParserError",
+                  "PermissionDenied", "ResourceBusy", "ResourceExists",
+                  "ResourceUnavailable", "ReadError", "WriteError", "SecurityError",
+                  "ProtocolError", "ConnectionError", "AuthenticationError",
+                  "LimitsExceeded", "QuotaExceeded", "NotEnabled", "FromStdErr")
+JOB_KINDS = ("RuntimeException", "RemoteException", "PSInvalidOperationException",
+             "InvalidOperationException", "PSRemotingTransportException",
+             "PSRemotingDataStructureException", "InvalidJobStateException",
+             "JobFailedException", "Win32Exception", "IOException",
+             "DirectoryNotFoundException", "FileNotFoundException",
+             "UnauthorizedAccessException", "CommandNotFoundException",
+             "ItemNotFoundException", "ParameterBindingException",
+             "ArgumentException", "NotSupportedException", "TimeoutException",
+             "PipelineStoppedException", "ParentContainsErrorRecordException",
+             "MethodInvocationException", "ActionPreferenceStopException")
+JOB_IDS = ("CannotStartJob", "CannotStartJobInThisSession", "JobStartFailed",
+           "StartJobFailed", "JobFailure", "JobStateFailed", "InvalidJobState",
+           "InvalidJobStateException", "PSRemotingTransportException",
+           "PSRemotingDataStructureException", "PSSessionOpenFailed",
+           "PSSessionStateBroken", "RemoteException", "CommandNotFoundException",
+           "CouldNotAutoloadMatchingModule", "Modules_ModuleNotFound",
+           "PathNotFound", "ItemNotFound", "DirectoryNotFoundException",
+           "FileNotFoundException", "UnauthorizedAccess", "AccessDenied",
+           "Win32Exception", "InvalidOperation", "ArgumentException",
+           "ParameterBindingException", "ParameterArgumentValidationError",
+           "NativeCommandError", "RuntimeException", "JobWithSpecifiedSessionNotFound",
+           "JobWithSpecifiedNameNotFound", "JobWithSpecifiedIdNotFound")
+
+
+def ps51_job_reporter():
+    """Emit finite classifications to stderr on failure only; rethrow at each caller."""
+    def literals(values):
+        return "@(" + ",".join("'" + value + "'" for value in values) + ")"
+    return (
+        "function Write-M04JobFailure { "
+        "param([string]$stage, [System.Management.Automation.ErrorRecord]$failure); "
+        "if ($stage -cnotin " + literals(JOB_STAGES) + ") { $stage = 'other' }; "
+        "$category = [string]$failure.CategoryInfo.Category; "
+        "if ($category -cnotin " + literals(JOB_CATEGORIES) + ") { $category = 'other' }; "
+        "$kind = $failure.Exception.GetType().Name; "
+        "if ($kind -cnotin " + literals(JOB_KINDS) + ") { $kind = 'other' }; "
+        "$errorId = ([string]$failure.FullyQualifiedErrorId).Split(',')[0]; "
+        "if ($errorId -cnotin " + literals(JOB_IDS) + ") { $errorId = 'other' }; "
+        "[Console]::Error.WriteLine('M04-JOB-DIAG stage=' + $stage + "
+        "' category=' + $category + ' kind=' + $kind + ' id=' + $errorId) }; "
+    )
+
+
+def job_failure_diagnostics(data):
+    """Parse only exact finite markers; never expose unrecognized stderr text."""
+    require(type(data) is bytes and len(data) <= MAX_OUTPUT, "diagnostic stream size")
+    reports = []
+    invalid = 0
+    overflow = 0
+    for line in data.splitlines():
+        if not line.startswith(b"M04-JOB-DIAG"):
+            continue
+        match = re.fullmatch(rb"M04-JOB-DIAG stage=([A-Za-z-]+) category=([A-Za-z]+) "
+                             rb"kind=([A-Za-z]+) id=([A-Za-z_]+)", line)
+        if match is None:
+            invalid += 1
+            continue
+        values = tuple(part.decode("ascii") for part in match.groups())
+        if not all(value == "other" or value in allowed for value, allowed in zip(
+                values, (JOB_STAGES, JOB_CATEGORIES, JOB_KINDS, JOB_IDS))):
+            invalid += 1
+            continue
+        if len(reports) == 8:
+            overflow += 1
+        else:
+            reports.append(values)
+    return tuple(reports), invalid, overflow
+
+
 def records(label, result, expected):
     endings = (b"\n",) if label in POSIX else (b"\n", b"\r\n")
     allowed = [e.join(x.encode("ascii") for x in expected) + e for e in endings]
@@ -440,39 +547,60 @@ def command_table(label):
         # Ready output originates only from the new job object. Acquire the
         # process handle while it is live, then retain it until verified exit.
         # Stop-Job acts on that job object, never on the reported PID.
-        job_setup = ("$j = $null; $p = $null; try { "
+        diagnose = label == "Windows PowerShell"
+
+        def stage(name):
+            require(name in JOB_STAGES, "unknown job stage")
+            return "$m04Stage = '" + name + "'; " if diagnose else ""
+
+        reporter = ps51_job_reporter() if diagnose else ""
+        failure = " catch { Write-M04JobFailure $m04Stage $_; throw }" if diagnose else ""
+        # Stage reports are failure-only and never relax the native stream oracle.
+        job_setup = (reporter + "$j = $null; $p = $null; try { " + stage("create") +
                      "$j = Start-Job -ScriptBlock { "
                      "$env:PSModulePath = $env:M04_MODULES; $ErrorActionPreference = 'Stop'; "
                      "'ready:' + $PID + '|' + (Get-Process -Id $PID).StartTime.ToFileTimeUtc(); "
-                     "Start-Sleep -Seconds 6; 'done' }; "
+                     "Start-Sleep -Seconds 6; 'done' }; " + stage("readiness") +
                      "$deadline = [DateTime]::UtcNow.AddSeconds(12); "
                      "$ready = @(); do { $ready = @(Receive-Job -Job $j -Keep -ErrorAction Stop); "
                      "if ($ready.Count -eq 0) { Start-Sleep -Milliseconds 50 } "
-                     "} while ($ready.Count -eq 0 -and [DateTime]::UtcNow -lt $deadline); "
+                     "} while ($ready.Count -eq 0 -and [DateTime]::UtcNow -lt $deadline); " +
+                     stage("identity-record") +
                      "if ($ready.Count -ne 1 -or $ready[0] -notmatch '^ready:([1-9][0-9]*)[|]([1-9][0-9]*)$') "
                      "{ throw 'job readiness' }; $childId = [int]$Matches[1]; $childCreated = [long]$Matches[2]; "
-                     "if ($childId -eq $PID -or $j.State -ne 'Running') { throw 'job identity' }; "
+                     "if ($childId -eq $PID -or $j.State -ne 'Running') { throw 'job identity' }; " +
+                     stage("identity-handle") +
                      "$p = Get-Process -Id $childId -ErrorAction Stop; $null = $p.Handle; "
                      "$created = $p.StartTime; "
                      "if ($p.HasExited -or $p.Id -ne $childId -or $created.ToFileTimeUtc() -ne $childCreated) { $p.Dispose(); $p = $null; throw 'job host identity mismatch' }; ")
-        job_cleanup = (" } finally { try { if ($null -ne $j) { "
+        job_cleanup = (" }" + failure + " finally { try { if ($null -ne $j) { " +
+                       stage("cleanup-stop") +
                        "if ($j.State -notin @('Completed','Failed','Stopped')) "
-                       "{ Stop-Job -Job $j -ErrorAction Stop }; "
-                       "$jobId = $j.Id; Remove-Job -Job $j -ErrorAction Stop; "
+                       "{ Stop-Job -Job $j -ErrorAction Stop }; " +
+                       stage("cleanup-remove") +
+                       "$jobId = $j.Id; Remove-Job -Job $j -ErrorAction Stop; " +
+                       stage("cleanup-verify") +
                        "if (Get-Job -Id $jobId -ErrorAction SilentlyContinue) "
-                       "{ throw 'job not removed' } } } finally { if ($null -ne $p) { "
-                       "try { if (-not $p.WaitForExit(5000)) { throw 'job host still live' } } "
-                       "finally { $p.Dispose() } } } }")
-        job = (job_setup + "$null = Wait-Job -Job $j -Timeout 15; "
-               "if ($j.State -ne 'Completed') { throw 'job incomplete' }; "
-               "$output = @(Receive-Job -Job $j -ErrorAction Stop); "
+                       "{ throw 'job not removed' } } }" + failure +
+                       " finally { if ($null -ne $p) { "
+                       "try { " + stage("cleanup-host-wait") +
+                       "if (-not $p.WaitForExit(5000)) { throw 'job host still live' } }" + failure +
+                       " finally { " + stage("cleanup-host-dispose") +
+                       ("try { $p.Dispose() }" + failure if diagnose else "$p.Dispose()") +
+                       " } } } }")
+        job = (job_setup + stage("wait-complete") + "$null = Wait-Job -Job $j -Timeout 15; "
+               "if ($j.State -ne 'Completed') { throw 'job incomplete' }; " +
+               stage("receive") + "$output = @(Receive-Job -Job $j -ErrorAction Stop); " +
+               stage("verify-output") +
                "if ($output.Count -ne 2 -or $output[0] -ne ('ready:' + $childId + '|' + $childCreated) "
                "-or $output[1] -ne 'done') { throw 'job output mismatch' }; 'done'"
                + job_cleanup)
-        stopped = (job_setup + "if ($p.HasExited -or $p.StartTime -ne $created "
-                   "-or $j.State -ne 'Running') { throw 'job identity changed' }; "
-                   "Stop-Job -Job $j -ErrorAction Stop; "
-                   "$null = Wait-Job -Job $j -Timeout 8; "
+        stopped = (job_setup + stage("verify-stop-identity") +
+                   "if ($p.HasExited -or $p.StartTime -ne $created "
+                   "-or $j.State -ne 'Running') { throw 'job identity changed' }; " +
+                   stage("stop") + "Stop-Job -Job $j -ErrorAction Stop; " +
+                   stage("wait-stop") + "$null = Wait-Job -Job $j -Timeout 8; " +
+                   stage("verify-stop") +
                    "if ($j.State -ne 'Stopped') { throw 'stop not verified' }; 'stopped'"
                    + job_cleanup)
         return {
@@ -757,6 +885,13 @@ def invoke(lab, label, executable, key, worker=None, note_fd=None):
             print(f"M04 diagnostic transport=Command op={key} "
                   f"stdout[{stream_shape(result.stdout)}] "
                   f"stderr[{stream_shape(result.stderr)}]", flush=True)
+            if key in ("background", "stop-job"):
+                reports, invalid, overflow = job_failure_diagnostics(result.stderr)
+                print(f"M04 diagnostic job-report op={key} count={len(reports)} "
+                      f"invalid={invalid} overflow={overflow}", flush=True)
+                for stage, category, kind, error_id in reports:
+                    print(f"M04 diagnostic job-stage op={key} stage={stage} "
+                          f"category={category} kind={kind} id={error_id}", flush=True)
         return result
     finally:
         primary = sys.exc_info()[0] is not None

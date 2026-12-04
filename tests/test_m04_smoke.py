@@ -432,6 +432,73 @@ class ProcessPermissionTests(unittest.TestCase):
         finally:
             lab.close()
 
+    def test_ps51_job_stage_diagnostics_are_fixed_and_failure_only(self):
+        for key, terminal_stage in (("background", "verify-output"),
+                                    ("stop-job", "verify-stop")):
+            ps51 = m.command_table("Windows PowerShell")[key]
+            ps7 = m.command_table("PowerShell 7")[key]
+            self.assertIn("function Write-M04JobFailure", ps51)
+            self.assertNotIn("M04-JOB-DIAG", ps7)
+            for stage in ("create", "readiness", "identity-record", "identity-handle",
+                          terminal_stage, "cleanup-stop", "cleanup-remove",
+                          "cleanup-verify", "cleanup-host-wait", "cleanup-host-dispose"):
+                self.assertIn("$m04Stage = '" + stage + "'", ps51)
+            self.assertEqual(ps51.count("catch { Write-M04JobFailure $m04Stage $_; throw }"), 4)
+            self.assertNotIn("Exception.Message", ps51)
+            self.assertNotIn("Out-File", ps51)
+            self.assertIn("Stop-Job -Job $j -ErrorAction Stop", ps51)
+            self.assertIn("Remove-Job -Job $j -ErrorAction Stop", ps51)
+            self.assertIn("$p.WaitForExit(5000)", ps51)
+            self.assertNotIn("Write-M04JobFailure", ps7)
+        self.assertNotIn("Write-M04JobFailure", m.command_table("Windows PowerShell")["foreground"])
+
+    def test_job_diagnostics_reject_unknown_fields_and_never_accept_stderr(self):
+        marker = (b"M04-JOB-DIAG stage=create category=OpenError "
+                  b"kind=PSRemotingTransportException id=CannotStartJob")
+        private = b"private-fictional-path-or-id"
+        invalid = (b"M04-JOB-DIAG stage=create category=OpenError kind=RuntimeException id="
+                   + private)
+        stderr = marker + b"\r\n" + invalid + b"\r\n" + private + b"\r\n"
+        reports, bad, overflow = m.job_failure_diagnostics(stderr)
+        self.assertEqual(reports, (("create", "OpenError", "PSRemotingTransportException",
+                                   "CannotStartJob"),))
+        self.assertEqual((bad, overflow), (1, 0))
+        self.assertNotIn(private.decode(), repr(reports))
+        self.assertEqual(m.job_failure_diagnostics((marker + b"\n") * 10)[1:], (0, 2))
+        with self.assertRaises(m.GuardError):
+            m.job_failure_diagnostics(b"x" * (m.MAX_OUTPUT + 1))
+        with redirect_stdout(io.StringIO()), self.assertRaises(m.GuardError):
+            m.records("Windows PowerShell",
+                      subprocess.CompletedProcess([], 0, b"done\r\n", stderr), ("done",))
+
+    def test_inventory_type_diagnostics_reject_without_traversal_or_deletion(self):
+        with m.laboratory() as lab:
+            unknown = lab.work / "private-fictional-directory"
+            unknown.mkdir()
+            nested = unknown / "private-fictional-nested.txt"
+            nested.write_bytes(b"private-fictional-content")
+            other = lab.work / "private-fictional-file"
+            other.write_bytes(b"private-fictional-content")
+            try:
+                captured = io.StringIO()
+                with redirect_stdout(captured), self.assertRaises(m.GuardError):
+                    lab.check()
+                report = captured.getvalue()
+                self.assertIn("directory=1", report)
+                self.assertIn("regular=1", report)
+                self.assertIn("extensionless=2", report)
+                for private in (unknown.name, nested.name, other.name, str(lab.root),
+                                "private-fictional-content"):
+                    self.assertNotIn(private, report)
+                self.assertEqual(nested.read_bytes(), b"private-fictional-content")
+                self.assertEqual(other.read_bytes(), b"private-fictional-content")
+                self.assertEqual(lab.sentinel.read_bytes(), m.SENTINEL)
+                self.assertEqual(m.inventory_entry_kind(lab.work / "missing"), "unavailable")
+            finally:
+                nested.unlink()
+                unknown.rmdir()
+                other.unlink()
+
     def test_documentary_preconditions_and_parity(self):
         specs = ("docs/specs/processes-permissions/README.md",
                  "docs/specs/processes-permissions/README.pt-BR.md",
