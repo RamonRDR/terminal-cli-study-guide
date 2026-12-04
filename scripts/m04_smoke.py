@@ -1498,7 +1498,7 @@ def run_case(lab, label, executable, case):
 
 
 def ps51_documents_probes(executable):
-    """Native comparison only; cleanup failure blocks the gate separately."""
+    """Historical opt-in comparison; any unverified operation or cleanup fails closed."""
     safe = True
     for variant in ("baseline", "documents"):
         print(f"M04 diagnostic comparison variant={variant}: START", flush=True)
@@ -1520,14 +1520,11 @@ def ps51_documents_probes(executable):
                     require(kind == "directory", "unexpected documents precondition")
                 print(f"M04 diagnostic comparison variant={variant} "
                       f"home-documents={kind}", flush=True)
-                try:
-                    result = invoke(lab, "Windows PowerShell", executable, "background")
-                    records("Windows PowerShell", result, ("done",))
-                except Exception:
-                    # A negative operation is diagnostic only; cleanup is mandatory.
-                    pass
-                else:
-                    verified = True
+                # A failed invocation, native stream/status, or cleanup is never
+                # a safe negative: a clean filesystem cannot prove host exit.
+                result = invoke(lab, "Windows PowerShell", executable, "background")
+                records("Windows PowerShell", result, ("done",))
+                verified = True
         except Exception:
             # Unknown entries remain untouched and block the gate.
             safe = False
@@ -1544,7 +1541,6 @@ def run():
     failures = 0
     approved = 0
     groups = 0
-    comparison_safe = True
     for label, _, _ in cases(sys.platform):
         try:
             executable = shell_runtime(label)
@@ -1552,8 +1548,6 @@ def run():
             print(f"M04 {label}: HOLD required trusted executable unavailable", flush=True)
             failures += 18
             continue
-        if label == "Windows PowerShell":
-            comparison_safe = ps51_documents_probes(executable)
         for name in NAMES:
             passed = 0
             for index in (1, 2):
@@ -1593,8 +1587,7 @@ def run():
     print(f"M04 summary: groups={groups}; principal_cases={approved}; failed_or_hold={failures}",
           flush=True)
     print("No WSL, Git Bash, interactive job control or universal compatibility claim.")
-    print(f"M04 diagnostic comparison guards={'PASS' if comparison_safe else 'HOLD'}", flush=True)
-    return failures == 0 and comparison_safe
+    return failures == 0
 
 
 if __name__ == "__main__":

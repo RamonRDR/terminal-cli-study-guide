@@ -552,7 +552,7 @@ class ProcessPermissionTests(unittest.TestCase):
                                                b"unexpected" if len(observations) == 1 else b"")
         captured = io.StringIO()
         with patch.object(m, "invoke", side_effect=fake_invoke), redirect_stdout(captured):
-            self.assertTrue(m.ps51_documents_probes(Path("fixed.exe")))
+            self.assertFalse(m.ps51_documents_probes(Path("fixed.exe")))
         self.assertEqual(len(observations), 2)
         self.assertNotEqual(observations[0][0], observations[1][0])
         self.assertEqual([x[1:] for x in observations],
@@ -565,6 +565,29 @@ class ProcessPermissionTests(unittest.TestCase):
         # A failure in the laboratory guard is never accepted as a probe success.
         with patch.object(m, "laboratory", side_effect=m.GuardError("guarded")), redirect_stdout(io.StringIO()):
             self.assertFalse(m.ps51_documents_probes(Path("fixed.exe")))
+
+    def test_comparison_unverified_process_cleanup_fails_closed(self):
+        cases = (
+            RuntimeError("owned child cleanup not confirmed"),
+            subprocess.CompletedProcess([], 1, b"", b"private-fictional-cleanup"),
+            subprocess.CompletedProcess([], 0, b"done\r\n", b"private-fictional-uncertain-cleanup"),
+            subprocess.CompletedProcess([], 0, b"", b""),
+        )
+        for outcome in cases:
+            with self.subTest(outcome=type(outcome).__name__):
+                captured = io.StringIO()
+                if isinstance(outcome, Exception):
+                    invoke = patch.object(m, "invoke", side_effect=outcome)
+                else:
+                    invoke = patch.object(m, "invoke", return_value=outcome)
+                with invoke, redirect_stdout(captured):
+                    self.assertFalse(m.ps51_documents_probes(Path("fixed.exe")))
+                self.assertEqual(captured.getvalue().count("guard=FAILED"), 2)
+                self.assertNotIn("guard=PASS", captured.getvalue())
+                self.assertNotIn("private-fictional", captured.getvalue())
+        with patch.object(m, "invoke", return_value=subprocess.CompletedProcess(
+                [], 0, b"done\r\n", b"")), redirect_stdout(io.StringIO()):
+            self.assertTrue(m.ps51_documents_probes(Path("fixed.exe")))
 
     def test_documentary_preconditions_and_parity(self):
         specs = ("docs/specs/processes-permissions/README.md",
