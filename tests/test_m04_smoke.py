@@ -1,4 +1,7 @@
 """M04 safety controls; native evidence is separate from synthetic subcases."""
+import base64
+from contextlib import redirect_stdout
+import io
 import os
 from pathlib import Path
 import re
@@ -356,6 +359,78 @@ class ProcessPermissionTests(unittest.TestCase):
                 self.assertNotIn("fictional-private-output", str(caught.exception))
         with self.assertRaises(RuntimeError):
             m.records("Bash", subprocess.CompletedProcess([], 0, b"ready\r\n", b""), ("ready",))
+
+    def test_ps51_fixed_command_transport_and_ps7_unchanged(self):
+        for label in m.PS:
+            for key, command in m.command_table(label).items():
+                argv = m.powershell_argv(label, Path("fixed.exe"), key)
+                self.assertEqual(argv[:3], ["fixed.exe", "-NoProfile", "-NonInteractive"])
+                if label == "Windows PowerShell":
+                    self.assertEqual(argv[3], "-Command")
+                    payload = argv[4]
+                else:
+                    self.assertEqual(argv[3], "-EncodedCommand")
+                    payload = base64.b64decode(argv[4], validate=True).decode("utf-16-le")
+                self.assertEqual(payload, "$ErrorActionPreference = 'Stop'; "
+                                 "$env:PSModulePath = $env:M04_MODULES; " + command)
+            with self.assertRaises(m.GuardError):
+                m.powershell_argv(label, Path("fixed.exe"), "arbitrary")
+        with self.assertRaises(m.GuardError):
+            m.powershell_argv("CMD", Path("fixed.exe"), "inspect")
+
+    def test_ps51_diagnostic_does_not_accept_or_expose_streams(self):
+        private = b"private-fictional-identifier"
+        err = b'#< CLIXML\r\n<S S="Progress">' + private + b'</S>'
+        shape = m.stream_shape(err)
+        self.assertIn("clixml", shape)
+        self.assertIn("progress", shape)
+        self.assertNotIn(private.decode(), shape)
+        self.assertIn("bom=utf16le", m.stream_shape(b"\xff\xfeX\x00"))
+        with self.assertRaises(m.GuardError):
+            m.stream_shape(b"x" * (m.MAX_OUTPUT + 1))
+        for out, stderr in ((b"ready\r\n", err), (b"ready \r\n", b""),
+                            (b"ready\r\n" + private, b"")):
+            captured = io.StringIO()
+            with redirect_stdout(captured), self.assertRaises(m.GuardError):
+                m.records("Windows PowerShell",
+                          subprocess.CompletedProcess([], 0, out, stderr), ("ready",))
+            self.assertIn("stdout_match=", captured.getvalue())
+            self.assertNotIn(private.decode(), captured.getvalue())
+        m.records("Windows PowerShell",
+                  subprocess.CompletedProcess([], 0, b"ready\r\n", b""), ("ready",))
+
+    def test_inventory_diagnostic_is_private_and_fail_closed(self):
+        with m.laboratory() as lab:
+            extra = lab.work / "private-fictional-job.ps1"
+            extra.write_bytes(b"fictional")
+            try:
+                captured = io.StringIO()
+                with redirect_stdout(captured), self.assertRaises(m.GuardError):
+                    lab.check()
+                report = captured.getvalue()
+                self.assertIn("missing=0 extra=1", report)
+                self.assertIn("ps1=1", report)
+                self.assertNotIn(extra.name, report)
+                self.assertNotIn(str(lab.root), report)
+                self.assertEqual(lab.sentinel.read_bytes(), m.SENTINEL)
+            finally:
+                extra.unlink()
+
+    def test_cleanup_diagnostic_preserves_failure(self):
+        lab = m.Lab()
+        captured = io.StringIO()
+        try:
+            with patch.object(m, "Lab", return_value=lab):
+                with patch.object(lab, "close", side_effect=m.GuardError("guarded cleanup")):
+                    with redirect_stdout(captured), self.assertRaises(m.GuardError) as caught:
+                        with m.laboratory():
+                            raise RuntimeError("private-fictional-primary")
+            self.assertEqual(str(caught.exception), "guarded cleanup")
+            self.assertIsInstance(caught.exception.__context__, RuntimeError)
+            self.assertIn("phase=laboratory primary_exception=1", captured.getvalue())
+            self.assertNotIn("private-fictional-primary", captured.getvalue())
+        finally:
+            lab.close()
 
     def test_documentary_preconditions_and_parity(self):
         specs = ("docs/specs/processes-permissions/README.md",

@@ -132,8 +132,19 @@ class Lab:
         require({p.name for p in self.root.iterdir()} == {"work", *RUNTIME_DIRS},
                 "root inventory mismatch")
         actual = {p.name for p in self.work.iterdir()}
-        require(set(self.files) <= actual <= set(self.files) | set(pending),
-                "work inventory mismatch")
+        expected = set(self.files)
+        allowed = expected | set(pending)
+        if not expected <= actual <= allowed:
+            # Report only counts and finite suffix classes, never actual names.
+            extra = actual - allowed
+            kinds = ("ps1", "psm1", "psd1", "tmp", "xml", "clixml", "log", "txt", "cmd")
+            counts = {kind: sum(name.lower().endswith("." + kind) for name in extra)
+                      for kind in kinds}
+            print("M04 diagnostic inventory "
+                  f"missing={len(expected - actual)} extra={len(extra)} "
+                  + " ".join(f"{kind}={counts[kind]}" for kind in kinds)
+                  + f" other={len(extra) - sum(counts.values())}", flush=True)
+        require(expected <= actual <= allowed, "work inventory mismatch")
         for name, (expected, data) in self.files.items():
             p = self.work / name
             require(identity(p) == expected, "fixture replaced")
@@ -186,7 +197,13 @@ def laboratory():
     try:
         yield lab
     finally:
-        lab.close()
+        primary = sys.exc_info()[0] is not None
+        try:
+            lab.close()
+        except Exception:
+            print(f"M04 diagnostic cleanup phase=laboratory primary_exception={int(primary)}",
+                  flush=True)
+            raise
 
 
 def verified_executable(path):
@@ -302,10 +319,45 @@ def bounded(argv, cwd, env, timeout=SHELL_TIMEOUT):
             stop_owned(process)
 
 
+def stream_shape(data):
+    """Bounded, finite observations only; never print content, hashes or identifiers."""
+    # bounded() has already enforced this limit for real operations.
+    require(type(data) is bytes and len(data) <= MAX_OUTPUT, "diagnostic stream size")
+    markers = (
+        ("clixml", b"#< CLIXML"), ("progress", b'S="Progress"'),
+        ("error", b'S="Error"'), ("warning", b'S="Warning"'),
+        ("verbose", b'S="Verbose"'), ("debug", b'S="Debug"'),
+        ("information", b'S="Information"'),
+        ("job_readiness", b"job readiness"), ("job_identity", b"job identity"),
+        ("job_incomplete", b"job incomplete"), ("job_output", b"job output mismatch"),
+        ("job_not_removed", b"job not removed"), ("host_live", b"job host still live"),
+        ("stop_unverified", b"stop not verified"),
+        ("remoting_transport", b"PSRemotingTransportException"),
+        ("access_denied", b"UnauthorizedAccess"),
+        ("command_not_found", b"CommandNotFoundException"),
+        ("file_not_found", b"FileNotFoundException"),
+        ("preparing_modules", b"Preparing modules for first use"),
+    )
+    # Marker hits are hints, not a trusted parser or evidence of stream semantics.
+    hints = ",".join(name for name, marker in markers
+                     if marker.lower() in data.lower()) or "none"
+    bom = ("utf8" if data.startswith(b"\xef\xbb\xbf") else
+           "utf16le" if data.startswith(b"\xff\xfe") else
+           "utf16be" if data.startswith(b"\xfe\xff") else "none")
+    return (f"bytes={len(data)} lf={data.count(bytes((10,)))} "
+            f"crlf={data.count(bytes((13, 10)))} nul={data.count(bytes((0,)))} "
+            f"bom={bom} hints={hints}")
+
+
 def records(label, result, expected):
     endings = (b"\n",) if label in POSIX else (b"\n", b"\r\n")
     allowed = [e.join(x.encode("ascii") for x in expected) + e for e in endings]
-    require(result.returncode == 0 and not result.stderr and result.stdout in allowed,
+    matches = result.stdout in allowed
+    if label == "Windows PowerShell" and not (result.returncode == 0 and not result.stderr and matches):
+        print(f"M04 diagnostic exact oracle stdout_match={int(matches)} "
+              f"stderr_empty={int(not result.stderr)} status_zero={int(result.returncode == 0)}",
+              flush=True)
+    require(result.returncode == 0 and not result.stderr and matches,
             "unexpected exact stream records")
 
 
@@ -652,6 +704,22 @@ class Worker:
         self.lab.check()
 
 
+def powershell_argv(label, executable, key):
+    """Fixed command table only; no fallback transport or learner input."""
+    require(label in PS, "not a PowerShell runtime")
+    table = command_table(label)
+    require(key in table, "not a fixed M04 operation")
+    setup = "$ErrorActionPreference = 'Stop'; $env:PSModulePath = $env:M04_MODULES; "
+    command = setup + table[key]
+    if label == "Windows PowerShell":
+        # M03 passed native strict stream checks with this same CLI transport.
+        # M04 must independently prove its cases; no stream is discarded.
+        return [str(executable), "-NoProfile", "-NonInteractive", "-Command", command]
+    import base64
+    encoded = base64.b64encode(command.encode("utf-16-le")).decode("ascii")
+    return [str(executable), "-NoProfile", "-NonInteractive", "-EncodedCommand", encoded]
+
+
 def invoke(lab, label, executable, key, worker=None, note_fd=None):
     table = command_table(label)
     require(key in table, "not a fixed M04 operation")
@@ -669,10 +737,7 @@ def invoke(lab, label, executable, key, worker=None, note_fd=None):
                         + command.replace("\n", "\r\n") + "\r\n").encode("ascii"))
         argv = [str(executable), "/d", "/e:on", "/v:off", "/s", "/c", path.name]
     elif label in PS:
-        import base64
-        setup = "$ErrorActionPreference = 'Stop'; $env:PSModulePath = $env:M04_MODULES; "
-        encoded = base64.b64encode((setup + command).encode("utf-16-le")).decode("ascii")
-        argv = [str(executable), "-NoProfile", "-NonInteractive", "-EncodedCommand", encoded]
+        argv = powershell_argv(label, executable, key)
     else:
         prefix = ["--noprofile", "--norc"] if label == "Bash" else ["-f"]
         argv = [str(executable), *prefix, "-c", command]
@@ -683,13 +748,26 @@ def invoke(lab, label, executable, key, worker=None, note_fd=None):
         # and shell TERM. A child that exits remains unreaped by this owner;
         # its PID cannot be recycled until reaped. No other reaper is used.
         env["M04_PID"] = str(worker.owned_pid())
+    result = None
     try:
         result = bounded(argv, lab.work, env)
         print(f"M04 native operation label={label}; op={key}; status={result.returncode}",
               flush=True)
+        if label == "Windows PowerShell":
+            print(f"M04 diagnostic transport=Command op={key} "
+                  f"stdout[{stream_shape(result.stdout)}] "
+                  f"stderr[{stream_shape(result.stderr)}]", flush=True)
         return result
     finally:
-        lab.check(note_fd=note_fd)
+        primary = sys.exc_info()[0] is not None
+        try:
+            lab.check(note_fd=note_fd)
+        except Exception:
+            status = ("unavailable" if result is None else
+                      "zero" if result.returncode == 0 else "nonzero")
+            print(f"M04 diagnostic cleanup phase=operation "
+                  f"primary_exception={int(primary)} operation_status={status}", flush=True)
+            raise
 
 
 def csv_rows(result):
