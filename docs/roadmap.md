@@ -9,8 +9,8 @@
 - 04 · Pipelines & Text Processing: closed
 - 05 · Environment & Configuration: closed
 - 06 · Processes & Permissions: closed
-- 07 · Shell Scripting & Automation: planned (07A scope approved; implementation pending)
-- 08 · Professional Developer CLI: planned
+- 07 · Shell Scripting & Automation: closed
+- 08 · Professional Developer CLI: 08A scope approved (content and validation pending)
 - 09 · Practical Projects: planned
 - 10 · Command Reference: planned
 - 11 · Quizzes & Challenges: planned
@@ -47,3 +47,15 @@ Sprint 06A approved scope only: nine existing M04 lesson IDs, 27 future localize
 Sprint 06 closed on 2026-12-04, 24/24 accepted. Exact signed main `4d9e2ac0f17dea9a7a4807cc4996743758c02833`, tree `a8639a31b0054a44041f83edc32489161844f8d4`, single parent `0647296e67c624315d83456fb3a124a9c1692f1d`, manifest `fe2b530c449ead6ea635b8afe00e741f0a35170c`. PR #7 squash, feature branch deleted, Ruleset 28407104 unchanged. Post-merge CI attempt 1: 426/426 unit executions (142 per runner; 102 M04, 93 M03), 48/48 steps; 108 planned slots, 106/106 mandatory native, exactly two non-executed illustrative Windows PowerShell 5.1 slots (jobs B and stop-process B), 52 full native groups and two mixed, zero failures. CR-06.01 closed, CI-06.01–02 PASS, CI-06.03 authorized coverage exception, not a repaired defect or proven cause; M04-01–02 PASS, M04-03 conditional PASS. The 27 historical findings remain closed. 117 localized lesson files (90 previous blobs identical), 39 published / 49 planned, 88 IDs, 264 paths, Standard and 0.2.0 unchanged. [Closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/7#issuecomment-7411108247) · [Audit](https://github.com/RamonRDR/terminal-cli-study-guide/pull/7#issuecomment-7410255633) · [Squash](https://github.com/RamonRDR/terminal-cli-study-guide/pull/7#issuecomment-7410761533) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/47329622119).
 
 Sprint 07A approved documentation-only scope: ten existing M05 lesson IDs, 30 future localized files, 300 required sections; 49 published / 39 planned and 147 lesson files are targets after publication, not the current state. Five representative scenarios in each of six native shell environments (30 total); scheduling is documentary only, without persistent tasks. No artificial unit-test quota. Preserve safety, prior findings, all 117 lesson blobs, manifest, Standard and 0.2.0. 07B lessons, 07C fixed tests and one CI step, 07D real gates/Codex/independent audit, 07E separately authorized squash and actual post-merge closure. No implementation or release in 07A. [M05](specs/shell-scripting-automation/README.md).
+
+## Sprint 07 official closure / Sprint 08A scope
+
+Sprint 07 CLOSED on 2026-12-04, 24/24 accepted. Signed main, single parent, PR #8 squash, feature deleted, protected main, Ruleset 28407104 unchanged. Post-merge attempt 1: 51/51 steps, 444/444 unit executions (148 per runner, 426 historical + 18 M05), 30/30 native M05, 68 invocations, six separate probes, S4 6/6. M00–M04 preserved; M04 106/106 required native of 108 planned, 52 full and two mixed groups; PS5.1 Jobs B and Stop Process B illustrative only, not executed/no credit, PS7 equivalents verified. Zero required failures/HOLD. CR-06.01 closed; CI-06.01–02 PASS; CI-06.03 approved coverage limitation, not repaired defect/proven cause; M04-01–02 PASS, M04-03 conditional PASS. 27 historical findings (FMA-01–15, CR-01–06, CI-04.01–04, CI-05.01–02) remain closed, not newly forensically audited. OBS-07.01 accepted nonblocking editorial observation; future lesson edits separately authorized. Scheduling documentary only; CMD private single writer, no hostile-concurrency atomicity, atime/runtime cache excluded, bounded direct child not a hostile-code sandbox.
+
+`327f6ba7a9ae8b54229b04e3e4d5a57a297d11f8` · tree `cba79f7e26b10dc805bc722e756146d748be76ef` · parent `4d9e2ac0f17dea9a7a4807cc4996743758c02833` · manifest `e038e2b2e00335686acd2850bf98eae6d30ac73d`.
+
+[RC07-07](https://github.com/RamonRDR/terminal-cli-study-guide/pull/8#issuecomment-7418108931) · [RC07-03](https://github.com/RamonRDR/terminal-cli-study-guide/pull/8#issuecomment-7416346426) · [RC07-06](https://github.com/RamonRDR/terminal-cli-study-guide/pull/8#issuecomment-7417146748) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/47373901650).
+
+08A approved documentation-only scope: M06 intermediate / Mid-level, prerequisite M05. Nine existing canonical IDs, 27 future localized files, 270 ordered sections. Preserve 147 prior lesson blobs, 49 published / 39 planned, 88 IDs, 264 paths, Standard, contract 0.2.0. Targets after 08B only: 58 published / 30 planned, 174 lesson files. S1–S4: 24 mandatory planned slots (Ubuntu 4, macOS 8, Windows 12), not executed. S3 harness-supervised lifecycle with native shell verification; S4 native text transport, PowerShell structured handling and independent Python stdlib oracle. Optional tools documentary/manual; Python/Git optional for learners; no new installs. Preserve 148 historical unit methods per runner and prior gates. 08B–08E pending separate approvals.
+
+[M06](specs/developer-tools-professional-cli/README.md).

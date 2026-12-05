@@ -1790,7 +1790,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/tool-discovery/README.md",
             "pt-BR": "modules/m06/tool-discovery/README.pt-BR.md",
@@ -1823,7 +1823,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/workspace-layout/README.md",
             "pt-BR": "modules/m06/workspace-layout/README.pt-BR.md",
@@ -1856,7 +1856,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/editor-terminal/README.md",
             "pt-BR": "modules/m06/editor-terminal/README.pt-BR.md",
@@ -1889,7 +1889,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/git-cli-context/README.md",
             "pt-BR": "modules/m06/git-cli-context/README.pt-BR.md",
@@ -1922,7 +1922,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/runtime-cli/README.md",
             "pt-BR": "modules/m06/runtime-cli/README.pt-BR.md",
@@ -1955,7 +1955,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/local-app/README.md",
             "pt-BR": "modules/m06/local-app/README.pt-BR.md",
@@ -1988,7 +1988,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/structured-data/README.md",
             "pt-BR": "modules/m06/structured-data/README.pt-BR.md",
@@ -2021,7 +2021,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/reproducibility/README.md",
             "pt-BR": "modules/m06/reproducibility/README.pt-BR.md",
@@ -2054,7 +2054,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/professional-practice/README.md",
             "pt-BR": "modules/m06/professional-practice/README.pt-BR.md",
