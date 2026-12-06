@@ -1,0 +1,178 @@
+# Proyectos prácticos · Sprint 09
+
+[English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
+
+09A alcance aprobado exclusivamente documental: ocho proyectos M07 existentes (3 Junior / 3 Mid-level / 2 Senior), 24 futuros archivos localizados, 240 secciones obligatorias propuestas. Actual 58 publicados / 30 planificados y 174 blobs de lecciones; meta 66/22 y 24 archivos de proyectos solo tras materialización 09B. 40 slots nativos obligatorios planificados (Ubuntu 8, macOS 12, Windows 20), ocho combinaciones documentales sin crédito nativo, tres ejecuciones suplementarias P06 Python stdlib contadas por separado; ninguna ejecución M07 aún. 15 tareas, 24 criterios pendientes. Validación estructural específica de proyectos prevista en 09B sin cambiar contrato/schema 0.2.0; 09C un paso CI adicional, sin cuota artificial de pruebas. Conservar gates históricos, Standard, 88 IDs, 264 rutas, 154 métodos unitarios históricos por runner. 09B–09E requieren aprobaciones separadas.
+
+`7c8f0b5e713932ace9cdc2175f2b127e13c668fc` · tree `0e287dba57fe1670b6670d3e09ee6a13cf4ac3a8` · parent `327f6ba7a9ae8b54229b04e3e4d5a57a297d11f8` · manifest `5df25122518858a707c6e8467f82ce3a3e4e8e92`.
+
+[RC08-08](https://github.com/RamonRDR/terminal-cli-study-guide/pull/9#issuecomment-7464298303) · [RC08-07](https://github.com/RamonRDR/terminal-cli-study-guide/pull/9#issuecomment-7464222886) · [RC08-06](https://github.com/RamonRDR/terminal-cli-study-guide/pull/9#issuecomment-7447068740) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/47578859223).
+
+Sprint 08 CERRADA el 06/12/2026, AC-08.01–24 aceptados, 24/24. PR #9 squash firmado, parent único, tree aprobada idéntica, rama feature eliminada automáticamente, main protegida y Ruleset 28407104 intactos. Workflow posterior 47578859223 intento 1 SUCCESS: 462/462 ejecuciones unitarias (154 por runner; 444 históricas + 18 M06), 54/54 pasos, 24/24 slots nativos M06 obligatorios, 60 invocaciones y seis sondas. M00–M05 conservados; M04 106/106 obligatorios de 108 planificados, dos ilustrativos PS5.1 Jobs B y Stop Process B no ejecutados/sin crédito, equivalentes PS7 verificados; M05 30/30, programación documental. HOLD operativo RC08-01 superado, causa original de cancelación macOS indeterminada; sin corrección de defecto demostrada. Codex manual y automático PASS en candidato exacto, cero findings/threads; auditoría independiente 22/22. 27 hallazgos históricos (FMA-01–15, CR-01–06, CI-04.01–04, CI-05.01–02) siguen cerrados; CR-06.01 cerrado, CI-06.01–02 PASS, CI-06.03 limitación aprobada, M04-01–02 PASS, M04-03 PASS condicional. OBS-07.01 y OBS-08.01 aceptadas, editoriales, pendientes de consolidación autorizada por separado; sin editar lecciones aquí. Escritor único privado, sin atomicidad frente a concurrencia hostil, exclusiones atime/caché e hijo directo acotado no es sandbox de código hostil. 174 lecciones (147 anteriores idénticas), 58 publicados/30 planificados, 88 IDs, 264 rutas, Standard, contrato 0.2.0 intactos. 9/19 hitos cerrados.
+
+## Alcance canónico
+
+M07 · order 8 · prerequisite M01 · type project · status planned.
+
+### P01 · Constructor de espacio de trabajo
+
+- ID: `m07.workspace-builder` · order 1 · foundational / junior.
+- Objetivo: Construir y verificar una estructura desechable de directorios
+- Prerrequisitos: `m00.safe-workspace`, `m01.create-files`.
+- EN / PT-BR / ES: `projects/workspace-builder/README.md` · `projects/workspace-builder/README.pt-BR.md` · `projects/workspace-builder/README.es.md`.
+
+Crear input/, output/, logs/ e input/demo report.txt con bytes fijos; inspeccionar árbol y contenido exactos; repetir sin sobrescribir. Rechazar destino ocupado o tipo incorrecto, preservando contenido previo.
+
+### P02 · Informe de inventario de archivos
+
+- ID: `m07.file-inventory-reporter` · order 2 · foundational / junior.
+- Objetivo: Producir un inventario reproducible de archivos ficticios
+- Prerrequisitos: `m01.listing`, `m01.search-files`.
+- EN / PT-BR / ES: `projects/file-inventory-reporter/README.md` · `projects/file-inventory-reporter/README.pt-BR.md` · `projects/file-inventory-reporter/README.es.md`.
+
+Inventariar archivos regulares ficticios incluyendo nombre con espacio, rutas relativas y tamaños en bytes; informar orden/recuentos estables sin mutar entrada. Rechazar inventario ausente, inesperado o incorrecto frente a conjunto esperado independiente.
+
+### P03 · Inspector de entorno
+
+- ID: `m07.environment-inspector` · order 3 · foundational / junior.
+- Objetivo: Informar datos seleccionados del entorno sin secretos
+- Prerrequisitos: `m03.environment`, `m03.environment-diagnostics`.
+- EN / PT-BR / ES: `projects/environment-inspector/README.md` · `projects/environment-inspector/README.pt-BR.md` · `projects/environment-inspector/README.es.md`.
+
+Informar solo campos ficticios permitidos del entorno del proceso hijo; distinguir ausente de presente, preservar estado padre y excluir centinela ficticia prohibida. Nunca enumerar ni registrar todo el entorno real.
+
+### P04 · Analizador de registros
+
+- ID: `m07.log-analyzer` · order 4 · intermediate / mid-level.
+- Objetivo: Resumir registros sintéticos y validar resultados esperados
+- Prerrequisitos: `m02.filter-text`, `m02.transform-text`, `m05.logging`.
+- EN / PT-BR / ES: `projects/log-analyzer/README.md` · `projects/log-analyzer/README.pt-BR.md` · `projects/log-analyzer/README.es.md`.
+
+Resumir registros sintéticos fijos INFO=2, WARN=1, ERROR=1; verificar recuentos ordenados, entrada intacta y rechazar registros malformados o recuentos divergentes; documentar gramática estricta, no búsqueda por subcadena.
+
+### P05 · Utilidad de copia y restauración
+
+- ID: `m07.backup-restore-utility` · order 5 · intermediate / mid-level.
+- Objetivo: Copiar y restaurar datos ficticios con comprobaciones de integridad
+- Prerrequisitos: `m01.copy-move`, `m05.idempotency`.
+- EN / PT-BR / ES: `projects/backup-restore-utility/README.md` · `projects/backup-restore-utility/README.pt-BR.md` · `projects/backup-restore-utility/README.es.md`.
+
+Copiar origen ficticio a destinos separados de copia y restauración; comparar inventario y bytes exactos independientemente, preservar origen, rechazar copia corrupta antes de restaurar y rechazar destino ocupado; no restaurar sobre datos reales.
+
+### P06 · Ejecutor de aplicación local
+
+- ID: `m07.local-application-runner` · order 6 · intermediate / mid-level.
+- Objetivo: Reproducir ejecución local con alternativa independiente de Python
+- Prerrequisitos: `m06.local-app`, `m05.error-handling`.
+- EN / PT-BR / ES: `projects/local-application-runner/README.md` · `projects/local-application-runner/README.pt-BR.md` · `projects/local-application-runner/README.es.md`.
+
+Ejecutar aplicación finita solo con shell y entrada ficticia fija, verificar salida real y estado 0, contrastar salida intencional no cero, preservar espacio y limpieza. Variante opcional Python stdlib en cada SO produce evidencia observable equivalente para Junior Python Backend; nunca exigir Python/Git en la ruta shell. Sin red, puertos ni servicio persistente.
+
+### P07 · Comprobación de salud multiplataforma
+
+- ID: `m07.cross-platform-health-check` · order 7 · advanced / senior.
+- Objetivo: Comparar evidencias de salud de solo lectura entre entornos soportados
+- Prerrequisitos: `m04.system-info`, `m05.portable-automation`.
+- EN / PT-BR / ES: `projects/cross-platform-health-check/README.md` · `projects/cross-platform-health-check/README.pt-BR.md` · `projects/cross-platform-health-check/README.es.md`.
+
+Recoger hechos acotados de SO/shell solo lectura, disponibilidad de herramienta confiable y lectura fija en espacio; comparar significado normalizado, no cadenas idénticas entre plataformas. Rechazar evidencia obligatoria ausente/inválida en vez de declarar saludable; sin escáner de seguridad ni mutación real del sistema.
+
+### P08 · Pipeline de automatización resiliente
+
+- ID: `m07.resilient-automation-pipeline` · order 8 · advanced / senior.
+- Objetivo: Diseñar un flujo local repetible con gestión de fallos y verificación
+- Prerrequisitos: `m05.portable-automation`, `m06.professional-practice`.
+- EN / PT-BR / ES: `projects/resilient-automation-pipeline/README.md` · `projects/resilient-automation-pipeline/README.pt-BR.md` · `projects/resilient-automation-pipeline/README.es.md`.
+
+Validar entrada fija, procesar, verificar salida en staging, publicar solo resultado verificado dentro del propio espacio, repetir sin cambios y contrastar fallo intermedio sin publicación parcial ni cambio de salida válida previa. Documentar escritor único privado y sin afirmar atomicidad frente a concurrencia hostil.
+
+## Estructura y publicación
+
+Diez secciones localizadas ordenadas no vacías por archivo; título y fila simple de idiomas antes de secciones. Todos los proyectos requieren fixtures ficticias, instrucciones, entregables, validación, rúbrica y limpieza.
+
+1. Objetivo
+2. Prerrequisitos
+3. Contexto del proyecto
+4. Requisitos
+5. Espacio seguro y datos ficticios
+6. Pasos de implementación
+7. Entregables
+8. Validación y gestión de fallos
+9. Rúbrica y limpieza
+10. Navegación
+
+09B: validate_curriculum.py verifica hoy estructura detallada de lecciones, pero solo texto no vacío para proyectos. Añadir validación específica de encabezados localizados y ordenados, título/objetivo exactos, fila de idiomas, prosa visible significativa, enlaces de prerrequisitos, navegación exacta (guía, proyecto anterior/siguiente publicado en M07), seguridad de líneas físicas/caracteres de control y enlaces locales, reutilizando controles existentes sin debilitar lecciones ni cambiar esquema/contrato 0.2.0. Probar idioma ausente, sección/orden/objetivo/navegación incorrectos, prosa invisible, rúbrica/evidencia obligatoria ausente y proyectos válidos; estructura no certifica calidad semántica. Revisar paridad material y rúbrica real manualmente. Ocho archivos por idioma deben existir antes de transiciones; cambiar solo ocho estados, guía in-progress. Sin marcadores vacíos. Conservar 28 métodos curriculares existentes; ajustar solo expectativas de publicación (incluir M07, 198 entradas localizadas, siguiente planificado M08), añadir regresiones necesarias, sin cuota fija.
+
+## Matriz funcional planificada
+
+P = nativo obligatorio planificado; D = documental, no verificado, sin crédito nativo. Slot es un grupo proyecto/entorno con fases positivas y negativas, no recuento de invocaciones.
+
+| Project | Linux Bash | macOS Bash | macOS Zsh | CMD | PS 5.1 | PS 7 |
+|---|---|---|---|---|---|---|
+| P01 | P | P | P | P | P | P |
+| P02 | P | D | P | P | D | P |
+| P03 | P | P | P | P | P | P |
+| P04 | P | D | P | P | D | P |
+| P05 | P | D | P | P | D | P |
+| P06 | P | P | P | P | P | P |
+| P07 | P | D | P | P | D | P |
+| P08 | P | P | P | P | P | P |
+
+40 slots obligatorios planificados (8/12/20), ocho combinaciones documentales; P01/P03/P06/P08 cubren seis shells porque escritura/alcance/ejecución/propagación de fallos son centrales; P02/P04/P05/P07 usan cuatro shells representativos entre SO y familias texto/objetos. Tres ejecuciones suplementarias P06 Python stdlib (una por SO) separadas, nunca incluidas en 40 slots shell. Registrar invocaciones, métodos y sondas reales por separado; 57 pasos CI proyectados tras un paso nuevo por runner, no ejecutados. Evidencia obligatoria ausente es HOLD.
+
+## Seguridad y evidencias
+
+Usar datos ficticios fijos, ejecutables resueltos confiables, estados explícitos, límites de tiempo/salida, laboratorio privado desechable, identidad y tipo de archivos/directorios, rechazo de symlinks/junctions/reparse points y alias inseguros, oráculos independientes Python stdlib, salidas/inventario/bytes observados exactos, centinela externa conservada, limpieza propia. Reutilizar controles M04/M05/M06 cuando proceda, sin nuevos supervisores, ejecución arbitraria de Markdown o código del estudiante, instalaciones, elevación, red, secretos reales, infraestructura de pago, servicios persistentes ni dependencia Git/Python del estudiante. Fallar de forma cerrada si runtime obligatorio ausente o evidencia inválida; sin skip como PASS. Evidencia nativa es operación real del shell, no entregable generado por harness; sintética es fixture/oráculo discriminante; documental y pasos manuales sin crédito nativo. Registrar SO, shell/versión, ejecutable resuelto, invocación fija, estado y observaciones sanitizadas; diferencias GNU/BSD y texto/objetos, sin inferir compatibilidad Git Bash/WSL/editor/emulador. Alcance: checkout confiable, escritor único privado, sin atomicidad concurrente hostil, atime/caché runtime excluidos, hijo directo acotado no es sandbox.
+
+## Rúbricas
+
+Cada proyecto tiene anclas observables propias para corrección funcional 35, seguridad/aislamiento 25, validación/gestión de fallos 20, reproducibilidad 15 y documentación 5 (100 total). Crédito completo exige entregable y evidencia indicados, parcial solo por comprobaciones demostradas, cero para evidencia ausente. 80–100 aprobado, 60–79 revisión, 0–59 insuficiente; infracción crítica de seguridad elimina independientemente de nota. Rúbrica del estudiante no es aceptación CI ni evaluación IA. Aplicar anclas funcionales y de calidad de contratos P01–P08 anteriores; detallar puntuación parcial concreta en 09B.
+
+## Plan y tareas
+
+- T01 · 09A: Verificar baseline y gobernanza.
+- T02 · 09A: Consolidar cierre Sprint 08.
+- T03 · 09A: Especificar M07, matriz, rúbricas y aceptación.
+- T04 · 09B: Materializar nueve archivos Junior.
+- T05 · 09B: Materializar nueve archivos Mid-level.
+- T06 · 09B: Materializar seis archivos Senior.
+- T07 · 09B: Validar 24 archivos y cambiar ocho estados solo tras materializar.
+- T08 · 09C: Implementar ocho escenarios funcionales representativos.
+- T09 · 09C: Implementar regresiones discriminantes.
+- T10 · 09C: Añadir un paso CI y abrir PR draft.
+- T11 · 09D: Comprobar Quality Gates reales.
+- T12 · 09D: Revisar Codex en HEAD exacto y hallazgos autorizados.
+- T13 · 09D: Final Pre-Merge Audit independiente.
+- T14 · 09E: Squash autorizado con HEAD esperado.
+- T15 · 09E: Validación posterior real y cierre oficial.
+
+09A: tres nuevas specs M07, tres roadmaps y tres specs fundamentales solamente (nueve archivos). 09B propuestos 30 archivos: 24 proyectos canónicos, manifiesto, scripts/validate_curriculum.py, tests/test_curriculum.py y tres specs M07. 09C propuestos siete archivos: scripts/m07_smoke.py, tests/test_m07_smoke.py, scripts/validate.py, .github/workflows/quality.yml y tres specs M07. Sin PR antes de 09C; draft, gates en HEAD exacto, auditoría independiente, ready/revisión automática si se activa, squash con HEAD esperado, main firmada con tree idéntica, parent único, eliminación automática de rama y logs reales posteriores. Sin push directo main, bypass, force, release o siguiente sprint sin autorización.
+
+## Criterios de aceptación (todos pendientes)
+
+- [ ] AC-09.01: Cierre Sprint 08 consolidado desde RC08-08 y evidencia verificada.
+- [ ] AC-09.02: Baseline exacta y gobernanza conservadas.
+- [ ] AC-09.03: Especificación, tareas, matriz y rúbricas trilingües aprobadas.
+- [ ] AC-09.04: Ocho IDs canónicos M07 y distribución 3/3/2 conservados.
+- [ ] AC-09.05: 24 archivos de proyectos y 240 secciones ordenadas materializados.
+- [ ] AC-09.06: 174 blobs de lecciones anteriores idénticos.
+- [ ] AC-09.07: Paridad estructural y semántica material EN/PT-BR/ES.
+- [ ] AC-09.08: Títulos, objetivos, orden y prerrequisitos canónicos exactos.
+- [ ] AC-09.09: 88 IDs, 264 rutas, Standard y contrato 0.2.0 conservados.
+- [ ] AC-09.10: 66 publicados / 22 planificados solo tras materialización.
+- [ ] AC-09.11: Ocho rúbricas completas y validación específica de proyectos.
+- [ ] AC-09.12: P01 Workspace Builder slots obligatorios y controles.
+- [ ] AC-09.13: P02 File Inventory Reporter slots obligatorios y controles.
+- [ ] AC-09.14: P03 Environment Inspector slots obligatorios y controles.
+- [ ] AC-09.15: P04 Log Analyzer slots obligatorios y controles.
+- [ ] AC-09.16: P05 Backup & Restore Utility slots obligatorios y controles.
+- [ ] AC-09.17: P06 Local Application Runner, ruta solo shell y evidencia Junior Python Backend.
+- [ ] AC-09.18: P07 Cross-platform Health Check slots obligatorios y controles.
+- [ ] AC-09.19: P08 Resilient Automation Pipeline slots obligatorios y controles.
+- [ ] AC-09.20: Seguridad, aislamiento, oráculos independientes, negativos, repetibilidad y limpieza.
+- [ ] AC-09.21: CI real en tres runners, matriz M07 obligatoria y gates anteriores conservados.
+- [ ] AC-09.22: Codex en HEAD exacto y Final Pre-Merge Audit independiente.
+- [ ] AC-09.23: Squash explícitamente autorizado y verificado.
+- [ ] AC-09.24: Validación posterior real y cierre oficial.
+
+Sin aceptación formal ni ejecución afirmada en 09A. Observaciones de lecciones anteriores siguen abiertas para autorización separada. Conservar inventario: 36 cuestionarios, 12 retos, 24 preguntas técnicas, ocho proyectos, tres simulacros (30/45/60), 75 registros de evaluación más ocho proyectos, 120 operaciones/14 categorías.
