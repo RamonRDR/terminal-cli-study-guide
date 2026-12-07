@@ -128,9 +128,9 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
 
 ### Consultar arquitectura (m08.system-resources.architecture)
 
-Consulte arquitectura informada de máquina o SO; la del proceso puede diferir en capas de compatibilidad.
+Consulte la arquitectura informada por el entorno seleccionado; arquitectura de máquina, SO y proceso pueden diferir bajo emulación o capas de compatibilidad.
 
-Detalles: Solo operandos fijos mostrados en alcance; consulte ayuda para otras opciones.
+Detalles: El valor de entorno PROCESSOR_ARCHITECTURE en Windows es metadato del entorno del proceso, no prueba independiente de arquitectura nativa del host. Consulte M04 para el oráculo nativo supervisado separado.
 
 Fixture: Información local de solo lectura; consulte volumen del espacio desechable, oculte detalles reales.
 

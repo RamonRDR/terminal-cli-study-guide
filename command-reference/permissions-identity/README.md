@@ -73,9 +73,9 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
 
 ### Inspect user identifier (m08.permissions-identity.user-id)
 
-Inspect the numeric POSIX user ID or Windows security identifier; the formats have different meanings.
+Inspect the POSIX effective numeric user ID or the Windows user security identifier; the formats and identity models differ.
 
-Details: Only fixed shown operands are in scope; inspect tool help for other options.
+Details: POSIX id -u reports the effective UID by default; Windows whoami user output describes the token user SID, not a numeric POSIX UID.
 
 Fixture: Read-only local identity or regular owned note.txt; never change ACL, mode or owner; redact actual identities.
 

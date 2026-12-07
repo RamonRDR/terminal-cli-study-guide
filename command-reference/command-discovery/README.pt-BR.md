@@ -336,9 +336,9 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
 
 ### Consultar versão do comando (m08.command-discovery.inspect-command-version)
 
-Consulte a versão do shell selecionado, não a de todos os utilitários externos.
+Consulte a versão do shell selecionado ou o build do Windows informado pelo CMD; isso não é a versão de todos os utilitários externos.
 
-Detalhes: Só operandos fixos exibidos no escopo; consulte ajuda para outras opções.
+Detalhes: CMD ver informa versão/build do Windows, não versão de produto independente de cmd.exe. Sondas Bash e Zsh referem-se ao executável resolvido; PowerShell informa versão do runtime.
 
 Fixture: Shell local descartável e nomes conhecidos; ajuda pode estar ausente.
 

@@ -128,9 +128,9 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
 
 ### Inspect architecture (m08.system-resources.architecture)
 
-Inspect the reported machine or OS architecture; process architecture can differ on compatibility layers.
+Inspect the architecture reported by the selected environment; machine, OS and process architecture can differ under emulation or compatibility layers.
 
-Details: Only fixed shown operands are in scope; inspect tool help for other options.
+Details: The Windows PROCESSOR_ARCHITECTURE environment value is process-environment metadata, not independent proof of the native host architecture. See M04 for the separate guarded native host oracle.
 
 Fixture: Read-only local host information; inspect disposable workspace volume, redact real details.
 

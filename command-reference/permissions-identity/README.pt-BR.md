@@ -73,9 +73,9 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
 
 ### Consultar identificador do usuário (m08.permissions-identity.user-id)
 
-Consulte UID numérico POSIX ou SID Windows; os formatos têm significados distintos.
+Consulte UID numérico efetivo POSIX ou SID do usuário Windows; formatos e modelos de identidade diferem.
 
-Detalhes: Só operandos fixos exibidos no escopo; consulte ajuda para outras opções.
+Detalhes: POSIX id -u informa UID efetivo por padrão; saída de usuário do whoami no Windows descreve SID do usuário do token, não UID POSIX numérico.
 
 Fixture: Identidade local somente leitura ou note.txt regular próprio; nunca altere ACL, modo ou proprietário; oculte identidades reais.
 

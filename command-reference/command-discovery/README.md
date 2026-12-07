@@ -336,9 +336,9 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
 
 ### Inspect command version (m08.command-discovery.inspect-command-version)
 
-Inspect the selected shell version, not the version of every external utility.
+Inspect the selected shell version or the Windows OS build reported by CMD; this is not the version of every external tool.
 
-Details: Only fixed shown operands are in scope; inspect tool help for other options.
+Details: CMD ver reports the Windows version/build, not an independent cmd.exe product version. Bash and Zsh probes refer to the resolved shell executable; PowerShell reports its runtime version.
 
 Fixture: Disposable local shell and known command names; help may be absent.
 
