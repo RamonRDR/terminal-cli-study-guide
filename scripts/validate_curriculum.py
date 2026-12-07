@@ -140,6 +140,34 @@ LESSON_SECTIONS = {
     "es": ("Objetivo", "Prerrequisitos", "Conceptos", "Ejemplos", "Resultados esperados",
            "Errores comunes", "Seguridad", "Actividad guiada", "Resumen", "Navegación"),
 }
+
+PROJECT_SECTIONS = {
+    "en": ("Objective", "Prerequisites", "Project context", "Requirements",
+           "Safe workspace and fixtures", "Implementation steps", "Deliverables",
+           "Validation and failure handling", "Rubric and cleanup", "Navigation"),
+    "pt-BR": ("Objetivo", "Pré-requisitos", "Contexto do projeto", "Requisitos",
+              "Ambiente seguro e dados fictícios", "Etapas de implementação", "Entregáveis",
+              "Validação e tratamento de falhas", "Rubrica e limpeza", "Navegação"),
+    "es": ("Objetivo", "Prerrequisitos", "Contexto del proyecto", "Requisitos",
+           "Espacio seguro y datos ficticios", "Pasos de implementación", "Entregables",
+           "Validación y gestión de fallos", "Rúbrica y limpieza", "Navegación"),
+}
+PROJECT_EVIDENCE = {
+    "en": ("Positive evidence", "Negative evidence", "Repeat evidence"),
+    "pt-BR": ("Evidência positiva", "Evidência negativa", "Evidência de repetição"),
+    "es": ("Evidencia positiva", "Evidencia negativa", "Evidencia de repetición"),
+}
+PROJECT_RUBRIC = (("F1", 20), ("F2", 15), ("S1", 15), ("S2", 10),
+                  ("V1", 10), ("V2", 10), ("R1", 10), ("R2", 5), ("D1", 5))
+PROJECT_SCORE = {
+    "en": "Score: 80–100 pass, 60–79 revision, 0–59 insufficient.",
+    "pt-BR": "Pontuação: 80–100 aprovado, 60–79 revisão, 0–59 insuficiente.",
+    "es": "Puntuación: 80–100 aprobado, 60–79 revisión, 0–59 insuficiente.",
+}
+PROJECT_CLEANUP = {"en": "Cleanup: ", "pt-BR": "Limpeza: ", "es": "Limpieza: "}
+PROJECT_RUBRIC_ROW = re.compile(r"^- ([FSVRD][0-9]+) \(([0-9]+)\): (.+)$")
+PROJECT_LOCAL_LINK = re.compile(r"(?:[A-Za-z0-9._-]+/)*[A-Za-z0-9._-]+\.md")
+
 GUIDE_READMES = {"en": "README.md", "pt-BR": "docs/localized/README.pt-BR.md",
                  "es": "docs/localized/README.es.md"}
 
@@ -194,20 +222,19 @@ def meaningful_prose(line):
     return readable_text(text)
 
 
-def lesson_errors(entry, locale, content, neighbors):
+def structured_errors(entry, locale, content, neighbors, expected, kind):
     path = entry["localizedPaths"][locale]
     if not isinstance(content, str) or not content.strip():
-        return [path + ": empty or unreadable lesson"]
+        return [path + ": empty or unreadable " + kind], {}
     errors = []
     # Preserve physical Markdown lines. Python splitlines() also treats
     # Unicode separators and several control characters as line breaks.
     content = content.replace("\r\n", "\n")
     if UNSUPPORTED_LINE.search(content):
-        return [path + ": unsupported lesson line separator or control"]
+        return [path + ": unsupported " + kind + " line separator or control"], {}
     lines = content.split("\n")
     if lines[0] != "# " + entry["titles"][locale]:
-        errors.append(path + ": lesson title mismatch")
-    expected = LESSON_SECTIONS[locale]
+        errors.append(path + ": " + kind + " title mismatch")
     folder = posixpath.dirname(path)
     locale_targets = [posixpath.relpath(entry["localizedPaths"][loc], folder)
                       for loc in LOCALES]
@@ -217,7 +244,7 @@ def lesson_errors(entry, locale, content, neighbors):
     # Require an isolated, exact locale row immediately after the title.
     if (len(lines) < 5 or lines[1] or lines[3]
             or not plain_link_row(lines[2], locale_targets)):
-        errors.append(path + ": missing lesson locale navigation")
+        errors.append(path + ": missing " + kind + " locale navigation")
     sections = []
     bodies = {}
     current = None
@@ -232,7 +259,7 @@ def lesson_errors(entry, locale, content, neighbors):
             opening, info = marker.groups()
             if (index == 0 or lines[index - 1].strip() or
                     (opening[0] == "\x60" and "\x60" in info)):
-                errors.append(path + ": invalid lesson code fence")
+                errors.append(path + ": invalid " + kind + " code fence")
             fence = opening
             # Do not count code as an objective, a heading, or prose.
             continue
@@ -242,28 +269,102 @@ def lesson_errors(entry, locale, content, neighbors):
         if (line[0].isspace() or line.startswith(">") or
                 "<" in visible or "\x60" in visible or "\\" in visible or
                 re.match(r"^\[[^\]]+\]:", line)):
-            errors.append(path + ": unsupported lesson markup")
+            errors.append(path + ": unsupported " + kind + " markup")
             continue
         if line.startswith("## "):
             if lines[index - 1].strip() or index + 1 >= len(lines) or lines[index + 1].strip():
-                errors.append(path + ": lesson heading must be isolated")
+                errors.append(path + ": " + kind + " heading must be isolated")
             current = line[3:]
             sections.append(current)
             bodies[current] = []
         elif line.startswith("#") or current is None:
-            errors.append(path + ": unexpected lesson heading or preamble")
+            errors.append(path + ": unexpected " + kind + " heading or preamble")
         else:
             bodies[current].append(line)
     if fence or tuple(sections) != expected or any(
             not any(meaningful_prose(line) for line in bodies.get(heading, []))
             for heading in expected):
-        errors.append(path + ": lesson sections missing, empty or out of order")
+        errors.append(path + ": " + kind + " sections missing, empty or out of order")
     objective = bodies.get(expected[0], [])
     if objective != entry["objectives"][locale] or any(visible_prose(line) != line for line in objective):
-        errors.append(path + ": lesson objective mismatch")
+        errors.append(path + ": " + kind + " objective mismatch")
     nav = bodies.get(expected[-1], [])
     if len(nav) != 1 or not plain_link_row(nav[0], nav_targets):
-        errors.append(path + ": missing lesson navigation")
+        errors.append(path + ": missing " + kind + " navigation")
+    return errors, bodies
+
+
+def lesson_errors(entry, locale, content, neighbors):
+    errors, _ = structured_errors(entry, locale, content, neighbors,
+                                  LESSON_SECTIONS[locale], "lesson")
+    return errors
+
+
+def project_errors(entry, locale, content, neighbors, entries_by_id, tracked_paths):
+    """Controlled project Markdown, not a semantic grader or code executor."""
+    expected = PROJECT_SECTIONS[locale]
+    errors, bodies = structured_errors(entry, locale, content, neighbors,
+                                       expected, "project")
+    path = entry["localizedPaths"][locale]
+    folder = posixpath.dirname(path)
+    prerequisites = [entries_by_id.get(key) for key in entry["prerequisites"]]
+    rows = bodies.get(expected[1], [])
+    if (any(item is None for item in prerequisites) or len(rows) != 1
+            or not plain_link_row(rows[0], [
+                posixpath.relpath(item["localizedPaths"][locale], folder)
+                for item in prerequisites if item is not None])):
+        errors.append(path + ": project prerequisite links mismatch")
+
+    # Only visible prose rows are inspected; fenced/inline code is not a link
+    # or proof of a rubric or evidence. Canonical local Markdown targets
+    # must resolve to exact tracked paths (no URL, traversal outside root,
+    # percent encoding, images or ambiguous link markup).
+    targets = tracked_paths
+    for row in [line for body in bodies.values() for line in body]:
+        visible = visible_prose(row)
+        remainder = PLAIN_LINK.sub("", visible)
+        if "![" in visible or "[" in remainder or "]" in remainder:
+            errors.append(path + ": unsupported project link markup")
+        for match in PLAIN_LINK.finditer(visible):
+            target = match[2]
+            resolved = posixpath.normpath(posixpath.join(folder, target))
+            if (not readable_text(match[1]) or not PROJECT_LOCAL_LINK.fullmatch(target)
+                    or resolved not in targets
+                    or posixpath.relpath(resolved, folder) != target):
+                errors.append(path + ": invalid project local link: " + target)
+    # Exact locale targets are enforced by structured_errors; also require
+    # the three targets to be tracked (the caller checks regular file modes).
+    if any(target not in targets for target in entry["localizedPaths"].values()):
+        errors.append(path + ": missing project locale target")
+
+    evidence = bodies.get(expected[7], [])
+    observed = []
+    for line in evidence:
+        for label in PROJECT_EVIDENCE[locale]:
+            prefix = "- " + label + ": "
+            if line.startswith(prefix):
+                observed.append(label)
+                if not meaningful_prose(line[len(prefix):]):
+                    errors.append(path + ": empty project evidence")
+    if tuple(observed) != PROJECT_EVIDENCE[locale]:
+        errors.append(path + ": project evidence missing, duplicate or out of order")
+
+    rubric = bodies.get(expected[8], [])
+    observed_scores = []
+    for line in rubric:
+        match = PROJECT_RUBRIC_ROW.fullmatch(line)
+        if match:
+            observed_scores.append((match[1], int(match[2])))
+            if not meaningful_prose(match[3]):
+                errors.append(path + ": empty project rubric anchor")
+    if tuple(observed_scores) != PROJECT_RUBRIC:
+        errors.append(path + ": project rubric missing, duplicate or wrong points")
+    if sum(line.startswith(PROJECT_SCORE[locale]) for line in rubric) != 1:
+        errors.append(path + ": project rubric score bands missing")
+    prefix = PROJECT_CLEANUP[locale]
+    if sum(line.startswith(prefix) and meaningful_prose(line[len(prefix):])
+           for line in rubric) != 1:
+        errors.append(path + ": project cleanup missing")
     return errors
 
 
@@ -291,6 +392,7 @@ def validate_manifest(manifest, schema, tracked_paths=(), contents=None):
     if manifest["status"] != expected_status:
         errors.append("guide status mismatch")
     published_ids = {e["id"] for e in published}
+    entries_by_id = {e["id"]: e for e in entries}
     contents = {} if contents is None else contents
     seen_modules = set()
     seen_entries = set()
@@ -374,6 +476,11 @@ def validate_manifest(manifest, schema, tracked_paths=(), contents=None):
                         neighbors = [e for e in module["entries"][max(0, j-1):j+2]
                                      if e is not entry and e["status"] == "published"]
                         errors.extend(lesson_errors(entry, locale, contents.get(path), neighbors))
+                    elif entry["type"] == "project":
+                        neighbors = [e for e in module["entries"][max(0, j-1):j+2]
+                                     if e is not entry and e["status"] == "published"]
+                        errors.extend(project_errors(entry, locale, contents.get(path), neighbors,
+                                                     entries_by_id, tracked_names))
                     elif not isinstance(contents.get(path), str) or not contents[path].strip():
                         errors.append(eid + ": empty published file: " + path)
                 if parents & tracked or folded in tracked_directories:
