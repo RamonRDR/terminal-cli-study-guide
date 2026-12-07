@@ -345,15 +345,16 @@ echo unchanged
 exit /b 0
 """,
     "P02": r"""
+rem Validate all observed fixture files before any report or exit.
+set "invalid="
 set /a count=0
-for /f "delims=" %%F in ('dir /b /a-d /on data') do (
-    if not "%%F"=="a.txt" if not "%%F"=="demo report.txt" exit /b 2
-    for %%I in ("data\%%F") do (
-        if "%%F"=="a.txt" if not "%%~zI"=="1" exit /b 2
-        if "%%F"=="demo report.txt" if not "%%~zI"=="3" exit /b 2
-    )
+for %%F in (data\*) do (
     set /a count+=1
+    if not "%%~nxF"=="a.txt" if not "%%~nxF"=="demo report.txt" set "invalid=1"
+    if "%%~nxF"=="a.txt" if not "%%~zF"=="1" set "invalid=1"
+    if "%%~nxF"=="demo report.txt" if not "%%~zF"=="3" set "invalid=1"
 )
+if defined invalid exit /b 2
 if not "%count%"=="2" exit /b 2
 for /f "delims=" %%F in ('dir /b /a-d /on data') do (
     for %%I in ("data\%%F") do echo data/%%F^|%%~zI

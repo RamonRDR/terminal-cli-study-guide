@@ -95,6 +95,29 @@ class M07Tests(unittest.TestCase):
                 m.verify_phase("Bash", "P05", "corrupt", tree, corrupt, before,
                                result(0, b"verified\n"), "")
 
+    def test_cmd_inventory_rejects_false_success_and_bad_report(self):
+        # Synthetic child results: the existing five native phases are still
+        # required; this test independently checks their exact output/status.
+        for phase in m.PHASES["P02"]:
+            inputs = m.fixtures("P02", phase, "CMD")
+            valid = phase in ("good", "repeat")
+            with self.subTest(phase=phase), m.project_lab("P02", inputs) as (_, tree):
+                before = tree.expect(inputs)
+                for ending in (b"\n", b"\r\n"):
+                    report = ending.join((b"data/a.txt|1", b"data/demo report.txt|3",
+                                          b"count=2")) + ending
+                    expected = result(0, report) if valid else result(2)
+                    self.assertEqual(m.verify_phase("CMD", "P02", phase, tree,
+                                                   inputs, before, expected, ""), inputs)
+                    wrong = (result(2), result(0), result(0, report.replace(b"|1", b"|2")),
+                             result(0, report, b"unexpected" + ending)) if valid else (
+                                 result(0), result(0, report), result(2, report),
+                                 result(2, err=b"unexpected" + ending))
+                    for observed in wrong:
+                        with self.assertRaises(GuardError):
+                            m.verify_phase("CMD", "P02", phase, tree, inputs,
+                                           before, observed, "")
+
     def test_env_and_application_streams(self):
         good = b"M07_MODE=demo\nM07_REGION=ABSENT\n"
         m.check_env("Bash", result(0, good), False)
