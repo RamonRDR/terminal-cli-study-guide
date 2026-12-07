@@ -27,6 +27,7 @@ EXPECTED = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
 CHECKSUM = (EXPECTED + "  note.txt\n").encode("ascii")
 MEMBERS = {"demo": None, "demo/note.txt": ABC, "demo/report.txt": b"\x00\xffdemo\n"}
 MAX_ARCHIVE = 65536
+PS_MISSING_ID = b"FileNotFound,Microsoft.PowerShell.Commands.GetFileHashCommand"
 
 
 def phases(label, group):
@@ -42,11 +43,31 @@ def archive_name(label):
     return "demo.zip" if label in PS else "demo.tar"
 
 
-def inspect_archive(data, kind):
+def zip_member_name(member, legacy_ps51=False):
+    """Only exact fixture names; never normalize arbitrary archive paths."""
+    raw = member.orig_filename
+    canonical = {"demo/": "demo/", "demo/note.txt": "demo/note.txt",
+                 "demo/report.txt": "demo/report.txt"}
+    legacy = {"demo\\": "demo/", "demo\\note.txt": "demo/note.txt",
+              "demo\\report.txt": "demo/report.txt"}
+    if raw in canonical:
+        name, style = canonical[raw], "slash"
+        require(member.filename == name, "M08 ZIP ambiguous member name")
+    elif legacy_ps51 and raw in legacy:
+        name, style = legacy[raw], "legacy-backslash"
+        require(member.filename in (raw, name), "M08 ZIP ambiguous member name")
+    else:
+        raise GuardError("M08 ZIP ambiguous member name")
+    require("\x00" not in raw, "M08 ZIP ambiguous member name")
+    return name, style
+
+
+def inspect_archive(data, kind, *, legacy_ps51=False, report=False):
     """Inspect only bounded self-created bytes. Never extract using Python."""
     require(isinstance(data, bytes) and 0 < len(data) <= MAX_ARCHIVE,
             "M08 archive size")
     require(kind in ("tar", "zip"), "M08 archive format")
+    require(not legacy_ps51 or kind == "zip", "M08 legacy ZIP scope")
     seen = {}
     def add(name, directory, size, reader):
         key = name[:-1] if directory and name.endswith("/") else name
@@ -72,16 +93,25 @@ def inspect_archive(data, kind):
                         lambda member=member: archive.extractfile(member))
         else:
             with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                styles = set()
                 for member in archive.infolist():
-                    require(member.orig_filename == member.filename and "\x00" not in member.orig_filename,
-                            "M08 ZIP ambiguous member name")
+                    name, style = zip_member_name(member, legacy_ps51)
+                    styles.add(style)
+                    require(len(styles) == 1, "M08 ZIP mixed member separators")
                     mode = member.external_attr >> 16
-                    directory = member.is_dir()
+                    directory = name.endswith("/")
                     require(stat.S_IFMT(mode) in (0, stat.S_IFDIR if directory else stat.S_IFREG)
                             and not (member.external_attr & 0x400)
                             and not (member.flag_bits & 1), "M08 ZIP special, link or encrypted member")
-                    add(member.filename, directory, member.file_size,
+                    # Opening every entry also checks its local-header name against
+                    # the central-directory original name, including directories.
+                    if directory:
+                        with archive.open(member) as stream:
+                            require(stream.read(1) == b"", "M08 ZIP directory data")
+                    add(name, directory, member.file_size,
                         lambda member=member: archive.open(member))
+                if report and styles:
+                    print("M08 ZIP member representation=" + next(iter(styles)), flush=True)
                 # ZIP may represent a parent implicitly; exact child names
                 # prove the single intended directory, not arbitrary members.
                 if "demo" not in seen and set(seen) == set(MEMBERS) - {"demo"}:
@@ -117,6 +147,11 @@ def digest_line(label, stdout):
 def check_digest(label, phase, result):
     require(phase in phases(label, "A2"), "M08 unknown digest phase")
     if phase == "missing":
+        if label in PS:
+            require(result.returncode == 2 and not result.stdout and
+                    result.stderr.rstrip(b"\r\n") == PS_MISSING_ID,
+                    "M08 PowerShell missing-file identity")
+            return "missing-rejected"
         require(result.returncode != 0 and bool(result.stdout or result.stderr),
                 "M08 missing file falsely accepted")
         # An error must not present a valid digest for the absent target.
@@ -173,6 +208,63 @@ def module_manifest(executable, group):
     return path
 
 
+# Trusted system module manifest is prechecked by module_manifest and environment.
+# Explicitly validate its imported identity, exported command and binary origin.
+PS_UTILITY_PROVENANCE = r"""$stage = 'import'
+try {
+  $module = [IO.Path]::GetFullPath($module)
+  $loaded = @(Import-Module -Name $module -PassThru -ErrorAction Stop)
+  if ($loaded.Count -ne 1) { exit 31 }
+  $loaded = $loaded[0]
+  $stage = 'manifest'
+  $base = Split-Path -Parent $module
+  if ($loaded.Name -cne 'Microsoft.PowerShell.Utility' -or
+      $loaded.ModuleBase -ine $base -or $loaded.Path -ine $module -or
+      $null -eq $loaded.Version) { exit 32 }
+  $stage = 'command'
+  $hashCommand = $loaded.ExportedCommands['Get-FileHash']
+  $matches = @(Get-Command -Name 'Microsoft.PowerShell.Utility\Get-FileHash' -CommandType Cmdlet -ErrorAction Stop)
+  if ($matches.Count -ne 1) { exit 33 }
+  $resolved = $matches[0]
+  if ($null -eq $hashCommand -or $hashCommand.CommandType -ne 'Cmdlet' -or
+      $hashCommand.Name -cne 'Get-FileHash' -or
+      $hashCommand.ModuleName -cne $loaded.Name -or $resolved.ModuleName -cne $loaded.Name -or
+      $hashCommand.ImplementingType -ne $resolved.ImplementingType -or
+      $hashCommand.ImplementingType.FullName -cne 'Microsoft.PowerShell.Commands.GetFileHashCommand') { exit 33 }
+  $stage = 'binary'
+  $assembly = $hashCommand.ImplementingType.Assembly
+  if ($assembly.GetName().Name -cne 'Microsoft.PowerShell.Commands.Utility') { exit 34 }
+  $assemblyDir = Split-Path -Parent $assembly.Location
+  $trusted = $assembly.Location -ieq (Join-Path $PSHOME 'Microsoft.PowerShell.Commands.Utility.dll')
+  if ($PSVersionTable.PSEdition -eq 'Desktop') {
+    $token = [BitConverter]::ToString($assembly.GetName().GetPublicKeyToken()).Replace('-', '').ToLowerInvariant()
+    $trusted = $trusted -or ($assembly.GlobalAssemblyCache -and $token -ceq '31bf3856ad364e35')
+  }
+  if (-not $trusted -or $null -eq $hashCommand.Module -or $null -eq $resolved.Module -or
+      $hashCommand.Module.ModuleBase -ine $resolved.Module.ModuleBase -or
+      ($resolved.Module.ModuleBase -ine $base -and $resolved.Module.ModuleBase -ine $assemblyDir)) { exit 34 }
+} catch {
+  [Console]::Error.WriteLine('M08 utility-stage=' + $stage)
+  throw
+}
+"""
+
+
+def probe_version(label, group, result):
+    if label in PS and group == "A2":
+        stages = {31: "import-count", 32: "manifest", 33: "command", 34: "binary"}
+        stage = stages.get(result.returncode, "none")
+        for value in ("import", "manifest", "command", "binary"):
+            if ("M08 utility-stage=" + value).encode("ascii") in result.stderr:
+                stage = value
+        print(f"M08 utility-probe label={label} status={result.returncode} "
+              f"stderr={'nonempty' if result.stderr else 'empty'} stage={stage}", flush=True)
+        require(result.returncode == 0 and not result.stderr, "M08 Utility probe status")
+        require(re.fullmatch(rb"[0-9]+(?:\.[0-9]+){1,3}\r?\n?", result.stdout) is not None,
+                "M08 Utility probe version")
+    return version_of(result)
+
+
 def script_spec(label, group, phase, platform_id):
     require(label in LABELS and group in GROUPS and
             label in [item[0] for item in cases(platform_id)], "M08 unknown script")
@@ -220,15 +312,20 @@ def script_spec(label, group, phase, platform_id):
                   "$env:PSModulePath = $env:M04_MODULES\n"
                   "Set-Location -LiteralPath '../data/m08'\n")
         module = "Microsoft.PowerShell.Archive" if group == "A1" else "Microsoft.PowerShell.Utility"
-        prefix += ("$module = Join-Path $env:M04_MODULES '" + module + "/" + module + ".psd1'\n"
-                   "Import-Module -Name $module -ErrorAction Stop\n")
-        commands = ("'Compress-Archive','Expand-Archive'" if group == "A1" else "'Get-FileHash'")
-        prefix += ("foreach ($name in @(" + commands + ")) {\n"
-                   "  $resolved = Get-Command -Name $name -ErrorAction Stop\n"
-                   "  if ($resolved.ModuleName -cne '" + module + "' -or "
-                   "$resolved.Module.ModuleBase -ine (Split-Path -Parent $module)) { exit 9 }\n}\n")
+        prefix += "$module = Join-Path $env:M04_MODULES '" + module + "/" + module + ".psd1'\n"
+        if group == "A2":
+            # Utility is a binary-backed manifest; bind the exported CmdletInfo,
+            # not a possibly ambiguous unqualified command or guessed version.
+            prefix += PS_UTILITY_PROVENANCE
+        else:
+            prefix += ("Import-Module -Name $module -ErrorAction Stop\n"
+                       "foreach ($name in @('Compress-Archive','Expand-Archive')) {\n"
+                       "  $resolved = Get-Command -Name $name -ErrorAction Stop\n"
+                       "  if ($resolved.ModuleName -cne '" + module + "' -or "
+                       "$resolved.Module.ModuleBase -ine (Split-Path -Parent $module)) { exit 9 }\n}\n")
         if phase == "probe":
-            body = "(Get-Module -Name '" + module + "').Version.ToString()\nexit 0\n"
+            body = ("$loaded.Version.ToString()\nexit 0\n" if group == "A2" else
+                    "(Get-Module -Name '" + module + "').Version.ToString()\nexit 0\n")
         elif group == "A1":
             create = ("if (-not (Test-Path -LiteralPath demo -PathType Container) -or "
                       "(Test-Path -LiteralPath demo.zip)) { exit 2 }\n"
@@ -239,12 +336,20 @@ def script_spec(label, group, phase, platform_id):
             body = {"create": create, "missing-source": create,
                     "extract": extract, "occupied": extract}[phase]
         else:
-            body = "$digest = (Get-FileHash -LiteralPath note.txt -Algorithm SHA256 -ErrorAction Stop).Hash\n"
-            if phase.startswith("verify-"):
-                body += ("if ($digest -ieq '" + EXPECTED + "') { 'MATCH'; exit 0 }\n"
-                         "'MISMATCH'; exit 2\n")
+            call = "(& $hashCommand -LiteralPath note.txt -Algorithm SHA256 -ErrorAction Stop).Hash"
+            if phase == "missing":
+                body = ("if (Test-Path -LiteralPath note.txt) { exit 9 }\n"
+                        "try { $digest = " + call + " } catch {\n"
+                        "  if ($_.FullyQualifiedErrorId -ceq '" + PS_MISSING_ID.decode("ascii") + "') {\n"
+                        "    [Console]::Error.WriteLine($_.FullyQualifiedErrorId); exit 2\n"
+                        "  }\n  throw\n}\n$digest\nexit 0\n")
             else:
-                body += "$digest\nexit 0\n"
+                body = "$digest = " + call + "\n"
+                if phase.startswith("verify-"):
+                    body += ("if ($digest -ieq '" + EXPECTED + "') { 'MATCH'; exit 0 }\n"
+                             "'MISMATCH'; exit 2\n")
+                else:
+                    body += "$digest\nexit 0\n"
         suffix = ".ps1"
     source = prefix + body
     if label == "CMD":
@@ -420,7 +525,7 @@ def probe(label, executable, group, platform_id):
     with owned_tree({}, {}) as (lab, tree):
         before = tree.expect({})
         result = invoke(lab, tree, label, executable, group, "probe", platform_id)
-        version = version_of(result)
+        version = probe_version(label, group, result)
         same_state(before, tree.expect({}))
     # CMD certutil has no portable --version; read its own version resource
     # and binary fingerprint. The separate ver probe records the host build.
@@ -452,7 +557,8 @@ def a1(label, executable, platform_id):
         after = tree.snapshot()
         require(archive in after, "M08 archive absent")
         data = after[archive][0]
-        members = inspect_archive(data, kind)
+        members = inspect_archive(data, kind, legacy_ps51=(label == "Windows PowerShell"),
+                                  report=True)
         print(f"M08 archive label={label} format={kind} members={len(members)} "
               f"files=2 bytes={sum(len(v) for v in members.values() if v is not None)} "
               f"archive-sha256={hashlib.sha256(data).hexdigest()}", flush=True)
@@ -461,7 +567,7 @@ def a1(label, executable, platform_id):
         # Exact member types, paths, sizes and bytes are checked before
         # native extraction; fresh is verified empty by exact state.
         before = tree.expect(current)
-        inspect_archive(before[archive][0], kind)
+        inspect_archive(before[archive][0], kind, legacy_ps51=(label == "Windows PowerShell"))
         result = invoke(lab, tree, label, executable, "A1", "extract", platform_id)
         require(result.returncode == 0 and not result.stderr, "M08 archive extract status")
         current.update(restored)

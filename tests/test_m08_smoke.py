@@ -70,6 +70,19 @@ class M08Tests(unittest.TestCase):
                         self.assertEqual(m.argv_for(label, Path("/fixed-shell"), name)[0], str(Path("/fixed-shell")))
                         self.assertNotIn(b"ExecutionPolicy", body)
                         self.assertNotIn(b"python", body.lower())
+                        if label in m.PS and group == "A2":
+                            for marker in (b"Import-Module -Name $module -PassThru",
+                                           b"$loaded.Path -ine $module",
+                                           b"$loaded.ExportedCommands['Get-FileHash']",
+                                           b"-CommandType Cmdlet", b"ImplementingType.FullName",
+                                           b"GlobalAssemblyCache", b"Module.ModuleBase"):
+                                self.assertIn(marker, body)
+                            if phase == "probe":
+                                self.assertIn(b"$loaded.Version.ToString()", body)
+                            else:
+                                self.assertIn(b"& $hashCommand -LiteralPath note.txt -Algorithm SHA256", body)
+                            if phase == "missing":
+                                self.assertIn(m.PS_MISSING_ID, body)
         self.assertEqual(slots, [2, 4, 6])
         self.assertEqual(calls, [9, 18, 25])
         with self.assertRaises(GuardError):
@@ -103,6 +116,29 @@ class M08Tests(unittest.TestCase):
         good = [("demo/note.txt", m.ABC), ("demo/report.txt", m.MEMBERS["demo/report.txt"])]
         self.assertEqual(m.inspect_archive(zip_bytes(good), "zip"), m.MEMBERS)
         self.assertEqual(m.inspect_archive(zip_bytes([("demo/", b""), *good]), "zip"), m.MEMBERS)
+        # Rewrite exact equal-length header names after writing so this
+        # synthetic legacy representation is stable even on Windows zipfile.
+        legacy = zip_bytes(good).replace(b"demo/", b"demo\\")
+        self.assertEqual(m.inspect_archive(legacy, "zip", legacy_ps51=True), m.MEMBERS)
+        with self.assertRaises(GuardError):
+            m.inspect_archive(legacy, "zip")
+        explicit = zip_bytes([("demo/", b""), *good]).replace(b"demo/", b"demo\\")
+        self.assertEqual(m.inspect_archive(explicit, "zip", legacy_ps51=True), m.MEMBERS)
+        for bad_data in (
+            zip_bytes(good).replace(b"demo/note.txt", b"demo\\note.txt"),
+            zip_bytes(good + [good[0]]).replace(b"demo/", b"demo\\"),
+            legacy.replace(b"demo\\note.txt", b"..\\x\\note.txt"),
+            legacy.replace(b"demo\\note.txt", b"C:\\x\\note.txt"),
+            legacy.replace(b"demo\\note.txt", b"\\\\x\\xnote.txt"),
+            legacy.replace(b"demo\\note.txt", b"Demo\\note.txt"),
+            legacy.replace(b"demo\\note.txt", b"demo\\note.tx\x00"),
+            legacy.replace(b"demo\\note.txt", b"demo/note.txt", 1),
+            zip_bytes([("demo/note.txt", "link"), good[1]]).replace(b"demo/", b"demo\\"),
+            zip_bytes([("demo/note.txt", b"abd"), good[1]]).replace(b"demo/", b"demo\\"),
+            zip_bytes(good + [("demo/extra.txt", b"x")]).replace(b"demo/", b"demo\\"),
+        ):
+            with self.subTest(legacy_negative=True), self.assertRaises(GuardError):
+                m.inspect_archive(bad_data, "zip", legacy_ps51=True)
         for bad in (
             good[:-1], good + [good[0]], good + [("../escape.txt", b"x")],
             good + [("demo\\note.txt", b"abc")], good + [("Demo/note.txt", b"abc")],
@@ -124,7 +160,18 @@ class M08Tests(unittest.TestCase):
                 return value.upper() + b"\r\n"
             self.assertEqual(m.check_digest(label, "digest-good", result(0, output(good))), "digest-matched")
             self.assertEqual(m.check_digest(label, "digest-changed", result(0, output(changed))), "digest-rejected")
-            self.assertEqual(m.check_digest(label, "missing", result(1, err=b"missing")), "missing-rejected")
+            missing = result(2, err=m.PS_MISSING_ID + b"\r\n") if label in m.PS else result(1, err=b"missing")
+            self.assertEqual(m.check_digest(label, "missing", missing), "missing-rejected")
+            if label in m.PS:
+                for wrong in (result(1, err=m.PS_MISSING_ID), result(2, err=b"other error"),
+                              result(2, good, m.PS_MISSING_ID), result(2, err=m.PS_MISSING_ID + b"\nextra")):
+                    with self.assertRaises(GuardError):
+                        m.check_digest(label, "missing", wrong)
+                self.assertEqual(m.probe_version(label, "A2", result(0, b"3.1.0.0\r\n")), "3.1.0.0")
+                for wrong in (result(31, b"3.1.0.0"), result(0, b"3.1.0.0", b"warning"),
+                              result(0, b"version 3.1.0.0"), result(0, b"3.1.0.0\n4.0")):
+                    with self.assertRaises(GuardError):
+                        m.probe_version(label, "A2", wrong)
             for phase, wrong in (
                 ("digest-good", result(0, output(changed))),
                 ("digest-changed", result(0, output(good))),
