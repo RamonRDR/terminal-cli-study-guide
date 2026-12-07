@@ -4,7 +4,8 @@ import unittest
 from scripts.validate import ROOT
 from scripts.validate_curriculum import (
     MANIFEST, SCHEMA, parse_json, validate_manifest, validate_repository, schema_errors,
-    windows_reserved_component, lesson_errors,
+    windows_reserved_component, lesson_errors, project_errors, PROJECT_SECTIONS,
+    PROJECT_EVIDENCE, GUIDE_READMES,
 )
 
 
@@ -38,7 +39,7 @@ class CurriculumTests(unittest.TestCase):
         self.assertTrue(all(e["status"] == "planned" for e in entries))
         actual = [e for m in self.published["modules"] for e in m["entries"]]
         self.assertEqual([e["id"] for e in actual if e["status"] == "published"],
-                         [e["id"] for e in actual if e["moduleId"] in ("M00", "M01", "M02", "M03", "M04", "M05", "M06")])
+                         [e["id"] for e in actual if e["moduleId"] in ("M00", "M01", "M02", "M03", "M04", "M05", "M06", "M07")])
         self.assertEqual(self.published["status"], "in-progress")
 
     def test_negative_fixtures(self):
@@ -118,12 +119,12 @@ class CurriculumTests(unittest.TestCase):
     def publication_data(self):
         paths = [p for m in self.published["modules"] for e in m["entries"]
                  if e["status"] == "published" for p in e["localizedPaths"].values()]
-        contents = {p: (ROOT / p).read_text(encoding="utf-8") for p in paths}
-        return paths, contents
+        contents = {p: (ROOT / p).read_bytes().decode("utf-8") for p in paths}
+        return paths + list(GUIDE_READMES.values()), contents
 
     def test_published_trilingual_files(self):
         paths, contents = self.publication_data()
-        self.assertEqual(len(paths), 174)
+        self.assertEqual(len(contents), 198)
         self.assertEqual(validate_manifest(self.published, self.schema, paths, contents), [])
 
     def test_missing_published_locale_and_wrong_case(self):
@@ -148,7 +149,7 @@ class CurriculumTests(unittest.TestCase):
 
     def test_planned_collision_after_publication(self):
         paths, contents = self.publication_data()
-        planned = self.published["modules"][7]["entries"][0]["localizedPaths"]["en"]
+        planned = self.published["modules"][8]["entries"][0]["localizedPaths"]["en"]
         self.assertTrue(any("planned path already tracked" in e for e in
                             validate_manifest(self.published, self.schema, paths + [planned], contents)))
 
@@ -503,6 +504,87 @@ class CurriculumTests(unittest.TestCase):
         data["modules"][4]["entries"][0]["status"] = "planned"
         self.assertTrue(any("unpublished prerequisite" in error for error in
             validate_manifest(data, self.schema, paths, contents)))
+
+
+    def test_m07_project_structure_and_publication(self):
+        paths, contents = self.publication_data()
+        entries = self.published["modules"][7]["entries"]
+        by_id = {e["id"]: e for m in self.published["modules"] for e in m["entries"]}
+        self.assertEqual(len(entries), 8)
+        self.assertTrue(all(e["status"] == "published" for e in entries))
+        self.assertEqual(sum(p.startswith("projects/") for p in contents), 24)
+        for index, entry in enumerate(entries):
+            neighbors = [e for e in entries[max(0, index-1):index+2] if e is not entry]
+            for locale, path in entry["localizedPaths"].items():
+                with self.subTest(path=path):
+                    original = contents[path]
+                    self.assertEqual(project_errors(entry, locale, original, neighbors,
+                                                    by_id, set(paths)), [])
+                    self.assertEqual(project_errors(entry, locale, original.replace("\n", "\r\n"),
+                                                    neighbors, by_id, set(paths)), [])
+        first = entries[0]
+        for locale, path in first["localizedPaths"].items():
+            with self.subTest(locale=locale):
+                missing = [p for p in paths if p != path]
+                errors = validate_manifest(self.published, self.schema, missing, contents)
+                self.assertTrue(any("published path" in error for error in errors), errors)
+        data = copy.deepcopy(self.published)
+        data["modules"][7]["entries"][0]["status"] = "planned"
+        self.assertTrue(any("planned path already tracked" in error for error in
+                            validate_manifest(data, self.schema, paths, contents)))
+
+    def test_m07_project_discriminating_mutations(self):
+        paths, contents = self.publication_data()
+        entries = self.published["modules"][7]["entries"]
+        entry = entries[0]
+        by_id = {e["id"]: e for m in self.published["modules"] for e in m["entries"]}
+        for locale, path in entry["localizedPaths"].items():
+            original = contents[path]
+            headings = PROJECT_SECTIONS[locale]
+            sections = original.split("\n## ")
+            rows = original.splitlines()
+            objective = entry["objectives"][locale][0]
+            positive = "- " + PROJECT_EVIDENCE[locale][0] + ": "
+            evidence_row = next(line for line in rows if line.startswith(positive))
+            rubric_row = next(line for line in rows if line.startswith("- F1 (20): "))
+            prereq_row = sections[2].splitlines()[2]
+            context_body = sections[3].split("\n\n", 1)[1].rstrip()
+            score_row = next(line for line in rows if "80–100" in line)
+            cleanup_row = next(line for line in rows if line.startswith(("Cleanup: ", "Limpeza: ", "Limpieza: ")))
+            nav = rows[-1]
+            cases = [
+                (original.replace(rows[0], "# Wrong", 1), "project title"),
+                (original.replace(rows[2], rows[2].replace("README.es.md", "missing.md"), 1), "project locale navigation"),
+                (original.replace(objective, "Wrong objective", 1), "project objective"),
+                (original.replace("## " + headings[2], "## Other", 1), "project sections"),
+                ("\n## ".join(sections[:3] + [sections[4], sections[3]] + sections[5:]), "project sections"),
+                (original.replace(context_body, "&nbsp;", 1), "project sections"),
+                (original.replace(prereq_row, "[wrong](README.md)", 1), "project prerequisite"),
+                (original.replace(nav, "[wrong](README.md)", 1), "project navigation"),
+                (original.replace(context_body, "[missing](missing.md)", 1), "invalid project local link"),
+                (original.replace(context_body, "[escape](../../../README.md)", 1), "invalid project local link"),
+                (original.replace(context_body, "![image](README.md)", 1), "unsupported project link markup"),
+                (original.replace("\n", "\u2028"), "project line"),
+                (original.replace(evidence_row + "\n", "", 1), "project evidence"),
+                (original.replace(evidence_row, positive + "&nbsp;", 1), "empty project evidence"),
+                (original.replace(evidence_row, "\n~~~text\n" + evidence_row + "\n~~~\n", 1), "project evidence"),
+                (original.replace(rubric_row + "\n", "", 1), "project rubric"),
+                (original.replace("- F1 (20): ", "- F1 (21): ", 1), "project rubric"),
+                (original.replace(rubric_row, "- F1 (20): &nbsp;", 1), "empty project rubric anchor"),
+                (original.replace(rubric_row, "\n~~~text\n" + rubric_row + "\n~~~\n", 1), "project rubric"),
+                (original.replace(score_row + "\n", "", 1), "project rubric score bands"),
+                (original.replace(cleanup_row + "\n", "", 1), "project cleanup"),
+            ]
+            for index, (changed, expected) in enumerate(cases):
+                with self.subTest(locale=locale, case=index):
+                    self.assertNotEqual(changed, original)
+                    errors = project_errors(entry, locale, changed, [entries[1]],
+                                            by_id, set(paths))
+                    self.assertTrue(any(expected in error for error in errors), errors)
+            # Correct structure cannot pass with an untracked guide destination.
+            self.assertTrue(any("invalid project local link" in error for error in
+                project_errors(entry, locale, original, [entries[1]], by_id,
+                               set(paths) - {GUIDE_READMES[locale]})))
 
     def test_unknown_schema_keyword(self):
         self.assertTrue(schema_errors({}, {"unsupported": True}))

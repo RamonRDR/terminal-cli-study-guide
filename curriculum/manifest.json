@@ -2102,7 +2102,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/workspace-builder/README.md",
             "pt-BR": "projects/workspace-builder/README.pt-BR.md",
@@ -2136,7 +2136,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/file-inventory-reporter/README.md",
             "pt-BR": "projects/file-inventory-reporter/README.pt-BR.md",
@@ -2170,7 +2170,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/environment-inspector/README.md",
             "pt-BR": "projects/environment-inspector/README.pt-BR.md",
@@ -2205,7 +2205,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/log-analyzer/README.md",
             "pt-BR": "projects/log-analyzer/README.pt-BR.md",
@@ -2239,7 +2239,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/backup-restore-utility/README.md",
             "pt-BR": "projects/backup-restore-utility/README.pt-BR.md",
@@ -2273,7 +2273,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/local-application-runner/README.md",
             "pt-BR": "projects/local-application-runner/README.pt-BR.md",
@@ -2307,7 +2307,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/cross-platform-health-check/README.md",
             "pt-BR": "projects/cross-platform-health-check/README.pt-BR.md",
@@ -2341,7 +2341,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/resilient-automation-pipeline/README.md",
             "pt-BR": "projects/resilient-automation-pipeline/README.pt-BR.md",
