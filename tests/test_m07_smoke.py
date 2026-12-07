@@ -112,6 +112,58 @@ class M07Tests(unittest.TestCase):
                 m.verify_phase("Bash", "P06", "bad", tree, {}, before,
                                result(0, err=b"error=invalid-input\n"), "")
 
+    def test_p06_negative_shell_contract_all_labels(self):
+        # Synthetic CompletedProcess results; no shell launch or native credit.
+        for label in m.LABELS:
+            endings = (b"\n",) if label in m.POSIX else (b"\n", b"\r\n")
+            for ending in endings:
+                with self.subTest(label=label, ending=ending):
+                    with m.project_lab("P06", {}) as (_, tree):
+                        before = tree.expect({})
+                        error = b"error=invalid-input" + ending
+                        self.assertEqual(m.verify_phase(label, "P06", "bad", tree,
+                                                       {}, before, result(7, err=error), ""), {})
+                        for invalid in (result(0, err=error), result(7),
+                                        result(7, err=b"wrong" + ending),
+                                        result(7, out=error),
+                                        result(7, b"result=DEMO" + ending, error)):
+                            with self.assertRaises(GuardError):
+                                m.verify_phase(label, "P06", "bad", tree,
+                                               {}, before, invalid, "")
+
+    def test_p06_python_supplement_negative_contract(self):
+        # Keep the real stream oracle and laboratory; only mock child results.
+        good = result(0, b"result=DEMO\n")
+        bad = result(7, err=b"error=invalid-input\n")
+        version = result(0, b"Python 3.12.8\n")
+
+        def responses(negative):
+            return [version] + [negative if phase == "bad" else good
+                                for phase in m.PHASES["P06"]]
+
+        with patch.object(m, "bounded", side_effect=responses(bad)) as launch, \
+                contextlib.redirect_stdout(io.StringIO()) as log:
+            m.python_supplement()
+        self.assertEqual(launch.call_count, 4)
+        argv = [call.args[0][1:] for call in launch.call_args_list]
+        self.assertEqual(argv[0], ["-I", "-B", "--version"])
+        self.assertEqual(argv[1:], [
+            ["-I", "-B", "m07-app.py", "bad" if phase == "bad" else "demo"]
+            for phase in m.PHASES["P06"]])
+        self.assertIn("M07 supplemental project=P06 phase=bad status=7", log.getvalue())
+        self.assertIn("M07 supplemental P06 Python: VERIFIED", log.getvalue())
+
+        for invalid in (result(0, err=bad.stderr), result(7),
+                        result(7, err=b"wrong\n"), result(7, out=bad.stderr),
+                        result(7, good.stdout, bad.stderr)):
+            with self.subTest(status=invalid.returncode, stdout=invalid.stdout,
+                              stderr=invalid.stderr):
+                with patch.object(m, "bounded", side_effect=responses(invalid)), \
+                        contextlib.redirect_stdout(io.StringIO()) as log:
+                    with self.assertRaises(GuardError):
+                        m.python_supplement()
+                self.assertNotIn("M07 supplemental P06 Python: VERIFIED", log.getvalue())
+
     def test_pipeline_failure_preserves_result_and_no_stage(self):
         inputs = m.fixtures("P08", "fail-prior", "Bash")
         failed = result(7, b"total=5\n", b"injected\n")

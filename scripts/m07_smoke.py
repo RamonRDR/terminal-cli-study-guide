@@ -721,7 +721,7 @@ def check_env(label, result, missing):
                     for marker in (b"M07_PRIVATE", b"DO-NOT-REPORT")),
             "M07 forbidden environment evidence")
     if missing:
-        verify_streams(label, result, 2, err=("missing-mode",))
+        verify_streams(label, result, 2, stderr=("missing-mode",))
     else:
         verify_streams(label, result, 0, ("M07_MODE=demo", "M07_REGION=ABSENT"))
 
@@ -820,7 +820,7 @@ def verify_phase(label, project, phase, tree, inputs, before, result, version):
             mutates = additions = phase == "copy"
     elif project == "P06":
         if phase == "bad":
-            verify_streams(label, result, 7, err=("error=invalid-input",))
+            verify_streams(label, result, 7, stderr=("error=invalid-input",))
         else:
             verify_streams(label, result, 0, ("result=DEMO",))
     elif project == "P07":
@@ -892,7 +892,7 @@ def python_supplement():
                               "bad" if phase == "bad" else "demo"],
                              lab.work, env, timeout=10)
             if phase == "bad":
-                verify_streams(label, result, 7, err=("error=invalid-input",))
+                verify_streams(label, result, 7, stderr=("error=invalid-input",))
             else:
                 verify_streams(label, result, 0, ("result=DEMO",))
             require(work_snapshot(lab) == before, "M07 Python work mutation")
