@@ -225,7 +225,8 @@ def script_spec(label, group, phase, platform_id):
         commands = ("'Compress-Archive','Expand-Archive'" if group == "A1" else "'Get-FileHash'")
         prefix += ("foreach ($name in @(" + commands + ")) {\n"
                    "  $resolved = Get-Command -Name $name -ErrorAction Stop\n"
-                   "  if ($resolved.ModuleName -cne '" + module + "' -or "\n                   "$resolved.Module.ModuleBase -ine (Split-Path -Parent $module)) { exit 9 }\n}\n")
+                   "  if ($resolved.ModuleName -cne '" + module + "' -or "
+                   "$resolved.Module.ModuleBase -ine (Split-Path -Parent $module)) { exit 9 }\n}\n")
         if phase == "probe":
             body = "(Get-Module -Name '" + module + "').Version.ToString()\nexit 0\n"
         elif group == "A1":
