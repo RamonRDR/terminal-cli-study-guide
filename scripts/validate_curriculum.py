@@ -6,6 +6,8 @@ import sys
 import posixpath
 
 from scripts.validate import ROOT, tracked_regular_files
+from scripts.validate_catalog import (CATALOG, CATALOG_SCHEMA, reference_inventory_errors,
+                                      reference_page_errors, validate_catalog)
 
 MANIFEST = "curriculum/manifest.json"
 SCHEMA = "schemas/curriculum-manifest.schema.json"
@@ -481,6 +483,10 @@ def validate_manifest(manifest, schema, tracked_paths=(), contents=None):
                                      if e is not entry and e["status"] == "published"]
                         errors.extend(project_errors(entry, locale, contents.get(path), neighbors,
                                                      entries_by_id, tracked_names))
+                    elif entry["type"] == "reference-category":
+                        neighbors = [e for e in module["entries"][max(0, j-1):j+2]
+                                     if e is not entry and e["status"] == "published"]
+                        errors.extend(reference_page_errors(entry, locale, contents.get(path), neighbors))
                     elif not isinstance(contents.get(path), str) or not contents[path].strip():
                         errors.append(eid + ": empty published file: " + path)
                 if parents & tracked or folded in tracked_directories:
@@ -489,6 +495,7 @@ def validate_manifest(manifest, schema, tracked_paths=(), contents=None):
                 planned_directories.update(parents)
     if reference_total != INVENTORY["referenceOperations"]:
         errors.append("reference operation target mismatch")
+    errors.extend(reference_inventory_errors(manifest))
     return errors
 
 
@@ -503,7 +510,20 @@ def validate_repository(root=ROOT):
         schema = parse_json(paths[SCHEMA].read_text(encoding="utf-8"))
         contents = {name: path.read_bytes().decode("utf-8") for name, path in paths.items()
                     if name.endswith(".md")}
-        return validate_manifest(manifest, schema, paths, contents)
+        errors = validate_manifest(manifest, schema, paths, contents)
+        if errors:
+            return errors
+        reference_published = any(e["status"] == "published" for e in manifest["modules"][8]["entries"])
+        if reference_published:
+            if CATALOG not in paths or CATALOG_SCHEMA not in paths:
+                return ["missing tracked command catalog or schema"]
+            catalog = parse_json(paths[CATALOG].read_bytes().decode("utf-8"))
+            catalog_schema = parse_json(paths[CATALOG_SCHEMA].read_bytes().decode("utf-8"))
+            return validate_catalog(catalog, catalog_schema, manifest, paths, contents,
+                                    schema_errors, meaningful_prose)
+        if CATALOG in paths or CATALOG_SCHEMA in paths:
+            return ["command catalog tracked before reference publication"]
+        return []
     except (ValueError, OSError, KeyError, TypeError, IndexError, re.error) as exc:
         return ["curriculum contract error: " + str(exc)]
 

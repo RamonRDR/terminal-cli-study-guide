@@ -1,0 +1,292 @@
+"""Strict M08 catalog and deterministic reference projection; never executes commands."""
+import posixpath
+import re
+
+CATALOG = "curriculum/command-catalog.json"
+CATALOG_SCHEMA = "schemas/command-catalog.schema.json"
+LOCALES = ("en", "pt-BR", "es")
+ENVIRONMENTS = ("ubuntu-bash", "macos-bash", "macos-zsh", "windows-cmd",
+                "windows-powershell-5.1", "windows-powershell-7")
+INVENTORY = {
+    "m08.command-discovery": ["m08.command-discovery.locate-command","m08.command-discovery.identify-command-kind","m08.command-discovery.list-command-candidates","m08.command-discovery.view-usage","m08.command-discovery.read-help","m08.command-discovery.find-help-topic","m08.command-discovery.inspect-command-version","m08.command-discovery.resolve-alias"],
+    "m08.filesystem-navigation": ["m08.filesystem-navigation.current-directory","m08.filesystem-navigation.change-directory","m08.filesystem-navigation.parent-directory","m08.filesystem-navigation.home-directory","m08.filesystem-navigation.list-directory","m08.filesystem-navigation.list-hidden","m08.filesystem-navigation.list-recursive","m08.filesystem-navigation.list-details","m08.filesystem-navigation.absolute-path","m08.filesystem-navigation.join-path","m08.filesystem-navigation.path-exists","m08.filesystem-navigation.directory-stack"],
+    "m08.file-management": ["m08.file-management.create-directory","m08.file-management.create-file","m08.file-management.write-file","m08.file-management.append-file","m08.file-management.copy-file","m08.file-management.copy-directory","m08.file-management.move-file","m08.file-management.rename-entry","m08.file-management.remove-file","m08.file-management.remove-empty-directory"],
+    "m08.file-search": ["m08.file-search.find-by-name","m08.file-search.find-by-extension","m08.file-search.find-by-type","m08.file-search.find-by-size","m08.file-search.find-by-modification","m08.file-search.inspect-file-size","m08.file-search.inspect-timestamps","m08.file-search.inspect-link-target"],
+    "m08.text-processing": ["m08.text-processing.read-text","m08.text-processing.first-lines","m08.text-processing.last-lines","m08.text-processing.match-literal","m08.text-processing.match-pattern","m08.text-processing.count-lines","m08.text-processing.sort-lines","m08.text-processing.unique-lines","m08.text-processing.replace-text","m08.text-processing.select-fields"],
+    "m08.streams-pipelines": ["m08.streams-pipelines.write-stdout","m08.streams-pipelines.write-stderr","m08.streams-pipelines.redirect-stdout","m08.streams-pipelines.append-stdout","m08.streams-pipelines.redirect-stderr","m08.streams-pipelines.merge-streams","m08.streams-pipelines.pipe-output","m08.streams-pipelines.provide-stdin"],
+    "m08.environment-config": ["m08.environment-config.read-env","m08.environment-config.set-session-env","m08.environment-config.unset-session-env","m08.environment-config.list-env","m08.environment-config.inspect-path","m08.environment-config.prepend-child-path","m08.environment-config.inspect-profile","m08.environment-config.inspect-history"],
+    "m08.process-job-control": ["m08.process-job-control.list-processes","m08.process-job-control.inspect-process","m08.process-job-control.start-child","m08.process-job-control.start-background","m08.process-job-control.list-jobs","m08.process-job-control.wait-child","m08.process-job-control.receive-job-output","m08.process-job-control.stop-owned-child"],
+    "m08.permissions-identity": ["m08.permissions-identity.current-user","m08.permissions-identity.user-id","m08.permissions-identity.group-memberships","m08.permissions-identity.effective-identity","m08.permissions-identity.inspect-mode","m08.permissions-identity.inspect-owner","m08.permissions-identity.inspect-acl","m08.permissions-identity.inspect-access"],
+    "m08.system-resources": ["m08.system-resources.os-version","m08.system-resources.kernel-version","m08.system-resources.architecture","m08.system-resources.hostname","m08.system-resources.cpu-info","m08.system-resources.memory-info","m08.system-resources.disk-space","m08.system-resources.uptime"],
+    "m08.network": ["m08.network.local-addresses","m08.network.interface-state","m08.network.local-routes","m08.network.dns-config","m08.network.resolve-local-name","m08.network.loopback-reachability","m08.network.list-listeners","m08.network.check-owned-port"],
+    "m08.archive-integrity": ["m08.archive-integrity.create-archive","m08.archive-integrity.list-archive","m08.archive-integrity.extract-archive","m08.archive-integrity.compress-file","m08.archive-integrity.decompress-file","m08.archive-integrity.compute-sha256","m08.archive-integrity.verify-sha256","m08.archive-integrity.compare-bytes"],
+    "m08.scripting-control": ["m08.scripting-control.run-fixed-script","m08.scripting-control.read-arguments","m08.scripting-control.inspect-exit-status","m08.scripting-control.conditional-branch","m08.scripting-control.iterate-values","m08.scripting-control.define-function","m08.scripting-control.handle-failure","m08.scripting-control.dry-run-guard"],
+    "m08.developer-workflows": ["m08.developer-workflows.inspect-workspace","m08.developer-workflows.discover-runtime","m08.developer-workflows.run-local-app","m08.developer-workflows.inspect-git-status","m08.developer-workflows.inspect-git-diff","m08.developer-workflows.inspect-json","m08.developer-workflows.inspect-csv","m08.developer-workflows.record-reproducibility"],
+}
+
+GUIDES = ("README.md", "docs/localized/README.pt-BR.md", "docs/localized/README.es.md")
+SUFFIXES = ("", ".pt-BR", ".es")
+LANGUAGE_LABELS = ("English", "Português", "Español")
+PAGE_LABELS = {
+    "en": ("Objective", "Scope", "Operations", "Navigation", "Guide", "Previous", "Next"),
+    "pt-BR": ("Objetivo", "Escopo", "Operações", "Navegação", "Guia", "Anterior", "Próximo"),
+    "es": ("Objetivo", "Alcance", "Operaciones", "Navegación", "Guía", "Anterior", "Siguiente"),
+}
+STATUSES = ("documentary", "unverified", "unavailable", "planned-native", "native-verified")
+INACTIVE = ("unverified", "unavailable")
+GAP_INTENTS = frozenset("m08.archive-integrity." + slug for slug in (
+    "create-archive", "extract-archive", "compute-sha256", "verify-sha256"))
+BAD_LINE = re.compile(r"[\x00-\x09\x0b-\x1f\x7f-\x9f\u2028\u2029]")
+BAD_PROSE = re.compile(r"[\x60\\]|<(?:[A-Za-z/!?])|!?\[[^\]]*\]\(")
+OP_HEADING = re.compile(r"### (.+) \((m08\.[a-z0-9-]+\.[a-z0-9-]+)\)")
+CELL = re.compile(r"- \*\*([^*]+)\*\* · \x60([^\x60]+)\x60 · \x60([^\x60]+)\x60\..*")
+SPEC_ROW = re.compile(r"[0-9]+\. \x60(m08\.[a-z0-9-]+\.[a-z0-9-]+)\x60 · (.+)")
+TOKEN = re.compile(r"[A-Za-z][A-Za-z0-9:./-]*")
+DEPENDENCY = re.compile(r"[A-Za-z0-9_.-]+")
+PROOF_FIELDS = ("runId", "jobId", "commit", "command", "phase", "runtime", "observed", "oracle")
+
+
+def normalized(text):
+    if not isinstance(text, str):
+        return None
+    text = text.replace("\r\n", "\n")
+    return None if BAD_LINE.search(text) else text
+
+
+def clean_code(value):
+    return (isinstance(value, str) and bool(value) and value == value.strip()
+            and "\n" not in value and BAD_LINE.search(value) is None
+            and "\x60" not in value)
+
+
+def clean_prose(value, meaningful_prose):
+    return clean_code(value) and BAD_PROSE.search(value) is None and meaningful_prose(value)
+
+
+def reference_inventory_errors(manifest):
+    entries = manifest["modules"][8]["entries"]
+    expected = [(key, len(ids)) for key, ids in INVENTORY.items()]
+    errors = []
+    if [(e["id"], e.get("targetOperations")) for e in entries] != expected:
+        errors.append("reference category inventory mismatch")
+    if len({e["status"] for e in entries}) != 1:
+        errors.append("reference category publication must be atomic")
+    return errors
+
+
+def _rel(path, target):
+    return posixpath.relpath(target, posixpath.dirname(path))
+
+
+def _link(path, target, label):
+    return f"[{label}]({_rel(path, target)})"
+
+
+def _code(value):
+    return "\x60" + value + "\x60"
+
+
+def locale_row(entry, locale):
+    path = entry["localizedPaths"][locale]
+    return " · ".join(_link(path, entry["localizedPaths"][loc], label)
+                      for loc, label in zip(LOCALES, LANGUAGE_LABELS))
+
+
+def navigation_row(entry, locale, neighbors):
+    path = entry["localizedPaths"][locale]
+    labels = PAGE_LABELS[locale]
+    links = [_link(path, GUIDES[LOCALES.index(locale)], labels[4])]
+    for other in neighbors:
+        label = labels[5] if other["order"] < entry["order"] else labels[6]
+        links.append(_link(path, other["localizedPaths"][locale], label))
+    return " · ".join(links)
+
+
+def reference_page_errors(entry, locale, content, neighbors):
+    path = entry["localizedPaths"][locale]
+    content = normalized(content)
+    if content is None or not content.strip():
+        return [path + ": reference invalid physical lines or empty content"]
+    lines = content.split("\n")
+    labels = PAGE_LABELS[locale]
+    errors = []
+    if lines[:4] != ["# " + entry["titles"][locale], "", locale_row(entry, locale), ""]:
+        errors.append(path + ": reference title or locale navigation mismatch")
+    if [line for line in lines if line.startswith("## ")] != ["## " + x for x in labels[:4]]:
+        errors.append(path + ": reference section order mismatch")
+    else:
+        start = lines.index("## " + labels[0])
+        end = lines.index("## " + labels[1])
+        if lines[start + 1:end] != ["", *entry["objectives"][locale], ""]:
+            errors.append(path + ": reference objective mismatch")
+    if lines[-4:] != ["## " + labels[3], "", navigation_row(entry, locale, neighbors), ""]:
+        errors.append(path + ": reference navigation mismatch")
+    headings = [(i, OP_HEADING.fullmatch(line)) for i, line in enumerate(lines)
+                if line.startswith("### ")]
+    ids = INVENTORY.get(entry["id"], [])
+    if any(match is None for _, match in headings) or [match[2] for _, match in headings if match] != ids:
+        errors.append(path + ": reference operation IDs or order mismatch")
+    else:
+        for k, (index, match) in enumerate(headings):
+            stop = headings[k + 1][0] if k + 1 < len(headings) else len(lines)
+            cells = [CELL.fullmatch(line) for line in lines[index + 1:stop]
+                     if line.startswith("- **")]
+            expected = [(env, match[2] + "." + env) for env in ENVIRONMENTS]
+            if (any(cell is None for cell in cells)
+                    or [(cell[1], cell[2]) for cell in cells if cell] != expected
+                    or any(cell and cell[3] not in STATUSES for cell in cells)):
+                errors.append(path + ": reference variant IDs or order mismatch " + match[2])
+    return errors
+
+
+def render_reference(catalog, manifest, entry, locale):
+    """Pure rendering of controlled Markdown; no Markdown/JSON execution."""
+    labels = catalog["labels"][locale]
+    index = LOCALES.index(locale)
+    path = entry["localizedPaths"][locale]
+    cats = manifest["modules"][8]["entries"]
+    ci = next(i for i, item in enumerate(cats) if item["id"] == entry["id"])
+    records = [o for o in catalog["records"] if o["categoryId"] == entry["id"]]
+    by_id = {e["id"]: e for m in manifest["modules"] for e in m["entries"]}
+    sources = list(dict.fromkeys(s for o in records for s in o["sourceIds"]))
+    related = " · ".join(_link(path, by_id[s]["localizedPaths"][locale],
+                                by_id[s]["titles"][locale]) for s in sources)
+    lines = ["# " + entry["titles"][locale], "", locale_row(entry, locale), "",
+             "## " + labels["objective"], "", *entry["objectives"][locale], "",
+             "## " + labels["context"], "", labels["intro"], "",
+             labels["source"] + ": " + related, "",
+             _link(path, CATALOG, labels["catalog"]) + " · " +
+             _link(path, "docs/specs/command-reference/README" + SUFFIXES[index] + ".md",
+                   labels["spec"]), "", "## " + labels["operations"], ""]
+    for o in records:
+        lines.extend(["### " + o["title"][locale] + " (" + o["intentId"] + ")", "",
+                      o["intent"][locale], "", labels["details"] + ": " + o["explanation"][locale], "",
+                      labels["fixture"] + ": " + o["fixture"][locale], "",
+                      labels["effect"] + ": " + o["effect"][locale], "",
+                      labels["safety"] + ": " + o["caution"][locale], ""])
+        for v in o["variants"]:
+            lines.append("- **" + v["environmentId"] + "** · " + _code(v["variantId"])
+                         + " · " + _code(v["status"]) + ". " + catalog["statusDescriptions"][v["status"]][locale])
+            if v["syntax"]:
+                optional = " · " + labels["optional"] if v["dependencyMode"] == "optional" else ""
+                lines.extend(["  - " + labels["syntax"] + ": " + _code(v["syntax"]),
+                              "  - " + labels["params"] + ": " + _code(v["parameters"]),
+                              "  - " + labels["deps"] + ": " + ", ".join(map(_code, v["dependencies"]))
+                              + " · " + _code(v["dependencyMode"]) + optional,
+                              "  - " + labels["input"] + ": " + _code(v["inputType"])
+                              + " · " + labels["output"] + ": " + _code(v["outputType"]),
+                              "  - " + labels["status"] + ": " + catalog["outcomeDescriptions"][v["statusSemantics"]][locale]])
+            else:
+                lines.append("  - " + labels["syntax"] + ": " + labels["none"])
+            evidence = v["evidence"]
+            lines.append("  - " + labels["evidence"] + ": " + " · ".join(
+                _code(evidence[k]) for k in ("kind", "sourceId", "scope")))
+            if evidence["kind"] == "native":
+                lines.extend("  - " + k + ": " + _code(evidence[k]) for k in PROOF_FIELDS)
+        lines.append("")
+    neighbors = [e for e in cats[max(0, ci - 1):ci + 2] if e["id"] != entry["id"]
+                 and e["status"] == "published"]
+    lines.extend(["## " + labels["nav"], "", navigation_row(entry, locale, neighbors), ""])
+    return "\n".join(lines)
+
+
+def variant_errors(record, variant, environment):
+    prefix = record["intentId"] + "." + environment + ": catalog "
+    v = variant
+    errors = []
+    if v["variantId"] != record["intentId"] + "." + environment or v["environmentId"] != environment:
+        errors.append(prefix + "variant ID or environment mismatch")
+    if v["status"] != v["rationale"] or v["sideEffects"] != record["effectCode"]:
+        errors.append(prefix + "classification or effect mismatch")
+    if v["status"] == "planned-native" and record["intentId"] not in GAP_INTENTS:
+        errors.append(prefix + "unapproved native planning scope")
+    if v["status"] in INACTIVE:
+        if (v["syntax"] or v["example"] or v["parameters"] or v["dependencies"]
+                or v["dependencyMode"] != "none" or v["statusSemantics"] != "unknown"
+                or v["inputType"] != "none" or v["outputType"] != "none"):
+            errors.append(prefix + "inactive variant contains execution claim")
+    else:
+        if not clean_code(v["syntax"]) or v["syntax"] != v["example"]:
+            errors.append(prefix + "syntax/example mismatch")
+        params = v["syntax"].partition(" ")[2] or "(none)"
+        if not clean_code(v["parameters"]) or v["parameters"] != params:
+            errors.append(prefix + "fixed operands mismatch")
+        if (not v["dependencies"] or any(not DEPENDENCY.fullmatch(x) for x in v["dependencies"])
+                or v["dependencyMode"] == "none" or v["statusSemantics"] == "unknown"
+                or (v["dependencyMode"] == "shell" and v["dependencies"] != ["builtin"])
+                or not TOKEN.fullmatch(v["inputType"]) or not TOKEN.fullmatch(v["outputType"])):
+            errors.append(prefix + "dependency or IO contract mismatch")
+    proof = v["evidence"]
+    if v["status"] == "native-verified":
+        if (set(proof) != {"kind", "sourceId", "scope", *PROOF_FIELDS}
+                or proof["kind"] != "native" or proof["scope"] != "exact-native"
+                or proof["sourceId"] not in [record["categoryId"], *record["sourceIds"]]
+                or any(not clean_code(proof.get(k)) for k in PROOF_FIELDS)
+                or proof.get("command") != v["syntax"]):
+            errors.append(prefix + "native evidence metadata incomplete or inconsistent")
+    elif (set(proof) != {"kind", "sourceId", "scope"} or proof["kind"] != "none"
+          or proof["scope"] != "lookup-only" or proof["sourceId"] not in record["sourceIds"]):
+        errors.append(prefix + "non-native variant claims evidence")
+    return errors
+
+
+def validate_catalog(catalog, schema, manifest, tracked_paths, contents, schema_errors, meaningful_prose):
+    """Structural proof only: actual CI provenance and semantic translation need review."""
+    errors = schema_errors(catalog, schema, "catalog")
+    if errors:
+        return errors
+    errors.extend(reference_inventory_errors(manifest))
+    if catalog["schemaVersion"] != "1.0.0" or catalog["environments"] != list(ENVIRONMENTS):
+        errors.append("catalog version or environment contract mismatch")
+    expected = [(cat, op, i) for cat, ids in INVENTORY.items() for i, op in enumerate(ids, 1)]
+    actual = [(o["categoryId"], o["intentId"], o["order"]) for o in catalog["records"]]
+    if actual != expected:
+        errors.append("catalog approved intent IDs, order or allocation mismatch")
+    tracked = set(tracked_paths)
+    cats = manifest["modules"][8]["entries"]
+    expected_paths = {p for e in cats for p in e["localizedPaths"].values()}
+    if {p for p in tracked if p.casefold().startswith("command-reference/")} != expected_paths:
+        errors.append("catalog missing or unexpected reference path")
+    for path in (CATALOG, CATALOG_SCHEMA):
+        if {p for p in tracked if p.casefold() == path.casefold()} != {path}:
+            errors.append("catalog missing or colliding tracked path: " + path)
+    by_id = {e["id"]: e for m in manifest["modules"] for e in m["entries"]}
+    sources = {e["id"] for m in manifest["modules"][:8] for e in m["entries"] if e["status"] == "published"}
+    for loc, suffix in zip(LOCALES, SUFFIXES):
+        path = "docs/specs/command-reference/README" + suffix + ".md"
+        spec = normalized(contents.get(path))
+        approved = [SPEC_ROW.fullmatch(line) for line in spec.split("\n")] if spec is not None else []
+        approved = [(match[1], match[2]) for match in approved if match]
+        if (path not in tracked or approved != [(o["intentId"], o["title"][loc]) for o in catalog["records"]]):
+            errors.append("catalog approved title or intent parity mismatch: " + loc)
+        label = catalog["labels"][loc]
+        if tuple(label[k] for k in ("objective", "context", "operations", "nav", "guide", "previous", "next")) != PAGE_LABELS[loc]:
+            errors.append("catalog controlled heading label mismatch: " + loc)
+        if any(not clean_prose(v, meaningful_prose) for v in label.values()):
+            errors.append("catalog invisible or unsafe label: " + loc)
+        for dictionary in ("statusDescriptions", "outcomeDescriptions"):
+            if any(not clean_prose(value[loc], meaningful_prose) for value in catalog[dictionary].values()):
+                errors.append("catalog invisible or unsafe classification text: " + loc)
+    for record in catalog["records"]:
+        for field in ("title", "intent", "explanation", "effect", "caution", "fixture"):
+            if any(not clean_prose(record[field][loc], meaningful_prose) for loc in LOCALES):
+                errors.append("catalog invisible or unsafe localized field: " + record["intentId"] + "." + field)
+        if not set(record["sourceIds"]) <= sources:
+            errors.append("catalog unknown or unpublished evidence lookup: " + record["intentId"])
+        elif any(p not in tracked for s in record["sourceIds"] for p in by_id[s]["localizedPaths"].values()):
+            errors.append("catalog untracked source: " + record["intentId"])
+        for environment, variant in zip(ENVIRONMENTS, record["variants"]):
+            errors.extend(variant_errors(record, variant, environment))
+    if errors:
+        return errors
+    for entry in cats:
+        if entry["status"] != "published":
+            errors.append("catalog reference category not published: " + entry["id"])
+            continue
+        for locale in LOCALES:
+            path = entry["localizedPaths"][locale]
+            if GUIDES[LOCALES.index(locale)] not in tracked:
+                errors.append("catalog untracked guide: " + locale)
+            if normalized(contents.get(path)) != render_reference(catalog, manifest, entry, locale):
+                errors.append("catalog Markdown projection mismatch: " + path)
+    return errors

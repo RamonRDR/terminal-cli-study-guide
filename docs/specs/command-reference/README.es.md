@@ -254,3 +254,19 @@ Sin ejecución arbitraria de Markdown/JSON, instalación, admin, secretos, archi
 ## Gobernanza y exclusiones
 
 AC-10.01–24 OPEN para adjudicación formal. Sin publicación, runtime, pruebas o CI ejecutados en 10A. Conservar 27 hallazgos históricos CLOSED, CR-06.01/CR-09.01/CI-09.01/CI-09.02 CLOSED, CI-06.01–02 PASS, CI-06.03 excepción aprobada de cobertura, M04-01–02 PASS/M04-03 PASS condicional, OBS-07.01/OBS-08.01 OPEN; mecanismo CMD original no aislado. Sin afirmar revisión de seguridad separada. Sin cambio M09/otros guías/sitio/Hub/release. Sin PR hasta implementación autorizada; sin push directo main, bypass, force ni auto-merge.
+
+## Registro de implementación de Sprint 10B
+
+Especificación 10A aprobada por el mantenedor. Materialización candidata: 120 IDs de intención aprobados, 14 categorías, 42 páginas localizadas, 360 presentaciones de operaciones y 2.160 de variantes. Schema del catálogo 1.0.0 independiente del contrato 0.2.0 del manifiesto. Exactamente 14 estados M08 pasan a published; candidato 80/8, main permanece 66/22. Sin cambios en los 198 archivos curriculares anteriores. Clasificación: 643 documentales, 51 no verificados, 2 no disponibles (función directa del shell), 24 nativos planificados y 0 nativos verificados; referencias lookup-only no constituyen evidencia nativa. A1/A2 reservados a 10C (12 slots planificados).
+
+Comprobaciones estructurales del contenido real preparado: schema e inventario canónico, transición exacta del manifiesto, 42 páginas y 453 enlaces internos, proyección determinista, 20 mutaciones negativas del catálogo rechazadas. Compilación Python y proyección muestral de la primera operación real en tres idiomas aprobadas; cuatro métodos nuevos pasaron en fixture sintética aislada usando el nuevo validador y schema. Checkout completo bloqueado por resolución DNS de GitHub; no se afirma ejecución integral ni nativa. 166 métodos históricos por runner y 498 ejecuciones aceptadas conservados como baseline; 170 métodos por runner y 510 ejecuciones son proyecciones. Revisión semántica/nativa pendiente. Adjudicación formal AC-10.01–24 abierta.
+
+Se conservan 27 findings históricos cerrados, CR-09.01, CI-09.01/02 cerrados, OBS-07.01/08.01 abiertos y excepciones históricas, incluida causa interna CMD no aislada. Sin PR, CI, merge, release ni ejecución A1/A2. 10C exige autorización explícita, mapeo exacto de evidencias, casos nativos fijos y PR draft con CI; 10D adjudica independientemente.
+
+- Catalog: `0a112c1f60c28f87f747e2e6809408a95ab845d5`
+- Schema: `f49e46c634880bc25217c736702333e0a7be78a0`
+- Manifest: `0b1179ffce69dd4ee86651de425f193afb46fdaa`
+- Validator: `ad7ca30ddc6c159fb72a2a6c5ac3a610d21b2a45`
+- Curriculum validator: `0e7be711fdd88abcdb8c23f889b1b04d5d4b6610`
+- Curriculum tests: `ed45f82482a7293b94523ddc48628140cc1b85e2`
+- Catalog tests: `3ec9355b4c44b6b30149e0bc9e09f7d8ec35702d`

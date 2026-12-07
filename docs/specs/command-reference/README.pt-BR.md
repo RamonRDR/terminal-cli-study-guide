@@ -254,3 +254,19 @@ Sem execução arbitrária de Markdown/JSON, instalação, admin, segredos, arqu
 ## Governança e exclusões
 
 AC-10.01–24 OPEN para adjudicação formal. Sem publicação, runtime, testes ou CI executados em 10A. Preservar 27 findings históricos CLOSED, CR-06.01/CR-09.01/CI-09.01/CI-09.02 CLOSED, CI-06.01–02 PASS, CI-06.03 exceção aprovada de cobertura, M04-01–02 PASS/M04-03 PASS condicional, OBS-07.01/OBS-08.01 OPEN; mecanismo CMD original não isolado. Sem alegar revisão de segurança separada. Sem alteração M09/outros guias/site/Hub/release. Sem PR até implementação autorizada; sem push direto main, bypass, force ou auto-merge.
+
+## Registro de implementação da Sprint 10B
+
+Especificação 10A aprovada pelo mantenedor. Materialização candidata: 120 IDs de intenção aprovados, 14 categorias, 42 páginas localizadas, 360 apresentações de operações e 2.160 de variantes. Schema do catálogo 1.0.0 independente do contrato 0.2.0 do manifesto. Exatamente 14 status M08 passam a published; candidato 80/8, main permanece 66/22. Sem alteração dos 198 arquivos curriculares anteriores. Classificação: 643 documentais, 51 não verificados, 2 indisponíveis (recurso direto do shell), 24 planejados nativos e 0 verificados nativos; referências lookup-only não são evidência nativa. A1/A2 reservados à 10C (12 slots planejados).
+
+Verificações estruturais do conteúdo real preparado: schema e inventário canônico, transição exata do manifesto, 42 páginas e 453 links internos, projeção determinística, 20 mutações negativas do catálogo rejeitadas. Compilação Python e projeção amostral da primeira operação real nos três idiomas aprovadas; quatro novos métodos passaram em fixture sintética isolada usando o novo validador e schema. Checkout completo bloqueado por resolução DNS do GitHub; sem alegação de suíte integral ou execução nativa. 166 métodos históricos por runner e 498 execuções aceitas preservados como baseline; 170 métodos por runner e 510 execuções são projeções. Revisão semântica/nativa pendente. Adjudicação formal AC-10.01–24 permanece aberta.
+
+Preservados 27 findings históricos encerrados, CR-09.01, CI-09.01/02 encerrados, OBS-07.01/08.01 abertos e exceções históricas, inclusive causa interna CMD não isolada. Sem PR, CI, merge, release ou execução A1/A2 nesta etapa. 10C exige autorização explícita, mapeamento exato das evidências, casos nativos fixos e PR draft com CI; 10D adjudica independentemente.
+
+- Catalog: `0a112c1f60c28f87f747e2e6809408a95ab845d5`
+- Schema: `f49e46c634880bc25217c736702333e0a7be78a0`
+- Manifest: `0b1179ffce69dd4ee86651de425f193afb46fdaa`
+- Validator: `ad7ca30ddc6c159fb72a2a6c5ac3a610d21b2a45`
+- Curriculum validator: `0e7be711fdd88abcdb8c23f889b1b04d5d4b6610`
+- Curriculum tests: `ed45f82482a7293b94523ddc48628140cc1b85e2`
+- Catalog tests: `3ec9355b4c44b6b30149e0bc9e09f7d8ec35702d`
