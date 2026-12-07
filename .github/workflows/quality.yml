@@ -56,3 +56,5 @@ jobs:
         run: python -m scripts.m05_smoke
       - name: Fixed M06 professional CLI scenarios
         run: python -m scripts.m06_smoke
+      - name: Fixed M07 practical project scenarios
+        run: python -m scripts.m07_smoke
