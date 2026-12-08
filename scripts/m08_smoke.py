@@ -27,7 +27,19 @@ EXPECTED = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
 CHECKSUM = (EXPECTED + "  note.txt\n").encode("ascii")
 MEMBERS = {"demo": None, "demo/note.txt": ABC, "demo/report.txt": b"\x00\xffdemo\n"}
 MAX_ARCHIVE = 65536
-PS_MISSING_ID = b"FileNotFound,Microsoft.PowerShell.Commands.GetFileHashCommand"
+PS_MISSING = {
+    "Windows PowerShell": (
+        "PathNotFound,Microsoft.PowerShell.Commands.ResolvePathCommand",
+        "ObjectNotFound", "System.Management.Automation.ItemNotFoundException"),
+    "PowerShell 7": (
+        "FileNotFound,Microsoft.PowerShell.Commands.GetFileHashCommand",
+        "ObjectNotFound", "System.IO.FileNotFoundException"),
+}
+
+
+def missing_record(label):
+    require(label in PS, "M08 missing oracle shell")
+    return "|".join(PS_MISSING[label]).encode("ascii")
 
 
 def phases(label, group):
@@ -149,7 +161,8 @@ def check_digest(label, phase, result):
     if phase == "missing":
         if label in PS:
             require(result.returncode == 2 and not result.stdout and
-                    result.stderr.rstrip(b"\r\n") == PS_MISSING_ID,
+                    result.stderr in (missing_record(label) + b"\n",
+                                       missing_record(label) + b"\r\n"),
                     "M08 PowerShell missing-file identity")
             return "missing-rejected"
         require(result.returncode != 0 and bool(result.stdout or result.stderr),
@@ -208,41 +221,190 @@ def module_manifest(executable, group):
     return path
 
 
-# Trusted system module manifest is prechecked by module_manifest and environment.
-# Explicitly validate its imported identity, exported command and binary origin.
-PS_UTILITY_PROVENANCE = r"""$stage = 'import'
+
+def utility_preflight(label, executable):
+    """Precheck exact implementation file before every A2 native process."""
+    require(label in PS, "M08 Utility shell")
+    manifest = module_manifest(executable, "A2")
+    implementation = (manifest.with_suffix(".psm1") if label == "Windows PowerShell"
+                      else executable.parent / "Microsoft.PowerShell.Commands.Utility.dll")
+    plain(executable.parent, directory=True)
+    plain(implementation, single_link=False)
+    require(implementation.resolve(strict=True) == implementation,
+            "M08 Utility implementation path")
+    return implementation
+
+
+# The same typed, exact field comparator is used by the real guard and the
+# Windows unit-test contrasts. Paths alone are case insensitive on Windows.
+PS_UTILITY_CONTRACT = r"""function Test-UtilityEvidence($actual, $expected) {
+  if ($actual -isnot [hashtable] -or $expected -isnot [hashtable] -or
+      $actual.psbase.Count -ne $expected.psbase.Count) { return $false }
+  foreach ($key in $expected.Keys) {
+    if (-not $actual.ContainsKey($key) -or $null -eq $actual[$key] -or
+        ($actual[$key]).GetType() -ne ($expected[$key]).GetType()) { return $false }
+    if ($key.EndsWith('Path') -or $key.EndsWith('Base')) {
+      if ($actual[$key] -ine $expected[$key]) { return $false }
+    } elseif ($actual[$key] -cne $expected[$key]) { return $false }
+  }
+  return $true
+}
+function Get-UtilityContract($edition, $trustedHome, $manifest) {
+  $desktop = $edition -ceq 'Desktop'
+  if (-not $desktop -and $edition -cne 'Core') { throw 'M08 unexpected edition' }
+  $moduleName = 'Microsoft.PowerShell.Utility'
+  $version = if ($desktop) { '3.1.0.0' } else { '7.0.0.0' }
+  $guid = '1da87e53-152b-403e-98dc-74d7b4d63d59'
+  $kind = if ($desktop) { 'Function' } else { 'Cmdlet' }
+  $objectType = if ($desktop) { 'System.Management.Automation.FunctionInfo' } else { 'System.Management.Automation.CmdletInfo' }
+  $scriptPath = [IO.Path]::ChangeExtension($manifest, '.psm1')
+  $dllPath = [IO.Path]::Combine($trustedHome, 'Microsoft.PowerShell.Commands.Utility.dll')
+  $commandPath = if ($desktop) { $scriptPath } else { $manifest }
+  $commandModuleType = if ($desktop) { 'Script' } else { 'Manifest' }
+  $manifestFields = @{
+    RuntimeMatch = $true; HomeBase = $trustedHome; ImportCount = 1
+    Name = $moduleName; ModuleType = 'Manifest'; ModuleBase = $trustedHome
+    ModulePath = $manifest; ModuleVersion = $version; ModuleGuid = $guid
+    DeclaredVersion = $version; DeclaredGuid = $guid
+    DeclaresFunction = $desktop; DeclaresCmdlet = (-not $desktop)
+    FunctionWildcard = $false; CmdletWildcard = $false
+    DeclaresBinary = $true; DeclaresScript = $desktop
+    DeclaredCount = $(if ($desktop) { 2 } else { 1 })
+  }
+  $commandFields = @{
+    Count = 1
+    ExportName = 'Get-FileHash'; ResolveName = 'Get-FileHash'
+    ExportType = $kind; ResolveType = $kind
+    ExportObject = $objectType; ResolveObject = $objectType
+    ExportModuleName = $moduleName; ResolveModuleName = $moduleName
+    ExportModuleType = $commandModuleType; ResolveModuleType = $commandModuleType
+    ExportModuleBase = $trustedHome; ResolveModuleBase = $trustedHome
+    ExportModulePath = $commandPath; ResolveModulePath = $commandPath
+    ExportModuleIdentity = $moduleName; ResolveModuleIdentity = $moduleName
+  }
+  if ($desktop) {
+    $originFields = @{
+      NestedCount = 2; ScriptCount = 1; BinaryCount = 1
+      NestedScriptName = $moduleName; NestedScriptPath = $scriptPath
+      NestedScriptBase = $trustedHome
+      NestedBinaryName = 'Microsoft.PowerShell.Commands.Utility.dll'
+      ExportScriptPath = $scriptPath; ResolveScriptPath = $scriptPath
+      ExportAstPath = $scriptPath; ResolveAstPath = $scriptPath
+      SameScriptBlock = $true; ScriptModuleMetadataMatch = $true
+    }
+  } else {
+    $originFields = @{
+      NestedCount = 1; BinaryCount = 1
+      NestedBinaryName = 'Microsoft.PowerShell.Commands.Utility'
+      NestedBinaryPath = $dllPath; NestedBinaryBase = $trustedHome
+      ExportImplementation = 'Microsoft.PowerShell.Commands.GetFileHashCommand'
+      ResolveImplementation = 'Microsoft.PowerShell.Commands.GetFileHashCommand'
+      SameImplementation = $true; CommandManifestIdentity = $true
+      AssemblyName = 'Microsoft.PowerShell.Commands.Utility'
+      AssemblyPath = $dllPath; AssemblyToken = '31bf3856ad364e35'
+      AssemblyGac = $false; NestedAssemblyVersionMatch = $true
+    }
+  }
+  return @{ Manifest = $manifestFields; Command = $commandFields; Origin = $originFields }
+}
+"""
+
+
+# Bind the exported command to the exact trusted manifest and implementation.
+# D03 observed the manifest's ModuleBase at PSHOME for both installed runtimes.
+PS_UTILITY_PROVENANCE = PS_UTILITY_CONTRACT + r"""$stage = 'import'
 try {
   $module = [IO.Path]::GetFullPath($module)
+  $trustedHome = [IO.Path]::GetDirectoryName($env:M04_MODULES)
+  $desktop = $expectedEdition -ceq 'Desktop'
+  $contract = Get-UtilityContract $expectedEdition $trustedHome $module
   $loaded = @(Import-Module -Name $module -PassThru -ErrorAction Stop)
   if ($loaded.Count -ne 1) { exit 31 }
   $loaded = $loaded[0]
   $stage = 'manifest'
-  $base = Split-Path -Parent $module
-  if ($loaded.Name -cne 'Microsoft.PowerShell.Utility' -or
-      $loaded.ModuleBase -ine $base -or $loaded.Path -ine $module -or
-      $null -eq $loaded.Version) { exit 32 }
+  $data = Import-PowerShellDataFile -LiteralPath $module -ErrorAction Stop
+  $declared = @($data.NestedModules | ForEach-Object {
+    if ($_ -is [System.Collections.IDictionary]) { $_.ModuleName } else { $_ }
+  })
+  $actual = @{
+    RuntimeMatch = ($PSVersionTable.PSEdition -ceq $expectedEdition -and
+      $(if ($desktop) { $PSVersionTable.PSVersion.Major -eq 5 -and $PSVersionTable.PSVersion.Minor -eq 1 }
+        else { $PSVersionTable.PSVersion.Major -eq 7 }))
+    HomeBase = [string]$PSHOME; ImportCount = 1
+    Name = [string]$loaded.Name; ModuleType = [string]$loaded.ModuleType
+    ModuleBase = [string]$loaded.ModuleBase; ModulePath = [string]$loaded.Path
+    ModuleVersion = [string]$loaded.Version; ModuleGuid = [string]$loaded.Guid
+    DeclaredVersion = [string]$data.ModuleVersion; DeclaredGuid = ([string]$data.GUID).ToLowerInvariant()
+    DeclaresFunction = (@($data.FunctionsToExport) -ccontains 'Get-FileHash')
+    DeclaresCmdlet = (@($data.CmdletsToExport) -ccontains 'Get-FileHash')
+    FunctionWildcard = (@($data.FunctionsToExport) -contains '*')
+    CmdletWildcard = (@($data.CmdletsToExport) -contains '*')
+    DeclaresBinary = ($declared -ccontains 'Microsoft.PowerShell.Commands.Utility.dll')
+    DeclaresScript = ($declared -ccontains 'Microsoft.PowerShell.Utility.psm1')
+    DeclaredCount = $declared.Count
+  }
+  if (-not (Test-UtilityEvidence $actual $contract.Manifest)) { exit 32 }
   $stage = 'command'
   $hashCommand = $loaded.ExportedCommands['Get-FileHash']
-  $matches = @(Get-Command -Name 'Microsoft.PowerShell.Utility\Get-FileHash' -CommandType Cmdlet -ErrorAction Stop)
-  if ($matches.Count -ne 1) { exit 33 }
+  $matches = @(Get-Command -Name 'Microsoft.PowerShell.Utility\Get-FileHash' -All -ErrorAction Stop)
+  if ($null -eq $hashCommand -or $matches.Count -ne 1) { exit 33 }
   $resolved = $matches[0]
-  if ($null -eq $hashCommand -or $hashCommand.CommandType -ne 'Cmdlet' -or
-      $hashCommand.Name -cne 'Get-FileHash' -or
-      $hashCommand.ModuleName -cne $loaded.Name -or $resolved.ModuleName -cne $loaded.Name -or
-      $hashCommand.ImplementingType -ne $resolved.ImplementingType -or
-      $hashCommand.ImplementingType.FullName -cne 'Microsoft.PowerShell.Commands.GetFileHashCommand') { exit 33 }
-  $stage = 'binary'
-  $assembly = $hashCommand.ImplementingType.Assembly
-  if ($assembly.GetName().Name -cne 'Microsoft.PowerShell.Commands.Utility') { exit 34 }
-  $assemblyDir = Split-Path -Parent $assembly.Location
-  $trusted = $assembly.Location -ieq (Join-Path $PSHOME 'Microsoft.PowerShell.Commands.Utility.dll')
-  if ($PSVersionTable.PSEdition -eq 'Desktop') {
-    $token = [BitConverter]::ToString($assembly.GetName().GetPublicKeyToken()).Replace('-', '').ToLowerInvariant()
-    $trusted = $trusted -or ($assembly.GlobalAssemblyCache -and $token -ceq '31bf3856ad364e35')
+  if ($null -eq $hashCommand.Module -or $null -eq $resolved.Module) { exit 33 }
+  if ($desktop) {
+    if ($hashCommand -isnot [System.Management.Automation.FunctionInfo] -or
+        $resolved -isnot [System.Management.Automation.FunctionInfo]) { exit 33 }
+  } elseif ($hashCommand -isnot [System.Management.Automation.CmdletInfo] -or
+            $resolved -isnot [System.Management.Automation.CmdletInfo]) { exit 33 }
+  $actual = @{
+    Count = $matches.Count
+    ExportName = [string]$hashCommand.Name; ResolveName = [string]$resolved.Name
+    ExportType = [string]$hashCommand.CommandType; ResolveType = [string]$resolved.CommandType
+    ExportObject = $hashCommand.GetType().FullName; ResolveObject = $resolved.GetType().FullName
+    ExportModuleName = [string]$hashCommand.ModuleName; ResolveModuleName = [string]$resolved.ModuleName
+    ExportModuleType = [string]$hashCommand.Module.ModuleType; ResolveModuleType = [string]$resolved.Module.ModuleType
+    ExportModuleBase = [string]$hashCommand.Module.ModuleBase; ResolveModuleBase = [string]$resolved.Module.ModuleBase
+    ExportModulePath = [string]$hashCommand.Module.Path; ResolveModulePath = [string]$resolved.Module.Path
+    ExportModuleIdentity = [string]$hashCommand.Module.Name; ResolveModuleIdentity = [string]$resolved.Module.Name
   }
-  if (-not $trusted -or $null -eq $hashCommand.Module -or $null -eq $resolved.Module -or
-      $hashCommand.Module.ModuleBase -ine $resolved.Module.ModuleBase -or
-      ($resolved.Module.ModuleBase -ine $base -and $resolved.Module.ModuleBase -ine $assemblyDir)) { exit 34 }
+  if (-not (Test-UtilityEvidence $actual $contract.Command)) { exit 33 }
+  $stage = 'origin'
+  $nested = @($loaded.NestedModules)
+  $binary = @($nested | Where-Object { $_.ModuleType -eq 'Binary' })
+  if ($binary.Count -ne 1) { exit 34 }
+  if ($desktop) {
+    $script = @($nested | Where-Object { $_.ModuleType -eq 'Script' })
+    if ($script.Count -ne 1 -or $null -eq $hashCommand.ScriptBlock -or
+        $null -eq $resolved.ScriptBlock) { exit 34 }
+    $actual = @{
+      NestedCount = $nested.Count; ScriptCount = $script.Count; BinaryCount = $binary.Count
+      NestedScriptName = [string]$script[0].Name; NestedScriptPath = [string]$script[0].Path
+      NestedScriptBase = [string]$script[0].ModuleBase; NestedBinaryName = [string]$binary[0].Name
+      ExportScriptPath = [string]$hashCommand.ScriptBlock.File; ResolveScriptPath = [string]$resolved.ScriptBlock.File
+      ExportAstPath = [string]$hashCommand.ScriptBlock.Ast.Extent.File
+      ResolveAstPath = [string]$resolved.ScriptBlock.Ast.Extent.File
+      SameScriptBlock = [object]::ReferenceEquals($hashCommand.ScriptBlock, $resolved.ScriptBlock)
+      ScriptModuleMetadataMatch = ($hashCommand.Module.Version -eq $script[0].Version -and
+        $resolved.Module.Version -eq $script[0].Version -and $hashCommand.Module.Guid -eq $script[0].Guid -and
+        $resolved.Module.Guid -eq $script[0].Guid)
+    }
+  } else {
+    $assembly = $hashCommand.ImplementingType.Assembly
+    $token = [BitConverter]::ToString($assembly.GetName().GetPublicKeyToken()).Replace('-', '').ToLowerInvariant()
+    $actual = @{
+      NestedCount = $nested.Count; BinaryCount = $binary.Count
+      NestedBinaryName = [string]$binary[0].Name; NestedBinaryPath = [string]$binary[0].Path
+      NestedBinaryBase = [string]$binary[0].ModuleBase
+      ExportImplementation = $hashCommand.ImplementingType.FullName
+      ResolveImplementation = $resolved.ImplementingType.FullName
+      SameImplementation = ($hashCommand.ImplementingType -eq $resolved.ImplementingType)
+      CommandManifestIdentity = ($hashCommand.Module.Guid -eq $loaded.Guid -and $resolved.Module.Guid -eq $loaded.Guid -and
+        $hashCommand.Module.Version -eq $loaded.Version -and $resolved.Module.Version -eq $loaded.Version)
+      AssemblyName = $assembly.GetName().Name; AssemblyPath = $assembly.Location
+      AssemblyToken = $token; AssemblyGac = $assembly.GlobalAssemblyCache
+      NestedAssemblyVersionMatch = ($binary[0].Version -eq $assembly.GetName().Version)
+    }
+  }
+  if (-not (Test-UtilityEvidence $actual $contract.Origin)) { exit 34 }
 } catch {
   [Console]::Error.WriteLine('M08 utility-stage=' + $stage)
   throw
@@ -252,9 +414,9 @@ try {
 
 def probe_version(label, group, result):
     if label in PS and group == "A2":
-        stages = {31: "import-count", 32: "manifest", 33: "command", 34: "binary"}
+        stages = {31: "import-count", 32: "manifest", 33: "command", 34: "origin"}
         stage = stages.get(result.returncode, "none")
-        for value in ("import", "manifest", "command", "binary"):
+        for value in ("import", "manifest", "command", "origin"):
             if ("M08 utility-stage=" + value).encode("ascii") in result.stderr:
                 stage = value
         print(f"M08 utility-probe label={label} status={result.returncode} "
@@ -314,9 +476,8 @@ def script_spec(label, group, phase, platform_id):
         module = "Microsoft.PowerShell.Archive" if group == "A1" else "Microsoft.PowerShell.Utility"
         prefix += "$module = Join-Path $env:M04_MODULES '" + module + "/" + module + ".psd1'\n"
         if group == "A2":
-            # Utility is a binary-backed manifest; bind the exported CmdletInfo,
-            # not a possibly ambiguous unqualified command or guessed version.
-            prefix += PS_UTILITY_PROVENANCE
+            edition = "Desktop" if label == "Windows PowerShell" else "Core"
+            prefix += "$expectedEdition = '" + edition + "'\n" + PS_UTILITY_PROVENANCE
         else:
             prefix += ("Import-Module -Name $module -ErrorAction Stop\n"
                        "foreach ($name in @('Compress-Archive','Expand-Archive')) {\n"
@@ -338,10 +499,15 @@ def script_spec(label, group, phase, platform_id):
         else:
             call = "(& $hashCommand -LiteralPath note.txt -Algorithm SHA256 -ErrorAction Stop).Hash"
             if phase == "missing":
+                error_id, category, exception = PS_MISSING[label]
                 body = ("if (Test-Path -LiteralPath note.txt) { exit 9 }\n"
                         "try { $digest = " + call + " } catch {\n"
-                        "  if ($_.FullyQualifiedErrorId -ceq '" + PS_MISSING_ID.decode("ascii") + "') {\n"
-                        "    [Console]::Error.WriteLine($_.FullyQualifiedErrorId); exit 2\n"
+                        "  $category = [string]$_.CategoryInfo.Category\n"
+                        "  $exception = $_.Exception.GetType().FullName\n"
+                        "  if ($_.FullyQualifiedErrorId -ceq '" + error_id + "' -and\n"
+                        "      $category -ceq '" + category + "' -and\n"
+                        "      $exception -ceq '" + exception + "') {\n"
+                        "    [Console]::Error.WriteLine($_.FullyQualifiedErrorId + '|' + $category + '|' + $exception); exit 2\n"
                         "  }\n  throw\n}\n$digest\nexit 0\n")
             else:
                 body = "$digest = " + call + "\n"
@@ -459,6 +625,8 @@ def owned_tree(initial, allowed):
 
 
 def invoke(lab, tree, label, executable, group, phase, platform_id):
+    if label in PS and group == "A2":
+        utility_preflight(label, executable)
     name, content = script_spec(label, group, phase, platform_id)
     lab.check()
     require(name not in lab.files, "M08 duplicate phase script")
@@ -518,171 +686,6 @@ def windows_file_version(path):
                                       words[3] >> 16, words[3] & 65535))
 
 
-
-# RC10-03: diagnostic only, never substitutes for the original provenance guard.
-PS_UTILITY_DIAGNOSTIC = r"""$ErrorActionPreference = 'Stop'
-$ProgressPreference = 'SilentlyContinue'
-$env:PSModulePath = $env:M04_MODULES
-Set-Location -LiteralPath '../data/m08'
-$manifest = [IO.Path]::GetFullPath((Join-Path $env:M04_MODULES 'Microsoft.PowerShell.Utility/Microsoft.PowerShell.Utility.psd1'))
-$base = Split-Path -Parent $manifest
-function Report($key, $value) {
-  if ($null -eq $value) { $value = 'null' }
-  $v = [string]$value
-  if ($v -notmatch '^[A-Za-z0-9_.+,:/ -]{1,180}$') { $v = 'other' }
-  [Console]::WriteLine('RC10-D ' + $key + '=' + $v)
-}
-function PathKind($path) {
-  if ([string]::IsNullOrEmpty($path)) { return 'null' }
-  if ($path -ieq $manifest) { return 'manifest' }
-  if ($path -ieq $base) { return 'manifest-base' }
-  if ($path -ieq $PSHOME) { return 'pshome' }
-  $prefix = $PSHOME + '\'
-  if ($path.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)) {
-    return 'pshome/' + $path.Substring($prefix.Length).Replace('\','/')
-  }
-  return 'outside-pshome'
-}
-function ModuleInfo($key, $m) {
-  Report "$key.present" ($null -ne $m)
-  if ($null -eq $m) { return }
-  Report "$key.name" $m.Name
-  Report "$key.type" $m.ModuleType
-  Report "$key.base" (PathKind $m.ModuleBase)
-  Report "$key.path" (PathKind $m.Path)
-  Report "$key.version" $m.Version
-  Report "$key.guid" $m.Guid
-}
-function CommandInfo($key, $c) {
-  Report "$key.present" ($null -ne $c)
-  if ($null -eq $c) { return }
-  Report "$key.name" $c.Name
-  Report "$key.type" $c.CommandType
-  Report "$key.object" $c.GetType().FullName
-  Report "$key.moduleName" $c.ModuleName
-  ModuleInfo "$key.module" $c.Module
-  if ($c -is [System.Management.Automation.FunctionInfo]) {
-    Report "$key.scriptFile" (PathKind $c.ScriptBlock.File)
-    Report "$key.astFile" (PathKind $c.ScriptBlock.Ast.Extent.File)
-  }
-  if ($c -is [System.Management.Automation.CmdletInfo]) {
-    $a = $c.ImplementingType.Assembly
-    Report "$key.implementingType" $c.ImplementingType.FullName
-    Report "$key.assemblyName" ($a.GetName().Name)
-    Report "$key.assemblyVersion" ($a.GetName().Version)
-    Report "$key.assemblyPath" (PathKind $a.Location)
-    Report "$key.assemblyExpected" ($a.Location -ieq (Join-Path $PSHOME 'Microsoft.PowerShell.Commands.Utility.dll'))
-    Report "$key.assemblyGac" $a.GlobalAssemblyCache
-    $token = [BitConverter]::ToString($a.GetName().GetPublicKeyToken()).Replace('-', '').ToLowerInvariant()
-    Report "$key.assemblyToken" $token
-    Report "$key.moduleBaseEqualsAssemblyDir" ($null -ne $c.Module -and $c.Module.ModuleBase -ieq (Split-Path -Parent $a.Location))
-  }
-}
-Report 'runtime.version' $PSVersionTable.PSVersion
-Report 'runtime.edition' $PSVersionTable.PSEdition
-try {
-  $items = @(Import-Module -Name $manifest -PassThru -ErrorAction Stop)
-  Report 'import.count' $items.Count
-  if ($items.Count -ne 1) { exit 31 }
-  $m = $items[0]
-  ModuleInfo 'loaded' $m
-  Report 'guard.nameFailed' ($m.Name -cne 'Microsoft.PowerShell.Utility')
-  Report 'guard.baseFailed' ($m.ModuleBase -ine $base)
-  Report 'guard.pathFailed' ($m.Path -ine $manifest)
-  Report 'guard.versionFailed' ($null -eq $m.Version)
-  $nested = @($m.NestedModules)
-  Report 'nested.count' $nested.Count
-  for ($i = 0; $i -lt [Math]::Min($nested.Count, 8); $i++) {
-    ModuleInfo "nested.$i" $nested[$i]
-  }
-  $c = $m.ExportedCommands['Get-FileHash']
-  CommandInfo 'exported' $c
-  try {
-    $matches = @(Get-Command -Name 'Microsoft.PowerShell.Utility\Get-FileHash' -All -ErrorAction Stop)
-    Report 'resolved.count' $matches.Count
-    for ($i = 0; $i -lt [Math]::Min($matches.Count, 4); $i++) {
-      CommandInfo "resolved.$i" $matches[$i]
-    }
-    if ($matches.Count -eq 1 -and $null -ne $c) {
-      Report 'relation.sameType' ($c.CommandType -eq $matches[0].CommandType)
-      if ($c -is [System.Management.Automation.FunctionInfo] -and $matches[0] -is [System.Management.Automation.FunctionInfo]) {
-        Report 'relation.sameScriptBlock' ([object]::ReferenceEquals($c.ScriptBlock, $matches[0].ScriptBlock))
-        Report 'relation.sameScriptFile' ($c.ScriptBlock.File -ieq $matches[0].ScriptBlock.File)
-      }
-      if ($c -is [System.Management.Automation.CmdletInfo] -and $matches[0] -is [System.Management.Automation.CmdletInfo]) {
-        Report 'relation.sameImplementingType' ($c.ImplementingType -eq $matches[0].ImplementingType)
-      }
-    }
-  } catch { Report 'resolved.errorType' $_.Exception.GetType().FullName }
-  try {
-    $data = Import-PowerShellDataFile -LiteralPath $manifest -ErrorAction Stop
-    Report 'manifest.version' $data.ModuleVersion
-    Report 'manifest.guid' $data.GUID
-    Report 'manifest.versionMatches' ([string]$data.ModuleVersion -eq [string]$m.Version)
-    Report 'manifest.guidMatches' ([string]$data.GUID -ieq [string]$m.Guid)
-    Report 'manifest.rootModule' $data.RootModule
-    Report 'manifest.moduleToProcess' $data.ModuleToProcess
-    Report 'manifest.exportsFunction' (@($data.FunctionsToExport) -contains 'Get-FileHash')
-    Report 'manifest.exportsCmdlet' (@($data.CmdletsToExport) -contains 'Get-FileHash')
-    Report 'manifest.functionWildcard' (@($data.FunctionsToExport) -contains '*')
-    Report 'manifest.cmdletWildcard' (@($data.CmdletsToExport) -contains '*')
-    $entries = @($data.NestedModules)
-    Report 'manifest.nestedCount' $entries.Count
-    for ($i = 0; $i -lt [Math]::Min($entries.Count, 8); $i++) {
-      $entry = $entries[$i]
-      if ($entry -is [System.Collections.IDictionary]) { $entry = $entry.ModuleName }
-      Report "manifest.nested.$i" $entry
-    }
-  } catch { Report 'manifest.errorType' $_.Exception.GetType().FullName }
-  # Fixed absent fixture in private lab; never access learner or user files.
-  if ($null -ne $c -and $c.Name -ceq 'Get-FileHash' -and $c.ModuleName -ceq 'Microsoft.PowerShell.Utility' -and
-      ($c -is [System.Management.Automation.FunctionInfo] -or $c -is [System.Management.Automation.CmdletInfo]) -and
-      -not (Test-Path -LiteralPath note.txt)) {
-    try {
-      $null = & $c -LiteralPath note.txt -Algorithm SHA256 -ErrorAction Stop
-      Report 'missing.outcome' 'unexpected-success'
-    } catch {
-      Report 'missing.outcome' 'rejected'
-      Report 'missing.errorId' $_.FullyQualifiedErrorId
-      Report 'missing.errorCategory' $_.CategoryInfo.Category
-      Report 'missing.errorType' $_.Exception.GetType().FullName
-    }
-  } else { Report 'missing.outcome' 'not-run' }
-  Report 'diagnostic.completed' $true
-} catch {
-  Report 'diagnostic.errorType' $_.Exception.GetType().FullName
-  exit 39
-}
-"""
-
-
-def utility_diagnostic(label, executable):
-    """Separate bounded probe; no A2 native credit."""
-    import base64
-    require(label in PS, "RC10 diagnostic shell")
-    module_manifest(executable, "A2")
-    encoded = base64.b64encode(PS_UTILITY_DIAGNOSTIC.encode("utf-16-le")).decode("ascii")
-    with owned_tree({}, {}) as (lab, tree):
-        before = tree.expect({})
-        before_work = work_snapshot(lab)
-        parent = dict(os.environ)
-        result = bounded([str(executable), "-NoProfile", "-NonInteractive",
-                          "-EncodedCommand", encoded], lab.work,
-                         environment(lab, label, executable), timeout=15)
-        require(dict(os.environ) == parent and work_snapshot(lab) == before_work,
-                "RC10 diagnostic parent or work mutation")
-        same_state(before, tree.expect({}))
-    lines = result.stdout.splitlines()
-    require(len(lines) <= 220, "RC10 diagnostic record count")
-    for line in lines:
-        require(re.fullmatch(rb"RC10-D [A-Za-z0-9.]{1,80}=[A-Za-z0-9_.+,:/ -]{1,180}", line)
-                is not None, "RC10 diagnostic record format")
-    for line in lines:
-        print("M08 diagnostic label=" + label + " " + line.decode("ascii"), flush=True)
-    print(f"M08 diagnostic label={label} status={result.returncode} "
-          f"stderr={'nonempty' if result.stderr else 'empty'} native-credit=none", flush=True)
-
-
 def probe(label, executable, group, platform_id):
     tool = tool_path(label, group, platform_id)
     if tool is None:
@@ -690,11 +693,6 @@ def probe(label, executable, group, platform_id):
     with owned_tree({}, {}) as (lab, tree):
         before = tree.expect({})
         result = invoke(lab, tree, label, executable, group, "probe", platform_id)
-        if label in PS and group == "A2" and (result.returncode != 0 or result.stderr):
-            try:
-                utility_diagnostic(label, executable)
-            except Exception as exc:
-                print(f"M08 diagnostic label={label} HOLD {type(exc).__name__} native-credit=none", flush=True)
         version = probe_version(label, group, result)
         same_state(before, tree.expect({}))
     # CMD certutil has no portable --version; read its own version resource

@@ -1,9 +1,11 @@
 """Synthetic M08 structural/oracle contrasts; no native CI credit."""
+import base64
 import hashlib
 import io
 from pathlib import Path
 import stat
 import subprocess
+import sys
 import tarfile
 import unittest
 import warnings
@@ -72,17 +74,19 @@ class M08Tests(unittest.TestCase):
                         self.assertNotIn(b"python", body.lower())
                         if label in m.PS and group == "A2":
                             for marker in (b"Import-Module -Name $module -PassThru",
-                                           b"$loaded.Path -ine $module",
+                                           b"ModulePath = [string]$loaded.Path",
                                            b"$loaded.ExportedCommands['Get-FileHash']",
-                                           b"-CommandType Cmdlet", b"ImplementingType.FullName",
-                                           b"GlobalAssemblyCache", b"Module.ModuleBase"):
+                                           b"Get-Command -Name", b"ImplementingType.FullName",
+                                           b"GlobalAssemblyCache", b"Module.ModuleBase",
+                                           b"Test-UtilityEvidence", b"ScriptBlock.Ast.Extent.File"):
                                 self.assertIn(marker, body)
                             if phase == "probe":
                                 self.assertIn(b"$loaded.Version.ToString()", body)
                             else:
                                 self.assertIn(b"& $hashCommand -LiteralPath note.txt -Algorithm SHA256", body)
                             if phase == "missing":
-                                self.assertIn(m.PS_MISSING_ID, body)
+                                for field in m.PS_MISSING[label]:
+                                    self.assertIn(field.encode("ascii"), body)
         self.assertEqual(slots, [2, 4, 6])
         self.assertEqual(calls, [9, 18, 25])
         with self.assertRaises(GuardError):
@@ -160,11 +164,12 @@ class M08Tests(unittest.TestCase):
                 return value.upper() + b"\r\n"
             self.assertEqual(m.check_digest(label, "digest-good", result(0, output(good))), "digest-matched")
             self.assertEqual(m.check_digest(label, "digest-changed", result(0, output(changed))), "digest-rejected")
-            missing = result(2, err=m.PS_MISSING_ID + b"\r\n") if label in m.PS else result(1, err=b"missing")
+            missing = result(2, err=m.missing_record(label) + b"\r\n") if label in m.PS else result(1, err=b"missing")
             self.assertEqual(m.check_digest(label, "missing", missing), "missing-rejected")
             if label in m.PS:
-                for wrong in (result(1, err=m.PS_MISSING_ID), result(2, err=b"other error"),
-                              result(2, good, m.PS_MISSING_ID), result(2, err=m.PS_MISSING_ID + b"\nextra")):
+                record = m.missing_record(label)
+                for wrong in (result(1, err=record + b"\n"), result(2, err=b"other error"),
+                              result(2, good, record + b"\n"), result(2, err=record + b"\nextra")):
                     with self.assertRaises(GuardError):
                         m.check_digest(label, "missing", wrong)
                 self.assertEqual(m.probe_version(label, "A2", result(0, b"3.1.0.0\r\n")), "3.1.0.0")
@@ -196,6 +201,112 @@ class M08Tests(unittest.TestCase):
                     m.check_digest(label, "verify-changed", result(0, b"MATCH\r\n"))
         pairs = b" ".join(good[i:i+2] for i in range(0, 64, 2))
         self.assertEqual(m.digest_line("CMD", b"header\r\n" + pairs + b"\r\nfooter\r\n"), m.EXPECTED)
+
+    def test_ps_missing_oracle_runtime_specific(self):
+        expected = {
+            "Windows PowerShell": b"PathNotFound,Microsoft.PowerShell.Commands.ResolvePathCommand|ObjectNotFound|System.Management.Automation.ItemNotFoundException",
+            "PowerShell 7": b"FileNotFound,Microsoft.PowerShell.Commands.GetFileHashCommand|ObjectNotFound|System.IO.FileNotFoundException",
+        }
+        for label, record in expected.items():
+            other = next(v for k, v in expected.items() if k != label)
+            self.assertEqual(m.missing_record(label), record)
+            for ending in (b"\n", b"\r\n"):
+                self.assertEqual(m.check_digest(label, "missing", result(2, err=record + ending)), "missing-rejected")
+            fields = record.split(b"|")
+            for index in range(3):
+                wrong = fields[:]
+                wrong[index] = b"unrelated"
+                with self.assertRaises(GuardError):
+                    m.check_digest(label, "missing", result(2, err=b"|".join(wrong) + b"\n"))
+            for wrong in (other + b"\n", record, record + b"\n\n"):
+                with self.assertRaises(GuardError):
+                    m.check_digest(label, "missing", result(2, err=wrong))
+        with self.assertRaises(GuardError):
+            m.missing_record("CMD")
+
+    def test_ps_utility_preflight_exact_implementation(self):
+        for label in m.PS:
+            with m.owned_tree({}, {}) as (lab, tree):
+                # Fake installed layout only; no system path mutations.
+                # Use a separate temporary directory owned by this test for
+                # fake runtime files; do not modify the lab allowlist.
+                import tempfile
+                with tempfile.TemporaryDirectory() as tmp:
+                    root = Path(tmp).resolve(strict=True)
+                    exe = root / "shell.exe"
+                    exe.write_bytes(b"fictional")
+                    manifest = root / "Modules" / "Microsoft.PowerShell.Utility" / "Microsoft.PowerShell.Utility.psd1"
+                    manifest.parent.mkdir(parents=True)
+                    manifest.write_bytes(b"fictional")
+                    implementation = (manifest.with_suffix(".psm1") if label == "Windows PowerShell"
+                                      else root / "Microsoft.PowerShell.Commands.Utility.dll")
+                    with self.assertRaises((GuardError, OSError)):
+                        m.utility_preflight(label, exe)
+                    implementation.mkdir()
+                    with self.assertRaises((GuardError, OSError)):
+                        m.utility_preflight(label, exe)
+                    implementation.rmdir()
+                    implementation.write_bytes(b"fictional")
+                    self.assertEqual(m.utility_preflight(label, exe), implementation)
+                tree.expect({})
+
+    def test_ps_utility_contract_native_comparator(self):
+        # The comparison routine is shared with the actual production guard.
+        # Run synthetic metadata contrasts in both real Windows engines.
+        # POSIX performs no PowerShell execution and earns no native credit.
+        if sys.platform != "win32":
+            return
+        source = m.PS_UTILITY_CONTRACT + r"""$ErrorActionPreference = 'Stop'
+$env:PSModulePath = $env:M04_MODULES
+$manifest = [IO.Path]::Combine($PSHOME, 'Modules\Microsoft.PowerShell.Utility\Microsoft.PowerShell.Utility.psd1')
+$count = 0
+foreach ($edition in @('Desktop','Core')) {
+  $contracts = Get-UtilityContract $edition $PSHOME $manifest
+  foreach ($group in @('Manifest','Command','Origin')) {
+    $expected = $contracts[$group]
+    if (-not (Test-UtilityEvidence ($expected.Clone()) $expected)) { exit 61 }
+    $count++
+    foreach ($key in $expected.Keys) {
+      $bad = $expected.Clone()
+      $value = $expected[$key]
+      if ($value -is [bool]) { $bad[$key] = -not $value }
+      elseif ($value -is [int]) { $bad[$key] = $value + 1 }
+      else { $bad[$key] = 'different-value' }
+      if (Test-UtilityEvidence $bad $expected) { exit 62 }
+      $count++
+      $bad = $expected.Clone()
+      $bad.Remove($key)
+      if (Test-UtilityEvidence $bad $expected) { exit 63 }
+      $count++
+      $bad = $expected.Clone()
+      $bad[$key] = $null
+      if (Test-UtilityEvidence $bad $expected) { exit 64 }
+      $count++
+      $bad = $expected.Clone()
+      $bad[$key] = @($value)
+      if (Test-UtilityEvidence $bad $expected) { exit 65 }
+      $count++
+    }
+    $bad = $expected.Clone()
+    $bad['UnexpectedField'] = $true
+    if (Test-UtilityEvidence $bad $expected) { exit 66 }
+    $count++
+  }
+}
+[Console]::WriteLine('RC10-COMPARATOR=' + $count)
+"""
+        encoded = base64.b64encode(source.encode("utf-16-le")).decode("ascii")
+        for label in m.PS:
+            executable = m.shell_runtime(label)
+            with m.owned_tree({}, {}) as (lab, tree):
+                before = tree.expect({})
+                outcome = m.bounded([str(executable), "-NoProfile", "-NonInteractive",
+                                     "-EncodedCommand", encoded], lab.work,
+                                    m.environment(lab, label, executable), timeout=15)
+                self.assertEqual(outcome.returncode, 0)
+                self.assertEqual(outcome.stderr, b"")
+                self.assertEqual(outcome.stdout.rstrip(b"\r\n"), b"RC10-COMPARATOR=400")
+                m.same_state(before, tree.expect({}))
 
     def test_exact_tree_state_and_cleanup_guard(self):
         initial = {"note.txt": m.ABC}
