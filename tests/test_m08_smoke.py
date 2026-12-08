@@ -240,11 +240,15 @@ class M08Tests(unittest.TestCase):
                     manifest.write_bytes(b"fictional")
                     implementation = (manifest.with_suffix(".psm1") if label == "Windows PowerShell"
                                       else root / "Microsoft.PowerShell.Commands.Utility.dll")
-                    with self.assertRaises((GuardError, OSError)):
+                    with self.assertRaises(FileNotFoundError) as missing:
                         m.utility_preflight(label, exe)
+                    self.assertIs(type(missing.exception), FileNotFoundError)
+                    self.assertEqual(Path(missing.exception.filename), implementation)
                     implementation.mkdir()
-                    with self.assertRaises((GuardError, OSError)):
+                    with self.assertRaisesRegex(RuntimeError, r"^unsafe fixture type or alias$") as rejected:
                         m.utility_preflight(label, exe)
+                    self.assertIs(type(rejected.exception), RuntimeError)
+                    self.assertEqual(str(rejected.exception), "unsafe fixture type or alias")
                     implementation.rmdir()
                     implementation.write_bytes(b"fictional")
                     self.assertEqual(m.utility_preflight(label, exe), implementation)
