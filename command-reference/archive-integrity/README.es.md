@@ -28,48 +28,96 @@ Efecto: Escribe archivo comprimido o restaurado acotado.
 
 Seguridad: Solo archivo pequeño propio y lista exacta de miembros. Rechace traversal, rutas absolutas, enlaces, junctions y destinos ocupados antes de extraer. Limite tamaño y compare bytes independientemente.
 
-- **ubuntu-bash** · `m08.archive-integrity.create-archive.ubuntu-bash` · `planned-native`. Cobertura complementaria obligatoria A1/A2 prevista; aún sin crédito nativo.
+- **ubuntu-bash** · `m08.archive-integrity.create-archive.ubuntu-bash` · `native-verified`. Requiere evidencia nativa real exacta.
   - Invocación fija: `tar -cf demo.tar demo`
   - Operandos fijos: `-cf demo.tar demo`
   - Dependencias: `tar` · `tool`
   - Entrada: `fixture-path` · Salida: `state`
   - Resultado / error: Revise estado de salida inmediato; consulte resultados no cero específicos.
-  - Evidencia: `none` · `m07.backup-restore-utility` · `lookup-only`
-- **macos-bash** · `m08.archive-integrity.create-archive.macos-bash` · `planned-native`. Cobertura complementaria obligatoria A1/A2 prevista; aún sin crédito nativo.
+  - Evidencia: `native` · `m08.archive-integrity` · `exact-native`
+  - runId: `48083642831`
+  - jobId: `147538104605`
+  - commit: `07bdf124fccf4b2ee57e3ff5283ac429d3871071`
+  - command: `tar -cf demo.tar demo`
+  - phase: `create, missing-source`
+  - runtime: `Ubuntu; label=Bash version=5.3.9 executable=trusted-resolved; label=Bash group=A1 resolved=tar version=1.35`
+  - observed: `create=0, missing-source=2; actual-archive,exact-members-bytes,preflight,native-extract,occupied-missing-rejected,source-sentinel-unchanged,cleanup`
+  - oracle: `Python stdlib bounded TAR/ZIP member type/name/size/byte oracle; exact Tree.expect before/after; source, sentinel and cleanup; negative guard status 2 before write.`
+- **macos-bash** · `m08.archive-integrity.create-archive.macos-bash` · `native-verified`. Requiere evidencia nativa real exacta.
   - Invocación fija: `tar -cf demo.tar demo`
   - Operandos fijos: `-cf demo.tar demo`
   - Dependencias: `tar` · `tool`
   - Entrada: `fixture-path` · Salida: `state`
   - Resultado / error: Revise estado de salida inmediato; consulte resultados no cero específicos.
-  - Evidencia: `none` · `m07.backup-restore-utility` · `lookup-only`
-- **macos-zsh** · `m08.archive-integrity.create-archive.macos-zsh` · `planned-native`. Cobertura complementaria obligatoria A1/A2 prevista; aún sin crédito nativo.
+  - Evidencia: `native` · `m08.archive-integrity` · `exact-native`
+  - runId: `48083642831`
+  - jobId: `147538103882`
+  - commit: `07bdf124fccf4b2ee57e3ff5283ac429d3871071`
+  - command: `tar -cf demo.tar demo`
+  - phase: `create, missing-source`
+  - runtime: `macOS; label=Bash version=3.2.57 executable=trusted-resolved; label=Bash group=A1 resolved=bsdtar version=3.5.3`
+  - observed: `create=0, missing-source=2; actual-archive,exact-members-bytes,preflight,native-extract,occupied-missing-rejected,source-sentinel-unchanged,cleanup`
+  - oracle: `Python stdlib bounded TAR/ZIP member type/name/size/byte oracle; exact Tree.expect before/after; source, sentinel and cleanup; negative guard status 2 before write.`
+- **macos-zsh** · `m08.archive-integrity.create-archive.macos-zsh` · `native-verified`. Requiere evidencia nativa real exacta.
   - Invocación fija: `tar -cf demo.tar demo`
   - Operandos fijos: `-cf demo.tar demo`
   - Dependencias: `tar` · `tool`
   - Entrada: `fixture-path` · Salida: `state`
   - Resultado / error: Revise estado de salida inmediato; consulte resultados no cero específicos.
-  - Evidencia: `none` · `m07.backup-restore-utility` · `lookup-only`
-- **windows-cmd** · `m08.archive-integrity.create-archive.windows-cmd` · `planned-native`. Cobertura complementaria obligatoria A1/A2 prevista; aún sin crédito nativo.
+  - Evidencia: `native` · `m08.archive-integrity` · `exact-native`
+  - runId: `48083642831`
+  - jobId: `147538103882`
+  - commit: `07bdf124fccf4b2ee57e3ff5283ac429d3871071`
+  - command: `tar -cf demo.tar demo`
+  - phase: `create, missing-source`
+  - runtime: `macOS; label=Zsh version=5.9 executable=trusted-resolved; label=Zsh group=A1 resolved=bsdtar version=3.5.3`
+  - observed: `create=0, missing-source=2; actual-archive,exact-members-bytes,preflight,native-extract,occupied-missing-rejected,source-sentinel-unchanged,cleanup`
+  - oracle: `Python stdlib bounded TAR/ZIP member type/name/size/byte oracle; exact Tree.expect before/after; source, sentinel and cleanup; negative guard status 2 before write.`
+- **windows-cmd** · `m08.archive-integrity.create-archive.windows-cmd` · `native-verified`. Requiere evidencia nativa real exacta.
   - Invocación fija: `tar.exe -cf demo.tar demo`
   - Operandos fijos: `-cf demo.tar demo`
   - Dependencias: `tar.exe` · `tool`
   - Entrada: `fixture-path` · Salida: `state`
   - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
-  - Evidencia: `none` · `m07.backup-restore-utility` · `lookup-only`
-- **windows-powershell-5.1** · `m08.archive-integrity.create-archive.windows-powershell-5.1` · `planned-native`. Cobertura complementaria obligatoria A1/A2 prevista; aún sin crédito nativo.
-  - Invocación fija: `Compress-Archive -Path demo -DestinationPath demo.zip`
-  - Operandos fijos: `-Path demo -DestinationPath demo.zip`
+  - Evidencia: `native` · `m08.archive-integrity` · `exact-native`
+  - runId: `48083642831`
+  - jobId: `147538104732`
+  - commit: `07bdf124fccf4b2ee57e3ff5283ac429d3871071`
+  - command: `tar.exe -cf demo.tar demo`
+  - phase: `create, missing-source`
+  - runtime: `Windows; label=CMD version=10.0.26100.33828 executable=trusted-resolved; label=CMD group=A1 resolved=tar.exe version=3.8.9`
+  - observed: `create=0, missing-source=2; actual-archive,exact-members-bytes,preflight,native-extract,occupied-missing-rejected,source-sentinel-unchanged,cleanup`
+  - oracle: `Python stdlib bounded TAR/ZIP member type/name/size/byte oracle; exact Tree.expect before/after; source, sentinel and cleanup; negative guard status 2 before write.`
+- **windows-powershell-5.1** · `m08.archive-integrity.create-archive.windows-powershell-5.1` · `native-verified`. Requiere evidencia nativa real exacta.
+  - Invocación fija: `Compress-Archive -Path demo -DestinationPath demo.zip -ErrorAction Stop`
+  - Operandos fijos: `-Path demo -DestinationPath demo.zip -ErrorAction Stop`
   - Dependencias: `Compress-Archive` · `tool`
   - Entrada: `fixture-path` · Salida: `state`
   - Resultado / error: Revise éxito y registros de error; ErrorAction Stop si aplica. Booleano falso puede ser válido, no código de salida.
-  - Evidencia: `none` · `m07.backup-restore-utility` · `lookup-only`
-- **windows-powershell-7** · `m08.archive-integrity.create-archive.windows-powershell-7` · `planned-native`. Cobertura complementaria obligatoria A1/A2 prevista; aún sin crédito nativo.
-  - Invocación fija: `Compress-Archive -Path demo -DestinationPath demo.zip`
-  - Operandos fijos: `-Path demo -DestinationPath demo.zip`
+  - Evidencia: `native` · `m08.archive-integrity` · `exact-native`
+  - runId: `48083642831`
+  - jobId: `147538104732`
+  - commit: `07bdf124fccf4b2ee57e3ff5283ac429d3871071`
+  - command: `Compress-Archive -Path demo -DestinationPath demo.zip -ErrorAction Stop`
+  - phase: `create, missing-source`
+  - runtime: `Windows; label=Windows PowerShell version=5.1.26100.33822 executable=trusted-resolved; label=Windows PowerShell group=A1 resolved=Microsoft.PowerShell.Archive version=1.0.1.0`
+  - observed: `create=0, missing-source=2; actual-archive,exact-members-bytes,preflight,native-extract,occupied-missing-rejected,source-sentinel-unchanged,cleanup`
+  - oracle: `Python stdlib bounded TAR/ZIP member type/name/size/byte oracle; exact Tree.expect before/after; source, sentinel and cleanup; negative guard status 2 before write.`
+- **windows-powershell-7** · `m08.archive-integrity.create-archive.windows-powershell-7` · `native-verified`. Requiere evidencia nativa real exacta.
+  - Invocación fija: `Compress-Archive -Path demo -DestinationPath demo.zip -ErrorAction Stop`
+  - Operandos fijos: `-Path demo -DestinationPath demo.zip -ErrorAction Stop`
   - Dependencias: `Compress-Archive` · `tool`
   - Entrada: `fixture-path` · Salida: `state`
   - Resultado / error: Revise éxito y registros de error; ErrorAction Stop si aplica. Booleano falso puede ser válido, no código de salida.
-  - Evidencia: `none` · `m07.backup-restore-utility` · `lookup-only`
+  - Evidencia: `native` · `m08.archive-integrity` · `exact-native`
+  - runId: `48083642831`
+  - jobId: `147538104732`
+  - commit: `07bdf124fccf4b2ee57e3ff5283ac429d3871071`
+  - command: `Compress-Archive -Path demo -DestinationPath demo.zip -ErrorAction Stop`
+  - phase: `create, missing-source`
+  - runtime: `Windows; label=PowerShell 7 version=7.6.10 executable=trusted-resolved; label=PowerShell 7 group=A1 resolved=Microsoft.PowerShell.Archive version=1.2.7`
+  - observed: `create=0, missing-source=2; actual-archive,exact-members-bytes,preflight,native-extract,occupied-missing-rejected,source-sentinel-unchanged,cleanup`
+  - oracle: `Python stdlib bounded TAR/ZIP member type/name/size/byte oracle; exact Tree.expect before/after; source, sentinel and cleanup; negative guard status 2 before write.`
 
 ### Listar miembros del archivo (m08.archive-integrity.list-archive)
 
@@ -130,48 +178,96 @@ Efecto: Escribe archivo comprimido o restaurado acotado.
 
 Seguridad: Solo archivo pequeño propio y lista exacta de miembros. Rechace traversal, rutas absolutas, enlaces, junctions y destinos ocupados antes de extraer. Limite tamaño y compare bytes independientemente.
 
-- **ubuntu-bash** · `m08.archive-integrity.extract-archive.ubuntu-bash` · `planned-native`. Cobertura complementaria obligatoria A1/A2 prevista; aún sin crédito nativo.
+- **ubuntu-bash** · `m08.archive-integrity.extract-archive.ubuntu-bash` · `native-verified`. Requiere evidencia nativa real exacta.
   - Invocación fija: `tar -xf demo.tar -C fresh`
   - Operandos fijos: `-xf demo.tar -C fresh`
   - Dependencias: `tar` · `tool`
   - Entrada: `fixture-path` · Salida: `state`
   - Resultado / error: Revise estado de salida inmediato; consulte resultados no cero específicos.
-  - Evidencia: `none` · `m07.backup-restore-utility` · `lookup-only`
-- **macos-bash** · `m08.archive-integrity.extract-archive.macos-bash` · `planned-native`. Cobertura complementaria obligatoria A1/A2 prevista; aún sin crédito nativo.
+  - Evidencia: `native` · `m08.archive-integrity` · `exact-native`
+  - runId: `48083642831`
+  - jobId: `147538104605`
+  - commit: `07bdf124fccf4b2ee57e3ff5283ac429d3871071`
+  - command: `tar -xf demo.tar -C fresh`
+  - phase: `extract, occupied`
+  - runtime: `Ubuntu; label=Bash version=5.3.9 executable=trusted-resolved; label=Bash group=A1 resolved=tar version=1.35`
+  - observed: `extract=0, occupied=2; actual-archive,exact-members-bytes,preflight,native-extract,occupied-missing-rejected,source-sentinel-unchanged,cleanup`
+  - oracle: `Python stdlib bounded TAR/ZIP member type/name/size/byte oracle; exact Tree.expect before/after; source, sentinel and cleanup; negative guard status 2 before write.`
+- **macos-bash** · `m08.archive-integrity.extract-archive.macos-bash` · `native-verified`. Requiere evidencia nativa real exacta.
   - Invocación fija: `tar -xf demo.tar -C fresh`
   - Operandos fijos: `-xf demo.tar -C fresh`
   - Dependencias: `tar` · `tool`
   - Entrada: `fixture-path` · Salida: `state`
   - Resultado / error: Revise estado de salida inmediato; consulte resultados no cero específicos.
-  - Evidencia: `none` · `m07.backup-restore-utility` · `lookup-only`
-- **macos-zsh** · `m08.archive-integrity.extract-archive.macos-zsh` · `planned-native`. Cobertura complementaria obligatoria A1/A2 prevista; aún sin crédito nativo.
+  - Evidencia: `native` · `m08.archive-integrity` · `exact-native`
+  - runId: `48083642831`
+  - jobId: `147538103882`
+  - commit: `07bdf124fccf4b2ee57e3ff5283ac429d3871071`
+  - command: `tar -xf demo.tar -C fresh`
+  - phase: `extract, occupied`
+  - runtime: `macOS; label=Bash version=3.2.57 executable=trusted-resolved; label=Bash group=A1 resolved=bsdtar version=3.5.3`
+  - observed: `extract=0, occupied=2; actual-archive,exact-members-bytes,preflight,native-extract,occupied-missing-rejected,source-sentinel-unchanged,cleanup`
+  - oracle: `Python stdlib bounded TAR/ZIP member type/name/size/byte oracle; exact Tree.expect before/after; source, sentinel and cleanup; negative guard status 2 before write.`
+- **macos-zsh** · `m08.archive-integrity.extract-archive.macos-zsh` · `native-verified`. Requiere evidencia nativa real exacta.
   - Invocación fija: `tar -xf demo.tar -C fresh`
   - Operandos fijos: `-xf demo.tar -C fresh`
   - Dependencias: `tar` · `tool`
   - Entrada: `fixture-path` · Salida: `state`
   - Resultado / error: Revise estado de salida inmediato; consulte resultados no cero específicos.
-  - Evidencia: `none` · `m07.backup-restore-utility` · `lookup-only`
-- **windows-cmd** · `m08.archive-integrity.extract-archive.windows-cmd` · `planned-native`. Cobertura complementaria obligatoria A1/A2 prevista; aún sin crédito nativo.
+  - Evidencia: `native` · `m08.archive-integrity` · `exact-native`
+  - runId: `48083642831`
+  - jobId: `147538103882`
+  - commit: `07bdf124fccf4b2ee57e3ff5283ac429d3871071`
+  - command: `tar -xf demo.tar -C fresh`
+  - phase: `extract, occupied`
+  - runtime: `macOS; label=Zsh version=5.9 executable=trusted-resolved; label=Zsh group=A1 resolved=bsdtar version=3.5.3`
+  - observed: `extract=0, occupied=2; actual-archive,exact-members-bytes,preflight,native-extract,occupied-missing-rejected,source-sentinel-unchanged,cleanup`
+  - oracle: `Python stdlib bounded TAR/ZIP member type/name/size/byte oracle; exact Tree.expect before/after; source, sentinel and cleanup; negative guard status 2 before write.`
+- **windows-cmd** · `m08.archive-integrity.extract-archive.windows-cmd` · `native-verified`. Requiere evidencia nativa real exacta.
   - Invocación fija: `tar.exe -xf demo.tar -C fresh`
   - Operandos fijos: `-xf demo.tar -C fresh`
   - Dependencias: `tar.exe` · `tool`
   - Entrada: `fixture-path` · Salida: `state`
   - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
-  - Evidencia: `none` · `m07.backup-restore-utility` · `lookup-only`
-- **windows-powershell-5.1** · `m08.archive-integrity.extract-archive.windows-powershell-5.1` · `planned-native`. Cobertura complementaria obligatoria A1/A2 prevista; aún sin crédito nativo.
-  - Invocación fija: `Expand-Archive -LiteralPath demo.zip -DestinationPath fresh`
-  - Operandos fijos: `-LiteralPath demo.zip -DestinationPath fresh`
+  - Evidencia: `native` · `m08.archive-integrity` · `exact-native`
+  - runId: `48083642831`
+  - jobId: `147538104732`
+  - commit: `07bdf124fccf4b2ee57e3ff5283ac429d3871071`
+  - command: `tar.exe -xf demo.tar -C fresh`
+  - phase: `extract, occupied`
+  - runtime: `Windows; label=CMD version=10.0.26100.33828 executable=trusted-resolved; label=CMD group=A1 resolved=tar.exe version=3.8.9`
+  - observed: `extract=0, occupied=2; actual-archive,exact-members-bytes,preflight,native-extract,occupied-missing-rejected,source-sentinel-unchanged,cleanup`
+  - oracle: `Python stdlib bounded TAR/ZIP member type/name/size/byte oracle; exact Tree.expect before/after; source, sentinel and cleanup; negative guard status 2 before write.`
+- **windows-powershell-5.1** · `m08.archive-integrity.extract-archive.windows-powershell-5.1` · `native-verified`. Requiere evidencia nativa real exacta.
+  - Invocación fija: `Expand-Archive -LiteralPath demo.zip -DestinationPath fresh -ErrorAction Stop`
+  - Operandos fijos: `-LiteralPath demo.zip -DestinationPath fresh -ErrorAction Stop`
   - Dependencias: `Expand-Archive` · `tool`
   - Entrada: `fixture-path` · Salida: `state`
   - Resultado / error: Revise éxito y registros de error; ErrorAction Stop si aplica. Booleano falso puede ser válido, no código de salida.
-  - Evidencia: `none` · `m07.backup-restore-utility` · `lookup-only`
-- **windows-powershell-7** · `m08.archive-integrity.extract-archive.windows-powershell-7` · `planned-native`. Cobertura complementaria obligatoria A1/A2 prevista; aún sin crédito nativo.
-  - Invocación fija: `Expand-Archive -LiteralPath demo.zip -DestinationPath fresh`
-  - Operandos fijos: `-LiteralPath demo.zip -DestinationPath fresh`
+  - Evidencia: `native` · `m08.archive-integrity` · `exact-native`
+  - runId: `48083642831`
+  - jobId: `147538104732`
+  - commit: `07bdf124fccf4b2ee57e3ff5283ac429d3871071`
+  - command: `Expand-Archive -LiteralPath demo.zip -DestinationPath fresh -ErrorAction Stop`
+  - phase: `extract, occupied`
+  - runtime: `Windows; label=Windows PowerShell version=5.1.26100.33822 executable=trusted-resolved; label=Windows PowerShell group=A1 resolved=Microsoft.PowerShell.Archive version=1.0.1.0`
+  - observed: `extract=0, occupied=2; actual-archive,exact-members-bytes,preflight,native-extract,occupied-missing-rejected,source-sentinel-unchanged,cleanup`
+  - oracle: `Python stdlib bounded TAR/ZIP member type/name/size/byte oracle; exact Tree.expect before/after; source, sentinel and cleanup; negative guard status 2 before write.`
+- **windows-powershell-7** · `m08.archive-integrity.extract-archive.windows-powershell-7` · `native-verified`. Requiere evidencia nativa real exacta.
+  - Invocación fija: `Expand-Archive -LiteralPath demo.zip -DestinationPath fresh -ErrorAction Stop`
+  - Operandos fijos: `-LiteralPath demo.zip -DestinationPath fresh -ErrorAction Stop`
   - Dependencias: `Expand-Archive` · `tool`
   - Entrada: `fixture-path` · Salida: `state`
   - Resultado / error: Revise éxito y registros de error; ErrorAction Stop si aplica. Booleano falso puede ser válido, no código de salida.
-  - Evidencia: `none` · `m07.backup-restore-utility` · `lookup-only`
+  - Evidencia: `native` · `m08.archive-integrity` · `exact-native`
+  - runId: `48083642831`
+  - jobId: `147538104732`
+  - commit: `07bdf124fccf4b2ee57e3ff5283ac429d3871071`
+  - command: `Expand-Archive -LiteralPath demo.zip -DestinationPath fresh -ErrorAction Stop`
+  - phase: `extract, occupied`
+  - runtime: `Windows; label=PowerShell 7 version=7.6.10 executable=trusted-resolved; label=PowerShell 7 group=A1 resolved=Microsoft.PowerShell.Archive version=1.2.7`
+  - observed: `extract=0, occupied=2; actual-archive,exact-members-bytes,preflight,native-extract,occupied-missing-rejected,source-sentinel-unchanged,cleanup`
+  - oracle: `Python stdlib bounded TAR/ZIP member type/name/size/byte oracle; exact Tree.expect before/after; source, sentinel and cleanup; negative guard status 2 before write.`
 
 ### Comprimir archivo individual (m08.archive-integrity.compress-file)
 
@@ -271,42 +367,74 @@ Efecto: Leer u observar solamente; la salida local puede ser sensible.
 
 Seguridad: Use fixture desechable o inspección local de solo lectura; oculte datos del host. Compruebe herramienta, versión y salida.
 
-- **ubuntu-bash** · `m08.archive-integrity.compute-sha256.ubuntu-bash` · `planned-native`. Cobertura complementaria obligatoria A1/A2 prevista; aún sin crédito nativo.
+- **ubuntu-bash** · `m08.archive-integrity.compute-sha256.ubuntu-bash` · `native-verified`. Requiere evidencia nativa real exacta.
   - Invocación fija: `sha256sum note.txt`
   - Operandos fijos: `note.txt`
   - Dependencias: `sha256sum` · `tool`
   - Entrada: `fixture-path` · Salida: `text:digest`
   - Resultado / error: Revise estado de salida inmediato; consulte resultados no cero específicos.
-  - Evidencia: `none` · `m07.backup-restore-utility` · `lookup-only`
-- **macos-bash** · `m08.archive-integrity.compute-sha256.macos-bash` · `planned-native`. Cobertura complementaria obligatoria A1/A2 prevista; aún sin crédito nativo.
+  - Evidencia: `native` · `m08.archive-integrity` · `exact-native`
+  - runId: `48083642831`
+  - jobId: `147538104605`
+  - commit: `07bdf124fccf4b2ee57e3ff5283ac429d3871071`
+  - command: `sha256sum note.txt`
+  - phase: `digest-good, digest-changed, missing`
+  - runtime: `Ubuntu; label=Bash version=5.3.9 executable=trusted-resolved; label=Bash group=A2 resolved=sha256sum version=0.10.0`
+  - observed: `digest-good=0, digest-changed=0, missing=1; observed-sha256,known-bytes,same-size-change,missing-rejected,native-verification,source-sentinel-unchanged,cleanup`
+  - oracle: `Independent Python hashlib and fixed expected digest; native checksum verification status 0/1 and output oracle. Exact state, sentinel and cleanup.`
+- **macos-bash** · `m08.archive-integrity.compute-sha256.macos-bash` · `native-verified`. Requiere evidencia nativa real exacta.
   - Invocación fija: `shasum -a 256 note.txt`
   - Operandos fijos: `-a 256 note.txt`
   - Dependencias: `shasum` · `tool`
   - Entrada: `fixture-path` · Salida: `text:digest`
   - Resultado / error: Revise estado de salida inmediato; consulte resultados no cero específicos.
-  - Evidencia: `none` · `m07.backup-restore-utility` · `lookup-only`
-- **macos-zsh** · `m08.archive-integrity.compute-sha256.macos-zsh` · `planned-native`. Cobertura complementaria obligatoria A1/A2 prevista; aún sin crédito nativo.
+  - Evidencia: `native` · `m08.archive-integrity` · `exact-native`
+  - runId: `48083642831`
+  - jobId: `147538103882`
+  - commit: `07bdf124fccf4b2ee57e3ff5283ac429d3871071`
+  - command: `shasum -a 256 note.txt`
+  - phase: `digest-good, digest-changed, missing`
+  - runtime: `macOS; label=Bash version=3.2.57 executable=trusted-resolved; label=Bash group=A2 resolved=shasum version=6.02`
+  - observed: `digest-good=0, digest-changed=0, missing=1; observed-sha256,known-bytes,same-size-change,missing-rejected,native-verification,source-sentinel-unchanged,cleanup`
+  - oracle: `Independent Python hashlib and fixed expected digest; native checksum verification status 0/1 and output oracle. Exact state, sentinel and cleanup.`
+- **macos-zsh** · `m08.archive-integrity.compute-sha256.macos-zsh` · `native-verified`. Requiere evidencia nativa real exacta.
   - Invocación fija: `shasum -a 256 note.txt`
   - Operandos fijos: `-a 256 note.txt`
   - Dependencias: `shasum` · `tool`
   - Entrada: `fixture-path` · Salida: `text:digest`
   - Resultado / error: Revise estado de salida inmediato; consulte resultados no cero específicos.
-  - Evidencia: `none` · `m07.backup-restore-utility` · `lookup-only`
-- **windows-cmd** · `m08.archive-integrity.compute-sha256.windows-cmd` · `planned-native`. Cobertura complementaria obligatoria A1/A2 prevista; aún sin crédito nativo.
+  - Evidencia: `native` · `m08.archive-integrity` · `exact-native`
+  - runId: `48083642831`
+  - jobId: `147538103882`
+  - commit: `07bdf124fccf4b2ee57e3ff5283ac429d3871071`
+  - command: `shasum -a 256 note.txt`
+  - phase: `digest-good, digest-changed, missing`
+  - runtime: `macOS; label=Zsh version=5.9 executable=trusted-resolved; label=Zsh group=A2 resolved=shasum version=6.02`
+  - observed: `digest-good=0, digest-changed=0, missing=1; observed-sha256,known-bytes,same-size-change,missing-rejected,native-verification,source-sentinel-unchanged,cleanup`
+  - oracle: `Independent Python hashlib and fixed expected digest; native checksum verification status 0/1 and output oracle. Exact state, sentinel and cleanup.`
+- **windows-cmd** · `m08.archive-integrity.compute-sha256.windows-cmd` · `native-verified`. Requiere evidencia nativa real exacta.
   - Invocación fija: `certutil -hashfile note.txt SHA256`
   - Operandos fijos: `-hashfile note.txt SHA256`
   - Dependencias: `certutil.exe` · `tool`
   - Entrada: `fixture-path` · Salida: `text:digest`
   - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
-  - Evidencia: `none` · `m07.backup-restore-utility` · `lookup-only`
-- **windows-powershell-5.1** · `m08.archive-integrity.compute-sha256.windows-powershell-5.1` · `planned-native`. Cobertura complementaria obligatoria A1/A2 prevista; aún sin crédito nativo.
+  - Evidencia: `native` · `m08.archive-integrity` · `exact-native`
+  - runId: `48083642831`
+  - jobId: `147538104732`
+  - commit: `07bdf124fccf4b2ee57e3ff5283ac429d3871071`
+  - command: `certutil -hashfile note.txt SHA256`
+  - phase: `digest-good, digest-changed, missing`
+  - runtime: `Windows; label=CMD version=10.0.26100.33828 executable=trusted-resolved; label=CMD group=A2 resolved=certutil.exe version=10.0.26100.33822 host-build=10.0.26100.33828 binary-sha256=473ffcad03b90d5bde3efeff81e362a2c28c7214fdebb3b6a43a52307a59f496`
+  - observed: `digest-good=0, digest-changed=0, missing=2147942402; observed-sha256,known-bytes,same-size-change,missing-rejected,independent-comparison,source-sentinel-unchanged,cleanup`
+  - oracle: `certutil native digest only; independent Python hashlib and fixed expected digest comparison; changed status 0 with digest-rejected; missing status 2147942402; exact state/sentinel/cleanup.`
+- **windows-powershell-5.1** · `m08.archive-integrity.compute-sha256.windows-powershell-5.1` · `planned-native`. Invocación exacta obligatoria aún en HOLD; escenario representativo aprobado. Sin crédito nativo exacto; consulte Evidence Map.
   - Invocación fija: `(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash`
   - Operandos fijos: `-LiteralPath note.txt -Algorithm SHA256).Hash`
   - Dependencias: `Get-FileHash` · `tool`
   - Entrada: `fixture-path` · Salida: `object:String`
   - Resultado / error: Revise éxito y registros de error; ErrorAction Stop si aplica. Booleano falso puede ser válido, no código de salida.
   - Evidencia: `none` · `m07.backup-restore-utility` · `lookup-only`
-- **windows-powershell-7** · `m08.archive-integrity.compute-sha256.windows-powershell-7` · `planned-native`. Cobertura complementaria obligatoria A1/A2 prevista; aún sin crédito nativo.
+- **windows-powershell-7** · `m08.archive-integrity.compute-sha256.windows-powershell-7` · `planned-native`. Invocación exacta obligatoria aún en HOLD; escenario representativo aprobado. Sin crédito nativo exacto; consulte Evidence Map.
   - Invocación fija: `(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash`
   - Operandos fijos: `-LiteralPath note.txt -Algorithm SHA256).Hash`
   - Dependencias: `Get-FileHash` · `tool`
@@ -326,42 +454,74 @@ Efecto: Leer u observar solamente; la salida local puede ser sensible.
 
 Seguridad: Use fixture desechable o inspección local de solo lectura; oculte datos del host. Compruebe herramienta, versión y salida.
 
-- **ubuntu-bash** · `m08.archive-integrity.verify-sha256.ubuntu-bash` · `planned-native`. Cobertura complementaria obligatoria A1/A2 prevista; aún sin crédito nativo.
+- **ubuntu-bash** · `m08.archive-integrity.verify-sha256.ubuntu-bash` · `native-verified`. Requiere evidencia nativa real exacta.
   - Invocación fija: `sha256sum -c expected.sha256`
   - Operandos fijos: `-c expected.sha256`
   - Dependencias: `sha256sum` · `tool`
   - Entrada: `fixture-path` · Salida: `text`
   - Resultado / error: Revise estado de salida inmediato; consulte resultados no cero específicos.
-  - Evidencia: `none` · `m07.backup-restore-utility` · `lookup-only`
-- **macos-bash** · `m08.archive-integrity.verify-sha256.macos-bash` · `planned-native`. Cobertura complementaria obligatoria A1/A2 prevista; aún sin crédito nativo.
+  - Evidencia: `native` · `m08.archive-integrity` · `exact-native`
+  - runId: `48083642831`
+  - jobId: `147538104605`
+  - commit: `07bdf124fccf4b2ee57e3ff5283ac429d3871071`
+  - command: `sha256sum -c expected.sha256`
+  - phase: `verify-good, verify-changed, missing`
+  - runtime: `Ubuntu; label=Bash version=5.3.9 executable=trusted-resolved; label=Bash group=A2 resolved=sha256sum version=0.10.0`
+  - observed: `verify-good=0, verify-changed=1, missing=1; observed-sha256,known-bytes,same-size-change,missing-rejected,native-verification,source-sentinel-unchanged,cleanup`
+  - oracle: `Independent Python hashlib and fixed expected digest; native checksum verification status 0/1 and output oracle. Exact state, sentinel and cleanup.`
+- **macos-bash** · `m08.archive-integrity.verify-sha256.macos-bash` · `native-verified`. Requiere evidencia nativa real exacta.
   - Invocación fija: `shasum -a 256 -c expected.sha256`
   - Operandos fijos: `-a 256 -c expected.sha256`
   - Dependencias: `shasum` · `tool`
   - Entrada: `fixture-path` · Salida: `text`
   - Resultado / error: Revise estado de salida inmediato; consulte resultados no cero específicos.
-  - Evidencia: `none` · `m07.backup-restore-utility` · `lookup-only`
-- **macos-zsh** · `m08.archive-integrity.verify-sha256.macos-zsh` · `planned-native`. Cobertura complementaria obligatoria A1/A2 prevista; aún sin crédito nativo.
+  - Evidencia: `native` · `m08.archive-integrity` · `exact-native`
+  - runId: `48083642831`
+  - jobId: `147538103882`
+  - commit: `07bdf124fccf4b2ee57e3ff5283ac429d3871071`
+  - command: `shasum -a 256 -c expected.sha256`
+  - phase: `verify-good, verify-changed, missing`
+  - runtime: `macOS; label=Bash version=3.2.57 executable=trusted-resolved; label=Bash group=A2 resolved=shasum version=6.02`
+  - observed: `verify-good=0, verify-changed=1, missing=1; observed-sha256,known-bytes,same-size-change,missing-rejected,native-verification,source-sentinel-unchanged,cleanup`
+  - oracle: `Independent Python hashlib and fixed expected digest; native checksum verification status 0/1 and output oracle. Exact state, sentinel and cleanup.`
+- **macos-zsh** · `m08.archive-integrity.verify-sha256.macos-zsh` · `native-verified`. Requiere evidencia nativa real exacta.
   - Invocación fija: `shasum -a 256 -c expected.sha256`
   - Operandos fijos: `-a 256 -c expected.sha256`
   - Dependencias: `shasum` · `tool`
   - Entrada: `fixture-path` · Salida: `text`
   - Resultado / error: Revise estado de salida inmediato; consulte resultados no cero específicos.
-  - Evidencia: `none` · `m07.backup-restore-utility` · `lookup-only`
-- **windows-cmd** · `m08.archive-integrity.verify-sha256.windows-cmd` · `planned-native`. Cobertura complementaria obligatoria A1/A2 prevista; aún sin crédito nativo.
+  - Evidencia: `native` · `m08.archive-integrity` · `exact-native`
+  - runId: `48083642831`
+  - jobId: `147538103882`
+  - commit: `07bdf124fccf4b2ee57e3ff5283ac429d3871071`
+  - command: `shasum -a 256 -c expected.sha256`
+  - phase: `verify-good, verify-changed, missing`
+  - runtime: `macOS; label=Zsh version=5.9 executable=trusted-resolved; label=Zsh group=A2 resolved=shasum version=6.02`
+  - observed: `verify-good=0, verify-changed=1, missing=1; observed-sha256,known-bytes,same-size-change,missing-rejected,native-verification,source-sentinel-unchanged,cleanup`
+  - oracle: `Independent Python hashlib and fixed expected digest; native checksum verification status 0/1 and output oracle. Exact state, sentinel and cleanup.`
+- **windows-cmd** · `m08.archive-integrity.verify-sha256.windows-cmd` · `native-verified`. Requiere evidencia nativa real exacta.
   - Invocación fija: `certutil -hashfile note.txt SHA256`
   - Operandos fijos: `-hashfile note.txt SHA256`
   - Dependencias: `certutil.exe` · `tool`
   - Entrada: `fixture-path` · Salida: `text:digest`
   - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
-  - Evidencia: `none` · `m07.backup-restore-utility` · `lookup-only`
-- **windows-powershell-5.1** · `m08.archive-integrity.verify-sha256.windows-powershell-5.1` · `planned-native`. Cobertura complementaria obligatoria A1/A2 prevista; aún sin crédito nativo.
+  - Evidencia: `native` · `m08.archive-integrity` · `exact-native`
+  - runId: `48083642831`
+  - jobId: `147538104732`
+  - commit: `07bdf124fccf4b2ee57e3ff5283ac429d3871071`
+  - command: `certutil -hashfile note.txt SHA256`
+  - phase: `digest-good, digest-changed, missing`
+  - runtime: `Windows; label=CMD version=10.0.26100.33828 executable=trusted-resolved; label=CMD group=A2 resolved=certutil.exe version=10.0.26100.33822 host-build=10.0.26100.33828 binary-sha256=473ffcad03b90d5bde3efeff81e362a2c28c7214fdebb3b6a43a52307a59f496`
+  - observed: `digest-good=0, digest-changed=0, missing=2147942402; observed-sha256,known-bytes,same-size-change,missing-rejected,independent-comparison,source-sentinel-unchanged,cleanup; independent comparison, shared digest calls`
+  - oracle: `certutil native digest only; independent Python hashlib and fixed expected digest comparison; changed status 0 with digest-rejected; missing status 2147942402; exact state/sentinel/cleanup.`
+- **windows-powershell-5.1** · `m08.archive-integrity.verify-sha256.windows-powershell-5.1` · `planned-native`. Invocación exacta obligatoria aún en HOLD; escenario representativo aprobado. Sin crédito nativo exacto; consulte Evidence Map.
   - Invocación fija: `(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash -ieq 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'`
   - Operandos fijos: `-LiteralPath note.txt -Algorithm SHA256).Hash -ieq 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'`
   - Dependencias: `Get-FileHash` · `tool`
   - Entrada: `fixture-path` · Salida: `object:Boolean`
   - Resultado / error: Revise éxito y registros de error; ErrorAction Stop si aplica. Booleano falso puede ser válido, no código de salida.
   - Evidencia: `none` · `m07.backup-restore-utility` · `lookup-only`
-- **windows-powershell-7** · `m08.archive-integrity.verify-sha256.windows-powershell-7` · `planned-native`. Cobertura complementaria obligatoria A1/A2 prevista; aún sin crédito nativo.
+- **windows-powershell-7** · `m08.archive-integrity.verify-sha256.windows-powershell-7` · `planned-native`. Invocación exacta obligatoria aún en HOLD; escenario representativo aprobado. Sin crédito nativo exacto; consulte Evidence Map.
   - Invocación fija: `(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash -ieq 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'`
   - Operandos fijos: `-LiteralPath note.txt -Algorithm SHA256).Hash -ieq 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'`
   - Dependencias: `Get-FileHash` · `tool`

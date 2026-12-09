@@ -290,3 +290,137 @@ def validate_catalog(catalog, schema, manifest, tracked_paths, contents, schema_
             if normalized(contents.get(path)) != render_reference(catalog, manifest, entry, locale):
                 errors.append("catalog Markdown projection mismatch: " + path)
     return errors
+
+
+EVIDENCE_MAP = "docs/specs/command-reference/evidence-map.json"
+FMA_SOURCE = {
+    "runId": "48083642831",
+    "commit": "07bdf124fccf4b2ee57e3ff5283ac429d3871071",
+    "checkout": "9709eb97f79f80a4f65af09cd0608b2dc89e7e2c",
+    "harnessBlob": "f657c29d469117bdb7024d25fe05cbe2f455a84d",
+}
+FMA_JOBS = dict(zip(ENVIRONMENTS, (
+    "147538104605", "147538103882", "147538103882",
+    "147538104732", "147538104732", "147538104732")))
+FMA_LABELS = dict(zip(ENVIRONMENTS, (
+    "Bash", "Bash", "Zsh", "CMD", "Windows PowerShell", "PowerShell 7")))
+
+
+def validate_gap_adjudication(catalog, evidence_map, catalog_bytes):
+    """Validate recorded evidence consistency, not live GitHub provenance.
+
+    FMA-10.01 intentionally retains four direct PowerShell A2 claims on
+    HOLD. A representative slot is not proof of a different expression.
+    """
+    import hashlib
+    from collections import Counter
+
+    def fail(detail):
+        return ["FMA-10.01 evidence map: " + detail]
+
+    blob = hashlib.sha1(b"blob " + str(len(catalog_bytes)).encode("ascii")
+                        + b"\0" + catalog_bytes).hexdigest()
+    try:
+        if evidence_map["catalogBlob"] != blob:
+            return fail("catalog blob mismatch")
+        summary = evidence_map["candidateAdjudication"]
+        if (any(summary.get(k) != value for k, value in FMA_SOURCE.items())
+                or summary.get("finding") != "FMA-10.01"
+                or summary.get("attempt") != 1
+                or summary.get("sourceCatalogBlob") != "063951f0f5e21d11541ed78ef3d9430f5481c949"
+                or [summary.get(k) for k in ("mandatoryCells", "verified", "hold", "otherCells")]
+                != [24, 20, 4, 696]):
+            return fail("source or decision totals mismatch")
+        pairs = [(record, variant) for record in catalog["records"]
+                 for variant in record["variants"]]
+        rows = evidence_map["records"]
+        ids = [variant["variantId"] for _, variant in pairs]
+        if (len(ids) != 720 or len(set(ids)) != 720
+                or [row["variantId"] for row in rows] != ids):
+            return fail("missing, duplicate or reordered variant")
+        if dict(Counter(row["classification"] for row in rows)) != evidence_map["counts"]:
+            return fail("historical classification counts mismatch")
+        counts = Counter()
+        for (record, variant), row in zip(pairs, rows):
+            env = variant["environmentId"]
+            if (row["environment"] != env or row["catalogStatus"] != variant["status"]
+                    or row["syntax"] != variant["syntax"]):
+                return fail("catalog cell mismatch")
+            if record["intentId"] not in GAP_INTENTS:
+                if ("adjudication" in row or row["candidateEvidence"] != "PENDING"
+                        or row["nativeCredit"] is not False
+                        or variant["status"] in ("native-verified", "planned-native")):
+                    return fail("unapproved native credit outside mandatory gap")
+                counts["other"] += 1
+                continue
+            a = row["adjudication"]
+            op = record["intentId"].rsplit(".", 1)[1]
+            archive = op in ("create-archive", "extract-archive")
+            ps = env.startswith("windows-powershell-")
+            cmd = env == "windows-cmd"
+            hold = ps and not archive
+            group = "A1" if archive else "A2"
+            decision = "HOLD" if hold else "VERIFIED"
+            status = "planned-native" if hold else "native-verified"
+            label = FMA_LABELS[env]
+            if (row["classification"] != "planned-gap" or row["planned"]["group"] != group
+                    or row["candidateEvidence"] != decision or row["nativeCredit"] is not (not hold)
+                    or a["decision"] != decision or variant["status"] != status
+                    or a["catalogCommand"] != variant["syntax"] or a["group"] != group):
+                return fail("decision or native credit mismatch")
+            if (any(a.get(k) != value for k, value in FMA_SOURCE.items())
+                    or a["jobId"] != FMA_JOBS[env]):
+                return fail("run, job or commit mismatch")
+            if (a["slotRecord"] != f"M08 {label} {group}: VERIFIED"
+                    or not a["toolRecord"].startswith(f"M08 tool label={label} group={group} ")
+                    or not a["evidenceRecord"].startswith(f"M08 {label} {group} evidence=")
+                    or not all(clean_code(a.get(k)) for k in (
+                        "runtime", "actualInvocation", "fixture", "oracle", "reason", "resolution"))):
+                return fail("missing native context")
+            if archive:
+                phases = ("create", "missing-source") if op == "create-archive" else ("extract", "occupied")
+                expected_status = (0, 2)
+            elif op == "verify-sha256" and not cmd:
+                phases = ("verify-good", "verify-changed", "missing")
+                expected_status = (0, 2, 2) if ps else (0, 1, 1)
+            else:
+                phases = ("digest-good", "digest-changed", "missing")
+                expected_status = (0, 0, 2147942402) if cmd else ((0, 0, 2) if ps else (0, 0, 1))
+            if (tuple(p["phase"] for p in a["phases"]) != phases
+                    or tuple(p["status"] for p in a["phases"]) != expected_status
+                    or any(type(p["status"]) is not int
+                           or not re.fullmatch(r"[0-9a-f]{64}", p["scriptSha256"])
+                           or not clean_code(p.get("invocation"))
+                           or not clean_code(p.get("observed")) for p in a["phases"])):
+                return fail("phase, status or script fingerprint mismatch")
+            proof = variant["evidence"]
+            if hold:
+                if (proof["kind"] != "none" or "runId" in proof
+                        or not a["reason"].startswith("HOLD:")
+                        or "CommandInfo" not in a["reason"]
+                        or not a["commandProvenance"].startswith(
+                            "FunctionInfo" if env.endswith("5.1") else "CmdletInfo")):
+                    return fail("unsupported direct PowerShell claim")
+            else:
+                observed = ", ".join(f"{p['phase']}={p['status']}" for p in a["phases"])
+                observed += "; " + a["evidenceRecord"].split(" evidence=", 1)[1]
+                if cmd and op == "verify-sha256":
+                    if "independent comparison" not in a["reason"] or "no native mismatch exit" not in a["reason"]:
+                        return fail("CMD verification scope mismatch")
+                    observed += "; independent comparison, shared digest calls"
+                expected = {
+                    "kind": "native", "sourceId": record["categoryId"], "scope": "exact-native",
+                    "runId": a["runId"], "jobId": a["jobId"], "commit": a["commit"],
+                    "command": a["catalogCommand"], "phase": ", ".join(phases),
+                    "runtime": a["runtime"], "observed": observed, "oracle": a["oracle"],
+                }
+                if proof != expected:
+                    return fail("catalog native proof mismatch")
+                if ps and not variant["syntax"].endswith(" -ErrorAction Stop"):
+                    return fail("PowerShell archive operand mismatch")
+            counts[decision] += 1
+        if counts != {"VERIFIED": 20, "HOLD": 4, "other": 696}:
+            return fail("decision totals mismatch")
+    except (TypeError, ValueError, KeyError, IndexError, AttributeError):
+        return fail("malformed adjudication")
+    return []

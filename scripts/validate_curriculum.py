@@ -7,7 +7,8 @@ import posixpath
 
 from scripts.validate import ROOT, tracked_regular_files
 from scripts.validate_catalog import (CATALOG, CATALOG_SCHEMA, reference_inventory_errors,
-                                      reference_page_errors, validate_catalog)
+                                      reference_page_errors, validate_catalog,
+                                      EVIDENCE_MAP, validate_gap_adjudication)
 
 MANIFEST = "curriculum/manifest.json"
 SCHEMA = "schemas/curriculum-manifest.schema.json"
@@ -517,10 +518,17 @@ def validate_repository(root=ROOT):
         if reference_published:
             if CATALOG not in paths or CATALOG_SCHEMA not in paths:
                 return ["missing tracked command catalog or schema"]
-            catalog = parse_json(paths[CATALOG].read_bytes().decode("utf-8"))
+            catalog_bytes = paths[CATALOG].read_bytes()
+            catalog = parse_json(catalog_bytes.decode("utf-8"))
             catalog_schema = parse_json(paths[CATALOG_SCHEMA].read_bytes().decode("utf-8"))
-            return validate_catalog(catalog, catalog_schema, manifest, paths, contents,
-                                    schema_errors, meaningful_prose)
+            errors = validate_catalog(catalog, catalog_schema, manifest, paths, contents,
+                                      schema_errors, meaningful_prose)
+            if errors:
+                return errors
+            if EVIDENCE_MAP not in paths:
+                return ["missing tracked M08 evidence map"]
+            evidence_map = parse_json(paths[EVIDENCE_MAP].read_bytes().decode("utf-8"))
+            return validate_gap_adjudication(catalog, evidence_map, catalog_bytes)
         if CATALOG in paths or CATALOG_SCHEMA in paths:
             return ["command catalog tracked before reference publication"]
         return []

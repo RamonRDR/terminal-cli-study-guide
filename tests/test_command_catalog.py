@@ -7,6 +7,7 @@ from scripts.validate_curriculum import MANIFEST, parse_json, schema_errors, mea
 from scripts.validate_catalog import (
     CATALOG, CATALOG_SCHEMA, ENVIRONMENTS, INVENTORY, LOCALES, SUFFIXES,
     reference_page_errors, render_reference, validate_catalog, variant_errors,
+    EVIDENCE_MAP, validate_gap_adjudication,
 )
 
 
@@ -17,7 +18,9 @@ class CommandCatalogTests(unittest.TestCase):
         if errors:
             raise AssertionError(errors)
         cls.paths = set(paths)
-        cls.catalog = parse_json(paths[CATALOG].read_bytes().decode("utf-8"))
+        cls.catalog_bytes = paths[CATALOG].read_bytes()
+        cls.catalog = parse_json(cls.catalog_bytes.decode("utf-8"))
+        cls.evidence_map = parse_json(paths[EVIDENCE_MAP].read_bytes().decode("utf-8"))
         cls.schema = parse_json(paths[CATALOG_SCHEMA].read_bytes().decode("utf-8"))
         cls.manifest = parse_json(paths[MANIFEST].read_bytes().decode("utf-8"))
         cls.contents = {p: path.read_bytes().decode("utf-8") for p, path in paths.items()
@@ -149,6 +152,51 @@ class CommandCatalogTests(unittest.TestCase):
             data = dict(self.contents)
             data.pop(spec)
             self.assertTrue(any("approved title or intent parity" in error for error in self.check(contents=data)))
+
+    def test_gap_adjudication_controls(self):
+        self.assertEqual(validate_gap_adjudication(
+            self.catalog, self.evidence_map, self.catalog_bytes), [])
+        rows = self.evidence_map["records"]
+        good = next(i for i, row in enumerate(rows) if row["candidateEvidence"] == "VERIFIED")
+        held = next(i for i, row in enumerate(rows) if row["candidateEvidence"] == "HOLD")
+        cmd = next(i for i, row in enumerate(rows)
+                   if row["variantId"] == "m08.archive-integrity.verify-sha256.windows-cmd")
+        other = next(i for i, row in enumerate(rows) if row["candidateEvidence"] == "PENDING")
+        remove = object()
+        cases = [
+            (("catalogBlob",), "0" * 40, "catalog blob"),
+            (("candidateAdjudication", "hold"), 0, "decision totals"),
+            (("records", good), remove, "missing, duplicate or reordered"),
+            (("records", good, "variantId"), rows[held]["variantId"], "missing, duplicate or reordered"),
+            (("records", good, "catalogStatus"), "documentary", "catalog cell"),
+            (("records", good, "adjudication"), remove, "malformed"),
+            (("records", good, "adjudication", "jobId"), "147538104732", "run, job or commit"),
+            (("records", good, "adjudication", "commit"), "0" * 40, "run, job or commit"),
+            (("records", good, "adjudication", "phases", 0, "phase"), "other", "phase, status"),
+            (("records", good, "adjudication", "phases", 0, "status"), 2, "phase, status"),
+            (("records", good, "adjudication", "phases", 0, "scriptSha256"), "invalid", "phase, status"),
+            (("records", good, "adjudication", "phases", 0, "invocation"), "", "phase, status"),
+            (("records", good, "adjudication", "fixture"), "", "missing native context"),
+            (("records", good, "adjudication", "oracle"), "different", "catalog native proof"),
+            (("records", held, "nativeCredit"), True, "decision or native credit"),
+            (("records", held, "adjudication", "reason"), "verified", "unsupported direct PowerShell"),
+            (("records", cmd, "adjudication", "reason"), "native mismatch status", "CMD verification scope"),
+            (("records", other, "nativeCredit"), True, "unapproved native credit"),
+        ]
+        for path, value, expected in cases:
+            with self.subTest(path=path):
+                data = copy.deepcopy(self.evidence_map)
+                target = data
+                for part in path[:-1]:
+                    target = target[part]
+                if value is remove:
+                    del target[path[-1]]
+                else:
+                    target[path[-1]] = value
+                errors = validate_gap_adjudication(self.catalog, data, self.catalog_bytes)
+                self.assertTrue(any(expected in error for error in errors), errors)
+        self.assertTrue(validate_gap_adjudication(
+            self.catalog, self.evidence_map, self.catalog_bytes + b"\n"))
 
 
 if __name__ == "__main__":
