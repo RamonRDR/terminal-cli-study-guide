@@ -413,98 +413,139 @@ foreach ($edition in @('Desktop','Core')) {
         with self.assertRaises(GuardError):
             exact.check_result("Windows PowerShell", "arbitrary", result(0))
 
-    def test_exact_ps_d01_diagnostics_are_bounded_and_fail_closed(self):
+    def test_exact_ps_resolution_source_and_four_case_fail_closed(self):
         from unittest.mock import patch
         from contextlib import redirect_stdout
-        for label in exact.LABELS:
-            original = exact.script(label)
-            diagnostic = exact.diagnostic_script(label)
-            self.assertIn(exact.DIGEST_EXPRESSION.encode("ascii"), diagnostic)
-            self.assertIn(exact.VERIFY_EXPRESSION.encode("ascii"), diagnostic)
-            for guard in (b"exit 31", b"exit 32", b"exit 33", b"exit 34",
-                          b"exit 71", b"exit 72", b"throw 'M08 exact resolution count'",
-                          b"throw 'M08 exact resolution identity'", b"throw 'M08 exact function origin'",
-                          b"throw 'M08 exact cmdlet origin'"):
-                self.assertIn(guard, original)
-                self.assertIn(guard, diagnostic)
-            self.assertEqual(diagnostic.splitlines().count(b"Assert-M08ExactResolution"), 3)
-            self.assertNotIn(b"ExecutionPolicy", diagnostic)
-        summary, records = exact.diagnostic_summary(result(
-            1, b"D01 stage=entry\r\nD01 stage=private-name\nD01 count=2\n"
-            b"D01 digest-type=String value=abc\nsecret path\n",
-            b"ParserError private path M08 exact resolution count"))
-        self.assertIn("status=1", summary)
-        self.assertIn("markers=parser,resolution-count", summary)
-        self.assertIn("stages=entry", summary)
-        self.assertEqual(records, ["D01 count=2", "D01 digest-type=String value=abc"])
-        self.assertNotIn("private", summary + repr(records))
-        calls = []
-
-        def rejected(label, fixture, *, diagnostic=False):
-            calls.append((label, fixture, diagnostic))
-            if not diagnostic:
-                raise GuardError("M08 exact process status")
-            return None
-
-        with patch.object(exact.sys, "platform", "win32"), \
-                patch.object(exact, "run_case", side_effect=rejected), \
-                redirect_stdout(io.StringIO()):
-            with self.assertRaisesRegex(GuardError, "^M08 exact process count$"):
-                exact.run()
-        self.assertEqual(calls, [(label, fixture, mode) for label in exact.LABELS
-                                 for fixture in ("abc", "abd") for mode in (False, True)])
-        calls.clear()
-
-        def unsafe(label, fixture, *, diagnostic=False):
-            calls.append((label, fixture, diagnostic))
-            raise GuardError("M08 cleanup incomplete")
-
-        with patch.object(exact.sys, "platform", "win32"), \
-                patch.object(exact, "run_case", side_effect=unsafe), \
-                redirect_stdout(io.StringIO()):
-            with self.assertRaises(GuardError):
-                exact.run()
-        self.assertEqual(calls, [(label, fixture, False) for label in exact.LABELS
-                                 for fixture in ("abc", "abd")])
-
-    def test_exact_ps_d02_metadata_diagnostic_is_bounded(self):
         desktop, core = exact.LABELS
-        self.assertEqual(hashlib.sha256(exact.script(desktop)).hexdigest(),
-                         "e7f9acedc94cbb8af22f0442cabdf085ca474bbc2dc8b74cf3f778208a8f8225")
+        source = exact.script(desktop)
+        self.assertIn(exact.DESKTOP_BINDING.encode("ascii"), source)
+        self.assertIn(exact.DESKTOP_RESOLUTION.encode("ascii"), source)
         self.assertEqual(hashlib.sha256(exact.script(core)).hexdigest(),
                          "bc8895b36f48f906fd45891c8c74df3437203b430234ca3483e43754eb448c30")
-        source = exact.diagnostic_script(desktop)
-        self.assertIn(exact.D02_HELPERS.encode("ascii"), source)
-        self.assertIn(exact.D02_RESOLUTION.encode("ascii"), source)
-        self.assertNotIn(b"D02 ", exact.diagnostic_script(core))
-        self.assertNotIn(b"D02 ", exact.script(desktop))
-        for field in (b"moduleName", b"name", b"moduleType", b"path", b"base", b"version", b"guid"):
-            self.assertIn(b" " + field + b"=", source)
-        self.assertIn(b"$contract.Manifest.ModulePath", source)
-        self.assertIn(b"$contract.Origin.NestedScriptPath", source)
-        self.assertIn(b"$contract.Manifest.ModuleBase", source)
-        identity = (
-            b"D02 identity=candidate moduleName=Microsoft.PowerShell.Utility "
-            b"name=Microsoft.PowerShell.Utility moduleType=Manifest path=manifest "
-            b"base=trusted-home version=3.1.0.0 guid=1da87e53-152b-403e-98dc-74d7b4d63d59")
-        reference = identity.replace(b"identity=candidate", b"identity=manifest").replace(
-            b"moduleName=Microsoft.PowerShell.Utility", b"moduleName=!na")
-        pair = (b"D02 pair=candidate:export moduleName=True name=True moduleType=False "
-                b"path=False base=True version=False guid=False")
-        bad = [
-            identity.replace(b"path=manifest", b"path=C:\\private\\utility.psd1"),
-            identity.replace(b"moduleName=Microsoft.PowerShell.Utility", b"moduleName=!na"),
-            reference.replace(b"moduleName=!na", b"moduleName=Utility"),
-            identity.replace(b"version=3.1.0.0", b"version=arbitrary"),
-            identity.replace(b"guid=1da87e53-152b-403e-98dc-74d7b4d63d59", b"guid=private"),
-            pair.replace(b"candidate:export", b"export:candidate"),
-            pair + b" private",
-        ]
-        output = b"\r\n".join([*bad, identity, identity, reference, pair, pair])
-        self.assertEqual(exact.d02_records(result(1, output)), [
-            identity.decode("ascii"), reference.decode("ascii"), pair.decode("ascii")])
-        self.assertEqual(exact.d02_records(result(1, b"\n".join(bad))), [])
-        self.assertEqual(exact.d02_records(result(1, b"", identity)), [])
+        self.assertNotIn(b"Test-M08DesktopBinding", exact.script(core))
+        for label in exact.LABELS:
+            content = exact.script(label)
+            for guard in (b"exit 31", b"exit 32", b"exit 33", b"exit 34", b"exit 71",
+                          b"exit 72", b"throw 'M08 exact resolution count'"):
+                self.assertIn(guard, content)
+            self.assertNotIn(b"D01 ", content)
+            self.assertNotIn(b"D02 ", content)
+            self.assertEqual(content.splitlines().count(b"Assert-M08ExactResolution"), 3)
+        self.assertIn(b"$candidate -isnot [System.Management.Automation.FunctionInfo]", source)
+        self.assertIn(b"[object]::ReferenceEquals($candidate.ScriptBlock, $export.ScriptBlock)", source)
+        self.assertIn(b"Test-M08DesktopBinding $candidate $hashCommand $loaded $script[0] $contract", source)
+        cases = [(label, fixture) for label in exact.LABELS for fixture in ("abc", "abd")]
+        observations = [("observation", i) for i in range(4)]
+        with patch.object(exact.sys, "platform", "win32"), \
+                patch.object(exact, "run_case", side_effect=observations) as runner, \
+                redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(exact.run(), observations)
+        self.assertEqual([call.args for call in runner.call_args_list], cases)
+        self.assertIn("processes=4 expressions=8 native-credit=none", output.getvalue())
+        for failed in range(4):
+            bad = list(observations)
+            bad[failed] = GuardError("M08 cleanup incomplete")
+            with patch.object(exact.sys, "platform", "win32"), \
+                    patch.object(exact, "run_case", side_effect=bad) as runner, \
+                    redirect_stdout(io.StringIO()) as output:
+                with self.assertRaisesRegex(GuardError, "^M08 exact process count$"):
+                    exact.run()
+            self.assertEqual([call.args for call in runner.call_args_list], cases)
+            self.assertNotIn("processes=4 expressions=8", output.getvalue())
+            self.assertNotIn("cleanup incomplete", output.getvalue())
+
+    def test_exact_ps_desktop_binding_native_comparator(self):
+        # Fixed fictional metadata, not discovery or invocation of any command.
+        # The same production binding function is executed in Desktop.
+        if sys.platform != "win32":
+            return
+        source = m.PS_UTILITY_CONTRACT + exact.DESKTOP_BINDING + r"""$ErrorActionPreference = 'Stop'
+$env:PSModulePath = $env:M04_MODULES
+$manifestPath = [IO.Path]::Combine($PSHOME, 'Modules\Microsoft.PowerShell.Utility\Microsoft.PowerShell.Utility.psd1')
+$scriptPath = [IO.Path]::ChangeExtension($manifestPath, '.psm1')
+$contract = Get-UtilityContract 'Desktop' $PSHOME $manifestPath
+function New-M08BindingFixture {
+  $manifest = @{
+    Name='Microsoft.PowerShell.Utility'; ModuleType='Manifest'; Path=$manifestPath
+    ModuleBase=$PSHOME; Version=[version]'3.1.0.0'; Guid=[guid]'1da87e53-152b-403e-98dc-74d7b4d63d59'
+  }
+  $nested = @{
+    Name='Microsoft.PowerShell.Utility'; ModuleType='Script'; Path=$scriptPath
+    ModuleBase=$PSHOME; Version=[version]'0.0'; Guid=[guid]'00000000-0000-0000-0000-000000000000'
+  }
+  $block = @{File=$scriptPath; Ast=@{Extent=@{File=$scriptPath}}}
+  $candidate = @{Name='Get-FileHash'; CommandType='Function'; ModuleName='Microsoft.PowerShell.Utility'
+    Module=$manifest.Clone(); ScriptBlock=$block}
+  $export = @{Name='Get-FileHash'; CommandType='Function'; ModuleName='Microsoft.PowerShell.Utility'
+    Module=$nested.Clone(); ScriptBlock=$block}
+  return @{Candidate=$candidate; Export=$export; Manifest=$manifest; Nested=$nested}
+}
+function Test-M08Fixture($f) {
+  return (Test-M08DesktopBinding $f.Candidate $f.Export $f.Manifest $f.Nested $contract)
+}
+$count = 0
+$f = New-M08BindingFixture
+if (-not (Test-M08Fixture $f)) { exit 81 }
+$count++
+foreach ($role in @('Candidate','Export','Manifest','Nested')) {
+  foreach ($field in @('Name','ModuleType','Path','ModuleBase','Version','Guid')) {
+    $f = New-M08BindingFixture
+    $target = if ($role -in @('Candidate','Export')) { $f[$role].Module } else { $f[$role] }
+    $target[$field] = 'wrong-value'
+    if (Test-M08Fixture $f) { exit 82 }
+    $count++
+  }
+}
+foreach ($role in @('Candidate','Export')) {
+  foreach ($field in @('Name','ModuleName','CommandType')) {
+    $f = New-M08BindingFixture
+    $f[$role][$field] = 'wrong-value'
+    if (Test-M08Fixture $f) { exit 83 }
+    $count++
+  }
+  $f = New-M08BindingFixture
+  $f[$role].Module = $null
+  if (Test-M08Fixture $f) { exit 84 }
+  $count++
+}
+$f = New-M08BindingFixture
+$f.Candidate.ScriptBlock = $f.Export.ScriptBlock.Clone()
+if (Test-M08Fixture $f) { exit 85 }
+$count++
+$f = New-M08BindingFixture
+$f.Candidate.ScriptBlock.File = 'wrong-file'
+if (Test-M08Fixture $f) { exit 86 }
+$count++
+$f = New-M08BindingFixture
+$f.Candidate.ScriptBlock.Ast.Extent.File = 'wrong-file'
+if (Test-M08Fixture $f) { exit 87 }
+$count++
+$f = New-M08BindingFixture
+$f.Candidate.Module = $f.Nested.Clone()
+if (Test-M08Fixture $f) { exit 88 }
+$count++
+$f = New-M08BindingFixture
+$f.Export.Module = $f.Manifest.Clone()
+if (Test-M08Fixture $f) { exit 89 }
+$count++
+[Console]::WriteLine('C01-DESKTOP-COMPARATOR=' + $count)
+"""
+        encoded = base64.b64encode(source.encode("utf-16-le")).decode("ascii")
+        label = exact.LABELS[0]
+        executable = m.shell_runtime(label)
+        with m.owned_tree({}, {}) as (lab, tree):
+            before = tree.expect({})
+            before_work = m.work_snapshot(lab)
+            outcome = m.bounded([str(executable), "-NoProfile", "-NonInteractive",
+                                 "-EncodedCommand", encoded], lab.work,
+                                m.environment(lab, label, executable), timeout=15)
+            self.assertEqual(outcome.returncode, 0)
+            self.assertEqual(outcome.stderr, b"")
+            self.assertEqual(outcome.stdout.rstrip(b"\r\n"), b"C01-DESKTOP-COMPARATOR=38")
+            self.assertEqual(m.work_snapshot(lab), before_work)
+            m.same_state(before, tree.expect({}))
+        print("C01-DESKTOP-COMPARATOR=38 source-sentinel=unchanged cleanup=verified native-credit=none",
+              flush=True)
 
     def test_exact_ps_supplemental_native(self):
         if sys.platform != "win32":
