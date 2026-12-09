@@ -467,6 +467,45 @@ foreach ($edition in @('Desktop','Core')) {
         self.assertEqual(calls, [(label, fixture, False) for label in exact.LABELS
                                  for fixture in ("abc", "abd")])
 
+    def test_exact_ps_d02_metadata_diagnostic_is_bounded(self):
+        desktop, core = exact.LABELS
+        self.assertEqual(hashlib.sha256(exact.script(desktop)).hexdigest(),
+                         "e7f9acedc94cbb8af22f0442cabdf085ca474bbc2dc8b74cf3f778208a8f8225")
+        self.assertEqual(hashlib.sha256(exact.script(core)).hexdigest(),
+                         "bc8895b36f48f906fd45891c8c74df3437203b430234ca3483e43754eb448c30")
+        source = exact.diagnostic_script(desktop)
+        self.assertIn(exact.D02_HELPERS.encode("ascii"), source)
+        self.assertIn(exact.D02_RESOLUTION.encode("ascii"), source)
+        self.assertNotIn(b"D02 ", exact.diagnostic_script(core))
+        self.assertNotIn(b"D02 ", exact.script(desktop))
+        for field in (b"moduleName", b"name", b"moduleType", b"path", b"base", b"version", b"guid"):
+            self.assertIn(b" " + field + b"=", source)
+        self.assertIn(b"$contract.Manifest.ModulePath", source)
+        self.assertIn(b"$contract.Origin.NestedScriptPath", source)
+        self.assertIn(b"$contract.Manifest.ModuleBase", source)
+        identity = (
+            b"D02 identity=candidate moduleName=Microsoft.PowerShell.Utility "
+            b"name=Microsoft.PowerShell.Utility moduleType=Manifest path=manifest "
+            b"base=trusted-home version=3.1.0.0 guid=1da87e53-152b-403e-98dc-74d7b4d63d59")
+        reference = identity.replace(b"identity=candidate", b"identity=manifest").replace(
+            b"moduleName=Microsoft.PowerShell.Utility", b"moduleName=!na")
+        pair = (b"D02 pair=candidate:export moduleName=True name=True moduleType=False "
+                b"path=False base=True version=False guid=False")
+        bad = [
+            identity.replace(b"path=manifest", b"path=C:\\private\\utility.psd1"),
+            identity.replace(b"moduleName=Microsoft.PowerShell.Utility", b"moduleName=!na"),
+            reference.replace(b"moduleName=!na", b"moduleName=Utility"),
+            identity.replace(b"version=3.1.0.0", b"version=arbitrary"),
+            identity.replace(b"guid=1da87e53-152b-403e-98dc-74d7b4d63d59", b"guid=private"),
+            pair.replace(b"candidate:export", b"export:candidate"),
+            pair + b" private",
+        ]
+        output = b"\r\n".join([*bad, identity, identity, reference, pair, pair])
+        self.assertEqual(exact.d02_records(result(1, output)), [
+            identity.decode("ascii"), reference.decode("ascii"), pair.decode("ascii")])
+        self.assertEqual(exact.d02_records(result(1, b"\n".join(bad))), [])
+        self.assertEqual(exact.d02_records(result(1, b"", identity)), [])
+
     def test_exact_ps_supplemental_native(self):
         if sys.platform != "win32":
             print("M08-EXACT not-applicable POSIX native-credit=none", flush=True)

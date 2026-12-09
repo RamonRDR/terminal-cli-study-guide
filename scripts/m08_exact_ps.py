@@ -147,6 +147,95 @@ D01_RESOLUTION = r"""  [Console]::WriteLine('D01 count=' + [Math]::Min($direct.C
 """
 
 
+
+# D02: compare four independently identified metadata objects without changing
+# resolution or accepting an alternative identity. Paths are classified against
+# the already validated contract, not printed. Reference ModuleName is N/A;
+# pairwise ModuleName comparisons use the reference module's Name.
+D02_HELPERS = r"""function Get-M08D02Token([string]$value) {
+  if ([string]::IsNullOrEmpty($value)) { return '!empty' }
+  if ($value -cmatch '\A[A-Za-z0-9_.-]{1,96}\z') { return $value }
+  return '!other'
+}
+function Get-M08D02Path([string]$value) {
+  if ([string]::IsNullOrEmpty($value)) { return 'empty' }
+  if ($value -ieq $contract.Manifest.ModulePath) { return 'manifest' }
+  if ($value -ieq $contract.Origin.NestedScriptPath) { return 'nested-script' }
+  if ($value -ieq $contract.Manifest.ModuleBase) { return 'trusted-home' }
+  if ($value -ieq [IO.Path]::GetDirectoryName($contract.Manifest.ModulePath)) { return 'utility-directory' }
+  return 'other'
+}
+function Write-M08D02Identity($row) {
+  $obj = $row.module
+  $mn = if ($row.reference) { '!na' } else { Get-M08D02Token $row.moduleName }
+  $version = if ($obj.Version -is [version]) { $obj.Version.ToString() } else { '!other' }
+  $guid = if ($obj.Guid -is [guid]) { $obj.Guid.ToString('D') } else { '!other' }
+  [Console]::WriteLine('D02 identity=' + $row.label + ' moduleName=' + $mn +
+    ' name=' + (Get-M08D02Token $obj.Name) + ' moduleType=' + (Get-M08D02Token ([string]$obj.ModuleType)) +
+    ' path=' + (Get-M08D02Path $obj.Path) + ' base=' + (Get-M08D02Path $obj.ModuleBase) +
+    ' version=' + $version + ' guid=' + $guid)
+}
+function Write-M08D02Pair($left, $right) {
+  $a = $left.module; $b = $right.module
+  [Console]::WriteLine('D02 pair=' + $left.label + ':' + $right.label +
+    ' moduleName=' + ($left.moduleName -ceq $right.moduleName) +
+    ' name=' + ($a.Name -ceq $b.Name) + ' moduleType=' + ($a.ModuleType -eq $b.ModuleType) +
+    ' path=' + ($a.Path -ieq $b.Path) + ' base=' + ($a.ModuleBase -ieq $b.ModuleBase) +
+    ' version=' + ($a.Version -eq $b.Version) + ' guid=' + ($a.Guid -eq $b.Guid))
+}
+"""
+D02_RESOLUTION = r"""  if ($direct.Count -eq 1 -and $null -ne $direct[0].Module) {
+    $d02Rows = @(
+      @{label='candidate'; module=$direct[0].Module; moduleName=$direct[0].ModuleName; reference=$false}
+      @{label='export'; module=$hashCommand.Module; moduleName=$hashCommand.ModuleName; reference=$false}
+      @{label='manifest'; module=$loaded; moduleName=$loaded.Name; reference=$true}
+      @{label='nested'; module=$script[0]; moduleName=$script[0].Name; reference=$true}
+    )
+    foreach ($d02Row in $d02Rows) { Write-M08D02Identity $d02Row }
+    for ($d02I = 0; $d02I -lt $d02Rows.Count; $d02I++) {
+      for ($d02J = $d02I + 1; $d02J -lt $d02Rows.Count; $d02J++) {
+        Write-M08D02Pair $d02Rows[$d02I] $d02Rows[$d02J]
+      }
+    }
+  }
+"""
+
+
+def d02_records(result):
+    """Only bounded, delimited identities and relations; never raw paths."""
+    token = rb"(?:[A-Za-z0-9_.-]{1,96}|!empty|!other)"
+    path = rb"(?:empty|manifest|nested-script|trusted-home|utility-directory|other)"
+    version = rb"(?:[0-9]{1,10}(?:\.[0-9]{1,10}){1,3}|!other)"
+    guid = rb"(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|!other)"
+    identity = (rb"D02 identity=(candidate|export|manifest|nested) moduleName=("
+                + token + rb"|!na) name=" + token + rb" moduleType=" + token
+                + rb" path=" + path + rb" base=" + path + rb" version=" + version
+                + rb" guid=" + guid)
+    pair = (rb"D02 pair=(candidate:export|candidate:manifest|candidate:nested|"
+            rb"export:manifest|export:nested|manifest:nested)"
+            + b"".join(b" " + field + rb"=(?:True|False)" for field in (
+                b"moduleName", b"name", b"moduleType", b"path", b"base", b"version", b"guid")))
+    records, seen = [], set()
+    for line in result.stdout.splitlines():
+        match = re.fullmatch(identity, line)
+        if match:
+            reference = match[1] in (b"manifest", b"nested")
+            if reference != (match[2] == b"!na"):
+                continue
+            key = (b"identity", match[1])
+        else:
+            match = re.fullmatch(pair, line)
+            if not match:
+                continue
+            key = (b"pair", match[1])
+        if key not in seen:
+            seen.add(key)
+            records.append(line.decode("ascii"))
+        if len(records) == 10:
+            break
+    return records
+
+
 def diagnostic_script(label):
     """Insert observations in the original script; retain every rejection."""
     text = script(label).decode("ascii")
@@ -163,9 +252,10 @@ def diagnostic_script(label):
     insert("Set-Location -LiteralPath '../data/m08'\n", prefix=stage("location"))
     for name in ("import", "manifest", "command", "origin"):
         insert("$stage = '" + name + "'\n", prefix=stage("provenance-" + name))
-    insert("function Assert-M08ExactResolution {\n", prefix=stage("provenance-accepted"))
+    insert("function Assert-M08ExactResolution {\n", prefix=stage("provenance-accepted") +
+           (D02_HELPERS if label == LABELS[0] else ""))
     insert("  $direct = @(Get-Command -Name Get-FileHash -All -ErrorAction Stop)\n",
-           suffix=D01_RESOLUTION)
+           suffix=D01_RESOLUTION + (D02_RESOLUTION if label == LABELS[0] else ""))
     insert("Assert-M08ExactResolution\n$digest = ", prefix=stage("resolve-before-digest"),
            suffix="")
     insert("$digest = " + DIGEST_EXPRESSION + "\n", prefix=stage("digest"),
@@ -274,6 +364,10 @@ def run_case(label, fixture, *, diagnostic=False):
         if not diagnostic:
             observed = check_result(label, fixture, result)
     if diagnostic:
+        if label == LABELS[0]:
+            for record in d02_records(result):
+                print(f"M08-D02 label={label} fixture={fixture} {record} "
+                      "source-sentinel=unchanged cleanup=verified native-credit=none", flush=True)
         print(f"M08-D01 label={label} fixture={fixture} mode=diagnostic "
               "source-sentinel=unchanged cleanup=verified native-credit=none", flush=True)
         return None
