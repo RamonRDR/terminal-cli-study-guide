@@ -81,6 +81,138 @@ def script(label):
     return (prefix + m.PS_UTILITY_PROVENANCE + EXACT_RESOLUTION + body).encode("ascii")
 
 
+
+# Temporary D01 instrumentation. A failed original process is never
+# replaced by a diagnostic success. Only fixed markers and finite
+# classifications are published; raw child streams are never printed.
+D01_FAILURES = frozenset((
+    "M08 exact process status", "M08 exact independent digest",
+    "M08 exact output terminator", "M08 exact output shape",
+    "M08 exact runtime record", "M08 exact runtime identity",
+    "M08 exact String digest", "M08 exact Boolean comparison",
+))
+D01_STAGES = (
+    "entry", "location", "provenance-import", "provenance-manifest",
+    "provenance-command", "provenance-origin", "provenance-accepted",
+    "resolve-before-digest", "digest", "resolve-before-verify", "verify",
+    "resolve-after-verify", "serialize", "complete",
+)
+D01_MARKERS = (
+    ("parser", (b"parsererror", b"parseexception", b"unexpected token", b"missing expression")),
+    ("policy", (b"pssecurityexception", b"execution policy", b"running scripts is disabled")),
+    ("command-not-found", (b"commandnotfoundexception",)),
+    ("module-import", (b"modules_modulenotfound", b"import-module",)),
+    ("location", (b"set-location", b"pathnotfound")),
+    ("provenance-import", (b"m08 utility-stage=import",)),
+    ("provenance-manifest", (b"m08 utility-stage=manifest",)),
+    ("provenance-command", (b"m08 utility-stage=command",)),
+    ("provenance-origin", (b"m08 utility-stage=origin",)),
+    ("resolution-count", (b"m08 exact resolution count",)),
+    ("resolution-identity", (b"m08 exact resolution identity",)),
+    ("function-origin", (b"m08 exact function origin",)),
+    ("cmdlet-origin", (b"m08 exact cmdlet origin",)),
+    ("clixml", (b"#< clixml",)),
+)
+
+# Emit only counts and comparisons, never a discovered path/name or raw
+# exception. No command discovered by this diagnostic is invoked by it.
+D01_RESOLUTION = r"""  [Console]::WriteLine('D01 count=' + [Math]::Min($direct.Count, 99))
+  foreach ($item in @($direct | Select-Object -First 4)) {
+    $kind = if ($item -is [System.Management.Automation.FunctionInfo]) { 'FunctionInfo' }
+      elseif ($item -is [System.Management.Automation.CmdletInfo]) { 'CmdletInfo' }
+      elseif ($item -is [System.Management.Automation.AliasInfo]) { 'AliasInfo' }
+      else { 'Other' }
+    $hasModule = $null -ne $item.Module
+    $sameModule = $hasModule -and $item.ModuleName -ceq $hashCommand.ModuleName -and
+      $item.Module.Name -ceq $hashCommand.Module.Name -and $item.Module.ModuleType -eq $hashCommand.Module.ModuleType
+    $samePath = $hasModule -and $item.Module.Path -ieq $hashCommand.Module.Path
+    $sameBase = $hasModule -and $item.Module.ModuleBase -ieq $hashCommand.Module.ModuleBase
+    $sameVersion = $hasModule -and $item.Module.Version -eq $hashCommand.Module.Version
+    $sameGuid = $hasModule -and $item.Module.Guid -eq $hashCommand.Module.Guid
+    $sameScript = $false; $sameFile = $false; $sameAst = $false; $sameImpl = $false
+    if ($kind -eq 'FunctionInfo' -and $desktop) {
+      $sameScript = [object]::ReferenceEquals($item.ScriptBlock, $hashCommand.ScriptBlock)
+      $sameFile = $item.ScriptBlock.File -ieq $hashCommand.ScriptBlock.File
+      $sameAst = $item.ScriptBlock.Ast.Extent.File -ieq $hashCommand.ScriptBlock.Ast.Extent.File
+    } elseif ($kind -eq 'CmdletInfo' -and -not $desktop) {
+      $sameImpl = $item.ImplementingType -eq $hashCommand.ImplementingType
+    }
+    [Console]::WriteLine('D01 candidate=' + $kind + ' name=' + ($item.Name -ceq $hashCommand.Name) +
+      ' type=' + ($item.GetType() -eq $hashCommand.GetType()) +
+      ' commandType=' + ($item.CommandType -eq $hashCommand.CommandType) +
+      ' module=' + $sameModule + ' path=' + $samePath + ' base=' + $sameBase +
+      ' version=' + $sameVersion + ' guid=' + $sameGuid + ' script=' + $sameScript +
+      ' file=' + $sameFile + ' ast=' + $sameAst + ' implementation=' + $sameImpl)
+  }
+"""
+
+
+def diagnostic_script(label):
+    """Insert observations in the original script; retain every rejection."""
+    text = script(label).decode("ascii")
+
+    def insert(anchor, prefix="", suffix=""):
+        nonlocal text
+        m.require(text.count(anchor) == 1, "M08 D01 anchor mismatch")
+        text = text.replace(anchor, prefix + anchor + suffix, 1)
+
+    def stage(value):
+        return "[Console]::WriteLine('D01 stage=" + value + "')\n"
+
+    insert("$ErrorActionPreference = 'Stop'\n", suffix=stage("entry"))
+    insert("Set-Location -LiteralPath '../data/m08'\n", prefix=stage("location"))
+    for name in ("import", "manifest", "command", "origin"):
+        insert("$stage = '" + name + "'\n", prefix=stage("provenance-" + name))
+    insert("function Assert-M08ExactResolution {\n", prefix=stage("provenance-accepted"))
+    insert("  $direct = @(Get-Command -Name Get-FileHash -All -ErrorAction Stop)\n",
+           suffix=D01_RESOLUTION)
+    insert("Assert-M08ExactResolution\n$digest = ", prefix=stage("resolve-before-digest"),
+           suffix="")
+    insert("$digest = " + DIGEST_EXPRESSION + "\n", prefix=stage("digest"),
+           suffix=(
+               "$kind = if ($null -eq $digest) { 'Null' } elseif ($digest -is [string]) { 'String' } else { 'Other' }\n"
+               "$value = if ($kind -eq 'String' -and $digest -ieq '" + EXPECTED + "') { 'abc' } "
+               "elseif ($kind -eq 'String' -and $digest -ieq '" + CHANGED + "') { 'abd' } else { 'Other' }\n"
+               "[Console]::WriteLine('D01 digest-type=' + $kind + ' value=' + $value)\n"))
+    insert("Assert-M08ExactResolution\n$comparison = ", prefix=stage("resolve-before-verify"))
+    insert("$comparison = " + VERIFY_EXPRESSION + "\n", prefix=stage("verify"),
+           suffix=(
+               "$kind = if ($null -eq $comparison) { 'Null' } elseif ($comparison -is [bool]) { 'Boolean' } else { 'Other' }\n"
+               "$value = if ($kind -eq 'Boolean') { $comparison.ToString() } else { 'Other' }\n"
+               "[Console]::WriteLine('D01 verify-type=' + $kind + ' value=' + $value)\n"))
+    insert("Assert-M08ExactResolution\n[Console]::WriteLine('runtime=", prefix=stage("resolve-after-verify"))
+    insert("[Console]::WriteLine('runtime=", prefix=stage("serialize"))
+    insert("\nexit 0\n", prefix="\n" + stage("complete").rstrip("\n"))
+    return text.encode("ascii")
+
+
+def diagnostic_summary(result):
+    """Bounded whitelist extraction, no raw output or arbitrary names."""
+    combined = (result.stdout + b"\n" + result.stderr).lower()
+    markers = [name for name, needles in D01_MARKERS if any(x in combined for x in needles)]
+    stages, records = [], []
+    truth = rb"(?:True|False)"
+    candidate = (rb"D01 candidate=(?:FunctionInfo|CmdletInfo|AliasInfo|Other)"
+                 + b"".join(b" " + key + b"=" + truth for key in (
+                     b"name", b"type", b"commandType", b"module", b"path", b"base",
+                     b"version", b"guid", b"script", b"file", b"ast", b"implementation")))
+    for line in result.stdout.splitlines():
+        if line.startswith(b"D01 stage="):
+            value = line[10:].decode("ascii", errors="replace")
+            if value in D01_STAGES and len(stages) < len(D01_STAGES):
+                stages.append(value)
+        elif (len(records) < 20 and (
+                re.fullmatch(rb"D01 count=[0-9]{1,2}", line)
+                or re.fullmatch(candidate, line)
+                or re.fullmatch(rb"D01 digest-type=(?:Null|String|Other) value=(?:abc|abd|Other)", line)
+                or re.fullmatch(rb"D01 verify-type=(?:Null|Boolean|Other) value=(?:True|False|Other)", line)
+                or re.fullmatch(rb"runtime=[0-9.]{1,24} utility=[0-9.]{1,24} command=(?:FunctionInfo|CmdletInfo)", line))):
+            records.append(line.decode("ascii"))
+    return (f"status={result.returncode} stdout-bytes={len(result.stdout)} "
+            f"stderr-bytes={len(result.stderr)} markers={','.join(markers) or 'none'} "
+            f"stages={','.join(stages) or 'none'}", records)
+
+
 def check_result(label, fixture, result):
     """Independent strict oracle: reject wrong types, values, status or output."""
     m.require(label in LABELS and fixture in FIXTURES, "M08 exact unknown case")
@@ -111,12 +243,12 @@ def check_result(label, fixture, result):
             digest[1].lower().decode("ascii"), value.decode("ascii"))
 
 
-def run_case(label, fixture):
+def run_case(label, fixture, *, diagnostic=False):
     m.require(sys.platform == "win32" and label in LABELS and fixture in FIXTURES,
               "M08 exact unsupported case")
     executable = m.shell_runtime(label)
     m.utility_preflight(label, executable)
-    content = script(label)
+    content = diagnostic_script(label) if diagnostic else script(label)
     initial = {"note.txt": FIXTURES[fixture], "expected.sha256": m.CHECKSUM}
     with m.owned_tree(initial, {key: False for key in initial}) as (lab, tree):
         path = lab.work / SCRIPT_NAME
@@ -131,7 +263,20 @@ def run_case(label, fixture):
         m.require(dict(os.environ) == parent and m.work_snapshot(lab) == before_work,
                   "M08 exact parent or work mutation")
         m.same_state(before, tree.expect(initial))
-        observed = check_result(label, fixture, result)
+        summary, records = diagnostic_summary(result)
+        mode = "diagnostic" if diagnostic else "original"
+        print(f"M08-D01 label={label} fixture={fixture} mode={mode} "
+              f"script-sha256={hashlib.sha256(content).hexdigest()} {summary} "
+              "native-credit=none", flush=True)
+        for record in records:
+            print(f"M08-D01 label={label} fixture={fixture} mode={mode} {record} "
+                  "native-credit=none", flush=True)
+        if not diagnostic:
+            observed = check_result(label, fixture, result)
+    if diagnostic:
+        print(f"M08-D01 label={label} fixture={fixture} mode=diagnostic "
+              "source-sentinel=unchanged cleanup=verified native-credit=none", flush=True)
+        return None
     # Log only parsed fixed evidence, after external sentinel and cleanup.
     runtime, module, command, digest, comparison = observed
     print(f"M08-EXACT label={label} fixture={fixture} runtime={runtime} utility={module} "
@@ -146,9 +291,30 @@ def run_case(label, fixture):
 def run():
     m.require(sys.platform == "win32", "M08 exact Windows only")
     results = []
+    failures = diagnostics = 0
     for label in LABELS:
         for fixture in ("abc", "abd"):
-            results.append(run_case(label, fixture))
-    m.require(len(results) == 4, "M08 exact process count")
+            try:
+                results.append(run_case(label, fixture))
+            except Exception as exc:
+                failures += 1
+                oracle_failure = isinstance(exc, m.GuardError) and str(exc) in D01_FAILURES
+                print(f"M08-D01 label={label} fixture={fixture} original=HOLD "
+                      f"category={'result-oracle' if oracle_failure else 'preflight-state-or-cleanup'} "
+                      "native-credit=none", flush=True)
+                # Only retry a fixed observation after the original lab's
+                # cleanup succeeded and an actual result oracle rejected it.
+                if oracle_failure:
+                    try:
+                        run_case(label, fixture, diagnostic=True)
+                    except Exception:
+                        print(f"M08-D01 label={label} fixture={fixture} diagnostic=HOLD "
+                              "native-credit=none", flush=True)
+                    else:
+                        diagnostics += 1
+    print(f"M08-D01 summary original-attempts=4 original-verified={len(results)} "
+          f"original-hold={failures} diagnostics-completed={diagnostics} "
+          "native-credit=none", flush=True)
+    m.require(failures == 0 and len(results) == 4, "M08 exact process count")
     print("M08-EXACT summary processes=4 expressions=8 native-credit=none", flush=True)
     return results

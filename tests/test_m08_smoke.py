@@ -413,6 +413,60 @@ foreach ($edition in @('Desktop','Core')) {
         with self.assertRaises(GuardError):
             exact.check_result("Windows PowerShell", "arbitrary", result(0))
 
+    def test_exact_ps_d01_diagnostics_are_bounded_and_fail_closed(self):
+        from unittest.mock import patch
+        from contextlib import redirect_stdout
+        for label in exact.LABELS:
+            original = exact.script(label)
+            diagnostic = exact.diagnostic_script(label)
+            self.assertIn(exact.DIGEST_EXPRESSION.encode("ascii"), diagnostic)
+            self.assertIn(exact.VERIFY_EXPRESSION.encode("ascii"), diagnostic)
+            for guard in (b"exit 31", b"exit 32", b"exit 33", b"exit 34",
+                          b"exit 71", b"exit 72", b"throw 'M08 exact resolution count'",
+                          b"throw 'M08 exact resolution identity'", b"throw 'M08 exact function origin'",
+                          b"throw 'M08 exact cmdlet origin'"):
+                self.assertIn(guard, original)
+                self.assertIn(guard, diagnostic)
+            self.assertEqual(diagnostic.splitlines().count(b"Assert-M08ExactResolution"), 3)
+            self.assertNotIn(b"ExecutionPolicy", diagnostic)
+        summary, records = exact.diagnostic_summary(result(
+            1, b"D01 stage=entry\r\nD01 stage=private-name\nD01 count=2\n"
+            b"D01 digest-type=String value=abc\nsecret path\n",
+            b"ParserError private path M08 exact resolution count"))
+        self.assertIn("status=1", summary)
+        self.assertIn("markers=parser,resolution-count", summary)
+        self.assertIn("stages=entry", summary)
+        self.assertEqual(records, ["D01 count=2", "D01 digest-type=String value=abc"])
+        self.assertNotIn("private", summary + repr(records))
+        calls = []
+
+        def rejected(label, fixture, *, diagnostic=False):
+            calls.append((label, fixture, diagnostic))
+            if not diagnostic:
+                raise GuardError("M08 exact process status")
+            return None
+
+        with patch.object(exact.sys, "platform", "win32"), \
+                patch.object(exact, "run_case", side_effect=rejected), \
+                redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(GuardError, "^M08 exact process count$"):
+                exact.run()
+        self.assertEqual(calls, [(label, fixture, mode) for label in exact.LABELS
+                                 for fixture in ("abc", "abd") for mode in (False, True)])
+        calls.clear()
+
+        def unsafe(label, fixture, *, diagnostic=False):
+            calls.append((label, fixture, diagnostic))
+            raise GuardError("M08 cleanup incomplete")
+
+        with patch.object(exact.sys, "platform", "win32"), \
+                patch.object(exact, "run_case", side_effect=unsafe), \
+                redirect_stdout(io.StringIO()):
+            with self.assertRaises(GuardError):
+                exact.run()
+        self.assertEqual(calls, [(label, fixture, False) for label in exact.LABELS
+                                 for fixture in ("abc", "abd")])
+
     def test_exact_ps_supplemental_native(self):
         if sys.platform != "win32":
             print("M08-EXACT not-applicable POSIX native-credit=none", flush=True)
