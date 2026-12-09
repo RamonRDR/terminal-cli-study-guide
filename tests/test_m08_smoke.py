@@ -12,6 +12,7 @@ import warnings
 import zipfile
 
 from scripts import m08_smoke as m
+from scripts import m08_exact_ps as exact
 from scripts.m04_smoke import GuardError
 from scripts.shell_smoke import cases
 from scripts.validate import ROOT, tracked_regular_files
@@ -355,6 +356,76 @@ foreach ($edition in @('Desktop','Core')) {
             m.same_state(before, tree.expect(initial))
 
 
+    def test_exact_ps_fixed_source_and_oracle(self):
+        # Test the literal source contract and output oracle on every runner.
+        expected_commands = {
+            "(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash",
+            "(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash -ieq "
+            "'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'",
+        }
+        paths, errors = tracked_regular_files(ROOT.resolve(strict=True))
+        self.assertEqual(errors, [])
+        catalog = parse_json(paths["curriculum/command-catalog.json"].read_bytes().decode("utf-8"))
+        claims = [v for record in catalog["records"] for v in record["variants"]
+                  if record["intentId"] in ("m08.archive-integrity.compute-sha256",
+                                            "m08.archive-integrity.verify-sha256")
+                  and v["environmentId"] in ("windows-powershell-5.1", "windows-powershell-7")]
+        self.assertEqual(len(claims), 4)
+        self.assertEqual({v["syntax"] for v in claims}, expected_commands)
+        for label, version, module, command in (
+                ("Windows PowerShell", "5.1.26100.33822", "3.1.0.0", "FunctionInfo"),
+                ("PowerShell 7", "7.6.10", "7.0.0.0", "CmdletInfo")):
+            content = exact.script(label)
+            self.assertIn(m.PS_UTILITY_PROVENANCE.encode("ascii"), content)
+            self.assertIn(b"Get-Command -Name Get-FileHash -All", content)
+            self.assertIn(("$digest = " + exact.DIGEST_EXPRESSION + "\n").encode("ascii"), content)
+            self.assertIn(("$comparison = " + exact.VERIFY_EXPRESSION + "\n").encode("ascii"), content)
+            self.assertEqual(content.splitlines().count(b"Assert-M08ExactResolution"), 3)
+            self.assertNotIn(b"ExecutionPolicy", content)
+            for fixture, digest, boolean in (("abc", exact.EXPECTED, "True"),
+                                             ("abd", exact.CHANGED, "False")):
+                header = f"runtime={version} utility={module} command={command}"
+                lines = [header, f"digest-type=System.String value={digest.upper()}",
+                         f"verify-type=System.Boolean value={boolean}"]
+                good = ("\r\n".join(lines) + "\r\n").encode("ascii")
+                self.assertEqual(exact.check_result(label, fixture, result(0, good)),
+                                 (version, module, command, digest, boolean))
+                self.assertEqual(exact.check_result(label, fixture, result(0, good.replace(b"\r\n", b"\n"))),
+                                 (version, module, command, digest, boolean))
+                bad_outputs = (
+                    good.replace(b"System.String", b"System.Object"),
+                    good.replace(b"System.Boolean", b"System.String"),
+                    good.replace(digest.upper().encode("ascii"), b"0" * 64),
+                    good.replace(boolean.encode("ascii"), b"False" if boolean == "True" else b"True"),
+                    good.replace(command.encode("ascii"), b"AliasInfo"),
+                    good.replace(module.encode("ascii"), b"9.9.9.9"),
+                    good.replace(version.encode("ascii"), b"4.0.0"),
+                    good + b"extra\n", good.rstrip(b"\r\n"), b"",
+                )
+                for bad in bad_outputs:
+                    with self.assertRaises(GuardError):
+                        exact.check_result(label, fixture, result(0, bad))
+                for bad in (result(2, good), result(0, good, b"error")):
+                    with self.assertRaises(GuardError):
+                        exact.check_result(label, fixture, bad)
+        with self.assertRaises(GuardError):
+            exact.script("CMD")
+        with self.assertRaises(GuardError):
+            exact.check_result("Windows PowerShell", "arbitrary", result(0))
+
+    def test_exact_ps_supplemental_native(self):
+        if sys.platform != "win32":
+            print("M08-EXACT not-applicable POSIX native-credit=none", flush=True)
+            return
+        observed = exact.run()
+        self.assertEqual(len(observed), 4)
+        self.assertEqual([(item[2], item[3], item[4]) for item in observed], [
+            ("FunctionInfo", exact.EXPECTED, "True"),
+            ("FunctionInfo", exact.CHANGED, "False"),
+            ("CmdletInfo", exact.EXPECTED, "True"),
+            ("CmdletInfo", exact.CHANGED, "False"),
+        ])
+
     def test_evidence_map_covers_every_variant_without_transferred_credit(self):
         paths, errors = tracked_regular_files(ROOT.resolve(strict=True))
         self.assertEqual(errors, [])
@@ -376,11 +447,26 @@ foreach ($edition in @('Desktop','Core')) {
         self.assertEqual(len({r["variantId"] for r in mapping["records"]}), 720)
         counts = {}
         hashes = {}
+        decisions = {"PENDING": 0, "VERIFIED": 0, "HOLD": 0}
         for v, row in zip(variants, mapping["records"]):
             self.assertEqual((row["environment"], row["catalogStatus"], row["syntax"]),
                              (v["environmentId"], v["status"], v["syntax"]))
-            self.assertFalse(row["nativeCredit"])
-            self.assertEqual(row["candidateEvidence"], "PENDING")
+            if row["classification"] == "planned-gap":
+                hold = (v["environmentId"] in ("windows-powershell-5.1", "windows-powershell-7")
+                        and v["variantId"].startswith(("m08.archive-integrity.compute-sha256.",
+                                                       "m08.archive-integrity.verify-sha256.")))
+                decision = "HOLD" if hold else "VERIFIED"
+                self.assertIs(row["nativeCredit"], not hold)
+                self.assertEqual(v["status"], "planned-native" if hold else "native-verified")
+                self.assertEqual(row["adjudication"]["decision"], decision)
+                self.assertEqual(row["adjudication"]["harnessBlob"], blob("scripts/m08_smoke.py"))
+            else:
+                decision = "PENDING"
+                self.assertIs(row["nativeCredit"], False)
+                self.assertNotIn("adjudication", row)
+                self.assertNotEqual(v["status"], "native-verified")
+            self.assertEqual(row["candidateEvidence"], decision)
+            decisions[decision] += 1
             self.assertIn(str(row["baselineJob"]), mapping["baseline"]["logNonblankLines"])
             counts[row["classification"]] = counts.get(row["classification"], 0) + 1
             for item in row["relatedHarnesses"] + [{"path": h["source"], "blob": h["blob"]}
@@ -399,6 +485,7 @@ foreach ($edition in @('Desktop','Core')) {
             else:
                 self.assertIsNone(row["exactBaseline"])
             self.assertEqual("planned" in row, row["classification"] == "planned-gap")
+        self.assertEqual(decisions, {"PENDING": 696, "VERIFIED": 20, "HOLD": 4})
         self.assertEqual(counts, mapping["counts"])
         self.assertEqual(counts, {"related-source-only": 615, "no-exact-variant": 53,
                                   "baseline-exact-candidate": 6, "lexical-hint-only": 22,
