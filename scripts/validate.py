@@ -36,7 +36,8 @@ def required_groups():
                  "docs/specs/processes-permissions/README",
                  "docs/specs/shell-scripting-automation/README",
                  "docs/specs/developer-tools-professional-cli/README",
-                 "docs/specs/practical-projects/README"] + [
+                 "docs/specs/practical-projects/README",
+                 "docs/specs/command-reference/README"] + [
         "docs/specs/project-foundation/" + n for n in SPEC_DOCS
     ] + ["docs/adr/" + str(i).zfill(4) + "-" + n
          for i, n in enumerate(ADR_SLUGS, 1)]:

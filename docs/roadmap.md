@@ -11,8 +11,8 @@
 - 06 · Processes & Permissions: closed
 - 07 · Shell Scripting & Automation: closed
 - 08 · Professional Developer CLI: closed
-- 09 · Practical Projects: 09A scope approved (projects and validation pending)
-- 10 · Command Reference: planned
+- 09 · Practical Projects: closed
+- 10 · Command Reference: 10A planning (implementation pending)
 - 11 · Quizzes & Challenges: planned
 - 12 · Technical Interviews: planned
 - 13 · Mock Interviews: planned
@@ -71,3 +71,13 @@ Sprint 08 CLOSED on 2026-12-06, AC-08.01–24 accepted, 24/24. PR #9 signed squa
 09A approved documentation-only scope: eight existing M07 projects (3 Junior / 3 Mid-level / 2 Senior), 24 future localized files, 240 proposed required sections. Current 58 published / 30 planned and 174 lesson blobs; target 66/22 and 24 project files only after 09B materialization. 40 planned mandatory native slots (Ubuntu 8, macOS 12, Windows 20), eight documentary combinations without native credit, three supplemental P06 Python stdlib runs separately counted; no M07 execution yet. 15 tasks, 24 acceptance criteria pending. Project-specific structural validation planned in 09B without contract/schema 0.2.0 change; 09C one added CI step, no artificial test quota. Preserve all historical gates, Standard, 88 IDs, 264 paths, 154 historical unit methods per runner. 09B–09E require separate approvals.
 
 [M07](specs/practical-projects/README.md).
+
+## Sprint 09 · CLOSED / Sprint 10A
+
+Sprint 09 CLOSED on 2026-12-07, AC-09.01–24 PASS (24/24). PR #10 signed squash, single parent, identical approved tree, automatic branch deletion, protected main and Ruleset 28407104 unchanged. Actual post-merge CI attempt 1 SUCCESS: 498/498 unit executions (166 per runner), 57/57 steps, 40/40 native M07 slots, 170 calls, six shell probes, 40 evidence records; eight documentary combinations no native credit; three separate Python groups/nine calls/three probes. M00–M06 retained, M04 106/106 of 108 planned with two PS5.1 illustrative, M05 30/30 scheduling documentary, M06 24/24. 174 prior lessons plus 24 M07 localized project files/240 sections = 198, 66 published/22 planned, 88 IDs/264 paths, Standard 0.2.0. 27 historical findings remain CLOSED; CR-09.01/CI-09.01/CI-09.02 CLOSED; CMD internal cause not isolated; OBS-07.01/OBS-08.01 OPEN nonblocking. All prior limitations retained; no separate Codex security review. 10/19 milestones accepted (including discovery).
+
+Main `2d37762c6d74112c6d29246b352d16b4594b3d04` · tree `116a627e0b98f6916edb2d531f19fabedfc39d4a` · parent `7c8f0b5e713932ace9cdc2175f2b127e13c668fc` · manifest `43007c990ad37af17a2b1d4e61c2c7b7c2bc130a` · [Closure / Encerramento / Cierre](https://github.com/RamonRDR/terminal-cli-study-guide/pull/10#issuecomment-7485729636) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/47843765700) · [Audit](https://github.com/RamonRDR/terminal-cli-study-guide/pull/10#issuecomment-7485008582).
+
+10A planning only: 14 existing M08 categories/120 proposed intent IDs, 42 future localized files, independent canonical catalog/schema, 720 planned compatibility classifications, 12 proposed archive/hash native gap slots (2/4/6). 80 published/8 planned and 240 localized curricular files are targets after 10B only; no M08 materialization, code or CI in 10A. 24 acceptance criteria pending. 10B–10E separately authorized.
+
+[M08](specs/command-reference/README.md).

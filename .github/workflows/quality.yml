@@ -58,3 +58,5 @@ jobs:
         run: python -m scripts.m06_smoke
       - name: Fixed M07 practical project scenarios
         run: python -m scripts.m07_smoke
+      - name: Fixed M08 archive and integrity scenarios
+        run: python -m scripts.m08_smoke
