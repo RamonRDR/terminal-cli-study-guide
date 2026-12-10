@@ -1,0 +1,3288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Terminal & CLI assessment catalog 1.0.0 (Sprint 11)",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "guideId",
+    "profile",
+    "locales",
+    "environments",
+    "labels",
+    "records"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "guideId": {
+      "const": "terminal-cli-study-guide"
+    },
+    "profile": {
+      "const": "Standard"
+    },
+    "locales": {
+      "const": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "environments": {
+      "const": [
+        "ubuntu-bash",
+        "macos-bash",
+        "macos-zsh",
+        "windows-cmd",
+        "windows-powershell-5.1",
+        "windows-powershell-7"
+      ]
+    },
+    "labels": {
+      "type": "object",
+      "required": [
+        "guide",
+        "objective",
+        "prerequisites",
+        "instructions",
+        "questions",
+        "answers",
+        "challenges",
+        "navigation",
+        "previous",
+        "next",
+        "difficulty",
+        "seniority",
+        "format",
+        "sources",
+        "fixture",
+        "task",
+        "solution",
+        "positive",
+        "negative",
+        "repeat",
+        "deliverables",
+        "rubric",
+        "answer",
+        "coverage",
+        "safety",
+        "choice",
+        "boolean",
+        "text",
+        "manual",
+        "foundational",
+        "intermediate",
+        "advanced",
+        "junior",
+        "mid-level",
+        "senior",
+        "native",
+        "documentary",
+        "trueFalse",
+        "exactText",
+        "quizIntro",
+        "challengeIntro",
+        "score"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "guide": {
+          "$ref": "#/$defs/localized"
+        },
+        "objective": {
+          "$ref": "#/$defs/localized"
+        },
+        "prerequisites": {
+          "$ref": "#/$defs/localized"
+        },
+        "instructions": {
+          "$ref": "#/$defs/localized"
+        },
+        "questions": {
+          "$ref": "#/$defs/localized"
+        },
+        "answers": {
+          "$ref": "#/$defs/localized"
+        },
+        "challenges": {
+          "$ref": "#/$defs/localized"
+        },
+        "navigation": {
+          "$ref": "#/$defs/localized"
+        },
+        "previous": {
+          "$ref": "#/$defs/localized"
+        },
+        "next": {
+          "$ref": "#/$defs/localized"
+        },
+        "difficulty": {
+          "$ref": "#/$defs/localized"
+        },
+        "seniority": {
+          "$ref": "#/$defs/localized"
+        },
+        "format": {
+          "$ref": "#/$defs/localized"
+        },
+        "sources": {
+          "$ref": "#/$defs/localized"
+        },
+        "fixture": {
+          "$ref": "#/$defs/localized"
+        },
+        "task": {
+          "$ref": "#/$defs/localized"
+        },
+        "solution": {
+          "$ref": "#/$defs/localized"
+        },
+        "positive": {
+          "$ref": "#/$defs/localized"
+        },
+        "negative": {
+          "$ref": "#/$defs/localized"
+        },
+        "repeat": {
+          "$ref": "#/$defs/localized"
+        },
+        "deliverables": {
+          "$ref": "#/$defs/localized"
+        },
+        "rubric": {
+          "$ref": "#/$defs/localized"
+        },
+        "answer": {
+          "$ref": "#/$defs/localized"
+        },
+        "coverage": {
+          "$ref": "#/$defs/localized"
+        },
+        "safety": {
+          "$ref": "#/$defs/localized"
+        },
+        "choice": {
+          "$ref": "#/$defs/localized"
+        },
+        "boolean": {
+          "$ref": "#/$defs/localized"
+        },
+        "text": {
+          "$ref": "#/$defs/localized"
+        },
+        "manual": {
+          "$ref": "#/$defs/localized"
+        },
+        "foundational": {
+          "$ref": "#/$defs/localized"
+        },
+        "intermediate": {
+          "$ref": "#/$defs/localized"
+        },
+        "advanced": {
+          "$ref": "#/$defs/localized"
+        },
+        "junior": {
+          "$ref": "#/$defs/localized"
+        },
+        "mid-level": {
+          "$ref": "#/$defs/localized"
+        },
+        "senior": {
+          "$ref": "#/$defs/localized"
+        },
+        "native": {
+          "$ref": "#/$defs/localized"
+        },
+        "documentary": {
+          "$ref": "#/$defs/localized"
+        },
+        "trueFalse": {
+          "$ref": "#/$defs/localized"
+        },
+        "exactText": {
+          "$ref": "#/$defs/localized"
+        },
+        "quizIntro": {
+          "$ref": "#/$defs/localized"
+        },
+        "challengeIntro": {
+          "$ref": "#/$defs/localized"
+        },
+        "score": {
+          "$ref": "#/$defs/localized"
+        }
+      }
+    },
+    "records": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/choice"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QJ01"
+                },
+                "entryId": {
+                  "const": "m09.quiz-junior"
+                },
+                "order": {
+                  "const": 1
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "choice"
+                },
+                "difficulty": {
+                  "const": "foundational"
+                },
+                "recommendedSeniority": {
+                  "const": "junior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m00.terminal-concepts"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/choice"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QJ02"
+                },
+                "entryId": {
+                  "const": "m09.quiz-junior"
+                },
+                "order": {
+                  "const": 2
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "choice"
+                },
+                "difficulty": {
+                  "const": "foundational"
+                },
+                "recommendedSeniority": {
+                  "const": "junior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m00.shell-selection"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/choice"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QJ03"
+                },
+                "entryId": {
+                  "const": "m09.quiz-junior"
+                },
+                "order": {
+                  "const": 3
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "choice"
+                },
+                "difficulty": {
+                  "const": "foundational"
+                },
+                "recommendedSeniority": {
+                  "const": "junior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m00.command-anatomy"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/choice"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QJ04"
+                },
+                "entryId": {
+                  "const": "m09.quiz-junior"
+                },
+                "order": {
+                  "const": 4
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "choice"
+                },
+                "difficulty": {
+                  "const": "intermediate"
+                },
+                "recommendedSeniority": {
+                  "const": "junior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m00.quoting-escaping"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/choice"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QJ05"
+                },
+                "entryId": {
+                  "const": "m09.quiz-junior"
+                },
+                "order": {
+                  "const": 5
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "choice"
+                },
+                "difficulty": {
+                  "const": "foundational"
+                },
+                "recommendedSeniority": {
+                  "const": "junior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m01.paths"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/choice"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QJ06"
+                },
+                "entryId": {
+                  "const": "m09.quiz-junior"
+                },
+                "order": {
+                  "const": 6
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "choice"
+                },
+                "difficulty": {
+                  "const": "foundational"
+                },
+                "recommendedSeniority": {
+                  "const": "junior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m01.listing"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/choice"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QJ07"
+                },
+                "entryId": {
+                  "const": "m09.quiz-junior"
+                },
+                "order": {
+                  "const": 7
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "choice"
+                },
+                "difficulty": {
+                  "const": "foundational"
+                },
+                "recommendedSeniority": {
+                  "const": "junior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m01.copy-move"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/choice"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QJ08"
+                },
+                "entryId": {
+                  "const": "m09.quiz-junior"
+                },
+                "order": {
+                  "const": 8
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "choice"
+                },
+                "difficulty": {
+                  "const": "intermediate"
+                },
+                "recommendedSeniority": {
+                  "const": "junior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m02.redirection"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/boolean"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QJ09"
+                },
+                "entryId": {
+                  "const": "m09.quiz-junior"
+                },
+                "order": {
+                  "const": 9
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "boolean"
+                },
+                "difficulty": {
+                  "const": "foundational"
+                },
+                "recommendedSeniority": {
+                  "const": "junior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m01.delete-safely"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/boolean"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QJ10"
+                },
+                "entryId": {
+                  "const": "m09.quiz-junior"
+                },
+                "order": {
+                  "const": 10
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "boolean"
+                },
+                "difficulty": {
+                  "const": "foundational"
+                },
+                "recommendedSeniority": {
+                  "const": "junior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m03.environment"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QJ11"
+                },
+                "entryId": {
+                  "const": "m09.quiz-junior"
+                },
+                "order": {
+                  "const": 11
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "text"
+                },
+                "difficulty": {
+                  "const": "foundational"
+                },
+                "recommendedSeniority": {
+                  "const": "junior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m00.exit-status"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QJ12"
+                },
+                "entryId": {
+                  "const": "m09.quiz-junior"
+                },
+                "order": {
+                  "const": 12
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "text"
+                },
+                "difficulty": {
+                  "const": "foundational"
+                },
+                "recommendedSeniority": {
+                  "const": "junior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m08.command-discovery"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/choice"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QM01"
+                },
+                "entryId": {
+                  "const": "m09.quiz-mid"
+                },
+                "order": {
+                  "const": 1
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "choice"
+                },
+                "difficulty": {
+                  "const": "foundational"
+                },
+                "recommendedSeniority": {
+                  "const": "mid-level"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m02.streams"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/choice"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QM02"
+                },
+                "entryId": {
+                  "const": "m09.quiz-mid"
+                },
+                "order": {
+                  "const": 2
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "choice"
+                },
+                "difficulty": {
+                  "const": "intermediate"
+                },
+                "recommendedSeniority": {
+                  "const": "mid-level"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m02.pipelines"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/choice"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QM03"
+                },
+                "entryId": {
+                  "const": "m09.quiz-mid"
+                },
+                "order": {
+                  "const": 3
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "choice"
+                },
+                "difficulty": {
+                  "const": "intermediate"
+                },
+                "recommendedSeniority": {
+                  "const": "mid-level"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m02.filter-text"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/choice"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QM04"
+                },
+                "entryId": {
+                  "const": "m09.quiz-mid"
+                },
+                "order": {
+                  "const": 4
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "choice"
+                },
+                "difficulty": {
+                  "const": "intermediate"
+                },
+                "recommendedSeniority": {
+                  "const": "mid-level"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m02.encoding"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/choice"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QM05"
+                },
+                "entryId": {
+                  "const": "m09.quiz-mid"
+                },
+                "order": {
+                  "const": 5
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "choice"
+                },
+                "difficulty": {
+                  "const": "intermediate"
+                },
+                "recommendedSeniority": {
+                  "const": "mid-level"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m03.path-variable"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/choice"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QM06"
+                },
+                "entryId": {
+                  "const": "m09.quiz-mid"
+                },
+                "order": {
+                  "const": 6
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "choice"
+                },
+                "difficulty": {
+                  "const": "intermediate"
+                },
+                "recommendedSeniority": {
+                  "const": "mid-level"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m03.variable-scope"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/choice"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QM07"
+                },
+                "entryId": {
+                  "const": "m09.quiz-mid"
+                },
+                "order": {
+                  "const": 7
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "choice"
+                },
+                "difficulty": {
+                  "const": "intermediate"
+                },
+                "recommendedSeniority": {
+                  "const": "mid-level"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m04.error-diagnostics"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/choice"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QM08"
+                },
+                "entryId": {
+                  "const": "m09.quiz-mid"
+                },
+                "order": {
+                  "const": 8
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "choice"
+                },
+                "difficulty": {
+                  "const": "intermediate"
+                },
+                "recommendedSeniority": {
+                  "const": "mid-level"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m05.script-arguments"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/boolean"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QM09"
+                },
+                "entryId": {
+                  "const": "m09.quiz-mid"
+                },
+                "order": {
+                  "const": 9
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "boolean"
+                },
+                "difficulty": {
+                  "const": "intermediate"
+                },
+                "recommendedSeniority": {
+                  "const": "mid-level"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m04.permissions"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/boolean"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QM10"
+                },
+                "entryId": {
+                  "const": "m09.quiz-mid"
+                },
+                "order": {
+                  "const": 10
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "boolean"
+                },
+                "difficulty": {
+                  "const": "foundational"
+                },
+                "recommendedSeniority": {
+                  "const": "mid-level"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m05.scheduling"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QM11"
+                },
+                "entryId": {
+                  "const": "m09.quiz-mid"
+                },
+                "order": {
+                  "const": 11
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "text"
+                },
+                "difficulty": {
+                  "const": "intermediate"
+                },
+                "recommendedSeniority": {
+                  "const": "mid-level"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m02.transform-text"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QM12"
+                },
+                "entryId": {
+                  "const": "m09.quiz-mid"
+                },
+                "order": {
+                  "const": 12
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "text"
+                },
+                "difficulty": {
+                  "const": "intermediate"
+                },
+                "recommendedSeniority": {
+                  "const": "mid-level"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m05.error-handling"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/choice"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QS01"
+                },
+                "entryId": {
+                  "const": "m09.quiz-senior"
+                },
+                "order": {
+                  "const": 1
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "choice"
+                },
+                "difficulty": {
+                  "const": "advanced"
+                },
+                "recommendedSeniority": {
+                  "const": "senior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m04.stop-process"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/choice"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QS02"
+                },
+                "entryId": {
+                  "const": "m09.quiz-senior"
+                },
+                "order": {
+                  "const": 2
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "choice"
+                },
+                "difficulty": {
+                  "const": "intermediate"
+                },
+                "recommendedSeniority": {
+                  "const": "senior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m04.network-diagnostics"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/choice"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QS03"
+                },
+                "entryId": {
+                  "const": "m09.quiz-senior"
+                },
+                "order": {
+                  "const": 3
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "choice"
+                },
+                "difficulty": {
+                  "const": "advanced"
+                },
+                "recommendedSeniority": {
+                  "const": "senior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m05.portable-automation"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/choice"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QS04"
+                },
+                "entryId": {
+                  "const": "m09.quiz-senior"
+                },
+                "order": {
+                  "const": 4
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "choice"
+                },
+                "difficulty": {
+                  "const": "advanced"
+                },
+                "recommendedSeniority": {
+                  "const": "senior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m05.idempotency"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/choice"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QS05"
+                },
+                "entryId": {
+                  "const": "m09.quiz-senior"
+                },
+                "order": {
+                  "const": 5
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "choice"
+                },
+                "difficulty": {
+                  "const": "advanced"
+                },
+                "recommendedSeniority": {
+                  "const": "senior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m06.structured-data"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/choice"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QS06"
+                },
+                "entryId": {
+                  "const": "m09.quiz-senior"
+                },
+                "order": {
+                  "const": 6
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "choice"
+                },
+                "difficulty": {
+                  "const": "advanced"
+                },
+                "recommendedSeniority": {
+                  "const": "senior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m06.local-app"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/choice"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QS07"
+                },
+                "entryId": {
+                  "const": "m09.quiz-senior"
+                },
+                "order": {
+                  "const": 7
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "choice"
+                },
+                "difficulty": {
+                  "const": "advanced"
+                },
+                "recommendedSeniority": {
+                  "const": "senior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m08.archive-integrity"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/choice"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QS08"
+                },
+                "entryId": {
+                  "const": "m09.quiz-senior"
+                },
+                "order": {
+                  "const": 8
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "choice"
+                },
+                "difficulty": {
+                  "const": "advanced"
+                },
+                "recommendedSeniority": {
+                  "const": "senior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m07.resilient-automation-pipeline"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/boolean"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QS09"
+                },
+                "entryId": {
+                  "const": "m09.quiz-senior"
+                },
+                "order": {
+                  "const": 9
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "boolean"
+                },
+                "difficulty": {
+                  "const": "advanced"
+                },
+                "recommendedSeniority": {
+                  "const": "senior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m06.professional-practice"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/boolean"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QS10"
+                },
+                "entryId": {
+                  "const": "m09.quiz-senior"
+                },
+                "order": {
+                  "const": 10
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "boolean"
+                },
+                "difficulty": {
+                  "const": "intermediate"
+                },
+                "recommendedSeniority": {
+                  "const": "senior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m04.jobs"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QS11"
+                },
+                "entryId": {
+                  "const": "m09.quiz-senior"
+                },
+                "order": {
+                  "const": 11
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "text"
+                },
+                "difficulty": {
+                  "const": "advanced"
+                },
+                "recommendedSeniority": {
+                  "const": "senior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m08.archive-integrity"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "QS12"
+                },
+                "entryId": {
+                  "const": "m09.quiz-senior"
+                },
+                "order": {
+                  "const": 12
+                },
+                "kind": {
+                  "const": "quiz"
+                },
+                "format": {
+                  "const": "text"
+                },
+                "difficulty": {
+                  "const": "advanced"
+                },
+                "recommendedSeniority": {
+                  "const": "senior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m06.reproducibility"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/nativeChallenge"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "CJ01"
+                },
+                "entryId": {
+                  "const": "m09.challenges"
+                },
+                "order": {
+                  "const": 1
+                },
+                "kind": {
+                  "const": "challenge"
+                },
+                "format": {
+                  "const": "manual"
+                },
+                "difficulty": {
+                  "const": "foundational"
+                },
+                "recommendedSeniority": {
+                  "const": "junior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m00.quoting-escaping",
+                    "m01.metadata-links",
+                    "m02.read-text"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/documentaryChallenge"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "CJ02"
+                },
+                "entryId": {
+                  "const": "m09.challenges"
+                },
+                "order": {
+                  "const": 2
+                },
+                "kind": {
+                  "const": "challenge"
+                },
+                "format": {
+                  "const": "manual"
+                },
+                "difficulty": {
+                  "const": "foundational"
+                },
+                "recommendedSeniority": {
+                  "const": "junior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m01.paths",
+                    "m01.navigation",
+                    "m06.workspace-layout"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/documentaryChallenge"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "CJ03"
+                },
+                "entryId": {
+                  "const": "m09.challenges"
+                },
+                "order": {
+                  "const": 3
+                },
+                "kind": {
+                  "const": "challenge"
+                },
+                "format": {
+                  "const": "manual"
+                },
+                "difficulty": {
+                  "const": "intermediate"
+                },
+                "recommendedSeniority": {
+                  "const": "junior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m02.filter-text",
+                    "m02.transform-text"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/documentaryChallenge"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "CJ04"
+                },
+                "entryId": {
+                  "const": "m09.challenges"
+                },
+                "order": {
+                  "const": 4
+                },
+                "kind": {
+                  "const": "challenge"
+                },
+                "format": {
+                  "const": "manual"
+                },
+                "difficulty": {
+                  "const": "foundational"
+                },
+                "recommendedSeniority": {
+                  "const": "junior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m03.environment",
+                    "m03.shell-history",
+                    "m04.identity"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/nativeChallenge"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "CM01"
+                },
+                "entryId": {
+                  "const": "m09.challenges"
+                },
+                "order": {
+                  "const": 5
+                },
+                "kind": {
+                  "const": "challenge"
+                },
+                "format": {
+                  "const": "manual"
+                },
+                "difficulty": {
+                  "const": "intermediate"
+                },
+                "recommendedSeniority": {
+                  "const": "mid-level"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m02.streams",
+                    "m05.script-arguments",
+                    "m05.error-handling"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/documentaryChallenge"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "CM02"
+                },
+                "entryId": {
+                  "const": "m09.challenges"
+                },
+                "order": {
+                  "const": 6
+                },
+                "kind": {
+                  "const": "challenge"
+                },
+                "format": {
+                  "const": "manual"
+                },
+                "difficulty": {
+                  "const": "intermediate"
+                },
+                "recommendedSeniority": {
+                  "const": "mid-level"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m03.path-variable",
+                    "m06.tool-discovery",
+                    "m04.troubleshooting"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/documentaryChallenge"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "CM03"
+                },
+                "entryId": {
+                  "const": "m09.challenges"
+                },
+                "order": {
+                  "const": 7
+                },
+                "kind": {
+                  "const": "challenge"
+                },
+                "format": {
+                  "const": "manual"
+                },
+                "difficulty": {
+                  "const": "intermediate"
+                },
+                "recommendedSeniority": {
+                  "const": "mid-level"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m02.encoding",
+                    "m06.structured-data",
+                    "m02.pipelines"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/documentaryChallenge"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "CM04"
+                },
+                "entryId": {
+                  "const": "m09.challenges"
+                },
+                "order": {
+                  "const": 8
+                },
+                "kind": {
+                  "const": "challenge"
+                },
+                "format": {
+                  "const": "manual"
+                },
+                "difficulty": {
+                  "const": "intermediate"
+                },
+                "recommendedSeniority": {
+                  "const": "mid-level"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m05.scheduling",
+                    "m05.logging",
+                    "m05.conditions"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/nativeChallenge"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "CS01"
+                },
+                "entryId": {
+                  "const": "m09.challenges"
+                },
+                "order": {
+                  "const": 9
+                },
+                "kind": {
+                  "const": "challenge"
+                },
+                "format": {
+                  "const": "manual"
+                },
+                "difficulty": {
+                  "const": "advanced"
+                },
+                "recommendedSeniority": {
+                  "const": "senior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m08.archive-integrity",
+                    "m07.backup-restore-utility"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/documentaryChallenge"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "CS02"
+                },
+                "entryId": {
+                  "const": "m09.challenges"
+                },
+                "order": {
+                  "const": 10
+                },
+                "kind": {
+                  "const": "challenge"
+                },
+                "format": {
+                  "const": "manual"
+                },
+                "difficulty": {
+                  "const": "advanced"
+                },
+                "recommendedSeniority": {
+                  "const": "senior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m04.processes",
+                    "m04.stop-process",
+                    "m06.local-app"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/documentaryChallenge"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "CS03"
+                },
+                "entryId": {
+                  "const": "m09.challenges"
+                },
+                "order": {
+                  "const": 11
+                },
+                "kind": {
+                  "const": "challenge"
+                },
+                "format": {
+                  "const": "manual"
+                },
+                "difficulty": {
+                  "const": "advanced"
+                },
+                "recommendedSeniority": {
+                  "const": "senior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m05.idempotency",
+                    "m07.resilient-automation-pipeline",
+                    "m06.professional-practice"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/documentaryChallenge"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "CS04"
+                },
+                "entryId": {
+                  "const": "m09.challenges"
+                },
+                "order": {
+                  "const": 12
+                },
+                "kind": {
+                  "const": "challenge"
+                },
+                "format": {
+                  "const": "manual"
+                },
+                "difficulty": {
+                  "const": "advanced"
+                },
+                "recommendedSeniority": {
+                  "const": "senior"
+                },
+                "sourceIds": {
+                  "const": [
+                    "m04.network-diagnostics",
+                    "m06.reproducibility",
+                    "m07.cross-platform-health-check"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "items": false,
+      "minItems": 48,
+      "maxItems": 48
+    }
+  },
+  "$defs": {
+    "localized": {
+      "type": "object",
+      "required": [
+        "en",
+        "pt-BR",
+        "es"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "pt-BR": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "es": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "required": [
+        "id",
+        "entryId",
+        "order",
+        "kind",
+        "format",
+        "difficulty",
+        "recommendedSeniority",
+        "title",
+        "objective",
+        "sourceIds",
+        "execution",
+        "evidence",
+        "prompt",
+        "explanation",
+        "options",
+        "answer"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[QC][JMS][0-9]{2}$"
+        },
+        "entryId": {
+          "enum": [
+            "m09.quiz-junior",
+            "m09.quiz-mid",
+            "m09.quiz-senior",
+            "m09.challenges"
+          ]
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "kind": {
+          "const": "quiz"
+        },
+        "format": {
+          "const": "choice"
+        },
+        "difficulty": {
+          "enum": [
+            "foundational",
+            "intermediate",
+            "advanced"
+          ]
+        },
+        "recommendedSeniority": {
+          "enum": [
+            "junior",
+            "mid-level",
+            "senior"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/localized"
+        },
+        "objective": {
+          "$ref": "#/$defs/localized"
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^m0[0-8]\\.[a-z0-9-]+$"
+          },
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "execution": {
+          "const": "deterministic"
+        },
+        "evidence": {
+          "const": []
+        },
+        "prompt": {
+          "$ref": "#/$defs/localized"
+        },
+        "explanation": {
+          "$ref": "#/$defs/localized"
+        },
+        "options": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "text"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "A"
+                },
+                "text": {
+                  "$ref": "#/$defs/localized"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "text"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "B"
+                },
+                "text": {
+                  "$ref": "#/$defs/localized"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "text"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "C"
+                },
+                "text": {
+                  "$ref": "#/$defs/localized"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "text"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "D"
+                },
+                "text": {
+                  "$ref": "#/$defs/localized"
+                }
+              }
+            }
+          ],
+          "items": false,
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "answer": {
+          "type": "object",
+          "required": [
+            "kind",
+            "optionId"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "choice"
+            },
+            "optionId": {
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "boolean": {
+      "type": "object",
+      "required": [
+        "id",
+        "entryId",
+        "order",
+        "kind",
+        "format",
+        "difficulty",
+        "recommendedSeniority",
+        "title",
+        "objective",
+        "sourceIds",
+        "execution",
+        "evidence",
+        "prompt",
+        "explanation",
+        "answer"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[QC][JMS][0-9]{2}$"
+        },
+        "entryId": {
+          "enum": [
+            "m09.quiz-junior",
+            "m09.quiz-mid",
+            "m09.quiz-senior",
+            "m09.challenges"
+          ]
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "kind": {
+          "const": "quiz"
+        },
+        "format": {
+          "const": "boolean"
+        },
+        "difficulty": {
+          "enum": [
+            "foundational",
+            "intermediate",
+            "advanced"
+          ]
+        },
+        "recommendedSeniority": {
+          "enum": [
+            "junior",
+            "mid-level",
+            "senior"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/localized"
+        },
+        "objective": {
+          "$ref": "#/$defs/localized"
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^m0[0-8]\\.[a-z0-9-]+$"
+          },
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "execution": {
+          "const": "deterministic"
+        },
+        "evidence": {
+          "const": []
+        },
+        "prompt": {
+          "$ref": "#/$defs/localized"
+        },
+        "explanation": {
+          "$ref": "#/$defs/localized"
+        },
+        "answer": {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "boolean"
+            },
+            "value": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "text": {
+      "type": "object",
+      "required": [
+        "id",
+        "entryId",
+        "order",
+        "kind",
+        "format",
+        "difficulty",
+        "recommendedSeniority",
+        "title",
+        "objective",
+        "sourceIds",
+        "execution",
+        "evidence",
+        "prompt",
+        "explanation",
+        "answer"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[QC][JMS][0-9]{2}$"
+        },
+        "entryId": {
+          "enum": [
+            "m09.quiz-junior",
+            "m09.quiz-mid",
+            "m09.quiz-senior",
+            "m09.challenges"
+          ]
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "kind": {
+          "const": "quiz"
+        },
+        "format": {
+          "const": "text"
+        },
+        "difficulty": {
+          "enum": [
+            "foundational",
+            "intermediate",
+            "advanced"
+          ]
+        },
+        "recommendedSeniority": {
+          "enum": [
+            "junior",
+            "mid-level",
+            "senior"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/localized"
+        },
+        "objective": {
+          "$ref": "#/$defs/localized"
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^m0[0-8]\\.[a-z0-9-]+$"
+          },
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "execution": {
+          "const": "deterministic"
+        },
+        "evidence": {
+          "const": []
+        },
+        "prompt": {
+          "$ref": "#/$defs/localized"
+        },
+        "explanation": {
+          "$ref": "#/$defs/localized"
+        },
+        "answer": {
+          "type": "object",
+          "required": [
+            "kind",
+            "accepted",
+            "normalization"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "text"
+            },
+            "accepted": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^\\r\\n]+$"
+              },
+              "minItems": 1,
+              "maxItems": 1,
+              "uniqueItems": true
+            },
+            "normalization": {
+              "const": "exact"
+            }
+          }
+        }
+      }
+    },
+    "rubric": {
+      "type": "object",
+      "required": [
+        "criteria",
+        "scoreBands",
+        "criticalSafetyDisqualifies"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "criteria": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "points",
+                "evidenceField",
+                "description"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "F1"
+                },
+                "points": {
+                  "const": 20
+                },
+                "evidenceField": {
+                  "const": "task"
+                },
+                "description": {
+                  "$ref": "#/$defs/localized"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "points",
+                "evidenceField",
+                "description"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "F2"
+                },
+                "points": {
+                  "const": 15
+                },
+                "evidenceField": {
+                  "const": "positive"
+                },
+                "description": {
+                  "$ref": "#/$defs/localized"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "points",
+                "evidenceField",
+                "description"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "S1"
+                },
+                "points": {
+                  "const": 15
+                },
+                "evidenceField": {
+                  "const": "safety"
+                },
+                "description": {
+                  "$ref": "#/$defs/localized"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "points",
+                "evidenceField",
+                "description"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "S2"
+                },
+                "points": {
+                  "const": 10
+                },
+                "evidenceField": {
+                  "const": "safety"
+                },
+                "description": {
+                  "$ref": "#/$defs/localized"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "points",
+                "evidenceField",
+                "description"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "V1"
+                },
+                "points": {
+                  "const": 10
+                },
+                "evidenceField": {
+                  "const": "positive"
+                },
+                "description": {
+                  "$ref": "#/$defs/localized"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "points",
+                "evidenceField",
+                "description"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "V2"
+                },
+                "points": {
+                  "const": 10
+                },
+                "evidenceField": {
+                  "const": "negative"
+                },
+                "description": {
+                  "$ref": "#/$defs/localized"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "points",
+                "evidenceField",
+                "description"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "R1"
+                },
+                "points": {
+                  "const": 10
+                },
+                "evidenceField": {
+                  "const": "repeat"
+                },
+                "description": {
+                  "$ref": "#/$defs/localized"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "points",
+                "evidenceField",
+                "description"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "R2"
+                },
+                "points": {
+                  "const": 5
+                },
+                "evidenceField": {
+                  "const": "safety"
+                },
+                "description": {
+                  "$ref": "#/$defs/localized"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "points",
+                "evidenceField",
+                "description"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "D1"
+                },
+                "points": {
+                  "const": 5
+                },
+                "evidenceField": {
+                  "const": "deliverables"
+                },
+                "description": {
+                  "$ref": "#/$defs/localized"
+                }
+              }
+            }
+          ],
+          "items": false,
+          "minItems": 9,
+          "maxItems": 9
+        },
+        "scoreBands": {
+          "const": [
+            {
+              "min": 80,
+              "max": 100,
+              "result": "pass"
+            },
+            {
+              "min": 60,
+              "max": 79,
+              "result": "revision"
+            },
+            {
+              "min": 0,
+              "max": 59,
+              "result": "insufficient"
+            }
+          ]
+        },
+        "criticalSafetyDisqualifies": {
+          "const": true
+        }
+      }
+    },
+    "nativeChallenge": {
+      "type": "object",
+      "required": [
+        "id",
+        "entryId",
+        "order",
+        "kind",
+        "format",
+        "difficulty",
+        "recommendedSeniority",
+        "title",
+        "objective",
+        "sourceIds",
+        "execution",
+        "evidence",
+        "fixture",
+        "task",
+        "solution",
+        "positive",
+        "negative",
+        "repeat",
+        "deliverables",
+        "safety",
+        "rubric"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[QC][JMS][0-9]{2}$"
+        },
+        "entryId": {
+          "enum": [
+            "m09.quiz-junior",
+            "m09.quiz-mid",
+            "m09.quiz-senior",
+            "m09.challenges"
+          ]
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "kind": {
+          "const": "challenge"
+        },
+        "format": {
+          "const": "manual"
+        },
+        "difficulty": {
+          "enum": [
+            "foundational",
+            "intermediate",
+            "advanced"
+          ]
+        },
+        "recommendedSeniority": {
+          "enum": [
+            "junior",
+            "mid-level",
+            "senior"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/localized"
+        },
+        "objective": {
+          "$ref": "#/$defs/localized"
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^m0[0-8]\\.[a-z0-9-]+$"
+          },
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "execution": {
+          "const": "local_only"
+        },
+        "evidence": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "required": [
+                "environmentId",
+                "status",
+                "verified",
+                "nativeCredit"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "environmentId": {
+                  "const": "ubuntu-bash"
+                },
+                "status": {
+                  "const": "planned-native"
+                },
+                "verified": {
+                  "const": false
+                },
+                "nativeCredit": {
+                  "const": false
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "environmentId",
+                "status",
+                "verified",
+                "nativeCredit"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "environmentId": {
+                  "const": "macos-bash"
+                },
+                "status": {
+                  "const": "planned-native"
+                },
+                "verified": {
+                  "const": false
+                },
+                "nativeCredit": {
+                  "const": false
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "environmentId",
+                "status",
+                "verified",
+                "nativeCredit"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "environmentId": {
+                  "const": "macos-zsh"
+                },
+                "status": {
+                  "const": "planned-native"
+                },
+                "verified": {
+                  "const": false
+                },
+                "nativeCredit": {
+                  "const": false
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "environmentId",
+                "status",
+                "verified",
+                "nativeCredit"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "environmentId": {
+                  "const": "windows-cmd"
+                },
+                "status": {
+                  "const": "planned-native"
+                },
+                "verified": {
+                  "const": false
+                },
+                "nativeCredit": {
+                  "const": false
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "environmentId",
+                "status",
+                "verified",
+                "nativeCredit"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "environmentId": {
+                  "const": "windows-powershell-5.1"
+                },
+                "status": {
+                  "const": "planned-native"
+                },
+                "verified": {
+                  "const": false
+                },
+                "nativeCredit": {
+                  "const": false
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "environmentId",
+                "status",
+                "verified",
+                "nativeCredit"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "environmentId": {
+                  "const": "windows-powershell-7"
+                },
+                "status": {
+                  "const": "planned-native"
+                },
+                "verified": {
+                  "const": false
+                },
+                "nativeCredit": {
+                  "const": false
+                }
+              }
+            }
+          ],
+          "items": false,
+          "minItems": 6,
+          "maxItems": 6
+        },
+        "fixture": {
+          "$ref": "#/$defs/localized"
+        },
+        "task": {
+          "$ref": "#/$defs/localized"
+        },
+        "solution": {
+          "$ref": "#/$defs/localized"
+        },
+        "positive": {
+          "$ref": "#/$defs/localized"
+        },
+        "negative": {
+          "$ref": "#/$defs/localized"
+        },
+        "repeat": {
+          "$ref": "#/$defs/localized"
+        },
+        "deliverables": {
+          "$ref": "#/$defs/localized"
+        },
+        "safety": {
+          "$ref": "#/$defs/localized"
+        },
+        "rubric": {
+          "$ref": "#/$defs/rubric"
+        }
+      }
+    },
+    "documentaryChallenge": {
+      "type": "object",
+      "required": [
+        "id",
+        "entryId",
+        "order",
+        "kind",
+        "format",
+        "difficulty",
+        "recommendedSeniority",
+        "title",
+        "objective",
+        "sourceIds",
+        "execution",
+        "evidence",
+        "fixture",
+        "task",
+        "solution",
+        "positive",
+        "negative",
+        "repeat",
+        "deliverables",
+        "safety",
+        "rubric"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[QC][JMS][0-9]{2}$"
+        },
+        "entryId": {
+          "enum": [
+            "m09.quiz-junior",
+            "m09.quiz-mid",
+            "m09.quiz-senior",
+            "m09.challenges"
+          ]
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "kind": {
+          "const": "challenge"
+        },
+        "format": {
+          "const": "manual"
+        },
+        "difficulty": {
+          "enum": [
+            "foundational",
+            "intermediate",
+            "advanced"
+          ]
+        },
+        "recommendedSeniority": {
+          "enum": [
+            "junior",
+            "mid-level",
+            "senior"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/localized"
+        },
+        "objective": {
+          "$ref": "#/$defs/localized"
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^m0[0-8]\\.[a-z0-9-]+$"
+          },
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "execution": {
+          "const": "local_only"
+        },
+        "evidence": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "required": [
+                "environmentId",
+                "status",
+                "verified",
+                "nativeCredit"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "environmentId": {
+                  "const": "ubuntu-bash"
+                },
+                "status": {
+                  "const": "documentary"
+                },
+                "verified": {
+                  "const": false
+                },
+                "nativeCredit": {
+                  "const": false
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "environmentId",
+                "status",
+                "verified",
+                "nativeCredit"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "environmentId": {
+                  "const": "macos-bash"
+                },
+                "status": {
+                  "const": "documentary"
+                },
+                "verified": {
+                  "const": false
+                },
+                "nativeCredit": {
+                  "const": false
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "environmentId",
+                "status",
+                "verified",
+                "nativeCredit"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "environmentId": {
+                  "const": "macos-zsh"
+                },
+                "status": {
+                  "const": "documentary"
+                },
+                "verified": {
+                  "const": false
+                },
+                "nativeCredit": {
+                  "const": false
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "environmentId",
+                "status",
+                "verified",
+                "nativeCredit"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "environmentId": {
+                  "const": "windows-cmd"
+                },
+                "status": {
+                  "const": "documentary"
+                },
+                "verified": {
+                  "const": false
+                },
+                "nativeCredit": {
+                  "const": false
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "environmentId",
+                "status",
+                "verified",
+                "nativeCredit"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "environmentId": {
+                  "const": "windows-powershell-5.1"
+                },
+                "status": {
+                  "const": "documentary"
+                },
+                "verified": {
+                  "const": false
+                },
+                "nativeCredit": {
+                  "const": false
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "environmentId",
+                "status",
+                "verified",
+                "nativeCredit"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "environmentId": {
+                  "const": "windows-powershell-7"
+                },
+                "status": {
+                  "const": "documentary"
+                },
+                "verified": {
+                  "const": false
+                },
+                "nativeCredit": {
+                  "const": false
+                }
+              }
+            }
+          ],
+          "items": false,
+          "minItems": 6,
+          "maxItems": 6
+        },
+        "fixture": {
+          "$ref": "#/$defs/localized"
+        },
+        "task": {
+          "$ref": "#/$defs/localized"
+        },
+        "solution": {
+          "$ref": "#/$defs/localized"
+        },
+        "positive": {
+          "$ref": "#/$defs/localized"
+        },
+        "negative": {
+          "$ref": "#/$defs/localized"
+        },
+        "repeat": {
+          "$ref": "#/$defs/localized"
+        },
+        "deliverables": {
+          "$ref": "#/$defs/localized"
+        },
+        "safety": {
+          "$ref": "#/$defs/localized"
+        },
+        "rubric": {
+          "$ref": "#/$defs/rubric"
+        }
+      }
+    }
+  }
+}

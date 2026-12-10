@@ -13,7 +13,7 @@
 - 08 · Professional Developer CLI: closed
 - 09 · Practical Projects: closed
 - 10 · Command Reference: closed
-- 11 · Quizzes & Challenges: 11A specification (implementation pending)
+- 11 · Quizzes & Challenges: 11B content candidate (validation pending)
 - 12 · Technical Interviews: planned
 - 13 · Mock Interviews: planned
 - 14 · Learning Hub Foundation: planned
@@ -91,3 +91,9 @@ Main `5909566b81e7db2a74569259e88e76c1feb6ebc8` · tree `ec2368db9b3567ba15605be
 11A planning only: 36 quizzes (12/12/12) and 12 challenges (4/4/4), four existing M09 entries, 12 future localized files; 18 planned required native slots (3/6/9), 54 documentary/unverified cells; all 24 AC pending. Target only after publication 84/4, 252 files. No materialization or new validation in 11A; 11B–11E separate approvals.
 
 [M09 · Sprint 11](specs/quizzes-challenges/README.md).
+
+## 11B implementation candidate
+
+Materialized 48 canonical assessment records (36 quizzes, 12 challenges) and 12 localized pages; catalog and independent schema 1.0.0, read-only deterministic projection checker. The manifest 0.2.0 changes exactly four entry statuses (84 published/4 planned, 252 curricular files). Three existing test expectations reconcile publication counts/IDs and the still-planned path without changing the number of tests. 18 planned-native and 54 documentary/unverified challenge cells, zero native credit. In-memory structural checks against the emitted schema subset and exact nominal inventory performed during generation; full Python repository checks, semantic audit, negative regressions and native CI evidence are deferred, not claimed. No new harness/workflow, merge, release or integration. All 24 final criteria remain subject to evidence and adjudication.
+
+[M09](specs/quizzes-challenges/README.md).

@@ -13,7 +13,7 @@
 - 08 · CLI profesional: cerrada
 - 09 · Proyectos prácticos: cerrada
 - 10 · Referencia de comandos: cerrada
-- 11 · Cuestionarios y retos: especificación 11A (implementación pendiente)
+- 11 · Cuestionarios y retos: candidato 11B (validación pendiente)
 - 12 · Entrevistas técnicas: planificada
 - 13 · Simulacros: planificada
 - 14 · Fundación Learning Hub: planificada
@@ -91,3 +91,9 @@ Main `5909566b81e7db2a74569259e88e76c1feb6ebc8` · tree `ec2368db9b3567ba15605be
 11A solo planificación: 36 cuestionarios (12/12/12) y 12 retos (4/4/4), cuatro entradas M09 existentes, 12 archivos futuros localizados; 18 slots nativos obligatorios previstos (3/6/9), 54 celdas documentales/no verificadas; 24 AC pendientes. Meta solo tras publicación 84/4, 252 archivos. Sin materialización ni nueva validación en 11A; 11B–11E aprobaciones separadas.
 
 [M09 · Sprint 11](specs/quizzes-challenges/README.es.md).
+
+## Candidato de implementación 11B
+
+Materializados 48 registros canónicos (36 cuestionarios, 12 retos) y 12 páginas localizadas; catálogo y schema independiente 1.0.0, comprobador de proyección determinista de solo lectura. Manifiesto 0.2.0 cambia exactamente cuatro estados de entradas (84 publicadas/4 planificadas, 252 archivos curriculares). Tres expectativas de pruebas existentes reconcilian conteos/IDs y ruta aún planificada sin cambiar número de pruebas. 18 celdas planned-native y 54 documentales/no verificadas, cero crédito nativo. Comprobaciones estructurales en memoria del subconjunto del schema emitido e inventario nominal exacto realizadas durante generación; comprobaciones Python completas, auditoría semántica, regresiones negativas y evidencia CI nativa diferidas, no afirmadas. Sin nuevo harness/workflow, merge, release ni integración. Los 24 criterios finales sujetos a evidencia y adjudicación.
+
+[M09](specs/quizzes-challenges/README.es.md).
