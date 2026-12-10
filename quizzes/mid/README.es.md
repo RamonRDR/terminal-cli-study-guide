@@ -77,8 +77,8 @@ Referencias curriculares: [PATH y resolución](../../modules/m03/path-variable/R
 En hijo desechable, dos fixtures PATH ficticios confiables tienen mismo nombre de comando. ¿Qué experimento demuestra precedencia?
 
 - A. Leer PATH una vez e inferir ejecución.
-- B. Invertir solo orden de fixtures en dos hijos controlados; verificar resolución exacta y salida real distinta.
-- C. Modificar PATH permanente del usuario.
+- B. Modificar PATH permanente del usuario.
+- C. Invertir solo orden de fixtures en dos hijos controlados; verificar resolución exacta y salida real distinta.
 - D. Ejecutar primer programa desconocido encontrado.
 
 ### QM06 · Predecir herencia del hijo y conservación del padre
@@ -90,8 +90,8 @@ Referencias curriculares: [Variables y alcance](../../modules/m03/variable-scope
 En Bash, padre exportó `TRAIN_MODE=alpha`; hijo separado cambia a `beta` y sale. ¿Qué conserva el padre?
 
 - A. `beta`, porque hijo escribe de vuelta automáticamente.
-- B. Variable desaparece del padre.
-- C. `alpha`; hijo heredó copia del entorno.
+- B. `alpha`; hijo heredó copia del entorno.
+- C. Variable desaparece del padre.
 - D. Ambos valores en una variable.
 
 ### QM07 · Distinguir comando ausente, ruta ausente y acceso denegado
@@ -115,7 +115,7 @@ Referencias curriculares: [Argumentos y entrada](../../modules/m05/script-argume
 
 Script finito acepta exactamente un token fijo `demo`. ¿Qué contrato es apropiado?
 
-- A. Ejecutar argumentos ausentes como texto shell.
+- A. Usar el primer argumento sin comprobar su valor literal ni si existen argumentos adicionales.
 - B. Aceptar cualquier cantidad y siempre salir 0.
 - C. Imprimir éxito aunque falle validación.
 - D. Validar cantidad y valor literal primero; devolver no cero explícito y diagnóstico al rechazar.
@@ -178,13 +178,13 @@ A usa cadena fija y línea completa, sensible a mayúsculas por defecto. B inclu
 
 D distingue codificación, transporte y contenido. A ignora bytes distintos; B confunde saltos con codificación; C presupone decodificadores iguales.
 
-**QM05 · Respuesta:** B.
+**QM05 · Respuesta:** C.
 
-B controla una variable y verifica selección real. A carece de evidencia de invocación; C cambia configuración persistente; D confía en código desconocido. Usa solo fixtures conocidos.
+C controla una variable y verifica selección real. A carece de evidencia de invocación; B cambia configuración persistente; D confía en código desconocido. Usa solo fixtures conocidos.
 
-**QM06 · Respuesta:** C.
+**QM06 · Respuesta:** B.
 
-C refleja aislamiento de proceso. A presupone propagación hijo→padre; B presupone eliminación; D inventa valor combinado. setlocal CMD y ámbito PowerShell no son sintaxis idéntica.
+B refleja aislamiento de proceso. A presupone propagación hijo→padre; C presupone eliminación; D inventa valor combinado. setlocal CMD y ámbito PowerShell no son sintaxis idéntica.
 
 **QM07 · Respuesta:** A.
 
@@ -192,7 +192,7 @@ A distingue causas con evidencia inmediata. B y C fusionan condiciones distintas
 
 **QM08 · Respuesta:** D.
 
-D separa entrada aceptada y rechazo antes de efectos. A arriesga evaluar datos; B oculta entrada inválida; C crea éxito falso. Transporte difiere, especifica intérprete.
+D separa entrada aceptada y rechazo antes de efectos. A acepta un literal inválido o argumentos adicionales; B oculta entrada inválida; C crea éxito falso. Transporte difiere, especifica intérprete.
 
 **QM09 · Respuesta:** false.
 

@@ -76,9 +76,9 @@ Curriculum references: [Structured data at the CLI](../../modules/m06/structured
 
 JSON contains numeric count 2; CSV contains a quoted comma in a name. What validation is defensible?
 
-- A. Split every CSV comma and compare formatted screens.
+- A. Use format-aware parsing where available, explicit type and field rules, and reject malformed records; otherwise review documented fixtures manually.
 - B. Treat JSON `"2"` and `2` as always identical.
-- C. Use format-aware parsing where available, explicit type and field rules, and reject malformed records; otherwise review documented fixtures manually.
+- C. Split every CSV comma and compare formatted screens.
 - D. Use substring matching as a general JSON parser.
 
 ### QS06 · Distinguish process existence, readiness, stop and confirmed exit
@@ -89,9 +89,9 @@ Curriculum references: [Local application lifecycle](../../modules/m06/local-app
 
 A finite own application emits a start marker and later a stop marker. What establishes its lifecycle result?
 
-- A. Verify readiness by the specified check, retain child identity, wait for actual exit and verify cleanup.
+- A. A stop message always proves termination.
 - B. The start marker alone proves readiness and exit.
-- C. A stop message always proves termination.
+- C. Verify readiness by the specified check, retain child identity, wait for actual exit and verify cleanup.
 - D. Kill every process with the same name.
 
 ### QS07 · Reject same-size corruption through independent digest and inventory
@@ -178,13 +178,13 @@ D separates semantic contract from transport. A ignores syntax; B conflates alia
 
 B preserves exact valid state and rejects ambiguity. A breaks no-write repeat; C violates preview; D mistakes existence for correctness. No hostile-concurrency guarantee follows.
 
-**QS05 · Answer:** C.
+**QS05 · Answer:** A.
 
-C distinguishes schema and transport without assuming optional tools. A breaks quoted CSV; B coerces types; D ignores JSON structure.
+A distinguishes schema and transport without assuming optional tools. C breaks quoted CSV; B coerces types; D ignores JSON structure.
 
-**QS06 · Answer:** A.
+**QS06 · Answer:** C.
 
-A independently checks the lifecycle phases and scope. B conflates existence and readiness; C substitutes text for exit; D targets unrelated processes.
+C independently checks the lifecycle phases and scope. B conflates existence and readiness; A substitutes text for exit; D targets unrelated processes.
 
 **QS07 · Answer:** D.
 

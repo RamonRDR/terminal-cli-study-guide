@@ -442,21 +442,21 @@ Curriculum references: [Basic network diagnostics](../modules/m04/network-diagno
 
 **Evidence classification:** Documentary/manual; unverified in CI, zero native credit. No live execution required.
 
-**Fixture:** Paper A linux/Bash 5, owned `127.0.0.1` exact payload OK and `READY` file verified; B windows/PowerShell 7 same semantic checks; C macOS claim with Windows trace; D no file evidence; E internet inference from loopback.
+**Fixture:** Fictional paper-only records. Independent expected OS/shell/version by case: `A/D/E=linux/Bash 5.2; B=windows/PowerShell 7.4; C=macOS/Zsh 5.9`. All cases expect `endpoint=127.0.0.1:48123; payload_hex=70696e67; read_hex=5245414459` (ASCII ping and READY, no newline). Observed fields in order OS/shell/version; endpoint; payload bytes in hex; read bytes in hex: `A: linux/Bash 5.2; 127.0.0.1:48123; 70696e67; 5245414459` · `B: windows/PowerShell 7.4; 127.0.0.1:48123; 70696e67; 5245414459` · `C: windows/PowerShell 7.4; 127.0.0.1:48123; 70696e67; 5245414459` · `D: linux/Bash 5.2; 127.0.0.1:48123; 70696e67; MISSING` · `E: linux/Bash 5.2; 127.0.0.1:48123; 70696e67; 5245414459`. E additionally claims internet reachability; no external evidence supplied. MISSING means absent evidence, not an empty file.
 
 **Task:** Compare semantic fields, preserve version/platform differences and reject unsupported conclusions; no network probes or host inventory.
 
 **Safety and scope:** This is an offline paper exercise using only the supplied fictional trace. Do not run commands, access real paths, processes, network, history or environment, install tools, elevate or change settings. Preserve the supplied input; explain where ownership, preflight, independent comparison, safe cleanup and privacy would be required in a live workflow. No native run, compatibility or sandbox claim.
 
-**Reference solution:** A/B support only fictional local `loopback=OK` and `read=OK` for their stated OS/shell. Compare independent expected OS, endpoint/payload and read bytes, not displays. C contradiction, D missing, E extrapolation. No WSL/Git Bash/emulator credit from labels.
+**Reference solution:** Compare each observed field against the separately supplied expectation; A/B match all four fields and justify only fictional local `loopback=OK` and `read=OK` for their stated platforms. C fails platform/shell/version despite matching data; D lacks read evidence; E matches local fields but its external conclusion is unsupported. Never treat equal display text as byte or identity proof. No WSL/Git Bash/emulator credit from labels.
 
-**Positive evidence:** A/B meet two fictional checks, preserve distinct platform/version labels and limits.
+**Positive evidence:** A/B match the independent four-field expectations; retain distinct platform/version labels. E local fields match, but only A/B have fully supported submitted conclusions.
 
-**Negative contrasts:** C wrong OS, D missing proof, E external inference rejected; no machine-health or internet claim.
+**Negative contrasts:** C mismatched platform/shell/version, D absent read bytes, E unsupported external inference; E local checks remain valid within the fictional trace. Do not infer machine health or internet access.
 
-**Repeat evidence:** Replay same set; same decisions and version differences, zero native probes.
+**Repeat evidence:** Replay all five observed rows against the same independent expectations: `A=PASS-LOCAL; B=PASS-LOCAL; C=HOLD-PLATFORM; D=HOLD-READ; E=HOLD-EXTERNAL`. Same decisions, no changes and zero native probes.
 
-**Deliverables:** Five-row comparison, independent expected fields, rejection reasons and no actual network access statement.
+**Deliverables:** Five-row expected/observed field comparison, individual decision and rejection reasons, repeat evidence, and explicit no actual network access statement.
 
 **Rubric (100):**
 

@@ -27,7 +27,7 @@ QJ = Junior, QM = Mid-level, QS = Senior; CJ/CM/CS seguem a mesma ordem. IDs sã
 | QJ09 | `m01.delete-safely` | boolean | foundational | Julgar se diretório inesperado é alvo seguro de exclusão |
 | QJ10 | `m03.environment` | boolean | foundational | Reconhecer por que listagens integrais do ambiente expõem segredos |
 | QJ11 | `m00.exit-status` | text | foundational | Informar o token exato do status observado do filho |
-| QJ12 | `m08.command-discovery` | text | foundational | Informar o comando fixo exato de ajuda em shell indicado |
+| QJ12 | `m08.command-discovery` | text | foundational | Informar o comando fixo exato de ajuda e descoberta em shell indicado |
 | QM01 | `m02.streams` | choice | foundational | Separar stdout, stderr e status de saída |
 | QM02 | `m02.pipelines` | choice | intermediate | Escolher pipeline de texto ou objetos sem presumir equivalência |
 | QM03 | `m02.filter-text` | choice | intermediate | Distinguir correspondências literais, ancoradas e sensíveis a caixa |
@@ -138,3 +138,7 @@ Materializados 48 registros canônicos (36 quizzes, 12 desafios) e 12 páginas l
 ## Candidato de validação 11C
 
 T10–T12 implementadas: parser JSON UTF-8 estrito (rejeita chaves duplicadas, constantes/números não finitos), subconjunto do schema fixado e identidade aprovada do catálogo/manifesto, comparação independente do inventário da spec e tokens de código localizados, projeção byte a byte, correção/rubrica tipadas e 20 métodos unitários discriminantes. Harness M09 fixo usa seis ambientes estabelecidos, guardas de lab próprio herdadas e execução limitada (10 s/64 KiB amostrados por fluxo); verifica bytes, identidade, inventário, estado pai e sentinela externa. Só scripts fixos confiáveis, sem execução de aluno/catálogo/Markdown. Totais planejados: 205 métodos por runner (185 mantidos + 20 novos), 615 execuções agregadas, 63 etapas CI, 18 slots, 48 chamadas de cenário (8 por shell), 18 não invocações guardadas, seis sondas shell e seis chamadas de sonda hash; identidades de ferramentas de leitura verificadas separadamente, sem contar como sondas hash. CJ01 linha exata; CM01 fluxos exatos e saída real 0/6 do filho; CS01 SHA-256 independente de bytes fixos, igualdade/divergência e guarda de ausência; sem alegação de exit nativo de divergência CMD. 54 células documentais seguem não verificadas, toda evidência de catálogo planejada/sem crédito até adjudicação. Sem alegar crédito nativo ou resultado real de teste antes dos logs CI. Sem nova autorização de auditoria/merge. Pins de contratos aprovados exatos aplicam-se ao candidato Sprint 11 e exigem evolução explícita em sprints de publicação futuras.
+
+## RC11-01
+
+Candidato RC11-01: objetivo QJ12 PT-BR alinhado a ajuda/descoberta; QM08 A substituída por política sem validação de argumentos; seis registros de escolha permutados nos três idiomas, chaves equilibradas não periódicas; CS04 campos fictícios esperados/observados independentes e cinco decisões; guarda CMD de digest único detecta extras contínuos e espaçados em cada banner. Um novo método discriminante e asserção de chaves em teste existente; 206 por runner / 618 agregados previstos, 63 etapas e 18 slots intactos. Pin catálogo atualizado, sem transferência de crédito. CI/Codex reais e adjudicação R2 pendentes.

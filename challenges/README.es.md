@@ -442,21 +442,21 @@ Referencias curriculares: [Diagnóstico básico de red](../modules/m04/network-d
 
 **Clasificación de evidencia:** Documental/manual; no verificada en CI, cero crédito nativo. Ninguna ejecución real exigida.
 
-**Fixture:** Papel A linux/Bash 5, `127.0.0.1` propio payload exacto OK y archivo `READY` verificado; B windows/PowerShell 7 mismas comprobaciones semánticas; C afirma macOS con traza Windows; D sin prueba archivo; E infiere internet de loopback.
+**Fixture:** Registros ficticios solo en papel. SO/shell/versión esperados independientemente por caso: `A/D/E=linux/Bash 5.2; B=windows/PowerShell 7.4; C=macOS/Zsh 5.9`. Todos esperan `endpoint=127.0.0.1:48123; payload_hex=70696e67; read_hex=5245414459` (ASCII ping y READY, sin salto). Campos observados en orden SO/shell/versión; endpoint; bytes del payload en hex; bytes de lectura en hex: `A: linux/Bash 5.2; 127.0.0.1:48123; 70696e67; 5245414459` · `B: windows/PowerShell 7.4; 127.0.0.1:48123; 70696e67; 5245414459` · `C: windows/PowerShell 7.4; 127.0.0.1:48123; 70696e67; 5245414459` · `D: linux/Bash 5.2; 127.0.0.1:48123; 70696e67; MISSING` · `E: linux/Bash 5.2; 127.0.0.1:48123; 70696e67; 5245414459`. E afirma además acceso a internet; no se aporta evidencia externa. MISSING significa evidencia ausente, no archivo vacío.
 
 **Tarea:** Compara campos semánticos, conserva diferencias versión/plataforma y rechaza conclusiones sin apoyo; sin sondas de red o inventario host.
 
 **Seguridad y alcance:** Ejercicio offline en papel solo con traza ficticia suministrada. No ejecutes comandos, accedas a rutas reales, procesos, red, historial o entorno, instales herramientas, eleves o cambies configuraciones. Conserva entrada suministrada; explica dónde propiedad, preflight, comparación independiente, limpieza segura y privacidad serían necesarios en flujo real. Sin afirmar ejecución nativa, compatibilidad ni sandbox.
 
-**Solución de referencia:** A/B sustentan solo `loopback=OK` y `read=OK` locales ficticios en SO/shell indicado. Compara SO, endpoint/payload y bytes esperados independientes, no pantallas. C contradicción, D ausencia, E extrapolación. Sin crédito WSL/Git Bash/emulador por etiquetas.
+**Solución de referencia:** Compara cada campo observado con la expectativa suministrada por separado; A/B coinciden en los cuatro campos y justifican solo `loopback=OK` y `read=OK` locales ficticios en las plataformas declaradas. C falla en plataforma/shell/versión pese a datos iguales; D carece de evidencia de lectura; E coincide en campos locales pero su conclusión externa no tiene respaldo. Nunca trates texto mostrado igual como prueba de bytes o identidad. Sin crédito WSL/Git Bash/emulador por etiquetas.
 
-**Evidencia positiva:** A/B cumplen dos comprobaciones ficticias, conserva etiquetas plataforma/versión distintas y límites.
+**Evidencia positiva:** A/B coinciden con expectativas independientes de cuatro campos; conserva etiquetas distintas de plataforma/versión. Campos locales de E coinciden, pero solo A/B tienen conclusiones presentadas totalmente respaldadas.
 
-**Contrastes negativos:** C SO incorrecto, D prueba ausente, E inferencia externa rechazados; sin afirmar salud host o internet.
+**Contrastes negativos:** C plataforma/shell/versión divergentes, D bytes de lectura ausentes, E inferencia externa sin respaldo; comprobaciones locales de E siguen válidas en la traza ficticia. No infieras salud del host ni acceso a internet.
 
-**Evidencia de repetición:** Repite conjunto; mismas decisiones y diferencias de versión, cero sondas nativas.
+**Evidencia de repetición:** Reevalúa las cinco filas observadas contra las mismas expectativas independientes: `A=PASS-LOCAL; B=PASS-LOCAL; C=HOLD-PLATFORM; D=HOLD-READ; E=HOLD-EXTERNAL`. Mismas decisiones, sin cambios y cero sondas nativas.
 
-**Entregables:** Comparación cinco filas, campos esperados independientes, razones rechazo y declaración sin acceso real a red.
+**Entregables:** Comparación de campos esperados/observados en cinco filas, decisión individual y razones de rechazo, evidencia de repetición y declaración explícita de ausencia de acceso real a red.
 
 **Rúbrica (100):**
 

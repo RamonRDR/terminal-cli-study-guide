@@ -77,9 +77,9 @@ Referências curriculares: [Caminhos e localizações](../../modules/m01/paths/R
 Cwd POSIX fictício é `/lab/data`, sem links. Onde `../notes` resolve?
 
 - A. `/lab/data/notes`
-- B. `/lab/notes`
+- B. `/lab/data`
 - C. `/notes`
-- D. `/lab/data`
+- D. `/lab/notes`
 
 ### QJ06 · Distinguir nomes ocultos e atributos Windows
 
@@ -90,9 +90,9 @@ Referências curriculares: [Listagem de diretórios](../../modules/m01/listing/R
 Qual compara corretamente dotfiles POSIX e atributos Hidden Windows?
 
 - A. Todo dotfile tem Hidden Windows.
-- B. Arquivos ocultos não podem ser listados.
+- B. Ponto inicial é convenção POSIX; Hidden Windows é metadado.
 - C. Nome sozinho prova atributo Windows.
-- D. Ponto inicial é convenção POSIX; Hidden Windows é metadado.
+- D. Arquivos ocultos não podem ser listados.
 
 ### QJ07 · Escolher cópia verificada sem sobrescrita
 
@@ -150,7 +150,7 @@ Subshell Bash `(exit 7)` termina. Informe token decimal de `$?` imediato, sem es
 
 Informe somente o texto exato solicitado (sensível a caixa, sem trim ou conversão de tipo implícitos).
 
-### QJ12 · Informar o comando fixo exato de ajuda em shell indicado
+### QJ12 · Informar o comando fixo exato de ajuda e descoberta em shell indicado
 
 Dificuldade: Fundamental · Senioridade recomendada: Junior · Formato: Texto exato.
 
@@ -178,13 +178,13 @@ A identifica executável, opção de listagem longa e caminho. B torna caminho c
 
 C agrupa nome literal. A divide em dois argumentos; B expande glob; D fornece `$filename` literal, não o nome. Aspas CMD diferem.
 
-**QJ05 · Resposta:** B.
+**QJ05 · Resposta:** D.
 
-B sobe um pai e seleciona notes. A omite pai; C sobe dois níveis; D omite filho. Não prova existência ou permissão.
+D sobe um pai e seleciona notes. A omite pai; C sobe dois níveis; B omite filho. Não prova existência ou permissão.
 
-**QJ06 · Resposta:** D.
+**QJ06 · Resposta:** B.
 
-D distingue nome de metadado. A e C inferem atributos por nomes; B ignora opções explícitas de listagem.
+B distingue nome de metadado. A e C inferem atributos por nomes; D ignora opções explícitas de listagem.
 
 **QJ07 · Resposta:** A.
 

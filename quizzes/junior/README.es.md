@@ -77,9 +77,9 @@ Referencias curriculares: [Rutas y ubicaciones](../../modules/m01/paths/README.e
 Cwd POSIX ficticio es `/lab/data`, sin enlaces. ¿Dónde resuelve `../notes`?
 
 - A. `/lab/data/notes`
-- B. `/lab/notes`
+- B. `/lab/data`
 - C. `/notes`
-- D. `/lab/data`
+- D. `/lab/notes`
 
 ### QJ06 · Distinguir nombres ocultos y atributos Windows
 
@@ -90,9 +90,9 @@ Referencias curriculares: [Listado de directorios](../../modules/m01/listing/REA
 ¿Cuál compara correctamente dotfiles POSIX y atributos Hidden de Windows?
 
 - A. Todo dotfile tiene Hidden de Windows.
-- B. Archivos ocultos no pueden listarse.
+- B. Punto inicial es convención POSIX; Hidden Windows es metadato.
 - C. Nombre solo prueba atributo Windows.
-- D. Punto inicial es convención POSIX; Hidden Windows es metadato.
+- D. Archivos ocultos no pueden listarse.
 
 ### QJ07 · Elegir copia verificada sin sobrescritura
 
@@ -178,13 +178,13 @@ A identifica ejecutable, opción de listado largo y ruta. B convierte ruta en co
 
 C agrupa nombre literal. A divide en dos argumentos; B expande glob; D proporciona `$filename` literal, no el nombre. Las comillas CMD difieren.
 
-**QJ05 · Respuesta:** B.
+**QJ05 · Respuesta:** D.
 
-B sube un padre y selecciona notes. A omite padre; C sube dos niveles; D omite hijo. No prueba existencia ni permiso.
+D sube un padre y selecciona notes. A omite padre; C sube dos niveles; B omite hijo. No prueba existencia ni permiso.
 
-**QJ06 · Respuesta:** D.
+**QJ06 · Respuesta:** B.
 
-D distingue nombre de metadato. A y C infieren atributos por nombres; B ignora opciones explícitas de listado.
+B distingue nombre de metadato. A y C infieren atributos por nombres; D ignora opciones explícitas de listado.
 
 **QJ07 · Respuesta:** A.
 

@@ -216,7 +216,7 @@ def digest_line(label, name, data):
         require(len(lines) == 3 and lines[0] and lines[2], "M09 certutil shape")
         pattern = rb"[0-9a-fA-F]{64}|(?:[0-9a-fA-F]{2} ){31}[0-9a-fA-F]{2}"
         require(re.fullmatch(pattern, lines[1]) is not None and
-                not re.search(rb"(?i)[0-9a-f]{64}", lines[0] + lines[2]),
+                not any(re.search(pattern, banner) for banner in (lines[0], lines[2])),
                 "M09 ambiguous certutil digest")
         value = lines[1].replace(b" ", b"")
     elif label in POSIX:

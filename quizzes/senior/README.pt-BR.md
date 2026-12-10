@@ -76,9 +76,9 @@ Referências curriculares: [Dados estruturados na CLI](../../modules/m06/structu
 
 JSON contém count numérico 2; CSV contém vírgula entre aspas em nome. Qual validação é defensável?
 
-- A. Dividir toda vírgula CSV e comparar telas formatadas.
+- A. Usar parsing por formato onde disponível, regras explícitas de tipos e campos, rejeitar registros inválidos; senão revisar fixtures documentais manualmente.
 - B. Tratar JSON `"2"` e `2` como sempre idênticos.
-- C. Usar parsing por formato onde disponível, regras explícitas de tipos e campos, rejeitar registros inválidos; senão revisar fixtures documentais manualmente.
+- C. Dividir toda vírgula CSV e comparar telas formatadas.
 - D. Usar substring como parser JSON geral.
 
 ### QS06 · Distinguir existência, prontidão, parada e saída confirmada
@@ -89,9 +89,9 @@ Referências curriculares: [Ciclo de aplicação local](../../modules/m06/local-
 
 Aplicação própria finita emite marcador start e depois stop. O que estabelece resultado do ciclo de vida?
 
-- A. Verificar prontidão pelo check definido, reter identidade do filho, esperar saída real e verificar cleanup.
+- A. Mensagem stop sempre prova término.
 - B. Marcador start sozinho prova prontidão e saída.
-- C. Mensagem stop sempre prova término.
+- C. Verificar prontidão pelo check definido, reter identidade do filho, esperar saída real e verificar cleanup.
 - D. Encerrar todo processo com mesmo nome.
 
 ### QS07 · Rejeitar corrupção de mesmo tamanho por digest e inventário independentes
@@ -178,13 +178,13 @@ D separa contrato semântico do transporte. A ignora sintaxe; B confunde alias e
 
 B preserva estado válido exato e rejeita ambiguidade. A quebra repetição sem escrita; C viola preview; D confunde existência com correção. Não implica garantia contra concorrência hostil.
 
-**QS05 · Resposta:** C.
+**QS05 · Resposta:** A.
 
-C distingue schema e transporte sem pressupor ferramentas opcionais. A quebra CSV com aspas; B coage tipos; D ignora estrutura JSON.
+A distingue schema e transporte sem pressupor ferramentas opcionais. C quebra CSV com aspas; B coage tipos; D ignora estrutura JSON.
 
-**QS06 · Resposta:** A.
+**QS06 · Resposta:** C.
 
-A verifica fases e escopo independentemente. B confunde existência e prontidão; C substitui saída real por texto; D mira processos alheios.
+C verifica fases e escopo independentemente. B confunde existência e prontidão; A substitui saída real por texto; D mira processos alheios.
 
 **QS07 · Resposta:** D.
 

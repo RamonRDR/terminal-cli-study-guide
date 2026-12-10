@@ -76,9 +76,9 @@ Referencias curriculares: [Datos estructurados en la CLI](../../modules/m06/stru
 
 JSON contiene count numérico 2; CSV contiene coma entre comillas en nombre. ¿Qué validación es defendible?
 
-- A. Dividir toda coma CSV y comparar pantallas formateadas.
+- A. Usar parsing por formato donde disponible, reglas explícitas de tipos y campos, rechazar registros inválidos; si no, revisar fixtures documentales manualmente.
 - B. Tratar JSON `"2"` y `2` como siempre idénticos.
-- C. Usar parsing por formato donde disponible, reglas explícitas de tipos y campos, rechazar registros inválidos; si no, revisar fixtures documentales manualmente.
+- C. Dividir toda coma CSV y comparar pantallas formateadas.
 - D. Usar subcadena como parser JSON general.
 
 ### QS06 · Distinguir existencia, disponibilidad, parada y salida confirmada
@@ -89,9 +89,9 @@ Referencias curriculares: [Ciclo de aplicación local](../../modules/m06/local-a
 
 Aplicación propia finita emite marcador start y luego stop. ¿Qué establece resultado del ciclo de vida?
 
-- A. Verificar disponibilidad con comprobación definida, retener identidad del hijo, esperar salida real y verificar limpieza.
+- A. Mensaje stop siempre prueba terminación.
 - B. Marcador start solo prueba disponibilidad y salida.
-- C. Mensaje stop siempre prueba terminación.
+- C. Verificar disponibilidad con comprobación definida, retener identidad del hijo, esperar salida real y verificar limpieza.
 - D. Terminar todo proceso con el mismo nombre.
 
 ### QS07 · Rechazar corrupción de igual tamaño mediante digest e inventario independientes
@@ -178,13 +178,13 @@ D separa contrato semántico del transporte. A ignora sintaxis; B confunde alias
 
 B conserva estado válido exacto y rechaza ambigüedad. A rompe repetición sin escritura; C viola vista previa; D confunde existencia con corrección. No implica garantía contra concurrencia hostil.
 
-**QS05 · Respuesta:** C.
+**QS05 · Respuesta:** A.
 
-C distingue schema y transporte sin presuponer herramientas opcionales. A rompe CSV entre comillas; B convierte tipos; D ignora estructura JSON.
+A distingue schema y transporte sin presuponer herramientas opcionales. C rompe CSV entre comillas; B convierte tipos; D ignora estructura JSON.
 
-**QS06 · Respuesta:** A.
+**QS06 · Respuesta:** C.
 
-A comprueba fases y alcance independientemente. B confunde existencia y disponibilidad; C sustituye salida real por texto; D apunta a procesos ajenos.
+C comprueba fases y alcance independientemente. B confunde existencia y disponibilidad; A sustituye salida real por texto; D apunta a procesos ajenos.
 
 **QS07 · Respuesta:** D.
 

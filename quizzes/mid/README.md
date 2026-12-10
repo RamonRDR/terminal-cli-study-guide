@@ -77,8 +77,8 @@ Curriculum references: [PATH and resolution](../../modules/m03/path-variable/REA
 In a disposable child, two trusted fictional PATH fixtures have the same command name. Which experiment demonstrates precedence?
 
 - A. Read PATH once and infer execution.
-- B. Reverse only fixture order in two controlled children; verify exact resolution and actual distinct output.
-- C. Modify the permanent user PATH.
+- B. Modify the permanent user PATH.
+- C. Reverse only fixture order in two controlled children; verify exact resolution and actual distinct output.
 - D. Run the first unknown program found.
 
 ### QM06 · Predict child inheritance and parent preservation
@@ -90,8 +90,8 @@ Curriculum references: [Variables and scope](../../modules/m03/variable-scope/RE
 In Bash, parent has exported `TRAIN_MODE=alpha`; a separate child changes it to `beta` and exits. What does the parent retain?
 
 - A. `beta`, because child writes back automatically.
-- B. The variable disappears from the parent.
-- C. `alpha`; child inherited a copy of the environment.
+- B. `alpha`; child inherited a copy of the environment.
+- C. The variable disappears from the parent.
 - D. Both values in one environment variable.
 
 ### QM07 · Distinguish missing command, missing path and denied access
@@ -115,7 +115,7 @@ Curriculum references: [Arguments and input](../../modules/m05/script-arguments/
 
 A finite script accepts exactly one fixed token `demo`. Which contract is appropriate?
 
-- A. Execute missing arguments as shell text.
+- A. Use the first argument without checking its literal value or whether extra arguments exist.
 - B. Accept any number of arguments and always exit 0.
 - C. Print success even when validation fails.
 - D. Validate count and literal value first; return explicit nonzero and diagnostic on rejection.
@@ -178,13 +178,13 @@ A uses fixed string and whole-line match, case-sensitive by default. B includes 
 
 D distinguishes encoding, transport and content. A ignores byte differences; B confuses line endings with encoding; C assumes identical decoder behavior.
 
-**QM05 · Answer:** B.
+**QM05 · Answer:** C.
 
-B controls one variable and verifies actual selection. A lacks invocation evidence; C changes persistent settings; D trusts unknown code. Use known fixtures only.
+C controls one variable and verifies actual selection. A lacks invocation evidence; B changes persistent settings; D trusts unknown code. Use known fixtures only.
 
-**QM06 · Answer:** C.
+**QM06 · Answer:** B.
 
-C reflects process isolation. A assumes child-to-parent propagation; B assumes deletion; D invents a combined value. CMD setlocal and PowerShell scope are not identical syntax.
+B reflects process isolation. A assumes child-to-parent propagation; C assumes deletion; D invents a combined value. CMD setlocal and PowerShell scope are not identical syntax.
 
 **QM07 · Answer:** A.
 
@@ -192,7 +192,7 @@ A distinguishes independent causes with immediate evidence. B and C collapse dis
 
 **QM08 · Answer:** D.
 
-D separates accepted input and rejection before effects. A risks evaluating data; B hides invalid input; C creates false success. Shell transport differs, so specify the interpreter.
+D separates accepted input and rejection before effects. A accepts an invalid literal or extra arguments; B hides invalid input; C creates false success. Shell transport differs, so specify the interpreter.
 
 **QM09 · Answer:** false.
 

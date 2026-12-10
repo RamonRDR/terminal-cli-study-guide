@@ -77,9 +77,9 @@ Curriculum references: [Paths and locations](../../modules/m01/paths/README.md)
 Fictional POSIX cwd is `/lab/data`, without links. Where does `../notes` resolve?
 
 - A. `/lab/data/notes`
-- B. `/lab/notes`
+- B. `/lab/data`
 - C. `/notes`
-- D. `/lab/data`
+- D. `/lab/notes`
 
 ### QJ06 · Distinguish hidden names and Windows attributes
 
@@ -90,9 +90,9 @@ Curriculum references: [Directory listing](../../modules/m01/listing/README.md)
 Which correctly compares POSIX dotfiles and Windows Hidden attributes?
 
 - A. All dotfiles have Windows Hidden.
-- B. Hidden files cannot be listed.
+- B. Leading dot is a POSIX naming convention; Windows Hidden is metadata.
 - C. Name alone proves Windows attribute.
-- D. Leading dot is a POSIX naming convention; Windows Hidden is metadata.
+- D. Hidden files cannot be listed.
 
 ### QJ07 · Choose a verified, non-overwriting copy
 
@@ -178,13 +178,13 @@ A identifies the executable, long-list option and path. B makes the path the com
 
 C groups the literal name. A splits into two arguments; B expands a glob; D supplies literal `$filename`, not the name. CMD quoting differs.
 
-**QJ05 · Answer:** B.
+**QJ05 · Answer:** D.
 
-B moves one parent then selects notes. A omits parent; C moves two levels; D omits child. This does not prove existence or permission.
+D moves one parent then selects notes. A omits parent; C moves two levels; B omits child. This does not prove existence or permission.
 
-**QJ06 · Answer:** D.
+**QJ06 · Answer:** B.
 
-D distinguishes naming from metadata. A and C infer attributes from names; B ignores explicit listing options.
+B distinguishes naming from metadata. A and C infer attributes from names; D ignores explicit listing options.
 
 **QJ07 · Answer:** A.
 

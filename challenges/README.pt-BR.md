@@ -442,21 +442,21 @@ Referências curriculares: [Diagnóstico básico de rede](../modules/m04/network
 
 **Classificação de evidência:** Documental/manual; não verificada em CI, zero crédito nativo. Nenhuma execução real exigida.
 
-**Fixture:** Papel A linux/Bash 5, `127.0.0.1` próprio payload exato OK e arquivo `READY` verificado; B windows/PowerShell 7 mesmos checks semânticos; C alega macOS com rastreio Windows; D sem prova arquivo; E infere internet de loopback.
+**Fixture:** Registros fictícios apenas em papel. SO/shell/versão esperados independentemente por caso: `A/D/E=linux/Bash 5.2; B=windows/PowerShell 7.4; C=macOS/Zsh 5.9`. Todos esperam `endpoint=127.0.0.1:48123; payload_hex=70696e67; read_hex=5245414459` (ASCII ping e READY, sem quebra). Campos observados na ordem SO/shell/versão; endpoint; bytes do payload em hex; bytes da leitura em hex: `A: linux/Bash 5.2; 127.0.0.1:48123; 70696e67; 5245414459` · `B: windows/PowerShell 7.4; 127.0.0.1:48123; 70696e67; 5245414459` · `C: windows/PowerShell 7.4; 127.0.0.1:48123; 70696e67; 5245414459` · `D: linux/Bash 5.2; 127.0.0.1:48123; 70696e67; MISSING` · `E: linux/Bash 5.2; 127.0.0.1:48123; 70696e67; 5245414459`. E alega adicionalmente acesso à internet; nenhuma evidência externa fornecida. MISSING significa evidência ausente, não arquivo vazio.
 
 **Tarefa:** Compare campos semânticos, preserve diferenças versão/plataforma e rejeite conclusões sem apoio; sem sondas de rede ou inventário host.
 
 **Segurança e escopo:** Exercício offline em papel só com rastreio fictício fornecido. Não execute comandos, acesse caminhos reais, processos, rede, histórico ou ambiente, instale ferramentas, eleve ou mude configurações. Preserve entrada fornecida; explique onde propriedade, preflight, comparação independente, cleanup seguro e privacidade seriam necessários em fluxo real. Sem alegação de execução nativa, compatibilidade ou sandbox.
 
-**Solução de referência:** A/B sustentam só `loopback=OK` e `read=OK` locais fictícios no SO/shell indicado. Compare SO, endpoint/payload e bytes esperados independentes, não displays. C contradição, D ausência, E extrapolação. Sem crédito WSL/Git Bash/emulador por rótulos.
+**Solução de referência:** Compare cada campo observado à expectativa fornecida separadamente; A/B coincidem nos quatro campos e justificam apenas `loopback=OK` e `read=OK` locais fictícios nas plataformas declaradas. C falha em plataforma/shell/versão apesar dos dados iguais; D carece de evidência de leitura; E coincide nos campos locais mas sua conclusão externa não tem suporte. Nunca trate texto exibido igual como prova de bytes ou identidade. Sem crédito WSL/Git Bash/emulador por rótulos.
 
-**Evidência positiva:** A/B atendem dois checks fictícios, preserve rótulos plataforma/versão distintos e limites.
+**Evidência positiva:** A/B coincidem com expectativas independentes dos quatro campos; preserve rótulos distintos de plataforma/versão. Campos locais de E coincidem, mas só A/B têm conclusões apresentadas integralmente sustentadas.
 
-**Contrastes negativos:** C SO errado, D prova ausente, E inferência externa rejeitados; sem alegação saúde host ou internet.
+**Contrastes negativos:** C plataforma/shell/versão divergentes, D bytes de leitura ausentes, E inferência externa sem suporte; checks locais de E seguem válidos no rastreio fictício. Não infira saúde do host ou acesso à internet.
 
-**Evidência de repetição:** Repita conjunto; mesmas decisões e diferenças de versão, zero sondas nativas.
+**Evidência de repetição:** Reavalie as cinco linhas observadas contra as mesmas expectativas independentes: `A=PASS-LOCAL; B=PASS-LOCAL; C=HOLD-PLATFORM; D=HOLD-READ; E=HOLD-EXTERNAL`. Mesmas decisões, sem alterações e zero sondas nativas.
 
-**Entregáveis:** Comparação cinco linhas, campos esperados independentes, motivos rejeição e declaração sem acesso real à rede.
+**Entregáveis:** Comparação de campos esperados/observados em cinco linhas, decisão individual e motivos de rejeição, evidência de repetição e declaração explícita de ausência de acesso real à rede.
 
 **Rubrica (100):**
 

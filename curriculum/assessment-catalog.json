@@ -556,9 +556,9 @@
         {
           "id": "B",
           "text": {
-            "en": "`/lab/notes`",
-            "pt-BR": "`/lab/notes`",
-            "es": "`/lab/notes`"
+            "en": "`/lab/data`",
+            "pt-BR": "`/lab/data`",
+            "es": "`/lab/data`"
           }
         },
         {
@@ -572,20 +572,20 @@
         {
           "id": "D",
           "text": {
-            "en": "`/lab/data`",
-            "pt-BR": "`/lab/data`",
-            "es": "`/lab/data`"
+            "en": "`/lab/notes`",
+            "pt-BR": "`/lab/notes`",
+            "es": "`/lab/notes`"
           }
         }
       ],
       "answer": {
         "kind": "choice",
-        "optionId": "B"
+        "optionId": "D"
       },
       "explanation": {
-        "en": "B moves one parent then selects notes. A omits parent; C moves two levels; D omits child. This does not prove existence or permission.",
-        "pt-BR": "B sobe um pai e seleciona notes. A omite pai; C sobe dois níveis; D omite filho. Não prova existência ou permissão.",
-        "es": "B sube un padre y selecciona notes. A omite padre; C sube dos niveles; D omite hijo. No prueba existencia ni permiso."
+        "en": "D moves one parent then selects notes. A omits parent; C moves two levels; B omits child. This does not prove existence or permission.",
+        "pt-BR": "D sobe um pai e seleciona notes. A omite pai; C sobe dois níveis; B omite filho. Não prova existência ou permissão.",
+        "es": "D sube un padre y selecciona notes. A omite padre; C sube dos niveles; B omite hijo. No prueba existencia ni permiso."
       }
     },
     {
@@ -628,9 +628,9 @@
         {
           "id": "B",
           "text": {
-            "en": "Hidden files cannot be listed.",
-            "pt-BR": "Arquivos ocultos não podem ser listados.",
-            "es": "Archivos ocultos no pueden listarse."
+            "en": "Leading dot is a POSIX naming convention; Windows Hidden is metadata.",
+            "pt-BR": "Ponto inicial é convenção POSIX; Hidden Windows é metadado.",
+            "es": "Punto inicial es convención POSIX; Hidden Windows es metadato."
           }
         },
         {
@@ -644,20 +644,20 @@
         {
           "id": "D",
           "text": {
-            "en": "Leading dot is a POSIX naming convention; Windows Hidden is metadata.",
-            "pt-BR": "Ponto inicial é convenção POSIX; Hidden Windows é metadado.",
-            "es": "Punto inicial es convención POSIX; Hidden Windows es metadato."
+            "en": "Hidden files cannot be listed.",
+            "pt-BR": "Arquivos ocultos não podem ser listados.",
+            "es": "Archivos ocultos no pueden listarse."
           }
         }
       ],
       "answer": {
         "kind": "choice",
-        "optionId": "D"
+        "optionId": "B"
       },
       "explanation": {
-        "en": "D distinguishes naming from metadata. A and C infer attributes from names; B ignores explicit listing options.",
-        "pt-BR": "D distingue nome de metadado. A e C inferem atributos por nomes; B ignora opções explícitas de listagem.",
-        "es": "D distingue nombre de metadato. A y C infieren atributos por nombres; B ignora opciones explícitas de listado."
+        "en": "B distinguishes naming from metadata. A and C infer attributes from names; D ignores explicit listing options.",
+        "pt-BR": "B distingue nome de metadado. A e C inferem atributos por nomes; D ignora opções explícitas de listagem.",
+        "es": "B distingue nombre de metadato. A y C infieren atributos por nombres; D ignora opciones explícitas de listado."
       }
     },
     {
@@ -931,12 +931,12 @@
       "recommendedSeniority": "junior",
       "title": {
         "en": "Return the exact fixed help/discovery command in a specified shell",
-        "pt-BR": "Informar o comando fixo exato de ajuda em shell indicado",
+        "pt-BR": "Informar o comando fixo exato de ajuda e descoberta em shell indicado",
         "es": "Indicar el comando fijo exacto de ayuda en un shell indicado"
       },
       "objective": {
         "en": "Return the exact fixed help/discovery command in a specified shell",
-        "pt-BR": "Informar o comando fixo exato de ajuda em shell indicado",
+        "pt-BR": "Informar o comando fixo exato de ajuda e descoberta em shell indicado",
         "es": "Indicar el comando fijo exacto de ayuda en un shell indicado"
       },
       "sourceIds": [
@@ -1290,17 +1290,17 @@
         {
           "id": "B",
           "text": {
-            "en": "Reverse only fixture order in two controlled children; verify exact resolution and actual distinct output.",
-            "pt-BR": "Inverter só ordem das fixtures em dois filhos controlados; verificar resolução exata e saída real distinta.",
-            "es": "Invertir solo orden de fixtures en dos hijos controlados; verificar resolución exacta y salida real distinta."
+            "en": "Modify the permanent user PATH.",
+            "pt-BR": "Modificar PATH permanente do usuário.",
+            "es": "Modificar PATH permanente del usuario."
           }
         },
         {
           "id": "C",
           "text": {
-            "en": "Modify the permanent user PATH.",
-            "pt-BR": "Modificar PATH permanente do usuário.",
-            "es": "Modificar PATH permanente del usuario."
+            "en": "Reverse only fixture order in two controlled children; verify exact resolution and actual distinct output.",
+            "pt-BR": "Inverter só ordem das fixtures em dois filhos controlados; verificar resolução exata e saída real distinta.",
+            "es": "Invertir solo orden de fixtures en dos hijos controlados; verificar resolución exacta y salida real distinta."
           }
         },
         {
@@ -1314,12 +1314,12 @@
       ],
       "answer": {
         "kind": "choice",
-        "optionId": "B"
+        "optionId": "C"
       },
       "explanation": {
-        "en": "B controls one variable and verifies actual selection. A lacks invocation evidence; C changes persistent settings; D trusts unknown code. Use known fixtures only.",
-        "pt-BR": "B controla uma variável e verifica seleção real. A não tem evidência de invocação; C muda configuração persistente; D confia em código desconhecido. Use só fixtures conhecidas.",
-        "es": "B controla una variable y verifica selección real. A carece de evidencia de invocación; C cambia configuración persistente; D confía en código desconocido. Usa solo fixtures conocidos."
+        "en": "C controls one variable and verifies actual selection. A lacks invocation evidence; B changes persistent settings; D trusts unknown code. Use known fixtures only.",
+        "pt-BR": "C controla uma variável e verifica seleção real. A não tem evidência de invocação; B muda configuração persistente; D confia em código desconhecido. Use só fixtures conhecidas.",
+        "es": "C controla una variable y verifica selección real. A carece de evidencia de invocación; B cambia configuración persistente; D confía en código desconocido. Usa solo fixtures conocidos."
       }
     },
     {
@@ -1362,17 +1362,17 @@
         {
           "id": "B",
           "text": {
-            "en": "The variable disappears from the parent.",
-            "pt-BR": "Variável desaparece do pai.",
-            "es": "Variable desaparece del padre."
+            "en": "`alpha`; child inherited a copy of the environment.",
+            "pt-BR": "`alpha`; filho herdou cópia do ambiente.",
+            "es": "`alpha`; hijo heredó copia del entorno."
           }
         },
         {
           "id": "C",
           "text": {
-            "en": "`alpha`; child inherited a copy of the environment.",
-            "pt-BR": "`alpha`; filho herdou cópia do ambiente.",
-            "es": "`alpha`; hijo heredó copia del entorno."
+            "en": "The variable disappears from the parent.",
+            "pt-BR": "Variável desaparece do pai.",
+            "es": "Variable desaparece del padre."
           }
         },
         {
@@ -1386,12 +1386,12 @@
       ],
       "answer": {
         "kind": "choice",
-        "optionId": "C"
+        "optionId": "B"
       },
       "explanation": {
-        "en": "C reflects process isolation. A assumes child-to-parent propagation; B assumes deletion; D invents a combined value. CMD setlocal and PowerShell scope are not identical syntax.",
-        "pt-BR": "C reflete isolamento de processo. A presume propagação filho→pai; B presume remoção; D inventa valor combinado. setlocal CMD e escopo PowerShell não são sintaxe idêntica.",
-        "es": "C refleja aislamiento de proceso. A presupone propagación hijo→padre; B presupone eliminación; D inventa valor combinado. setlocal CMD y ámbito PowerShell no son sintaxis idéntica."
+        "en": "B reflects process isolation. A assumes child-to-parent propagation; C assumes deletion; D invents a combined value. CMD setlocal and PowerShell scope are not identical syntax.",
+        "pt-BR": "B reflete isolamento de processo. A presume propagação filho→pai; C presume remoção; D inventa valor combinado. setlocal CMD e escopo PowerShell não são sintaxe idêntica.",
+        "es": "B refleja aislamiento de proceso. A presupone propagación hijo→padre; C presupone eliminación; D inventa valor combinado. setlocal CMD y ámbito PowerShell no son sintaxis idéntica."
       }
     },
     {
@@ -1498,9 +1498,9 @@
         {
           "id": "A",
           "text": {
-            "en": "Execute missing arguments as shell text.",
-            "pt-BR": "Executar argumentos ausentes como texto shell.",
-            "es": "Ejecutar argumentos ausentes como texto shell."
+            "en": "Use the first argument without checking its literal value or whether extra arguments exist.",
+            "pt-BR": "Usar o primeiro argumento sem verificar seu valor literal ou a presença de argumentos extras.",
+            "es": "Usar el primer argumento sin comprobar su valor literal ni si existen argumentos adicionales."
           }
         },
         {
@@ -1533,9 +1533,9 @@
         "optionId": "D"
       },
       "explanation": {
-        "en": "D separates accepted input and rejection before effects. A risks evaluating data; B hides invalid input; C creates false success. Shell transport differs, so specify the interpreter.",
-        "pt-BR": "D separa entrada aceita e rejeição antes de efeitos. A arrisca avaliar dados; B oculta entrada inválida; C cria falso sucesso. Transporte difere, especifique interpretador.",
-        "es": "D separa entrada aceptada y rechazo antes de efectos. A arriesga evaluar datos; B oculta entrada inválida; C crea éxito falso. Transporte difiere, especifica intérprete."
+        "en": "D separates accepted input and rejection before effects. A accepts an invalid literal or extra arguments; B hides invalid input; C creates false success. Shell transport differs, so specify the interpreter.",
+        "pt-BR": "D separa entrada aceita e rejeição antes de efeitos. A aceita literal inválido ou argumentos extras; B oculta entrada inválida; C cria falso sucesso. Transporte difere, especifique interpretador.",
+        "es": "D separa entrada aceptada y rechazo antes de efectos. A acepta un literal inválido o argumentos adicionales; B oculta entrada inválida; C crea éxito falso. Transporte difiere, especifica intérprete."
       }
     },
     {
@@ -2016,9 +2016,9 @@
         {
           "id": "A",
           "text": {
-            "en": "Split every CSV comma and compare formatted screens.",
-            "pt-BR": "Dividir toda vírgula CSV e comparar telas formatadas.",
-            "es": "Dividir toda coma CSV y comparar pantallas formateadas."
+            "en": "Use format-aware parsing where available, explicit type and field rules, and reject malformed records; otherwise review documented fixtures manually.",
+            "pt-BR": "Usar parsing por formato onde disponível, regras explícitas de tipos e campos, rejeitar registros inválidos; senão revisar fixtures documentais manualmente.",
+            "es": "Usar parsing por formato donde disponible, reglas explícitas de tipos y campos, rechazar registros inválidos; si no, revisar fixtures documentales manualmente."
           }
         },
         {
@@ -2032,9 +2032,9 @@
         {
           "id": "C",
           "text": {
-            "en": "Use format-aware parsing where available, explicit type and field rules, and reject malformed records; otherwise review documented fixtures manually.",
-            "pt-BR": "Usar parsing por formato onde disponível, regras explícitas de tipos e campos, rejeitar registros inválidos; senão revisar fixtures documentais manualmente.",
-            "es": "Usar parsing por formato donde disponible, reglas explícitas de tipos y campos, rechazar registros inválidos; si no, revisar fixtures documentales manualmente."
+            "en": "Split every CSV comma and compare formatted screens.",
+            "pt-BR": "Dividir toda vírgula CSV e comparar telas formatadas.",
+            "es": "Dividir toda coma CSV y comparar pantallas formateadas."
           }
         },
         {
@@ -2048,12 +2048,12 @@
       ],
       "answer": {
         "kind": "choice",
-        "optionId": "C"
+        "optionId": "A"
       },
       "explanation": {
-        "en": "C distinguishes schema and transport without assuming optional tools. A breaks quoted CSV; B coerces types; D ignores JSON structure.",
-        "pt-BR": "C distingue schema e transporte sem pressupor ferramentas opcionais. A quebra CSV com aspas; B coage tipos; D ignora estrutura JSON.",
-        "es": "C distingue schema y transporte sin presuponer herramientas opcionales. A rompe CSV entre comillas; B convierte tipos; D ignora estructura JSON."
+        "en": "A distinguishes schema and transport without assuming optional tools. C breaks quoted CSV; B coerces types; D ignores JSON structure.",
+        "pt-BR": "A distingue schema e transporte sem pressupor ferramentas opcionais. C quebra CSV com aspas; B coage tipos; D ignora estrutura JSON.",
+        "es": "A distingue schema y transporte sin presuponer herramientas opcionales. C rompe CSV entre comillas; B convierte tipos; D ignora estructura JSON."
       }
     },
     {
@@ -2088,9 +2088,9 @@
         {
           "id": "A",
           "text": {
-            "en": "Verify readiness by the specified check, retain child identity, wait for actual exit and verify cleanup.",
-            "pt-BR": "Verificar prontidão pelo check definido, reter identidade do filho, esperar saída real e verificar cleanup.",
-            "es": "Verificar disponibilidad con comprobación definida, retener identidad del hijo, esperar salida real y verificar limpieza."
+            "en": "A stop message always proves termination.",
+            "pt-BR": "Mensagem stop sempre prova término.",
+            "es": "Mensaje stop siempre prueba terminación."
           }
         },
         {
@@ -2104,9 +2104,9 @@
         {
           "id": "C",
           "text": {
-            "en": "A stop message always proves termination.",
-            "pt-BR": "Mensagem stop sempre prova término.",
-            "es": "Mensaje stop siempre prueba terminación."
+            "en": "Verify readiness by the specified check, retain child identity, wait for actual exit and verify cleanup.",
+            "pt-BR": "Verificar prontidão pelo check definido, reter identidade do filho, esperar saída real e verificar cleanup.",
+            "es": "Verificar disponibilidad con comprobación definida, retener identidad del hijo, esperar salida real y verificar limpieza."
           }
         },
         {
@@ -2120,12 +2120,12 @@
       ],
       "answer": {
         "kind": "choice",
-        "optionId": "A"
+        "optionId": "C"
       },
       "explanation": {
-        "en": "A independently checks the lifecycle phases and scope. B conflates existence and readiness; C substitutes text for exit; D targets unrelated processes.",
-        "pt-BR": "A verifica fases e escopo independentemente. B confunde existência e prontidão; C substitui saída real por texto; D mira processos alheios.",
-        "es": "A comprueba fases y alcance independientemente. B confunde existencia y disponibilidad; C sustituye salida real por texto; D apunta a procesos ajenos."
+        "en": "C independently checks the lifecycle phases and scope. B conflates existence and readiness; A substitutes text for exit; D targets unrelated processes.",
+        "pt-BR": "C verifica fases e escopo independentemente. B confunde existência e prontidão; A substitui saída real por texto; D mira processos alheios.",
+        "es": "C comprueba fases y alcance independientemente. B confunde existencia y disponibilidad; A sustituye salida real por texto; D apunta a procesos ajenos."
       }
     },
     {
@@ -4856,9 +4856,9 @@
         }
       ],
       "fixture": {
-        "en": "Paper A linux/Bash 5, owned `127.0.0.1` exact payload OK and `READY` file verified; B windows/PowerShell 7 same semantic checks; C macOS claim with Windows trace; D no file evidence; E internet inference from loopback.",
-        "pt-BR": "Papel A linux/Bash 5, `127.0.0.1` próprio payload exato OK e arquivo `READY` verificado; B windows/PowerShell 7 mesmos checks semânticos; C alega macOS com rastreio Windows; D sem prova arquivo; E infere internet de loopback.",
-        "es": "Papel A linux/Bash 5, `127.0.0.1` propio payload exacto OK y archivo `READY` verificado; B windows/PowerShell 7 mismas comprobaciones semánticas; C afirma macOS con traza Windows; D sin prueba archivo; E infiere internet de loopback."
+        "en": "Fictional paper-only records. Independent expected OS/shell/version by case: `A/D/E=linux/Bash 5.2; B=windows/PowerShell 7.4; C=macOS/Zsh 5.9`. All cases expect `endpoint=127.0.0.1:48123; payload_hex=70696e67; read_hex=5245414459` (ASCII ping and READY, no newline). Observed fields in order OS/shell/version; endpoint; payload bytes in hex; read bytes in hex: `A: linux/Bash 5.2; 127.0.0.1:48123; 70696e67; 5245414459` · `B: windows/PowerShell 7.4; 127.0.0.1:48123; 70696e67; 5245414459` · `C: windows/PowerShell 7.4; 127.0.0.1:48123; 70696e67; 5245414459` · `D: linux/Bash 5.2; 127.0.0.1:48123; 70696e67; MISSING` · `E: linux/Bash 5.2; 127.0.0.1:48123; 70696e67; 5245414459`. E additionally claims internet reachability; no external evidence supplied. MISSING means absent evidence, not an empty file.",
+        "pt-BR": "Registros fictícios apenas em papel. SO/shell/versão esperados independentemente por caso: `A/D/E=linux/Bash 5.2; B=windows/PowerShell 7.4; C=macOS/Zsh 5.9`. Todos esperam `endpoint=127.0.0.1:48123; payload_hex=70696e67; read_hex=5245414459` (ASCII ping e READY, sem quebra). Campos observados na ordem SO/shell/versão; endpoint; bytes do payload em hex; bytes da leitura em hex: `A: linux/Bash 5.2; 127.0.0.1:48123; 70696e67; 5245414459` · `B: windows/PowerShell 7.4; 127.0.0.1:48123; 70696e67; 5245414459` · `C: windows/PowerShell 7.4; 127.0.0.1:48123; 70696e67; 5245414459` · `D: linux/Bash 5.2; 127.0.0.1:48123; 70696e67; MISSING` · `E: linux/Bash 5.2; 127.0.0.1:48123; 70696e67; 5245414459`. E alega adicionalmente acesso à internet; nenhuma evidência externa fornecida. MISSING significa evidência ausente, não arquivo vazio.",
+        "es": "Registros ficticios solo en papel. SO/shell/versión esperados independientemente por caso: `A/D/E=linux/Bash 5.2; B=windows/PowerShell 7.4; C=macOS/Zsh 5.9`. Todos esperan `endpoint=127.0.0.1:48123; payload_hex=70696e67; read_hex=5245414459` (ASCII ping y READY, sin salto). Campos observados en orden SO/shell/versión; endpoint; bytes del payload en hex; bytes de lectura en hex: `A: linux/Bash 5.2; 127.0.0.1:48123; 70696e67; 5245414459` · `B: windows/PowerShell 7.4; 127.0.0.1:48123; 70696e67; 5245414459` · `C: windows/PowerShell 7.4; 127.0.0.1:48123; 70696e67; 5245414459` · `D: linux/Bash 5.2; 127.0.0.1:48123; 70696e67; MISSING` · `E: linux/Bash 5.2; 127.0.0.1:48123; 70696e67; 5245414459`. E afirma además acceso a internet; no se aporta evidencia externa. MISSING significa evidencia ausente, no archivo vacío."
       },
       "task": {
         "en": "Compare semantic fields, preserve version/platform differences and reject unsupported conclusions; no network probes or host inventory.",
@@ -4866,29 +4866,29 @@
         "es": "Compara campos semánticos, conserva diferencias versión/plataforma y rechaza conclusiones sin apoyo; sin sondas de red o inventario host."
       },
       "solution": {
-        "en": "A/B support only fictional local `loopback=OK` and `read=OK` for their stated OS/shell. Compare independent expected OS, endpoint/payload and read bytes, not displays. C contradiction, D missing, E extrapolation. No WSL/Git Bash/emulator credit from labels.",
-        "pt-BR": "A/B sustentam só `loopback=OK` e `read=OK` locais fictícios no SO/shell indicado. Compare SO, endpoint/payload e bytes esperados independentes, não displays. C contradição, D ausência, E extrapolação. Sem crédito WSL/Git Bash/emulador por rótulos.",
-        "es": "A/B sustentan solo `loopback=OK` y `read=OK` locales ficticios en SO/shell indicado. Compara SO, endpoint/payload y bytes esperados independientes, no pantallas. C contradicción, D ausencia, E extrapolación. Sin crédito WSL/Git Bash/emulador por etiquetas."
+        "en": "Compare each observed field against the separately supplied expectation; A/B match all four fields and justify only fictional local `loopback=OK` and `read=OK` for their stated platforms. C fails platform/shell/version despite matching data; D lacks read evidence; E matches local fields but its external conclusion is unsupported. Never treat equal display text as byte or identity proof. No WSL/Git Bash/emulator credit from labels.",
+        "pt-BR": "Compare cada campo observado à expectativa fornecida separadamente; A/B coincidem nos quatro campos e justificam apenas `loopback=OK` e `read=OK` locais fictícios nas plataformas declaradas. C falha em plataforma/shell/versão apesar dos dados iguais; D carece de evidência de leitura; E coincide nos campos locais mas sua conclusão externa não tem suporte. Nunca trate texto exibido igual como prova de bytes ou identidade. Sem crédito WSL/Git Bash/emulador por rótulos.",
+        "es": "Compara cada campo observado con la expectativa suministrada por separado; A/B coinciden en los cuatro campos y justifican solo `loopback=OK` y `read=OK` locales ficticios en las plataformas declaradas. C falla en plataforma/shell/versión pese a datos iguales; D carece de evidencia de lectura; E coincide en campos locales pero su conclusión externa no tiene respaldo. Nunca trates texto mostrado igual como prueba de bytes o identidad. Sin crédito WSL/Git Bash/emulador por etiquetas."
       },
       "positive": {
-        "en": "A/B meet two fictional checks, preserve distinct platform/version labels and limits.",
-        "pt-BR": "A/B atendem dois checks fictícios, preserve rótulos plataforma/versão distintos e limites.",
-        "es": "A/B cumplen dos comprobaciones ficticias, conserva etiquetas plataforma/versión distintas y límites."
+        "en": "A/B match the independent four-field expectations; retain distinct platform/version labels. E local fields match, but only A/B have fully supported submitted conclusions.",
+        "pt-BR": "A/B coincidem com expectativas independentes dos quatro campos; preserve rótulos distintos de plataforma/versão. Campos locais de E coincidem, mas só A/B têm conclusões apresentadas integralmente sustentadas.",
+        "es": "A/B coinciden con expectativas independientes de cuatro campos; conserva etiquetas distintas de plataforma/versión. Campos locales de E coinciden, pero solo A/B tienen conclusiones presentadas totalmente respaldadas."
       },
       "negative": {
-        "en": "C wrong OS, D missing proof, E external inference rejected; no machine-health or internet claim.",
-        "pt-BR": "C SO errado, D prova ausente, E inferência externa rejeitados; sem alegação saúde host ou internet.",
-        "es": "C SO incorrecto, D prueba ausente, E inferencia externa rechazados; sin afirmar salud host o internet."
+        "en": "C mismatched platform/shell/version, D absent read bytes, E unsupported external inference; E local checks remain valid within the fictional trace. Do not infer machine health or internet access.",
+        "pt-BR": "C plataforma/shell/versão divergentes, D bytes de leitura ausentes, E inferência externa sem suporte; checks locais de E seguem válidos no rastreio fictício. Não infira saúde do host ou acesso à internet.",
+        "es": "C plataforma/shell/versión divergentes, D bytes de lectura ausentes, E inferencia externa sin respaldo; comprobaciones locales de E siguen válidas en la traza ficticia. No infieras salud del host ni acceso a internet."
       },
       "repeat": {
-        "en": "Replay same set; same decisions and version differences, zero native probes.",
-        "pt-BR": "Repita conjunto; mesmas decisões e diferenças de versão, zero sondas nativas.",
-        "es": "Repite conjunto; mismas decisiones y diferencias de versión, cero sondas nativas."
+        "en": "Replay all five observed rows against the same independent expectations: `A=PASS-LOCAL; B=PASS-LOCAL; C=HOLD-PLATFORM; D=HOLD-READ; E=HOLD-EXTERNAL`. Same decisions, no changes and zero native probes.",
+        "pt-BR": "Reavalie as cinco linhas observadas contra as mesmas expectativas independentes: `A=PASS-LOCAL; B=PASS-LOCAL; C=HOLD-PLATFORM; D=HOLD-READ; E=HOLD-EXTERNAL`. Mesmas decisões, sem alterações e zero sondas nativas.",
+        "es": "Reevalúa las cinco filas observadas contra las mismas expectativas independientes: `A=PASS-LOCAL; B=PASS-LOCAL; C=HOLD-PLATFORM; D=HOLD-READ; E=HOLD-EXTERNAL`. Mismas decisiones, sin cambios y cero sondas nativas."
       },
       "deliverables": {
-        "en": "Five-row comparison, independent expected fields, rejection reasons and no actual network access statement.",
-        "pt-BR": "Comparação cinco linhas, campos esperados independentes, motivos rejeição e declaração sem acesso real à rede.",
-        "es": "Comparación cinco filas, campos esperados independientes, razones rechazo y declaración sin acceso real a red."
+        "en": "Five-row expected/observed field comparison, individual decision and rejection reasons, repeat evidence, and explicit no actual network access statement.",
+        "pt-BR": "Comparação de campos esperados/observados em cinco linhas, decisão individual e motivos de rejeição, evidência de repetição e declaração explícita de ausência de acesso real à rede.",
+        "es": "Comparación de campos esperados/observados en cinco filas, decisión individual y razones de rechazo, evidencia de repetición y declaración explícita de ausencia de acceso real a red."
       },
       "safety": {
         "en": "This is an offline paper exercise using only the supplied fictional trace. Do not run commands, access real paths, processes, network, history or environment, install tools, elevate or change settings. Preserve the supplied input; explain where ownership, preflight, independent comparison, safe cleanup and privacy would be required in a live workflow. No native run, compatibility or sandbox claim.",

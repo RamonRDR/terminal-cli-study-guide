@@ -97,6 +97,11 @@ class AssessmentTests(unittest.TestCase):
             self.validate(data)
 
     def test_choice_options_and_answers(self):
+        for level in ("J", "M", "S"):
+            keys = [r["answer"]["optionId"] for r in self.catalog["records"]
+                    if r["id"].startswith("Q" + level) and r["format"] == "choice"]
+            self.assertEqual(sorted(keys), list("AABBCCDD"))
+            self.assertNotEqual(keys[:4], keys[4:], "periodic choice keys")
         for mutate in (
             lambda r: r["options"].pop(),
             lambda r: r["options"][1].__setitem__("id", "A"),
@@ -248,6 +253,34 @@ class NativeGuardTests(unittest.TestCase):
                                      (0, data, b"error"), (0, b"OK\n", b"")):
                     with self.subTest(label=label, name=name), self.assertRaises(GuardError):
                         check_hash(label, name, subprocess.CompletedProcess([], rc, out, err))
+
+    def test_certutil_unique_digest_in_localized_output(self):
+        def spaced(value):
+            return " ".join(value[i:i+2] for i in range(0, len(value), 2))
+
+        for name, digest, outcome in (("good.txt", GOOD, "MATCH"),
+                                      ("changed.txt", CHANGED, "MISMATCH")):
+            for middle in (digest, spaced(digest.upper())):
+                header = "SHA256 hash of " + name + ":"
+                footer = "CertUtil: command completed successfully."
+                def render(first, last):
+                    return (first + "\r\n" + middle + "\r\n" + last + "\r\n").encode("ascii")
+                for first, last in ((header, footer), ("SHA256 de " + name, "CertUtil: operacao concluida.")):
+                    good = render(first, last)
+                    self.assertEqual(check_hash("CMD", name, subprocess.CompletedProcess([], 0, good, b"")),
+                                     (digest, outcome))
+                # Additional digest in either banner, both representations,
+                # embedded in localized text or standing alone.
+                for extra in (GOOD, CHANGED, spaced(GOOD), spaced(CHANGED.upper())):
+                    for banner in (extra, "prefix " + extra + " suffix"):
+                        for first, last in ((banner, footer), (header, banner)):
+                            with self.subTest(name=name, middle=middle, banner=banner, first=first):
+                                with self.assertRaisesRegex(GuardError, "ambiguous certutil digest"):
+                                    check_hash("CMD", name, subprocess.CompletedProcess(
+                                        [], 0, render(first, last), b""))
+                for rc, data, err in ((1, good, b""), (0, good, b"error"), (0, good + good, b"")):
+                    with self.assertRaises(GuardError):
+                        check_hash("CMD", name, subprocess.CompletedProcess([], rc, data, err))
 
     def test_guards_no_invocation(self):
         for variant, reason in (("missing-read", "missing"), ("wrong-type", "wrong-type")):
