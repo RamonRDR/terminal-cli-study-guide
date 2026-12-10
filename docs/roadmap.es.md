@@ -12,8 +12,8 @@
 - 07 · Scripts y automatización: cerrada
 - 08 · CLI profesional: cerrada
 - 09 · Proyectos prácticos: cerrada
-- 10 · Referencia de comandos: planificación 10A (implementación pendiente)
-- 11 · Cuestionarios y retos: planificada
+- 10 · Referencia de comandos: cerrada
+- 11 · Cuestionarios y retos: especificación 11A (implementación pendiente)
 - 12 · Entrevistas técnicas: planificada
 - 13 · Simulacros: planificada
 - 14 · Fundación Learning Hub: planificada
@@ -81,3 +81,13 @@ Main `2d37762c6d74112c6d29246b352d16b4594b3d04` · tree `116a627e0b98f6916edb2d5
 10A solo planificación: 14 categorías M08 existentes/120 IDs de intención propuestos, 42 futuros archivos localizados, catálogo/schema canónicos independientes, 720 clasificaciones de compatibilidad planificadas, 12 slots nativos complementarios propuestos compresión/hash (2/4/6). 80 publicados/8 planificados y 240 archivos curriculares localizados son metas solo tras 10B; sin materialización M08, código o CI en 10A. 24 criterios pendientes. 10B–10E con autorizaciones separadas.
 
 [M08](specs/command-reference/README.es.md).
+
+## Sprint 10 · CLOSED / Sprint 11A
+
+Sprint 10 CLOSED el 10/12/2026, 24/24 aceptados; 11/19 (57,89%). PR #11 squash firmado, árbol aprobado idéntico y padre único, rama eliminada, Ruleset 28407104 activo. Workflow real push/main 48565842873 intento 2 SUCCESS: Ubuntu/Windows intento 1 jobs 149220230702/149220230575 conservados, solo macOS intento 2 job 149262103743 repetido tras cancelación sin runner; causa interna indeterminada. 555 pruebas, 60 pasos, 12 slots M08, 52 llamadas, seis sondas shell y 12 herramientas, 800 contrastes, 38 controles Desktop, cuatro procesos/ocho expresiones suplementarias. 80/8, 240 archivos localizados, 198 blobs anteriores conservados. Limitaciones históricas conservadas; sin certificación adicional de seguridad.
+
+Main `5909566b81e7db2a74569259e88e76c1feb6ebc8` · tree `ec2368db9b3567ba15605bec39d3a61dc9c1b043` · parent `2d37762c6d74112c6d29246b352d16b4594b3d04` · manifest `0b1179ffce69dd4ee86651de425f193afb46fdaa` · Ruleset 28407104 · [Sprint 10 closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/11#issuecomment-7590910894) · [CI attempt 2](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/48565842873/attempts/2).
+
+11A solo planificación: 36 cuestionarios (12/12/12) y 12 retos (4/4/4), cuatro entradas M09 existentes, 12 archivos futuros localizados; 18 slots nativos obligatorios previstos (3/6/9), 54 celdas documentales/no verificadas; 24 AC pendientes. Meta solo tras publicación 84/4, 252 archivos. Sin materialización ni nueva validación en 11A; 11B–11E aprobaciones separadas.
+
+[M09 · Sprint 11](specs/quizzes-challenges/README.es.md).
