@@ -11,8 +11,8 @@
 - 06 · Procesos y permisos: cerrada
 - 07 · Scripts y automatización: cerrada
 - 08 · CLI profesional: cerrada
-- 09 · Proyectos prácticos: alcance 09A aprobado (proyectos y validación pendientes)
-- 10 · Referencia de comandos: planificada
+- 09 · Proyectos prácticos: cerrada
+- 10 · Referencia de comandos: planificación 10A (implementación pendiente)
 - 11 · Cuestionarios y retos: planificada
 - 12 · Entrevistas técnicas: planificada
 - 13 · Simulacros: planificada
@@ -71,3 +71,13 @@ Sprint 08 CERRADA el 06/12/2026, AC-08.01–24 aceptados, 24/24. PR #9 squash fi
 09A alcance aprobado exclusivamente documental: ocho proyectos M07 existentes (3 Junior / 3 Mid-level / 2 Senior), 24 futuros archivos localizados, 240 secciones obligatorias propuestas. Actual 58 publicados / 30 planificados y 174 blobs de lecciones; meta 66/22 y 24 archivos de proyectos solo tras materialización 09B. 40 slots nativos obligatorios planificados (Ubuntu 8, macOS 12, Windows 20), ocho combinaciones documentales sin crédito nativo, tres ejecuciones suplementarias P06 Python stdlib contadas por separado; ninguna ejecución M07 aún. 15 tareas, 24 criterios pendientes. Validación estructural específica de proyectos prevista en 09B sin cambiar contrato/schema 0.2.0; 09C un paso CI adicional, sin cuota artificial de pruebas. Conservar gates históricos, Standard, 88 IDs, 264 rutas, 154 métodos unitarios históricos por runner. 09B–09E requieren aprobaciones separadas.
 
 [M07](specs/practical-projects/README.es.md).
+
+## Sprint 09 · CLOSED / Sprint 10A
+
+Sprint 09 CLOSED el 2026-12-07, AC-09.01–24 PASS (24/24). PR #10 squash firmado, padre único, tree aprobada idéntica, rama eliminada automáticamente, main protegida y Ruleset 28407104 intacto. CI real posterior intento 1 SUCCESS: 498/498 unitarias (166 por runner), 57/57 pasos, 40/40 slots nativos M07, 170 llamadas, seis sondas shell, 40 registros de evidencia; ocho combinaciones documentales sin crédito nativo; tres grupos Python separados/nueve llamadas/tres sondas. M00–M06 conservados, M04 106/106 de 108 planificados con dos PS5.1 ilustrativos, M05 30/30 programación documental, M06 24/24. 174 lecciones anteriores más 24 archivos localizados M07/240 secciones = 198, 66 publicados/22 planificados, 88 IDs/264 rutas, Standard 0.2.0. 27 hallazgos históricos CLOSED; CR-09.01/CI-09.01/CI-09.02 CLOSED; causa interna CMD no aislada; OBS-07.01/OBS-08.01 OPEN no bloqueantes. Todas limitaciones previas conservadas; sin revisión de seguridad Codex separada. 10/19 hitos aceptados (incluyendo discovery).
+
+Main `2d37762c6d74112c6d29246b352d16b4594b3d04` · tree `116a627e0b98f6916edb2d531f19fabedfc39d4a` · parent `7c8f0b5e713932ace9cdc2175f2b127e13c668fc` · manifest `43007c990ad37af17a2b1d4e61c2c7b7c2bc130a` · [Closure / Encerramento / Cierre](https://github.com/RamonRDR/terminal-cli-study-guide/pull/10#issuecomment-7485729636) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/47843765700) · [Audit](https://github.com/RamonRDR/terminal-cli-study-guide/pull/10#issuecomment-7485008582).
+
+10A solo planificación: 14 categorías M08 existentes/120 IDs de intención propuestos, 42 futuros archivos localizados, catálogo/schema canónicos independientes, 720 clasificaciones de compatibilidad planificadas, 12 slots nativos complementarios propuestos compresión/hash (2/4/6). 80 publicados/8 planificados y 240 archivos curriculares localizados son metas solo tras 10B; sin materialización M08, código o CI en 10A. 24 criterios pendientes. 10B–10E con autorizaciones separadas.
+
+[M08](specs/command-reference/README.es.md).
