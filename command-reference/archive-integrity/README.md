@@ -427,20 +427,36 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - runtime: `Windows; label=CMD version=10.0.26100.33828 executable=trusted-resolved; label=CMD group=A2 resolved=certutil.exe version=10.0.26100.33822 host-build=10.0.26100.33828 binary-sha256=473ffcad03b90d5bde3efeff81e362a2c28c7214fdebb3b6a43a52307a59f496`
   - observed: `digest-good=0, digest-changed=0, missing=2147942402; observed-sha256,known-bytes,same-size-change,missing-rejected,independent-comparison,source-sentinel-unchanged,cleanup`
   - oracle: `certutil native digest only; independent Python hashlib and fixed expected digest comparison; changed status 0 with digest-rejected; missing status 2147942402; exact state/sentinel/cleanup.`
-- **windows-powershell-5.1** · `m08.archive-integrity.compute-sha256.windows-powershell-5.1` · `planned-native`. Mandatory exact invocation still on HOLD; representative scenario passed. No exact native credit yet; see Evidence Map.
+- **windows-powershell-5.1** · `m08.archive-integrity.compute-sha256.windows-powershell-5.1` · `native-verified`. Exact actual native evidence required.
   - Fixed invocation: `(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash`
   - Fixed operands: `-LiteralPath note.txt -Algorithm SHA256).Hash`
   - Dependencies: `Get-FileHash` · `tool`
   - Input: `fixture-path` · Output: `object:String`
   - Outcome / error: Inspect success and error records; ErrorAction Stop when applicable. False Boolean can be valid, not a native exit code.
-  - Evidence: `none` · `m07.backup-restore-utility` · `lookup-only`
-- **windows-powershell-7** · `m08.archive-integrity.compute-sha256.windows-powershell-7` · `planned-native`. Mandatory exact invocation still on HOLD; representative scenario passed. No exact native credit yet; see Evidence Map.
+  - Evidence: `native` · `m08.archive-integrity` · `exact-native`
+  - runId: `48214033410`
+  - jobId: `147997171479`
+  - commit: `e05fbd97117b6b74c8ddacf237dab744e82b9d3e`
+  - command: `(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash`
+  - phase: `literal abc, literal abd`
+  - runtime: `Windows; Windows PowerShell 5.1.26100.33822; Microsoft.PowerShell.Utility 3.1.0.0; FunctionInfo`
+  - observed: `abc=ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad (System.String, status 0, log line 639); abd=a52d159f262b2c6ddb724a61840befc36eb30c88877a4030b65cbe86298449c9 (System.String, status 0, log line 640); resolution unique, source/sentinel unchanged, cleanup verified`
+  - oracle: `Independent Python hashlib on fixed ASCII abc/abd, exact expected SHA-256 and real String/Boolean types before serialization; status 0 and empty stderr required; source, sentinel and cleanup verified. No literal missing-file evaluation.`
+- **windows-powershell-7** · `m08.archive-integrity.compute-sha256.windows-powershell-7` · `native-verified`. Exact actual native evidence required.
   - Fixed invocation: `(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash`
   - Fixed operands: `-LiteralPath note.txt -Algorithm SHA256).Hash`
   - Dependencies: `Get-FileHash` · `tool`
   - Input: `fixture-path` · Output: `object:String`
   - Outcome / error: Inspect success and error records; ErrorAction Stop when applicable. False Boolean can be valid, not a native exit code.
-  - Evidence: `none` · `m07.backup-restore-utility` · `lookup-only`
+  - Evidence: `native` · `m08.archive-integrity` · `exact-native`
+  - runId: `48214033410`
+  - jobId: `147997171479`
+  - commit: `e05fbd97117b6b74c8ddacf237dab744e82b9d3e`
+  - command: `(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash`
+  - phase: `literal abc, literal abd`
+  - runtime: `Windows; PowerShell 7 7.6.10; Microsoft.PowerShell.Utility 7.0.0.0; CmdletInfo`
+  - observed: `abc=ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad (System.String, status 0, log line 641); abd=a52d159f262b2c6ddb724a61840befc36eb30c88877a4030b65cbe86298449c9 (System.String, status 0, log line 642); resolution unique, source/sentinel unchanged, cleanup verified`
+  - oracle: `Independent Python hashlib on fixed ASCII abc/abd, exact expected SHA-256 and real String/Boolean types before serialization; status 0 and empty stderr required; source, sentinel and cleanup verified. No literal missing-file evaluation.`
 
 ### Verify expected SHA-256 (m08.archive-integrity.verify-sha256)
 
@@ -514,20 +530,36 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - runtime: `Windows; label=CMD version=10.0.26100.33828 executable=trusted-resolved; label=CMD group=A2 resolved=certutil.exe version=10.0.26100.33822 host-build=10.0.26100.33828 binary-sha256=473ffcad03b90d5bde3efeff81e362a2c28c7214fdebb3b6a43a52307a59f496`
   - observed: `digest-good=0, digest-changed=0, missing=2147942402; observed-sha256,known-bytes,same-size-change,missing-rejected,independent-comparison,source-sentinel-unchanged,cleanup; independent comparison, shared digest calls`
   - oracle: `certutil native digest only; independent Python hashlib and fixed expected digest comparison; changed status 0 with digest-rejected; missing status 2147942402; exact state/sentinel/cleanup.`
-- **windows-powershell-5.1** · `m08.archive-integrity.verify-sha256.windows-powershell-5.1` · `planned-native`. Mandatory exact invocation still on HOLD; representative scenario passed. No exact native credit yet; see Evidence Map.
+- **windows-powershell-5.1** · `m08.archive-integrity.verify-sha256.windows-powershell-5.1` · `native-verified`. Exact actual native evidence required.
   - Fixed invocation: `(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash -ieq 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'`
   - Fixed operands: `-LiteralPath note.txt -Algorithm SHA256).Hash -ieq 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'`
   - Dependencies: `Get-FileHash` · `tool`
   - Input: `fixture-path` · Output: `object:Boolean`
   - Outcome / error: Inspect success and error records; ErrorAction Stop when applicable. False Boolean can be valid, not a native exit code.
-  - Evidence: `none` · `m07.backup-restore-utility` · `lookup-only`
-- **windows-powershell-7** · `m08.archive-integrity.verify-sha256.windows-powershell-7` · `planned-native`. Mandatory exact invocation still on HOLD; representative scenario passed. No exact native credit yet; see Evidence Map.
+  - Evidence: `native` · `m08.archive-integrity` · `exact-native`
+  - runId: `48214033410`
+  - jobId: `147997171479`
+  - commit: `e05fbd97117b6b74c8ddacf237dab744e82b9d3e`
+  - command: `(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash -ieq 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'`
+  - phase: `literal abc, literal abd`
+  - runtime: `Windows; Windows PowerShell 5.1.26100.33822; Microsoft.PowerShell.Utility 3.1.0.0; FunctionInfo`
+  - observed: `abc=True (System.Boolean, status 0, log line 639); abd=False (System.Boolean, status 0, log line 640); resolution unique, source/sentinel unchanged, cleanup verified`
+  - oracle: `Independent Python hashlib on fixed ASCII abc/abd, exact expected SHA-256 and real String/Boolean types before serialization; status 0 and empty stderr required; source, sentinel and cleanup verified. No literal missing-file evaluation.`
+- **windows-powershell-7** · `m08.archive-integrity.verify-sha256.windows-powershell-7` · `native-verified`. Exact actual native evidence required.
   - Fixed invocation: `(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash -ieq 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'`
   - Fixed operands: `-LiteralPath note.txt -Algorithm SHA256).Hash -ieq 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'`
   - Dependencies: `Get-FileHash` · `tool`
   - Input: `fixture-path` · Output: `object:Boolean`
   - Outcome / error: Inspect success and error records; ErrorAction Stop when applicable. False Boolean can be valid, not a native exit code.
-  - Evidence: `none` · `m07.backup-restore-utility` · `lookup-only`
+  - Evidence: `native` · `m08.archive-integrity` · `exact-native`
+  - runId: `48214033410`
+  - jobId: `147997171479`
+  - commit: `e05fbd97117b6b74c8ddacf237dab744e82b9d3e`
+  - command: `(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash -ieq 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'`
+  - phase: `literal abc, literal abd`
+  - runtime: `Windows; PowerShell 7 7.6.10; Microsoft.PowerShell.Utility 7.0.0.0; CmdletInfo`
+  - observed: `abc=True (System.Boolean, status 0, log line 641); abd=False (System.Boolean, status 0, log line 642); resolution unique, source/sentinel unchanged, cleanup verified`
+  - oracle: `Independent Python hashlib on fixed ASCII abc/abd, exact expected SHA-256 and real String/Boolean types before serialization; status 0 and empty stderr required; source, sentinel and cleanup verified. No literal missing-file evaluation.`
 
 ### Compare file bytes (m08.archive-integrity.compare-bytes)
 

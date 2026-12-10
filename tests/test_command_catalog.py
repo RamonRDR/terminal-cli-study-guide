@@ -158,16 +158,18 @@ class CommandCatalogTests(unittest.TestCase):
             self.catalog, self.evidence_map, self.catalog_bytes), [])
         rows = self.evidence_map["records"]
         good = next(i for i, row in enumerate(rows) if row["candidateEvidence"] == "VERIFIED")
-        held = next(i for i, row in enumerate(rows) if row["candidateEvidence"] == "HOLD")
+        literal = next(i for i, row in enumerate(rows) if "historicalA2" in row)
         cmd = next(i for i, row in enumerate(rows)
                    if row["variantId"] == "m08.archive-integrity.verify-sha256.windows-cmd")
         other = next(i for i, row in enumerate(rows) if row["candidateEvidence"] == "PENDING")
         remove = object()
         cases = [
             (("catalogBlob",), "0" * 40, "catalog blob"),
-            (("candidateAdjudication", "hold"), 0, "decision totals"),
+            (("candidateAdjudication", "hold"), 4, "decision totals"),
+            (("candidateAdjudication", "literalSource", "attempt"), 2, "decision totals"),
+            (("candidateAdjudication", "literalSource", "attempt"), True, "decision totals"),
             (("records", good), remove, "missing, duplicate or reordered"),
-            (("records", good, "variantId"), rows[held]["variantId"], "missing, duplicate or reordered"),
+            (("records", good, "variantId"), rows[literal]["variantId"], "missing, duplicate or reordered"),
             (("records", good, "catalogStatus"), "documentary", "catalog cell"),
             (("records", good, "adjudication"), remove, "malformed"),
             (("records", good, "adjudication", "jobId"), "147538104732", "run, job or commit"),
@@ -178,8 +180,14 @@ class CommandCatalogTests(unittest.TestCase):
             (("records", good, "adjudication", "phases", 0, "invocation"), "", "phase, status"),
             (("records", good, "adjudication", "fixture"), "", "missing native context"),
             (("records", good, "adjudication", "oracle"), "different", "catalog native proof"),
-            (("records", held, "nativeCredit"), True, "decision or native credit"),
-            (("records", held, "adjudication", "reason"), "verified", "unsupported direct PowerShell"),
+            (("records", literal, "nativeCredit"), False, "decision or native credit"),
+            (("records", literal, "adjudication", "jobId"), "147538104732", "C01 literal proof"),
+            (("records", literal, "adjudication", "checkout"), "0" * 40, "C01 literal proof"),
+            (("records", literal, "adjudication", "harnessBlob"), "0" * 40, "C01 literal proof"),
+            (("records", literal, "adjudication", "actualInvocation"), "different", "C01 literal proof"),
+            (("records", literal, "adjudication", "scope"), "extra mandatory slot", "C01 literal proof"),
+            (("records", literal, "historicalA2", "reason"), "verified", "historical direct PowerShell"),
+            (("records", literal, "historicalA2"), remove, "malformed"),
             (("records", cmd, "adjudication", "reason"), "native mismatch status", "CMD verification scope"),
             (("records", other, "nativeCredit"), True, "unapproved native credit"),
         ]
@@ -195,6 +203,22 @@ class CommandCatalogTests(unittest.TestCase):
                     target[path[-1]] = value
                 errors = validate_gap_adjudication(self.catalog, data, self.catalog_bytes)
                 self.assertTrue(any(expected in error for error in errors), errors)
+        for i, row in enumerate(rows):
+            if "historicalA2" not in row:
+                continue
+            for case in range(2):
+                for field, bad in (("logLine", 1), ("scriptSha256", "0" * 64),
+                                   ("status", 1), ("status", False), ("type", "System.Object"),
+                                   ("observed", "wrong"), ("record", "fabricated")):
+                    data = copy.deepcopy(self.evidence_map)
+                    data["records"][i]["adjudication"]["cases"][case][field] = bad
+                    self.assertTrue(validate_gap_adjudication(
+                        self.catalog, data, self.catalog_bytes))
+            changed = copy.deepcopy(self.catalog)
+            variant = next(v for rec in changed["records"] for v in rec["variants"]
+                           if v["variantId"] == row["variantId"])
+            variant["evidence"]["observed"] = "unsupported result"
+            self.assertTrue(validate_gap_adjudication(changed, self.evidence_map, self.catalog_bytes))
         self.assertTrue(validate_gap_adjudication(
             self.catalog, self.evidence_map, self.catalog_bytes + b"\n"))
 

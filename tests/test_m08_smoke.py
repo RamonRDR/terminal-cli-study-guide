@@ -586,14 +586,20 @@ $count++
             self.assertEqual((row["environment"], row["catalogStatus"], row["syntax"]),
                              (v["environmentId"], v["status"], v["syntax"]))
             if row["classification"] == "planned-gap":
-                hold = (v["environmentId"] in ("windows-powershell-5.1", "windows-powershell-7")
-                        and v["variantId"].startswith(("m08.archive-integrity.compute-sha256.",
-                                                       "m08.archive-integrity.verify-sha256.")))
-                decision = "HOLD" if hold else "VERIFIED"
-                self.assertIs(row["nativeCredit"], not hold)
-                self.assertEqual(v["status"], "planned-native" if hold else "native-verified")
+                literal = (v["environmentId"] in ("windows-powershell-5.1", "windows-powershell-7")
+                           and v["variantId"].startswith(("m08.archive-integrity.compute-sha256.",
+                                                           "m08.archive-integrity.verify-sha256.")))
+                decision = "VERIFIED"
+                self.assertIs(row["nativeCredit"], True)
+                self.assertEqual(v["status"], "native-verified")
                 self.assertEqual(row["adjudication"]["decision"], decision)
-                self.assertEqual(row["adjudication"]["harnessBlob"], blob("scripts/m08_smoke.py"))
+                if literal:
+                    self.assertEqual(row["adjudication"]["harnessBlob"], blob("scripts/m08_exact_ps.py"))
+                    self.assertEqual(row["historicalA2"]["harnessBlob"], blob("scripts/m08_smoke.py"))
+                    self.assertEqual(row["historicalA2"]["decision"], "HOLD")
+                else:
+                    self.assertNotIn("historicalA2", row)
+                    self.assertEqual(row["adjudication"]["harnessBlob"], blob("scripts/m08_smoke.py"))
             else:
                 decision = "PENDING"
                 self.assertIs(row["nativeCredit"], False)
@@ -619,7 +625,7 @@ $count++
             else:
                 self.assertIsNone(row["exactBaseline"])
             self.assertEqual("planned" in row, row["classification"] == "planned-gap")
-        self.assertEqual(decisions, {"PENDING": 696, "VERIFIED": 20, "HOLD": 4})
+        self.assertEqual(decisions, {"PENDING": 696, "VERIFIED": 24, "HOLD": 0})
         self.assertEqual(counts, mapping["counts"])
         self.assertEqual(counts, {"related-source-only": 615, "no-exact-variant": 53,
                                   "baseline-exact-candidate": 6, "lexical-hint-only": 22,

@@ -306,13 +306,268 @@ FMA_LABELS = dict(zip(ENVIRONMENTS, (
     "Bash", "Bash", "Zsh", "CMD", "Windows PowerShell", "PowerShell 7")))
 
 
+# R4: immutable C01 literal observations, separate from historical A2 wrappers.
+FMA_LITERAL_SOURCE = {
+    "runId": "48214033410",
+    "attempt": 1,
+    "jobId": "147997171479",
+    "commit": "e05fbd97117b6b74c8ddacf237dab744e82b9d3e",
+    "checkout": "da8a5ec92329b97843f06c13a7468bad3c24102a",
+    "harnessBlob": "4b2417955a51809bb14a91ec961cb35826f8b934",
+    "harnessPath": "scripts/m08_exact_ps.py",
+    "sourceCatalogBlob": "646853e07e419ad02ced6e62d9fe671b09f009c6",
+    "verificationComment": "7571400462",
+    "summaryLine": 643,
+    "testLine": 644
+}
+FMA_LITERAL_PROOFS = {
+    "m08.archive-integrity.compute-sha256.windows-powershell-5.1": {
+        "adjudication": {
+            "runId": "48214033410",
+            "attempt": 1,
+            "jobId": "147997171479",
+            "commit": "e05fbd97117b6b74c8ddacf237dab744e82b9d3e",
+            "checkout": "da8a5ec92329b97843f06c13a7468bad3c24102a",
+            "harnessBlob": "4b2417955a51809bb14a91ec961cb35826f8b934",
+            "harnessPath": "scripts/m08_exact_ps.py",
+            "sourceCatalogBlob": "646853e07e419ad02ced6e62d9fe671b09f009c6",
+            "verificationComment": "7571400462",
+            "summaryLine": 643,
+            "testLine": 644,
+            "group": "A2",
+            "catalogCommand": "(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash",
+            "actualInvocation": "(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash",
+            "runtime": "Windows; Windows PowerShell 5.1.26100.33822; Microsoft.PowerShell.Utility 3.1.0.0; FunctionInfo",
+            "fixture": "Private note.txt contains exact ASCII abc or abd (3 bytes, no newline).",
+            "cases": [
+                {
+                    "fixture": "abc",
+                    "logLine": 639,
+                    "scriptSha256": "39f3161467fec8978ec5a65ae91964aab5fe3fd4b73b520b21e1e51d074e65e9",
+                    "status": 0,
+                    "stderr": "empty (strict oracle)",
+                    "type": "System.String",
+                    "observed": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+                    "record": "M08-EXACT label=Windows PowerShell fixture=abc runtime=5.1.26100.33822 utility=3.1.0.0 command=FunctionInfo resolution=unique status=0 script-sha256=39f3161467fec8978ec5a65ae91964aab5fe3fd4b73b520b21e1e51d074e65e9 digest-type=System.String digest=ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad verify-type=System.Boolean verify=True source-sentinel=unchanged cleanup=verified evaluations=2 native-credit=none"
+                },
+                {
+                    "fixture": "abd",
+                    "logLine": 640,
+                    "scriptSha256": "39f3161467fec8978ec5a65ae91964aab5fe3fd4b73b520b21e1e51d074e65e9",
+                    "status": 0,
+                    "stderr": "empty (strict oracle)",
+                    "type": "System.String",
+                    "observed": "a52d159f262b2c6ddb724a61840befc36eb30c88877a4030b65cbe86298449c9",
+                    "record": "M08-EXACT label=Windows PowerShell fixture=abd runtime=5.1.26100.33822 utility=3.1.0.0 command=FunctionInfo resolution=unique status=0 script-sha256=39f3161467fec8978ec5a65ae91964aab5fe3fd4b73b520b21e1e51d074e65e9 digest-type=System.String digest=a52d159f262b2c6ddb724a61840befc36eb30c88877a4030b65cbe86298449c9 verify-type=System.Boolean verify=False source-sentinel=unchanged cleanup=verified evaluations=2 native-credit=none"
+                }
+            ],
+            "commandProvenance": "Unique unqualified FunctionInfo bound to trusted Utility manifest 3.1.0.0 and GUID 1da87e53-152b-403e-98dc-74d7b4d63d59; export bound to trusted nested Script 0.0 and zero GUID; same ScriptBlock reference, file and AST; three resolution checks.",
+            "oracle": "Independent Python hashlib on fixed ASCII abc/abd, exact expected SHA-256 and real String/Boolean types before serialization; status 0 and empty stderr required; source, sentinel and cleanup verified. No literal missing-file evaluation.",
+            "scope": "Two fixed literal evaluations per child, four children total across Desktop/Core; supplemental evidence only, no additional mandatory M08 slots or invocations. Historical A2 missing-file and wrapper evidence retained separately.",
+            "decision": "VERIFIED"
+        },
+        "proof": {
+            "kind": "native",
+            "sourceId": "m08.archive-integrity",
+            "scope": "exact-native",
+            "runId": "48214033410",
+            "jobId": "147997171479",
+            "commit": "e05fbd97117b6b74c8ddacf237dab744e82b9d3e",
+            "command": "(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash",
+            "phase": "literal abc, literal abd",
+            "runtime": "Windows; Windows PowerShell 5.1.26100.33822; Microsoft.PowerShell.Utility 3.1.0.0; FunctionInfo",
+            "observed": "abc=ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad (System.String, status 0, log line 639); abd=a52d159f262b2c6ddb724a61840befc36eb30c88877a4030b65cbe86298449c9 (System.String, status 0, log line 640); resolution unique, source/sentinel unchanged, cleanup verified",
+            "oracle": "Independent Python hashlib on fixed ASCII abc/abd, exact expected SHA-256 and real String/Boolean types before serialization; status 0 and empty stderr required; source, sentinel and cleanup verified. No literal missing-file evaluation."
+        }
+    },
+    "m08.archive-integrity.compute-sha256.windows-powershell-7": {
+        "adjudication": {
+            "runId": "48214033410",
+            "attempt": 1,
+            "jobId": "147997171479",
+            "commit": "e05fbd97117b6b74c8ddacf237dab744e82b9d3e",
+            "checkout": "da8a5ec92329b97843f06c13a7468bad3c24102a",
+            "harnessBlob": "4b2417955a51809bb14a91ec961cb35826f8b934",
+            "harnessPath": "scripts/m08_exact_ps.py",
+            "sourceCatalogBlob": "646853e07e419ad02ced6e62d9fe671b09f009c6",
+            "verificationComment": "7571400462",
+            "summaryLine": 643,
+            "testLine": 644,
+            "group": "A2",
+            "catalogCommand": "(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash",
+            "actualInvocation": "(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash",
+            "runtime": "Windows; PowerShell 7 7.6.10; Microsoft.PowerShell.Utility 7.0.0.0; CmdletInfo",
+            "fixture": "Private note.txt contains exact ASCII abc or abd (3 bytes, no newline).",
+            "cases": [
+                {
+                    "fixture": "abc",
+                    "logLine": 641,
+                    "scriptSha256": "bc8895b36f48f906fd45891c8c74df3437203b430234ca3483e43754eb448c30",
+                    "status": 0,
+                    "stderr": "empty (strict oracle)",
+                    "type": "System.String",
+                    "observed": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+                    "record": "M08-EXACT label=PowerShell 7 fixture=abc runtime=7.6.10 utility=7.0.0.0 command=CmdletInfo resolution=unique status=0 script-sha256=bc8895b36f48f906fd45891c8c74df3437203b430234ca3483e43754eb448c30 digest-type=System.String digest=ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad verify-type=System.Boolean verify=True source-sentinel=unchanged cleanup=verified evaluations=2 native-credit=none"
+                },
+                {
+                    "fixture": "abd",
+                    "logLine": 642,
+                    "scriptSha256": "bc8895b36f48f906fd45891c8c74df3437203b430234ca3483e43754eb448c30",
+                    "status": 0,
+                    "stderr": "empty (strict oracle)",
+                    "type": "System.String",
+                    "observed": "a52d159f262b2c6ddb724a61840befc36eb30c88877a4030b65cbe86298449c9",
+                    "record": "M08-EXACT label=PowerShell 7 fixture=abd runtime=7.6.10 utility=7.0.0.0 command=CmdletInfo resolution=unique status=0 script-sha256=bc8895b36f48f906fd45891c8c74df3437203b430234ca3483e43754eb448c30 digest-type=System.String digest=a52d159f262b2c6ddb724a61840befc36eb30c88877a4030b65cbe86298449c9 verify-type=System.Boolean verify=False source-sentinel=unchanged cleanup=verified evaluations=2 native-credit=none"
+                }
+            ],
+            "commandProvenance": "Unique unqualified CmdletInfo bound to trusted Utility manifest and exported command, same ImplementingType and validated assembly origin; three resolution checks.",
+            "oracle": "Independent Python hashlib on fixed ASCII abc/abd, exact expected SHA-256 and real String/Boolean types before serialization; status 0 and empty stderr required; source, sentinel and cleanup verified. No literal missing-file evaluation.",
+            "scope": "Two fixed literal evaluations per child, four children total across Desktop/Core; supplemental evidence only, no additional mandatory M08 slots or invocations. Historical A2 missing-file and wrapper evidence retained separately.",
+            "decision": "VERIFIED"
+        },
+        "proof": {
+            "kind": "native",
+            "sourceId": "m08.archive-integrity",
+            "scope": "exact-native",
+            "runId": "48214033410",
+            "jobId": "147997171479",
+            "commit": "e05fbd97117b6b74c8ddacf237dab744e82b9d3e",
+            "command": "(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash",
+            "phase": "literal abc, literal abd",
+            "runtime": "Windows; PowerShell 7 7.6.10; Microsoft.PowerShell.Utility 7.0.0.0; CmdletInfo",
+            "observed": "abc=ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad (System.String, status 0, log line 641); abd=a52d159f262b2c6ddb724a61840befc36eb30c88877a4030b65cbe86298449c9 (System.String, status 0, log line 642); resolution unique, source/sentinel unchanged, cleanup verified",
+            "oracle": "Independent Python hashlib on fixed ASCII abc/abd, exact expected SHA-256 and real String/Boolean types before serialization; status 0 and empty stderr required; source, sentinel and cleanup verified. No literal missing-file evaluation."
+        }
+    },
+    "m08.archive-integrity.verify-sha256.windows-powershell-5.1": {
+        "adjudication": {
+            "runId": "48214033410",
+            "attempt": 1,
+            "jobId": "147997171479",
+            "commit": "e05fbd97117b6b74c8ddacf237dab744e82b9d3e",
+            "checkout": "da8a5ec92329b97843f06c13a7468bad3c24102a",
+            "harnessBlob": "4b2417955a51809bb14a91ec961cb35826f8b934",
+            "harnessPath": "scripts/m08_exact_ps.py",
+            "sourceCatalogBlob": "646853e07e419ad02ced6e62d9fe671b09f009c6",
+            "verificationComment": "7571400462",
+            "summaryLine": 643,
+            "testLine": 644,
+            "group": "A2",
+            "catalogCommand": "(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash -ieq 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'",
+            "actualInvocation": "(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash -ieq 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'",
+            "runtime": "Windows; Windows PowerShell 5.1.26100.33822; Microsoft.PowerShell.Utility 3.1.0.0; FunctionInfo",
+            "fixture": "Private note.txt contains exact ASCII abc or abd (3 bytes, no newline).",
+            "cases": [
+                {
+                    "fixture": "abc",
+                    "logLine": 639,
+                    "scriptSha256": "39f3161467fec8978ec5a65ae91964aab5fe3fd4b73b520b21e1e51d074e65e9",
+                    "status": 0,
+                    "stderr": "empty (strict oracle)",
+                    "type": "System.Boolean",
+                    "observed": "True",
+                    "record": "M08-EXACT label=Windows PowerShell fixture=abc runtime=5.1.26100.33822 utility=3.1.0.0 command=FunctionInfo resolution=unique status=0 script-sha256=39f3161467fec8978ec5a65ae91964aab5fe3fd4b73b520b21e1e51d074e65e9 digest-type=System.String digest=ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad verify-type=System.Boolean verify=True source-sentinel=unchanged cleanup=verified evaluations=2 native-credit=none"
+                },
+                {
+                    "fixture": "abd",
+                    "logLine": 640,
+                    "scriptSha256": "39f3161467fec8978ec5a65ae91964aab5fe3fd4b73b520b21e1e51d074e65e9",
+                    "status": 0,
+                    "stderr": "empty (strict oracle)",
+                    "type": "System.Boolean",
+                    "observed": "False",
+                    "record": "M08-EXACT label=Windows PowerShell fixture=abd runtime=5.1.26100.33822 utility=3.1.0.0 command=FunctionInfo resolution=unique status=0 script-sha256=39f3161467fec8978ec5a65ae91964aab5fe3fd4b73b520b21e1e51d074e65e9 digest-type=System.String digest=a52d159f262b2c6ddb724a61840befc36eb30c88877a4030b65cbe86298449c9 verify-type=System.Boolean verify=False source-sentinel=unchanged cleanup=verified evaluations=2 native-credit=none"
+                }
+            ],
+            "commandProvenance": "Unique unqualified FunctionInfo bound to trusted Utility manifest 3.1.0.0 and GUID 1da87e53-152b-403e-98dc-74d7b4d63d59; export bound to trusted nested Script 0.0 and zero GUID; same ScriptBlock reference, file and AST; three resolution checks.",
+            "oracle": "Independent Python hashlib on fixed ASCII abc/abd, exact expected SHA-256 and real String/Boolean types before serialization; status 0 and empty stderr required; source, sentinel and cleanup verified. No literal missing-file evaluation.",
+            "scope": "Two fixed literal evaluations per child, four children total across Desktop/Core; supplemental evidence only, no additional mandatory M08 slots or invocations. Historical A2 missing-file and wrapper evidence retained separately.",
+            "decision": "VERIFIED"
+        },
+        "proof": {
+            "kind": "native",
+            "sourceId": "m08.archive-integrity",
+            "scope": "exact-native",
+            "runId": "48214033410",
+            "jobId": "147997171479",
+            "commit": "e05fbd97117b6b74c8ddacf237dab744e82b9d3e",
+            "command": "(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash -ieq 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'",
+            "phase": "literal abc, literal abd",
+            "runtime": "Windows; Windows PowerShell 5.1.26100.33822; Microsoft.PowerShell.Utility 3.1.0.0; FunctionInfo",
+            "observed": "abc=True (System.Boolean, status 0, log line 639); abd=False (System.Boolean, status 0, log line 640); resolution unique, source/sentinel unchanged, cleanup verified",
+            "oracle": "Independent Python hashlib on fixed ASCII abc/abd, exact expected SHA-256 and real String/Boolean types before serialization; status 0 and empty stderr required; source, sentinel and cleanup verified. No literal missing-file evaluation."
+        }
+    },
+    "m08.archive-integrity.verify-sha256.windows-powershell-7": {
+        "adjudication": {
+            "runId": "48214033410",
+            "attempt": 1,
+            "jobId": "147997171479",
+            "commit": "e05fbd97117b6b74c8ddacf237dab744e82b9d3e",
+            "checkout": "da8a5ec92329b97843f06c13a7468bad3c24102a",
+            "harnessBlob": "4b2417955a51809bb14a91ec961cb35826f8b934",
+            "harnessPath": "scripts/m08_exact_ps.py",
+            "sourceCatalogBlob": "646853e07e419ad02ced6e62d9fe671b09f009c6",
+            "verificationComment": "7571400462",
+            "summaryLine": 643,
+            "testLine": 644,
+            "group": "A2",
+            "catalogCommand": "(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash -ieq 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'",
+            "actualInvocation": "(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash -ieq 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'",
+            "runtime": "Windows; PowerShell 7 7.6.10; Microsoft.PowerShell.Utility 7.0.0.0; CmdletInfo",
+            "fixture": "Private note.txt contains exact ASCII abc or abd (3 bytes, no newline).",
+            "cases": [
+                {
+                    "fixture": "abc",
+                    "logLine": 641,
+                    "scriptSha256": "bc8895b36f48f906fd45891c8c74df3437203b430234ca3483e43754eb448c30",
+                    "status": 0,
+                    "stderr": "empty (strict oracle)",
+                    "type": "System.Boolean",
+                    "observed": "True",
+                    "record": "M08-EXACT label=PowerShell 7 fixture=abc runtime=7.6.10 utility=7.0.0.0 command=CmdletInfo resolution=unique status=0 script-sha256=bc8895b36f48f906fd45891c8c74df3437203b430234ca3483e43754eb448c30 digest-type=System.String digest=ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad verify-type=System.Boolean verify=True source-sentinel=unchanged cleanup=verified evaluations=2 native-credit=none"
+                },
+                {
+                    "fixture": "abd",
+                    "logLine": 642,
+                    "scriptSha256": "bc8895b36f48f906fd45891c8c74df3437203b430234ca3483e43754eb448c30",
+                    "status": 0,
+                    "stderr": "empty (strict oracle)",
+                    "type": "System.Boolean",
+                    "observed": "False",
+                    "record": "M08-EXACT label=PowerShell 7 fixture=abd runtime=7.6.10 utility=7.0.0.0 command=CmdletInfo resolution=unique status=0 script-sha256=bc8895b36f48f906fd45891c8c74df3437203b430234ca3483e43754eb448c30 digest-type=System.String digest=a52d159f262b2c6ddb724a61840befc36eb30c88877a4030b65cbe86298449c9 verify-type=System.Boolean verify=False source-sentinel=unchanged cleanup=verified evaluations=2 native-credit=none"
+                }
+            ],
+            "commandProvenance": "Unique unqualified CmdletInfo bound to trusted Utility manifest and exported command, same ImplementingType and validated assembly origin; three resolution checks.",
+            "oracle": "Independent Python hashlib on fixed ASCII abc/abd, exact expected SHA-256 and real String/Boolean types before serialization; status 0 and empty stderr required; source, sentinel and cleanup verified. No literal missing-file evaluation.",
+            "scope": "Two fixed literal evaluations per child, four children total across Desktop/Core; supplemental evidence only, no additional mandatory M08 slots or invocations. Historical A2 missing-file and wrapper evidence retained separately.",
+            "decision": "VERIFIED"
+        },
+        "proof": {
+            "kind": "native",
+            "sourceId": "m08.archive-integrity",
+            "scope": "exact-native",
+            "runId": "48214033410",
+            "jobId": "147997171479",
+            "commit": "e05fbd97117b6b74c8ddacf237dab744e82b9d3e",
+            "command": "(Get-FileHash -LiteralPath note.txt -Algorithm SHA256).Hash -ieq 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'",
+            "phase": "literal abc, literal abd",
+            "runtime": "Windows; PowerShell 7 7.6.10; Microsoft.PowerShell.Utility 7.0.0.0; CmdletInfo",
+            "observed": "abc=True (System.Boolean, status 0, log line 641); abd=False (System.Boolean, status 0, log line 642); resolution unique, source/sentinel unchanged, cleanup verified",
+            "oracle": "Independent Python hashlib on fixed ASCII abc/abd, exact expected SHA-256 and real String/Boolean types before serialization; status 0 and empty stderr required; source, sentinel and cleanup verified. No literal missing-file evaluation."
+        }
+    }
+}
+
+
 def validate_gap_adjudication(catalog, evidence_map, catalog_bytes):
     """Validate recorded evidence consistency, not live GitHub provenance.
 
-    FMA-10.01 intentionally retains four direct PowerShell A2 claims on
-    HOLD. A representative slot is not proof of a different expression.
+    Historical A1/A2 wrapper evidence is distinct from C01 literal proofs.
+    A representative slot alone is not proof of a different expression.
     """
     import hashlib
+    import json
     from collections import Counter
 
     def fail(detail):
@@ -329,7 +584,9 @@ def validate_gap_adjudication(catalog, evidence_map, catalog_bytes):
                 or summary.get("attempt") != 1
                 or summary.get("sourceCatalogBlob") != "063951f0f5e21d11541ed78ef3d9430f5481c949"
                 or [summary.get(k) for k in ("mandatoryCells", "verified", "hold", "otherCells")]
-                != [24, 20, 4, 696]):
+                != [24, 24, 0, 696]
+                or json.dumps(summary.get("literalSource"), sort_keys=True)
+                != json.dumps(FMA_LITERAL_SOURCE, sort_keys=True)):
             return fail("source or decision totals mismatch")
         pairs = [(record, variant) for record in catalog["records"]
                  for variant in record["variants"]]
@@ -347,25 +604,37 @@ def validate_gap_adjudication(catalog, evidence_map, catalog_bytes):
                     or row["syntax"] != variant["syntax"]):
                 return fail("catalog cell mismatch")
             if record["intentId"] not in GAP_INTENTS:
-                if ("adjudication" in row or row["candidateEvidence"] != "PENDING"
+                if ("adjudication" in row or "historicalA2" in row or row["candidateEvidence"] != "PENDING"
                         or row["nativeCredit"] is not False
                         or variant["status"] in ("native-verified", "planned-native")):
                     return fail("unapproved native credit outside mandatory gap")
                 counts["other"] += 1
                 continue
-            a = row["adjudication"]
             op = record["intentId"].rsplit(".", 1)[1]
             archive = op in ("create-archive", "extract-archive")
             ps = env.startswith("windows-powershell-")
             cmd = env == "windows-cmd"
-            hold = ps and not archive
+            literal = ps and not archive
+            if literal != (variant["variantId"] in FMA_LITERAL_PROOFS):
+                return fail("literal scope mismatch")
+            if literal:
+                expected_literal = FMA_LITERAL_PROOFS[variant["variantId"]]
+                if (json.dumps(row["adjudication"], sort_keys=True)
+                        != json.dumps(expected_literal["adjudication"], sort_keys=True)
+                        or variant["evidence"] != expected_literal["proof"]):
+                    return fail("C01 literal proof mismatch")
+                a = row["historicalA2"]
+            else:
+                if "historicalA2" in row:
+                    return fail("unexpected historical A2 record")
+                a = row["adjudication"]
             group = "A1" if archive else "A2"
-            decision = "HOLD" if hold else "VERIFIED"
-            status = "planned-native" if hold else "native-verified"
+            decision = "VERIFIED"
+            status = "native-verified"
             label = FMA_LABELS[env]
             if (row["classification"] != "planned-gap" or row["planned"]["group"] != group
-                    or row["candidateEvidence"] != decision or row["nativeCredit"] is not (not hold)
-                    or a["decision"] != decision or variant["status"] != status
+                    or row["candidateEvidence"] != decision or row["nativeCredit"] is not True
+                    or a["decision"] != ("HOLD" if literal else decision) or variant["status"] != status
                     or a["catalogCommand"] != variant["syntax"] or a["group"] != group):
                 return fail("decision or native credit mismatch")
             if (any(a.get(k) != value for k, value in FMA_SOURCE.items())
@@ -394,13 +663,12 @@ def validate_gap_adjudication(catalog, evidence_map, catalog_bytes):
                            or not clean_code(p.get("observed")) for p in a["phases"])):
                 return fail("phase, status or script fingerprint mismatch")
             proof = variant["evidence"]
-            if hold:
-                if (proof["kind"] != "none" or "runId" in proof
-                        or not a["reason"].startswith("HOLD:")
+            if literal:
+                if (not a["reason"].startswith("HOLD:")
                         or "CommandInfo" not in a["reason"]
                         or not a["commandProvenance"].startswith(
                             "FunctionInfo" if env.endswith("5.1") else "CmdletInfo")):
-                    return fail("unsupported direct PowerShell claim")
+                    return fail("historical direct PowerShell HOLD mismatch")
             else:
                 observed = ", ".join(f"{p['phase']}={p['status']}" for p in a["phases"])
                 observed += "; " + a["evidenceRecord"].split(" evidence=", 1)[1]
@@ -419,7 +687,7 @@ def validate_gap_adjudication(catalog, evidence_map, catalog_bytes):
                 if ps and not variant["syntax"].endswith(" -ErrorAction Stop"):
                     return fail("PowerShell archive operand mismatch")
             counts[decision] += 1
-        if counts != {"VERIFIED": 20, "HOLD": 4, "other": 696}:
+        if counts != {"VERIFIED": 24, "other": 696}:
             return fail("decision totals mismatch")
     except (TypeError, ValueError, KeyError, IndexError, AttributeError):
         return fail("malformed adjudication")
