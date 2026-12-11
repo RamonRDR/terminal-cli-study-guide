@@ -150,7 +150,7 @@ Subshell Bash `(exit 7)` termina. Introduce token decimal de `$?` inmediato, sin
 
 Introduce solo el texto exacto solicitado (sensible a mayúsculas, sin trim ni conversión de tipo implícitos).
 
-### QJ12 · Indicar el comando fijo exacto de ayuda en un shell indicado
+### QJ12 · Indicar el comando fijo exacto de ayuda y descubrimiento en un shell indicado
 
 Dificultad: Fundamental · Seniority recomendado: Junior · Formato: Texto exacto.
 

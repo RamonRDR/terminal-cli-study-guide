@@ -27,7 +27,7 @@ QJ = Junior, QM = Mid-level, QS = Senior; CJ/CM/CS siguen el mismo orden. IDs so
 | QJ09 | `m01.delete-safely` | boolean | foundational | Juzgar si un directorio inesperado es destino seguro de borrado |
 | QJ10 | `m03.environment` | boolean | foundational | Reconocer por qué volcados completos del entorno exponen secretos |
 | QJ11 | `m00.exit-status` | text | foundational | Indicar el token exacto del estado observado del hijo |
-| QJ12 | `m08.command-discovery` | text | foundational | Indicar el comando fijo exacto de ayuda en un shell indicado |
+| QJ12 | `m08.command-discovery` | text | foundational | Indicar el comando fijo exacto de ayuda y descubrimiento en un shell indicado |
 | QM01 | `m02.streams` | choice | foundational | Separar stdout, stderr y estado de salida |
 | QM02 | `m02.pipelines` | choice | intermediate | Elegir pipeline de texto u objetos sin presumir equivalencia |
 | QM03 | `m02.filter-text` | choice | intermediate | Distinguir coincidencias literales, ancladas y sensibles a mayúsculas |

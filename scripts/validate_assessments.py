@@ -12,7 +12,7 @@ SCHEMA = "schemas/assessment-catalog.schema.json"
 CATALOG = "curriculum/assessment-catalog.json"
 MANIFEST = "curriculum/manifest.json"
 SCHEMA_BLOB = "de14afdbc3c5eb752d4b42e0f02eb13d9536dd7f"
-CATALOG_BLOB = "9b4545422633fd01fe49ca139bdae68ceec12310"
+CATALOG_BLOB = "16735c1a0665f9983ebc54307837da562033df5a"
 MANIFEST_BLOB = "e02ff4d47c67959b5f71b87ce5db1e9d05aefe78"
 ENVIRONMENTS = ("ubuntu-bash", "macos-bash", "macos-zsh", "windows-cmd",
                 "windows-powershell-5.1", "windows-powershell-7")

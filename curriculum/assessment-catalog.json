@@ -932,12 +932,12 @@
       "title": {
         "en": "Return the exact fixed help/discovery command in a specified shell",
         "pt-BR": "Informar o comando fixo exato de ajuda e descoberta em shell indicado",
-        "es": "Indicar el comando fijo exacto de ayuda en un shell indicado"
+        "es": "Indicar el comando fijo exacto de ayuda y descubrimiento en un shell indicado"
       },
       "objective": {
         "en": "Return the exact fixed help/discovery command in a specified shell",
         "pt-BR": "Informar o comando fixo exato de ajuda e descoberta em shell indicado",
-        "es": "Indicar el comando fijo exacto de ayuda en un shell indicado"
+        "es": "Indicar el comando fijo exacto de ayuda y descubrimiento en un shell indicado"
       },
       "sourceIds": [
         "m08.command-discovery"
