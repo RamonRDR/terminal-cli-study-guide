@@ -108,3 +108,9 @@ All questions can be answered offline. Where a trace is useful, supply explicit 
 - [ ] AC-12.22 · Exact-HEAD Codex, threads and separate independent final audit
 - [ ] AC-12.23 · Authorized guarded squash with signed main/identical tree/single parent/deletion/protection
 - [ ] AC-12.24 · Actual push/main gates and official closure 24/24
+
+## 12B · Implementation candidate
+
+12B materializes 24 open technical interview records, 8/8/8, with complete localized stems, model answers, common errors, follow-ups and four item-specific human anchors C/J/V/S. Three exact reserved pages, nine level sections and 72 localized occurrences; 52 distinct published source IDs (canonical English concepts inspected, all 156 locale paths verified). 24 documentary/manual, zero new native slots/credit. Rubric 0/1/2 each, 0–8, 7–8 satisfactory/5–6 revise/0–4 insufficient and critical veto. Independent catalog/schema 1.0.0; projection renderer is read-only and reuses existing trusted path/strict JSON helpers. Manifest changes exactly one status; 85/3, 255 files, 72 materialized assessments. Existing 252 curriculum blobs and old assessment catalog/schema/projections unchanged. Prior validator changes only manifest pin and publication count 84→85; curriculum tests update expected entry/count and select remaining planned mock for collision test; method names preserved. Structural/schema-subset and localized code-span checks performed in memory, no full Python/CI execution or independent final semantic audit claimed; 12C–12E pending. No PR, merge, release or Sprint 13.
+
+Catalog `d1d5b1cf76328591801b3fe105acdc059729c21a` · Schema `dfbd93140eb8ec5905a2fe0ad3e252bd2e833d8a` · Renderer `ca7c372c58ef2b67e7f54c0aa268bd36376fecd9` · Manifest `e51a3c2ae548bd2e3ddbfe71d490dc73fa92b3d1`.

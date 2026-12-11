@@ -108,3 +108,9 @@ Todas las preguntas pueden responderse offline. Cuando sea útil una traza, prop
 - [ ] AC-12.22 · Codex HEAD exacto, hilos y auditoría final independiente separada
 - [ ] AC-12.23 · Squash autorizado con guarda, main firmada/tree idéntico/padre único/eliminación/protección
 - [ ] AC-12.24 · Gates reales push/main y cierre oficial 24/24
+
+## 12B · Implementation candidate
+
+12B materializa 24 registros abiertos 8/8/8, con enunciados, respuestas modelo, errores comunes, profundizaciones y cuatro anclas humanas específicas C/J/V/S localizados completos. Tres páginas reservadas exactas, nueve secciones de nivel y 72 apariciones localizadas; 52 IDs fuente publicados distintos (conceptos canónicos EN inspeccionados, 156 rutas de locale comprobadas). 24 documentales/manuales, cero slots nativos/crédito nuevo. Rúbrica 0/1/2 por dimensión, 0–8, 7–8 satisfactorio/5–6 revisar/0–4 insuficiente y veto crítico. Catálogo/schema independiente 1.0.0; renderer solo lectura reutiliza helpers de ruta confiable/JSON estricto. Manifiesto cambia exactamente un estado; 85/3, 255 archivos, 72 evaluaciones materializadas. 252 blobs curriculares y catálogo/schema/proyecciones previos intactos. Validador previo cambia solo pin manifiesto y recuento 84→85; pruebas curriculares actualizan entrada/recuento y seleccionan simulacro aún previsto para colisión; métodos conservados. Comprobaciones estructurales/subset schema y tokens de código localizados en memoria, sin ejecución Python/CI integral ni auditoría semántica final independiente afirmada; 12C–12E pendientes. Sin PR, merge, release ni Sprint 13.
+
+Catalog `d1d5b1cf76328591801b3fe105acdc059729c21a` · Schema `dfbd93140eb8ec5905a2fe0ad3e252bd2e833d8a` · Renderer `ca7c372c58ef2b67e7f54c0aa268bd36376fecd9` · Manifest `e51a3c2ae548bd2e3ddbfe71d490dc73fa92b3d1`.

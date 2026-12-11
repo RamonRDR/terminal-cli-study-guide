@@ -14,7 +14,7 @@
 - 09 · Projetos práticos: encerrada
 - 10 · Referência de comandos: encerrada
 - 11 · Quizzes e desafios: encerrada
-- 12 · Entrevistas técnicas: candidata de especificação 12A
+- 12 · Entrevistas técnicas: candidata de conteúdo 12B
 - 13 · Simulados: planejada
 - 14 · Fundação Learning Hub: planejada
 - 15 · QA curricular final: planejada
@@ -109,3 +109,9 @@ Sprint 11 encerrada, AC-11.01–24 PASS, 24/24. Main assinada `6edbf85703e6a05c0
 12A apenas planejamento: 24 perguntas técnicas abertas 8/8/8; manifesto possui uma entrada technical-questions e três páginas reservadas (nove seções localizadas de nível, não nove arquivos); 24 registros documentais/manuais, zero novos slots nativos. Atual 84/4, 252 arquivos; meta 85/3, 255 somente após 12B. 24 AC aguardam evidência final, 12B–12E autorizações separadas. Progresso 12/19 (63,16%).
 
 [Sprint 12](specs/technical-interviews/README.pt-BR.md).
+
+## 12B · Implementation candidate
+
+12B materializa 24 registros discursivos 8/8/8, com enunciados, respostas-modelo, erros comuns, aprofundamentos e quatro âncoras humanas específicas C/J/V/S localizados completos. Três páginas reservadas exatas, nove seções de nível e 72 ocorrências localizadas; 52 IDs fonte publicados distintos (conceitos canônicos EN inspecionados, 156 caminhos de locale conferidos). 24 documentais/manuais, zero slots nativos/crédito novo. Rubrica 0/1/2 por dimensão, 0–8, 7–8 satisfatório/5–6 revisar/0–4 insuficiente e veto crítico. Catálogo/schema independente 1.0.0; renderer somente leitura reutiliza helpers de caminho confiável/JSON estrito. Manifesto muda exatamente um status; 85/3, 255 arquivos, 72 avaliações materializadas. 252 blobs curriculares e catálogo/schema/projeções anteriores intactos. Validador anterior altera apenas pin manifesto e contagem 84→85; testes curriculares atualizam entrada/contagem e escolhem mock ainda planejado para colisão; métodos preservados. Checagens estruturais/subset schema e tokens de código localizados em memória, sem execução Python/CI integral ou auditoria semântica final independente alegada; 12C–12E pendentes. Sem PR, merge, release ou Sprint 13.
+
+Catalog `d1d5b1cf76328591801b3fe105acdc059729c21a` · Schema `dfbd93140eb8ec5905a2fe0ad3e252bd2e833d8a` · Renderer `ca7c372c58ef2b67e7f54c0aa268bd36376fecd9` · Manifest `e51a3c2ae548bd2e3ddbfe71d490dc73fa92b3d1`.

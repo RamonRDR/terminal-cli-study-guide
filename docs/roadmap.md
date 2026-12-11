@@ -14,7 +14,7 @@
 - 09 · Practical Projects: closed
 - 10 · Command Reference: closed
 - 11 · Quizzes & Challenges: closed
-- 12 · Technical Interviews: 12A specification candidate
+- 12 · Technical Interviews: 12B content candidate
 - 13 · Mock Interviews: planned
 - 14 · Learning Hub Foundation: planned
 - 15 · Curriculum Final QA: planned
@@ -109,3 +109,9 @@ Sprint 11 closed, AC-11.01–24 PASS, 24/24. Signed main `6edbf85703e6a05c0c773e
 12A planning only: 24 open technical questions 8/8/8; existing manifest has one technical-questions entry and three reserved pages (nine localized level sections, not nine files); 24 documentary/manual records, zero new native slots. Current 84/4, 252 files; target 85/3, 255 only after 12B. All 24 AC pending final evidence, 12B–12E separate approvals. Progress 12/19 (63.16%).
 
 [Sprint 12](specs/technical-interviews/README.md).
+
+## 12B · Implementation candidate
+
+12B materializes 24 open technical interview records, 8/8/8, with complete localized stems, model answers, common errors, follow-ups and four item-specific human anchors C/J/V/S. Three exact reserved pages, nine level sections and 72 localized occurrences; 52 distinct published source IDs (canonical English concepts inspected, all 156 locale paths verified). 24 documentary/manual, zero new native slots/credit. Rubric 0/1/2 each, 0–8, 7–8 satisfactory/5–6 revise/0–4 insufficient and critical veto. Independent catalog/schema 1.0.0; projection renderer is read-only and reuses existing trusted path/strict JSON helpers. Manifest changes exactly one status; 85/3, 255 files, 72 materialized assessments. Existing 252 curriculum blobs and old assessment catalog/schema/projections unchanged. Prior validator changes only manifest pin and publication count 84→85; curriculum tests update expected entry/count and select remaining planned mock for collision test; method names preserved. Structural/schema-subset and localized code-span checks performed in memory, no full Python/CI execution or independent final semantic audit claimed; 12C–12E pending. No PR, merge, release or Sprint 13.
+
+Catalog `d1d5b1cf76328591801b3fe105acdc059729c21a` · Schema `dfbd93140eb8ec5905a2fe0ad3e252bd2e833d8a` · Renderer `ca7c372c58ef2b67e7f54c0aa268bd36376fecd9` · Manifest `e51a3c2ae548bd2e3ddbfe71d490dc73fa92b3d1`.

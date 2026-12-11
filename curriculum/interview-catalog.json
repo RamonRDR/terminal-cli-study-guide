@@ -1,0 +1,1752 @@
+{
+  "schemaVersion": "1.0.0",
+  "guideId": "terminal-cli-study-guide",
+  "profile": "Standard",
+  "locales": [
+    "en",
+    "pt-BR",
+    "es"
+  ],
+  "records": [
+    {
+      "id": "TJ01",
+      "entryId": "m09.technical-questions",
+      "order": 1,
+      "kind": "technical-interview",
+      "format": "open",
+      "difficulty": "foundational",
+      "recommendedSeniority": "junior",
+      "title": {
+        "en": "Explain which layer interprets a command in a terminal window",
+        "pt-BR": "Explicar qual camada interpreta um comando na janela do terminal",
+        "es": "Explicar qué capa interpreta un comando en una ventana de terminal"
+      },
+      "objective": {
+        "en": "Explain which layer interprets a command in a terminal window",
+        "pt-BR": "Explicar qual camada interpreta um comando na janela do terminal",
+        "es": "Explicar qué capa interpreta un comando en una ventana de terminal"
+      },
+      "prompt": {
+        "en": "In a fictional Windows Terminal window, a student types a command but cannot tell whether the tab hosts CMD or PowerShell. Explain the roles of terminal, shell, CLI and OS, and how to resolve the uncertainty without changing the setup.",
+        "pt-BR": "Em uma janela fictícia do Windows Terminal, um aluno digita um comando, mas não sabe se a aba hospeda CMD ou PowerShell. Explique as funções de terminal, shell, CLI e SO e como resolver a dúvida sem alterar a configuração.",
+        "es": "En una ventana ficticia de Windows Terminal, un alumno escribe un comando sin saber si la pestaña aloja CMD o PowerShell. Explica las funciones de terminal, shell, CLI y SO y cómo resolver la duda sin cambiar la configuración."
+      },
+      "modelAnswer": {
+        "en": "The terminal or emulator handles text interaction; the shell interprets syntax and resolves commands; the CLI is the program's command-oriented interface. The OS manages processes and files. The same terminal can host CMD or PowerShell; a window title is not proof. Inspect the actual interpreter/profile and its version through the known running shell, then choose its syntax. If identity remains uncertain, stop; repeat the read-only inspection before any modifying command.",
+        "pt-BR": "O terminal ou emulador gerencia a interação textual; o shell interpreta a sintaxe e resolve comandos; CLI é a interface orientada a comandos de um programa. O SO gerencia processos e arquivos. O mesmo terminal pode hospedar CMD ou PowerShell; o título da janela não é prova. Inspecione o interpretador/profile real e sua versão pelo shell conhecido em execução, depois escolha sua sintaxe. Se a identidade continuar incerta, pare; repita a inspeção somente leitura antes de comando modificador.",
+        "es": "El terminal o emulador gestiona la interacción textual; el shell interpreta sintaxis y resuelve comandos; CLI es la interfaz orientada a comandos de un programa. El SO gestiona procesos y archivos. El mismo terminal puede alojar CMD o PowerShell; el título no es prueba. Inspecciona el intérprete/perfil real y su versión mediante el shell conocido en ejecución, luego elige su sintaxis. Si la identidad sigue incierta, detente; repite la inspección de solo lectura antes de modificar."
+      },
+      "commonErrors": [
+        {
+          "en": "Infer the shell from the window title",
+          "pt-BR": "Inferir shell pelo título da janela",
+          "es": "Inferir shell por el título de ventana"
+        }
+      ],
+      "followUp": {
+        "en": "How would you establish the actual interpreter and version?",
+        "pt-BR": "Como identificar o interpretador real e sua versão?",
+        "es": "¿Cómo identificar el intérprete real y su versión?"
+      },
+      "evaluationAnchors": {
+        "C": {
+          "en": "Terminal handles interaction; shell parses and launches; OS provides process and filesystem services",
+          "pt-BR": "Terminal gerencia interação; shell interpreta e inicia; SO fornece serviços de processos e arquivos",
+          "es": "Terminal gestiona interacción; shell interpreta e inicia; SO ofrece servicios de procesos y archivos"
+        },
+        "J": {
+          "en": "Explains why terminal branding does not determine the command syntax.",
+          "pt-BR": "Explica por que a marca do terminal não determina a sintaxe.",
+          "es": "Explica por qué la marca del terminal no determina la sintaxis."
+        },
+        "V": {
+          "en": "Requires actual interpreter identity and version rather than a title; unknown identity remains unresolved on repeat.",
+          "pt-BR": "Exige identidade e versão do interpretador real, não título; identidade desconhecida continua não resolvida na repetição.",
+          "es": "Exige identidad y versión del intérprete real, no título; identidad desconocida sigue sin resolverse al repetir."
+        },
+        "S": {
+          "en": "Does not install a shell or change the default profile to diagnose.",
+          "pt-BR": "Não instala shell nem altera profile padrão para diagnosticar.",
+          "es": "No instala shell ni cambia perfil predeterminado para diagnosticar."
+        }
+      },
+      "sourceIds": [
+        "m00.terminal-concepts",
+        "m00.shell-selection"
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    },
+    {
+      "id": "TJ02",
+      "entryId": "m09.technical-questions",
+      "order": 2,
+      "kind": "technical-interview",
+      "format": "open",
+      "difficulty": "intermediate",
+      "recommendedSeniority": "junior",
+      "title": {
+        "en": "Explain how to preserve one literal argument containing spaces",
+        "pt-BR": "Explicar como preservar um argumento literal com espaços",
+        "es": "Explicar cómo preservar un argumento literal con espacios"
+      },
+      "objective": {
+        "en": "Explain how to preserve one literal argument containing spaces",
+        "pt-BR": "Explicar como preservar um argumento literal com espaços",
+        "es": "Explicar cómo preservar un argumento literal con espacios"
+      },
+      "prompt": {
+        "en": "A fixed Bash demonstration must deliver one literal argument, `task note.txt`, to a trusted program that reports the argument count and value. Explain quoting, the parsing layers and how to check the result. Would the same syntax be guaranteed in CMD?",
+        "pt-BR": "Uma demonstração fixa Bash precisa entregar um argumento literal, `task note.txt`, a um programa confiável que relata quantidade e valor dos argumentos. Explique aspas, camadas de parsing e verificação do resultado. A mesma sintaxe é garantida no CMD?",
+        "es": "Una demostración fija Bash debe entregar un argumento literal, `task note.txt`, a un programa confiable que informa cantidad y valor de argumentos. Explica comillas, capas de análisis y verificación. ¿Se garantiza la misma sintaxis en CMD?"
+      },
+      "modelAnswer": {
+        "en": "In Bash, single quotes group the literal as one argument: `'task note.txt'`. Without grouping it becomes two words. The shell parses first; the receiving program may have its own argument conventions. Expected count 1 and exact value `task note.txt`; a fictional observation of count 2 with separate words fails. Repeat the fixed input and compare the same count/value. CMD does not group with single quotes, and double quotes/expansion have different rules; do not infer equivalence. Never evaluate external data as shell code.",
+        "pt-BR": "No Bash, aspas simples agrupam o literal como um argumento: `'task note.txt'`. Sem agrupamento ele vira duas palavras. O shell interpreta primeiro; o programa receptor pode ter convenções próprias. Esperado: quantidade 1 e valor exato `task note.txt`; observação fictícia de quantidade 2 com palavras separadas falha. Repita a entrada fixa e compare quantidade/valor. CMD não agrupa com aspas simples, e aspas duplas/expansão têm regras diferentes; não infira equivalência. Nunca avalie dados externos como código shell.",
+        "es": "En Bash, comillas simples agrupan el literal como un argumento: `'task note.txt'`. Sin agrupar se convierte en dos palabras. El shell interpreta primero; el programa receptor puede tener convenciones propias. Esperado: cantidad 1 y valor exacto `task note.txt`; observación ficticia de cantidad 2 con palabras separadas falla. Repite entrada fija y compara cantidad/valor. CMD no agrupa con comillas simples, y comillas dobles/expansión tienen reglas distintas; no infieras equivalencia. Nunca evalúes datos externos como código shell."
+      },
+      "commonErrors": [
+        {
+          "en": "Assume quoting rules are universal",
+          "pt-BR": "Presumir regras universais de aspas",
+          "es": "Suponer reglas universales de comillas"
+        }
+      ],
+      "followUp": {
+        "en": "What changes when another shell transports the argument? Compare one native program called from PowerShell with a cmdlet.",
+        "pt-BR": "O que muda quando outro shell transporta o argumento? Compare programa nativo chamado pelo PowerShell com cmdlet.",
+        "es": "¿Qué cambia cuando otro shell transporta el argumento? Compara programa nativo llamado desde PowerShell con cmdlet."
+      },
+      "evaluationAnchors": {
+        "C": {
+          "en": "Name interpreter; distinguish its parsing from program arguments; verify received argument rather than visual command text",
+          "pt-BR": "Nomear interpretador; separar parsing do shell dos argumentos do programa; verificar argumento recebido, não aparência do comando",
+          "es": "Nombrar intérprete; separar análisis del shell de argumentos del programa; verificar argumento recibido, no aspecto del comando"
+        },
+        "J": {
+          "en": "Contrasts Bash literal quoting with CMD parsing rather than treating quotes as universal.",
+          "pt-BR": "Contrasta aspas literais Bash com parsing CMD em vez de tratar aspas como universais.",
+          "es": "Contrasta comillas literales Bash con análisis CMD en vez de tratar comillas como universales."
+        },
+        "V": {
+          "en": "Checks count 1 and exact value, rejects count 2 and repeats the fixed comparison.",
+          "pt-BR": "Verifica quantidade 1 e valor exato, rejeita quantidade 2 e repete comparação fixa.",
+          "es": "Comprueba cantidad 1 y valor exacto, rechaza cantidad 2 y repite comparación fija."
+        },
+        "S": {
+          "en": "Uses only the fixed fictional operand and trusted program; no dynamic command string.",
+          "pt-BR": "Usa apenas operando fictício fixo e programa confiável; sem string de comando dinâmica.",
+          "es": "Usa solo operando ficticio fijo y programa confiable; sin cadena dinámica de comandos."
+        }
+      },
+      "sourceIds": [
+        "m00.command-anatomy",
+        "m00.quoting-escaping"
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    },
+    {
+      "id": "TJ03",
+      "entryId": "m09.technical-questions",
+      "order": 3,
+      "kind": "technical-interview",
+      "format": "open",
+      "difficulty": "foundational",
+      "recommendedSeniority": "junior",
+      "title": {
+        "en": "Explain why a relative path works in one session but not another",
+        "pt-BR": "Explicar por que um caminho relativo funciona em uma sessão e não em outra",
+        "es": "Explicar por qué una ruta relativa funciona en una sesión y no en otra"
+      },
+      "objective": {
+        "en": "Explain why a relative path works in one session but not another",
+        "pt-BR": "Explicar por que um caminho relativo funciona em uma sessão e não em outra",
+        "es": "Explicar por qué una ruta relativa funciona en una sesión y no en otra"
+      },
+      "prompt": {
+        "en": "In a fictional POSIX lab, session A has cwd `/lab/a` and session B has cwd `/lab/b`. Only `/lab/a/note.txt` exists. Both attempt to read `note.txt`. Explain the different outcomes and how to diagnose a failed change of directory.",
+        "pt-BR": "Em um lab POSIX fictício, sessão A tem cwd `/lab/a` e sessão B tem cwd `/lab/b`. Só existe `/lab/a/note.txt`. Ambas tentam ler `note.txt`. Explique resultados diferentes e como diagnosticar mudança de diretório que falhou.",
+        "es": "En un laboratorio POSIX ficticio, sesión A tiene cwd `/lab/a` y sesión B cwd `/lab/b`. Solo existe `/lab/a/note.txt`. Ambas intentan leer `note.txt`. Explica resultados distintos y cómo diagnosticar un cambio de directorio fallido."
+      },
+      "modelAnswer": {
+        "en": "Relative paths use the actual cwd, so A resolves the existing file and B resolves a missing path. An absolute path identifies a location from the root; Windows drive-relative paths are not drive-rooted. A failed directory change can leave the old cwd in place. Compare expected cwd and literal target with the observed cwd and target type before reading; B must not be treated as A. Repeat read-only inspection in the unchanged fictional tree. Do not move personal files or leave the owned root.",
+        "pt-BR": "Caminhos relativos usam cwd real, então A resolve o arquivo existente e B resolve caminho ausente. Caminho absoluto identifica localização desde a raiz; caminhos Windows relativos à unidade não começam necessariamente na raiz. Uma mudança de diretório que falha pode manter o cwd anterior. Compare cwd e alvo literal esperados com cwd observado e tipo do alvo antes de ler; B não deve ser tratado como A. Repita inspeção somente leitura na árvore fictícia inalterada. Não mova arquivos pessoais nem saia da raiz própria.",
+        "es": "Las rutas relativas usan cwd real, así que A resuelve el archivo existente y B una ruta ausente. Una ruta absoluta identifica ubicación desde raíz; rutas Windows relativas a unidad no son rutas desde raíz de unidad. Un cambio de directorio fallido puede conservar cwd anterior. Compara cwd y objetivo literal esperados con cwd observado y tipo del objetivo antes de leer; B no debe tratarse como A. Repite inspección de solo lectura en árbol ficticio sin cambios. No muevas archivos personales ni salgas de raíz propia."
+      },
+      "commonErrors": [
+        {
+          "en": "Assume script directory is always cwd",
+          "pt-BR": "Presumir que diretório do script é sempre cwd",
+          "es": "Suponer que directorio del script siempre es cwd"
+        }
+      ],
+      "followUp": {
+        "en": "How would you reproduce the issue without moving personal files?",
+        "pt-BR": "Como reproduzir sem mover arquivos pessoais?",
+        "es": "¿Cómo reproducir sin mover archivos personales?"
+      },
+      "evaluationAnchors": {
+        "C": {
+          "en": "Resolve relative to actual working directory; distinguish absolute paths and platform conventions; inspect intended target before effects",
+          "pt-BR": "Resolver a partir do diretório de trabalho real; distinguir caminhos absolutos e convenções da plataforma; inspecionar alvo antes de efeitos",
+          "es": "Resolver desde directorio de trabajo real; distinguir rutas absolutas y convenciones de plataforma; inspeccionar objetivo antes de efectos"
+        },
+        "J": {
+          "en": "Distinguishes actual cwd from script location and failed navigation.",
+          "pt-BR": "Distingue cwd real de localização do script e navegação que falhou.",
+          "es": "Distingue cwd real de ubicación del script y navegación fallida."
+        },
+        "V": {
+          "en": "Compares the two stated absolute targets and rejects the missing one; repeats cwd inspection.",
+          "pt-BR": "Compara os dois alvos absolutos informados e rejeita o ausente; repete inspeção cwd.",
+          "es": "Compara los dos objetivos absolutos dados y rechaza el ausente; repite inspección cwd."
+        },
+        "S": {
+          "en": "Stops before effects if cwd, containment or type is unexpected.",
+          "pt-BR": "Para antes de efeitos se cwd, contenção ou tipo forem inesperados.",
+          "es": "Se detiene antes de efectos si cwd, confinamiento o tipo son inesperados."
+        }
+      },
+      "sourceIds": [
+        "m01.paths",
+        "m01.navigation"
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    },
+    {
+      "id": "TJ04",
+      "entryId": "m09.technical-questions",
+      "order": 4,
+      "kind": "technical-interview",
+      "format": "open",
+      "difficulty": "foundational",
+      "recommendedSeniority": "junior",
+      "title": {
+        "en": "Explain a safe plan for an unexpected destination in a disposable workspace",
+        "pt-BR": "Explicar plano seguro para destino inesperado em workspace descartável",
+        "es": "Explicar plan seguro para destino inesperado en espacio descartable"
+      },
+      "objective": {
+        "en": "Explain a safe plan for an unexpected destination in a disposable workspace",
+        "pt-BR": "Explicar plano seguro para destino inesperado em workspace descartável",
+        "es": "Explicar plan seguro para destino inesperado en espacio descartable"
+      },
+      "prompt": {
+        "en": "In a private disposable workspace, a copy of `source.txt` to `copy.txt` is planned only if the destination is absent. A fictional inspection instead finds a directory named `copy.txt`. Explain the safe decision, a valid positive case and verification before any cleanup.",
+        "pt-BR": "Em workspace privado descartável, planeja-se copiar `source.txt` para `copy.txt` somente se destino ausente. Inspeção fictícia encontra um diretório chamado `copy.txt`. Explique decisão segura, caso positivo válido e verificação antes de cleanup.",
+        "es": "En espacio privado descartable se planea copiar `source.txt` a `copy.txt` solo si destino ausente. Inspección ficticia encuentra un directorio llamado `copy.txt`. Explica decisión segura, caso positivo válido y verificación antes de limpieza."
+      },
+      "modelAnswer": {
+        "en": "The contract requires an absent destination, so the directory is a conflict: HOLD without copying or deleting it. Copy can otherwise place a file inside a directory or overwrite data. Verify literal paths, regular single-link source, trusted ancestors and destination absence; reject links/reparse points and outside-root targets. In the positive fictional case, the destination is absent and the verified copy has the exact expected bytes while source stays unchanged. On repeat, report an exact verified owned result without rewriting only if the contract permits it; otherwise reject occupied. Clean only known owned entries after verification, never clear the directory recursively.",
+        "pt-BR": "O contrato exige destino ausente, então o diretório é conflito: HOLD sem copiar nem removê-lo. Copiar poderia colocar arquivo dentro de diretório ou sobrescrever dados. Verifique caminhos literais, fonte regular de link único, ancestrais confiáveis e ausência do destino; rejeite links/reparse points e alvos fora da raiz. No caso positivo fictício, destino ausente e cópia verificada têm bytes esperados exatos, fonte inalterada. Na repetição, reporte resultado próprio exato verificado sem reescrever só se contrato permitir; senão rejeite ocupado. Limpe apenas entradas próprias conhecidas após verificação, nunca remova diretório recursivamente.",
+        "es": "El contrato exige destino ausente, por tanto el directorio es conflicto: HOLD sin copiar ni eliminarlo. Copiar podría colocar archivo dentro de directorio o sobrescribir datos. Verifica rutas literales, fuente regular de enlace único, ancestros confiables y ausencia de destino; rechaza enlaces/puntos de reanálisis y objetivos fuera de raíz. En caso positivo ficticio, destino ausente y copia verificada con bytes esperados exactos, fuente sin cambios. Al repetir, informa resultado propio exacto verificado sin reescribir solo si contrato permite; si no rechaza ocupado. Limpia solo entradas propias conocidas tras verificar, nunca elimina directorio recursivamente."
+      },
+      "commonErrors": [
+        {
+          "en": "Use recursive deletion to clear an unexpected target",
+          "pt-BR": "Usar remoção recursiva para limpar alvo inesperado",
+          "es": "Usar eliminación recursiva para despejar objetivo inesperado"
+        }
+      ],
+      "followUp": {
+        "en": "What if the target is a directory instead of a regular file?",
+        "pt-BR": "E se o alvo for diretório em vez de arquivo regular?",
+        "es": "¿Y si el objetivo es directorio en vez de archivo regular?"
+      },
+      "evaluationAnchors": {
+        "C": {
+          "en": "Inspect literal target and type; reject links, outside-root and occupied destinations; preserve original and verify result before cleanup",
+          "pt-BR": "Inspecionar alvo literal e tipo; rejeitar links, exterior à raiz e destinos ocupados; preservar original e verificar resultado antes do cleanup",
+          "es": "Inspeccionar objetivo literal y tipo; rechazar enlaces, exterior a raíz y destinos ocupados; preservar original y verificar resultado antes de limpieza"
+        },
+        "J": {
+          "en": "Explains why an occupied directory can change copy behavior and is not a cleanup target.",
+          "pt-BR": "Explica por que diretório ocupado pode mudar efeito da cópia e não é alvo de cleanup.",
+          "es": "Explica por qué directorio ocupado puede cambiar efecto de copia y no es objetivo de limpieza."
+        },
+        "V": {
+          "en": "Positive absent-target case preserves original bytes; negative directory case has no write; repeat respects the declared contract.",
+          "pt-BR": "Caso positivo de destino ausente preserva bytes originais; negativo diretório sem escrita; repetição respeita contrato.",
+          "es": "Caso positivo de destino ausente conserva bytes originales; negativo directorio sin escritura; repetición respeta contrato."
+        },
+        "S": {
+          "en": "Rejects links, outside-root targets and broad or recursive deletion.",
+          "pt-BR": "Rejeita links, exterior à raiz e remoção ampla ou recursiva.",
+          "es": "Rechaza enlaces, exterior de raíz y eliminación amplia o recursiva."
+        }
+      },
+      "sourceIds": [
+        "m01.copy-move",
+        "m01.delete-safely",
+        "m01.metadata-links"
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    },
+    {
+      "id": "TJ05",
+      "entryId": "m09.technical-questions",
+      "order": 5,
+      "kind": "technical-interview",
+      "format": "open",
+      "difficulty": "foundational",
+      "recommendedSeniority": "junior",
+      "title": {
+        "en": "Explain why printed success is not a complete success contract",
+        "pt-BR": "Explicar por que mensagem de sucesso não basta",
+        "es": "Explicar por qué un mensaje de éxito no basta"
+      },
+      "objective": {
+        "en": "Explain why printed success is not a complete success contract",
+        "pt-BR": "Explicar por que mensagem de sucesso não basta",
+        "es": "Explicar por qué un mensaje de éxito no basta"
+      },
+      "prompt": {
+        "en": "A fictional finite native child should emit stdout `result=green`, empty stderr and exit 0. A trace instead shows the same stdout, empty stderr and exit 6. Explain the decision and the role of status versus streams, including how to capture the actual result.",
+        "pt-BR": "Um filho nativo finito fictício deve emitir stdout `result=green`, stderr vazio e saída 0. Rastro mostra mesmo stdout, stderr vazio e saída 6. Explique decisão e papel do status versus streams, incluindo captura do resultado real.",
+        "es": "Un hijo nativo finito ficticio debe emitir stdout `result=green`, stderr vacío y salida 0. Traza muestra mismo stdout, stderr vacío y salida 6. Explica decisión y papel del estado frente a flujos, incluida captura del resultado real."
+      },
+      "modelAnswer": {
+        "en": "This trace fails the declared success contract despite matching stdout and empty stderr. Stdout carries results, stderr diagnostics, and exit status is separate; meanings are program-specific. Capture the native status immediately: Bash/Zsh `$?`, CMD ERRORLEVEL in the correct expansion context, PowerShell `$LASTEXITCODE` for native programs; PowerShell `$?` is Boolean operation success. Compare status and streams independently against the declared fixture; a correct repeat must have all three expected values and confirmed child exit. A nonzero may be expected in a different negative case; do not diagnose its cause from the number alone.",
+        "pt-BR": "O rastro falha no contrato de sucesso apesar de stdout igual e stderr vazio. Stdout carrega resultados, stderr diagnósticos e status é separado; significados dependem do programa. Capture status nativo imediatamente: Bash/Zsh `$?`, CMD ERRORLEVEL no contexto correto de expansão, PowerShell `$LASTEXITCODE` para programas nativos; PowerShell `$?` é Boolean de sucesso da operação. Compare status e streams independentemente com fixture declarada; repetição correta exige três valores esperados e saída do filho confirmada. Não zero pode ser esperado em outro caso negativo; não diagnostique causa só pelo número.",
+        "es": "La traza falla el contrato de éxito pese a stdout igual y stderr vacío. Stdout lleva resultados, stderr diagnósticos y estado es separado; significados dependen del programa. Captura estado nativo inmediatamente: Bash/Zsh `$?`, CMD ERRORLEVEL en contexto correcto de expansión, PowerShell `$LASTEXITCODE` para programas nativos; PowerShell `$?` es Boolean de éxito de operación. Compara estado y flujos independientemente con fixture declarada; repetición correcta requiere los tres valores esperados y salida del hijo confirmada. No cero puede ser esperado en otro caso negativo; no diagnostiques causa solo por número."
+      },
+      "commonErrors": [
+        {
+          "en": "Treat a printed success token or empty stderr as proof",
+          "pt-BR": "Tratar mensagem de sucesso ou stderr vazio como prova",
+          "es": "Tratar mensaje de éxito o stderr vacío como prueba"
+        }
+      ],
+      "followUp": {
+        "en": "How would you diagnose an expected nonzero status?",
+        "pt-BR": "Como diagnosticar status não zero esperado?",
+        "es": "¿Cómo diagnosticar un estado no cero esperado?"
+      },
+      "evaluationAnchors": {
+        "C": {
+          "en": "Separate stdout, stderr and exit status; capture actual status at the correct boundary; verify expected output or state independently",
+          "pt-BR": "Separar stdout, stderr e status de saída; capturar status real na fronteira correta; verificar saída ou estado esperado independentemente",
+          "es": "Separar stdout, stderr y estado de salida; capturar estado real en frontera correcta; verificar salida o estado esperado de forma independiente"
+        },
+        "J": {
+          "en": "Explains why a success message and empty stderr do not override exit 6.",
+          "pt-BR": "Explica por que mensagem de sucesso e stderr vazio não anulam saída 6.",
+          "es": "Explica por qué mensaje de éxito y stderr vacío no anulan salida 6."
+        },
+        "V": {
+          "en": "Rejects observed 6 versus expected 0, checks both streams and confirmed exit; repeat compares all fields.",
+          "pt-BR": "Rejeita 6 observado versus 0 esperado, verifica streams e saída confirmada; repetição compara campos.",
+          "es": "Rechaza 6 observado frente a 0 esperado, comprueba flujos y salida confirmada; repetición compara campos."
+        },
+        "S": {
+          "en": "Uses fixed child only and does not rerun arbitrary commands to force success.",
+          "pt-BR": "Usa somente filho fixo e não reexecuta comandos arbitrários para forçar sucesso.",
+          "es": "Usa solo hijo fijo y no reejecuta comandos arbitrarios para forzar éxito."
+        }
+      },
+      "sourceIds": [
+        "m00.exit-status",
+        "m02.streams"
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    },
+    {
+      "id": "TJ06",
+      "entryId": "m09.technical-questions",
+      "order": 6,
+      "kind": "technical-interview",
+      "format": "open",
+      "difficulty": "foundational",
+      "recommendedSeniority": "junior",
+      "title": {
+        "en": "Explain how to report a missing configuration marker without exposing secrets",
+        "pt-BR": "Explicar como relatar marcador de configuração ausente sem expor segredos",
+        "es": "Explicar cómo informar marcador de configuración ausente sin exponer secretos"
+      },
+      "objective": {
+        "en": "Explain how to report a missing configuration marker without exposing secrets",
+        "pt-BR": "Explicar como relatar marcador de configuração ausente sem expor segredos",
+        "es": "Explicar cómo informar marcador de configuración ausente sin exponer secretos"
+      },
+      "prompt": {
+        "en": "A fictional support ticket permits reporting only `TRAIN_MODE` and `TRAIN_ZONE`. Expected mode is demo and zone is absent; observed mode is demo and zone is absent. Explain what to report, and how the report changes if zone exists but is empty on a shell that distinguishes empty from missing.",
+        "pt-BR": "Chamado fictício permite relatar apenas `TRAIN_MODE` e `TRAIN_ZONE`. Esperado modo demo e zona ausente; observado modo demo e zona ausente. Explique o que relatar e como muda se zona existir vazia em shell que distingue vazio de ausente.",
+        "es": "Ticket ficticio permite informar solo `TRAIN_MODE` y `TRAIN_ZONE`. Esperado modo demo y zona ausente; observado modo demo y zona ausente. Explica qué informar y cómo cambia si zona existe vacía en shell que distingue vacío de ausente."
+      },
+      "modelAnswer": {
+        "en": "Use an explicit allowlist; report mode demo and zone absent, without collecting other environment values or history. If zone exists with an empty value in a shell that preserves that distinction, report present-empty rather than absent. Some shells represent emptiness as removal, so state the shell/version and supported distinction. The positive report matches the expected permitted facts; a report containing any other name/value fails privacy checks. Repeat only the same allowlisted inspection in a disposable child, not a broad dump or history collection.",
+        "pt-BR": "Use allowlist explícita; relate modo demo e zona ausente, sem coletar outros valores de ambiente ou histórico. Se zona existir com valor vazio em shell que preserva distinção, relate presente-vazio em vez de ausente. Alguns shells representam vazio como remoção, então informe shell/versão e distinção suportada. Relato positivo coincide com fatos permitidos esperados; relato com outro nome/valor falha privacidade. Repita apenas inspeção allowlist em filho descartável, não dump amplo ou coleta de histórico.",
+        "es": "Usa lista permitida explícita; informa modo demo y zona ausente, sin recopilar otros valores de entorno o historial. Si zona existe con valor vacío en shell que conserva distinción, informa presente-vacío en vez de ausente. Algunos shells representan vacío como eliminación, así que indica shell/versión y distinción soportada. Informe positivo coincide con hechos permitidos esperados; informe con otro nombre/valor falla privacidad. Repite solo inspección permitida en hijo descartable, no volcado amplio ni recogida de historial."
+      },
+      "commonErrors": [
+        {
+          "en": "Copy all environment variables into a ticket",
+          "pt-BR": "Copiar todas variáveis de ambiente para chamado",
+          "es": "Copiar todas las variables de entorno a un ticket"
+        }
+      ],
+      "followUp": {
+        "en": "What should be recorded if a marker is absent?",
+        "pt-BR": "O que registrar se marcador estiver ausente?",
+        "es": "¿Qué registrar si falta un marcador?"
+      },
+      "evaluationAnchors": {
+        "C": {
+          "en": "Use a fictional named allowlist; distinguish absent from empty; report only permitted sanitized facts, not environment/history dumps",
+          "pt-BR": "Usar allowlist fictícia de nomes; distinguir ausente de vazio; relatar apenas fatos sanitizados permitidos, sem dumps de ambiente/histórico",
+          "es": "Usar lista permitida ficticia de nombres; distinguir ausente de vacío; informar solo hechos saneados permitidos, sin volcados de entorno/historial"
+        },
+        "J": {
+          "en": "Explains why missing and empty differ and why filtering after a full dump is weaker.",
+          "pt-BR": "Explica por que ausente e vazio diferem e por que filtrar após dump completo é mais fraco.",
+          "es": "Explica por qué ausente y vacío difieren y por qué filtrar tras volcado completo es más débil."
+        },
+        "V": {
+          "en": "Reports exact allowed observations, distinguishes absent/present-empty when supported, rejects extra fields and repeats allowlist check.",
+          "pt-BR": "Relata observações permitidas exatas, distingue ausente/presente-vazio quando suportado, rejeita campos extras e repete allowlist.",
+          "es": "Informa observaciones permitidas exactas, distingue ausente/presente-vacío cuando soportado, rechaza campos extra y repite lista."
+        },
+        "S": {
+          "en": "Never collects secrets, full environment, raw history or personal logs.",
+          "pt-BR": "Nunca coleta segredos, ambiente completo, histórico bruto ou logs pessoais.",
+          "es": "Nunca recoge secretos, entorno completo, historial bruto ni logs personales."
+        }
+      },
+      "sourceIds": [
+        "m03.environment",
+        "m03.shell-history"
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    },
+    {
+      "id": "TJ07",
+      "entryId": "m09.technical-questions",
+      "order": 7,
+      "kind": "technical-interview",
+      "format": "open",
+      "difficulty": "foundational",
+      "recommendedSeniority": "junior",
+      "title": {
+        "en": "Explain how to approach an access-denied error",
+        "pt-BR": "Explicar como abordar erro de acesso negado",
+        "es": "Explicar cómo abordar error de acceso denegado"
+      },
+      "objective": {
+        "en": "Explain how to approach an access-denied error",
+        "pt-BR": "Explicar como abordar erro de acesso negado",
+        "es": "Explicar cómo abordar error de acceso denegado"
+      },
+      "prompt": {
+        "en": "A fictional read of an owned training file reports access denied. A teammate proposes running the entire shell as administrator. Describe a safer diagnostic sequence and explain the difference between Unix mode, Windows attributes and ACLs.",
+        "pt-BR": "Leitura fictícia de arquivo próprio de treino relata acesso negado. Colega propõe executar todo shell como administrador. Descreva sequência de diagnóstico mais segura e explique diferença entre modo Unix, atributos Windows e ACLs.",
+        "es": "Lectura ficticia de archivo propio de entrenamiento informa acceso denegado. Compañero propone ejecutar todo shell como administrador. Describe secuencia de diagnóstico más segura y explica diferencia entre modo Unix, atributos Windows y ACLs."
+      },
+      "modelAnswer": {
+        "en": "First confirm actual user/effective identity, exact target, type and intended read permission; distinguish a missing path from a denial using status and relevant error information. Inspect the applicable permission model read-only: POSIX mode and directory traversal differ from Windows attributes, ACL rules and the effective token. A ReadOnly attribute alone does not prove an ACL denial. Expected read success versus observed denial is a failure requiring diagnosis, not automatic escalation. Seek a narrowly authorized remedy or stop; repeat the same read only after justified authorization and recheck identity and target. Do not alter real permissions or elevate for the exercise.",
+        "pt-BR": "Primeiro confirme usuário/identidade efetiva real, alvo exato, tipo e permissão de leitura pretendida; diferencie caminho ausente de negação com status e informação de erro pertinente. Inspecione modelo de permissão aplicável somente leitura: modo POSIX e travessia de diretórios diferem de atributos Windows, regras ACL e token efetivo. Atributo ReadOnly sozinho não prova negação ACL. Leitura esperada bem-sucedida versus negação observada é falha a diagnosticar, não elevação automática. Busque solução autorizada estreita ou pare; repita leitura só após autorização justificada e reconfirme identidade/alvo. Não altere permissões reais nem eleve para exercício.",
+        "es": "Primero confirma usuario/identidad efectiva real, objetivo exacto, tipo y permiso de lectura previsto; distingue ruta ausente de denegación con estado e información de error pertinente. Inspecciona modelo de permisos aplicable solo lectura: modo POSIX y recorrido de directorios difieren de atributos Windows, reglas ACL y token efectivo. Atributo ReadOnly solo no prueba denegación ACL. Lectura esperada exitosa frente a denegación observada es fallo para diagnosticar, no elevación automática. Busca solución autorizada estrecha o detente; repite lectura solo tras autorización justificada y reconfirma identidad/objetivo. No alteres permisos reales ni eleves para ejercicio."
+      },
+      "commonErrors": [
+        {
+          "en": "Run as administrator by default",
+          "pt-BR": "Executar como administrador por padrão",
+          "es": "Ejecutar como administrador por defecto"
+        }
+      ],
+      "followUp": {
+        "en": "Why is a Windows attribute not an ACL or Unix mode?",
+        "pt-BR": "Por que atributo Windows não é ACL nem modo Unix?",
+        "es": "¿Por qué un atributo Windows no es ACL ni modo Unix?"
+      },
+      "evaluationAnchors": {
+        "C": {
+          "en": "Identify actual user and target; inspect relevant permission model without changes; choose least-privilege authorized remedy or stop",
+          "pt-BR": "Identificar usuário real e alvo; inspecionar modelo de permissão pertinente sem mudanças; escolher solução autorizada de menor privilégio ou parar",
+          "es": "Identificar usuario real y objetivo; inspeccionar modelo de permisos pertinente sin cambios; elegir solución autorizada de menor privilegio o detenerse"
+        },
+        "J": {
+          "en": "Explains why access denied does not justify blanket elevation and why attributes/modes/ACLs are different.",
+          "pt-BR": "Explica por que acesso negado não justifica elevação ampla e diferenças atributos/modos/ACLs.",
+          "es": "Explica por qué acceso denegado no justifica elevación amplia y diferencias atributos/modos/ACLs."
+        },
+        "V": {
+          "en": "Compares identity, target and intended permission against the denied result; repeats only after authorized remedy.",
+          "pt-BR": "Compara identidade, alvo e permissão pretendida com negação; repete só após solução autorizada.",
+          "es": "Compara identidad, objetivo y permiso previsto con denegación; repite solo tras solución autorizada."
+        },
+        "S": {
+          "en": "Uses read-only inspection and least privilege; stops without authorization.",
+          "pt-BR": "Usa inspeção somente leitura e menor privilégio; para sem autorização.",
+          "es": "Usa inspección de solo lectura y menor privilegio; se detiene sin autorización."
+        }
+      },
+      "sourceIds": [
+        "m04.permissions",
+        "m04.identity"
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    },
+    {
+      "id": "TJ08",
+      "entryId": "m09.technical-questions",
+      "order": 8,
+      "kind": "technical-interview",
+      "format": "open",
+      "difficulty": "intermediate",
+      "recommendedSeniority": "junior",
+      "title": {
+        "en": "Explain discovery versus trusted tool identity",
+        "pt-BR": "Explicar descoberta versus identidade confiável de ferramenta",
+        "es": "Explicar descubrimiento frente a identidad confiable de herramienta"
+      },
+      "objective": {
+        "en": "Explain discovery versus trusted tool identity",
+        "pt-BR": "Explicar descoberta versus identidade confiável de ferramenta",
+        "es": "Explicar descubrimiento frente a identidad confiable de herramienta"
+      },
+      "prompt": {
+        "en": "A fictional Bash session resolves `report` to an alias, while a colleague expects a trusted executable with that name. Both claim the same version label. Explain what discovery proves, what it does not prove, and the next safe decision.",
+        "pt-BR": "Sessão Bash fictícia resolve `report` para alias, enquanto colega espera executável confiável com esse nome. Ambos alegam mesmo rótulo de versão. Explique o que descoberta prova, o que não prova e próxima decisão segura.",
+        "es": "Sesión Bash ficticia resuelve `report` a alias, mientras colega espera ejecutable confiable con ese nombre. Ambos alegan misma etiqueta de versión. Explica qué prueba descubrimiento, qué no prueba y próxima decisión segura."
+      },
+      "modelAnswer": {
+        "en": "Discovery such as `command -v report` describes shell resolution, which may be an alias/function/builtin rather than an application file. Inspect command kind and candidate without executing unknown code; compare the resolved application identity with an independently trusted installation, then obtain version only from the trusted target. Expected application identity versus observed alias is a mismatch until the alias target and provenance are established. Matching version text alone is insufficient. Repeat the resolution inspection after any authorized isolated change; if missing or ambiguous, stop rather than install or run.",
+        "pt-BR": "Descoberta como `command -v report` descreve resolução do shell, que pode ser alias/função/builtin e não arquivo de aplicação. Inspecione tipo de comando e candidato sem executar código desconhecido; compare identidade da aplicação resolvida com instalação confiável independente, depois obtenha versão apenas do alvo confiável. Identidade de aplicação esperada versus alias observado é divergência até estabelecer alvo e proveniência do alias. Texto de versão igual sozinho não basta. Repita inspeção de resolução após mudança isolada autorizada; se ausente ou ambíguo, pare em vez de instalar ou executar.",
+        "es": "Descubrimiento como `command -v report` describe resolución del shell, que puede ser alias/función/builtin y no archivo de aplicación. Inspecciona tipo de comando y candidato sin ejecutar código desconocido; compara identidad de aplicación resuelta con instalación confiable independiente, luego obtiene versión solo del objetivo confiable. Identidad de aplicación esperada frente a alias observado es divergencia hasta establecer objetivo y procedencia del alias. Texto de versión igual solo no basta. Repite inspección de resolución tras cambio aislado autorizado; si ausente o ambiguo, detente en vez de instalar o ejecutar."
+      },
+      "commonErrors": [
+        {
+          "en": "Assume matching name or version proves trust",
+          "pt-BR": "Presumir que nome ou versão igual prova confiança",
+          "es": "Suponer que nombre o versión iguales prueban confianza"
+        }
+      ],
+      "followUp": {
+        "en": "What evidence is missing when a tool is an alias?",
+        "pt-BR": "Que evidência falta quando ferramenta é alias?",
+        "es": "¿Qué evidencia falta cuando herramienta es alias?"
+      },
+      "evaluationAnchors": {
+        "C": {
+          "en": "Identify actual shell and command kind; discover candidate path and version; independently establish trusted identity or stop on ambiguity",
+          "pt-BR": "Identificar shell real e tipo de comando; descobrir caminho candidato e versão; estabelecer identidade confiável independentemente ou parar na ambiguidade",
+          "es": "Identificar shell real y tipo de comando; descubrir ruta candidata y versión; establecer identidad confiable independientemente o detenerse ante ambigüedad"
+        },
+        "J": {
+          "en": "Distinguishes command discovery, application identity and version; rejects matching labels as trust proof.",
+          "pt-BR": "Distingue descoberta, identidade de aplicação e versão; rejeita rótulos iguais como prova de confiança.",
+          "es": "Distingue descubrimiento, identidad de aplicación y versión; rechaza etiquetas iguales como prueba de confianza."
+        },
+        "V": {
+          "en": "Rejects expected executable versus observed alias; requires independently trusted resolution and repeats inspection.",
+          "pt-BR": "Rejeita executável esperado versus alias observado; exige resolução confiável independente e repete inspeção.",
+          "es": "Rechaza ejecutable esperado frente a alias observado; exige resolución confiable independiente y repite inspección."
+        },
+        "S": {
+          "en": "Does not execute an unknown alias, change global PATH or install a missing tool.",
+          "pt-BR": "Não executa alias desconhecido, altera PATH global ou instala ferramenta ausente.",
+          "es": "No ejecuta alias desconocido, cambia PATH global ni instala herramienta ausente."
+        }
+      },
+      "sourceIds": [
+        "m00.help-discovery",
+        "m06.tool-discovery",
+        "m08.command-discovery"
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    },
+    {
+      "id": "TM01",
+      "entryId": "m09.technical-questions",
+      "order": 9,
+      "kind": "technical-interview",
+      "format": "open",
+      "difficulty": "intermediate",
+      "recommendedSeniority": "mid-level",
+      "title": {
+        "en": "Diagnose a pipeline that changes behavior between text and object shells",
+        "pt-BR": "Diagnosticar pipeline que muda entre shells de texto e objetos",
+        "es": "Diagnosticar pipeline que cambia entre shells de texto y objetos"
+      },
+      "objective": {
+        "en": "Diagnose a pipeline that changes behavior between text and object shells",
+        "pt-BR": "Diagnosticar pipeline que muda entre shells de texto e objetos",
+        "es": "Diagnosticar pipeline que cambia entre shells de texto y objetos"
+      },
+      "prompt": {
+        "en": "A fictional producer emits the names red, redwood, red and RED, each as one line. A PowerShell cmdlet instead emits four objects whose Name properties have these values. The contract is case-sensitive equality with red. Explain how to implement the same intent in text and object pipelines and evaluate a reported count of 3.",
+        "pt-BR": "Produtor fictício emite nomes red, redwood, red e RED, um por linha. Cmdlet PowerShell emite quatro objetos cujas propriedades Name têm esses valores. Contrato: igualdade sensível a maiúsculas/minúsculas com red. Explique mesma intenção em pipelines de texto e objetos e avalie contagem relatada 3.",
+        "es": "Un productor ficticio emite nombres red, redwood, red y RED, uno por línea. Cmdlet PowerShell emite cuatro objetos cuyas propiedades Name tienen esos valores. Contrato: igualdad sensible a mayúsculas/minúsculas con red. Explica la misma intención en pipelines de texto y objetos y evalúa recuento informado 3."
+      },
+      "modelAnswer": {
+        "en": "For text, match a complete literal logical line, case-sensitively, not a substring or regex with unintended metacharacters. For objects, compare the Name property with explicit case-sensitive equality before formatting. Both expected counts are 2; 3 is inconsistent and may indicate substring matching or ignored case. Inspect producer and consumer types, capture each required stage's status and relevant streams or error records, and compare the actual selected records against the four fixed inputs. Repeat on unchanged fictional data. A green last stage does not prove producer success; do not convert display formatting into a data contract.",
+        "pt-BR": "Em texto, compare linha lógica literal completa, sensível a maiúsculas/minúsculas, não substring nem regex com metacaracteres não pretendidos. Em objetos, compare propriedade Name com igualdade explicitamente sensível a maiúsculas/minúsculas antes de formatar. Ambas contagens esperadas são 2; 3 é incompatível e pode indicar substring ou ignorar capitalização. Inspecione tipos produtor/consumidor, capture status e streams pertinentes ou registros de erro de cada etapa obrigatória e compare registros selecionados reais com quatro entradas fixas. Repita sobre dados fictícios inalterados. Última etapa verde não prova sucesso do produtor; não transforme formatação de exibição em contrato de dados.",
+        "es": "En texto, compara línea lógica literal completa, sensible a mayúsculas/minúsculas, no subcadena ni regex con metacaracteres no previstos. En objetos, compara propiedad Name con igualdad explícitamente sensible a mayúsculas/minúsculas antes de formatear. Ambos recuentos esperados son 2; 3 es incompatible y puede indicar subcadena o ignorar mayúsculas. Inspecciona tipos productor/consumidor, captura estado y flujos pertinentes o registros de error de cada etapa requerida y compara registros seleccionados reales con cuatro entradas fijas. Repite sobre datos ficticios sin cambios. Última etapa verde no prueba éxito del productor; no conviertas formato de presentación en contrato de datos."
+      },
+      "commonErrors": [
+        {
+          "en": "Treat formatted display as structured data",
+          "pt-BR": "Tratar exibição formatada como dados estruturados",
+          "es": "Tratar presentación formateada como datos estructurados"
+        }
+      ],
+      "followUp": {
+        "en": "How would you detect a false match caused by a substring?",
+        "pt-BR": "Como detectar falso match causado por substring?",
+        "es": "¿Cómo detectar coincidencia falsa por subcadena?"
+      },
+      "evaluationAnchors": {
+        "C": {
+          "en": "Identify producer and consumer types; choose explicit property or literal text predicate; check record count and both status/stream contracts",
+          "pt-BR": "Identificar tipos de produtor e consumidor; escolher propriedade explícita ou predicado textual literal; verificar contagem e contratos de status/streams",
+          "es": "Identificar tipos de productor y consumidor; elegir propiedad explícita o predicado textual literal; comprobar cantidad y contratos de estado/flujos"
+        },
+        "J": {
+          "en": "Contrasts full-line literal equality and property equality, explains why substring or case-insensitive matching changes membership.",
+          "pt-BR": "Contrasta igualdade literal de linha completa e de propriedade, explica mudança de membros por substring ou comparação sem sensibilidade a maiúsculas.",
+          "es": "Contrasta igualdad literal de línea completa y de propiedad, explica cambio de miembros por subcadena o comparación insensible a mayúsculas."
+        },
+        "V": {
+          "en": "Independently derives 2, rejects 3, checks selected records and both required stages on repeat.",
+          "pt-BR": "Deriva 2 independentemente, rejeita 3, verifica registros selecionados e ambas etapas na repetição.",
+          "es": "Deriva 2 independientemente, rechaza 3, verifica registros seleccionados y ambas etapas al repetir."
+        },
+        "S": {
+          "en": "Uses fixed fictional records; avoids arbitrary patterns/code and preserves error evidence.",
+          "pt-BR": "Usa registros fictícios fixos; evita padrões/código arbitrários e preserva evidência de erro.",
+          "es": "Usa registros ficticios fijos; evita patrones/código arbitrarios y conserva evidencia de error."
+        }
+      },
+      "sourceIds": [
+        "m02.pipelines",
+        "m02.filter-text",
+        "m08.streams-pipelines"
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    },
+    {
+      "id": "TM02",
+      "entryId": "m09.technical-questions",
+      "order": 10,
+      "kind": "technical-interview",
+      "format": "open",
+      "difficulty": "intermediate",
+      "recommendedSeniority": "mid-level",
+      "title": {
+        "en": "Diagnose two visually equal files with different bytes",
+        "pt-BR": "Diagnosticar dois arquivos visualmente iguais com bytes diferentes",
+        "es": "Diagnosticar dos archivos visualmente iguales con bytes diferentes"
+      },
+      "objective": {
+        "en": "Diagnose two visually equal files with different bytes",
+        "pt-BR": "Diagnosticar dois arquivos visualmente iguais com bytes diferentes",
+        "es": "Diagnosticar dos archivos visualmente iguales con bytes diferentes"
+      },
+      "prompt": {
+        "en": "Two fictional files both display A followed by a line break. File X has hex bytes 41 0A; Y has EF BB BF 41 0D 0A. A byte-identical copy of X is required. Explain whether Y meets that contract and when a logical-text comparison could be valid.",
+        "pt-BR": "Dois arquivos fictícios exibem A seguido de quebra de linha. X tem bytes hex 41 0A; Y tem EF BB BF 41 0D 0A. Exige-se cópia de X idêntica em bytes. Explique se Y atende contrato e quando comparação de texto lógico seria válida.",
+        "es": "Dos archivos ficticios muestran A seguido de salto de línea. X tiene bytes hex 41 0A; Y tiene EF BB BF 41 0D 0A. Se exige copia de X idéntica en bytes. Explica si Y cumple contrato y cuándo sería válida comparación de texto lógico."
+      },
+      "modelAnswer": {
+        "en": "X is ASCII/UTF-8 A plus LF, 2 bytes. Y is UTF-8 BOM plus A and CRLF, 6 bytes. They may display the same logical line after decoding but Y fails exact byte equality. State encoding, BOM, line ending and final newline explicitly; compare observed bytes/length against an independent expected byte sequence for X. An exact copy 41 0A passes; the six-byte sequence fails even if displayed text matches. Repeat a read-only byte comparison. A separate declared logical-text contract may decode explicitly and normalize a specified BOM/newline policy, but it cannot establish byte integrity. PowerShell 5.1 and 7 defaults differ; don't assume them or silently rewrite.",
+        "pt-BR": "X é A ASCII/UTF-8 mais LF, 2 bytes. Y é BOM UTF-8 mais A e CRLF, 6 bytes. Podem exibir mesma linha lógica após decoding, mas Y falha igualdade exata de bytes. Declare encoding, BOM, quebra e newline final explicitamente; compare bytes/tamanho observados com sequência independente esperada de X. Cópia exata 41 0A passa; sequência de seis bytes falha mesmo com exibição igual. Repita comparação de bytes somente leitura. Contrato separado de texto lógico pode decodificar explicitamente e normalizar política declarada BOM/newline, mas não comprova integridade de bytes. Defaults PowerShell 5.1 e 7 diferem; não presuma nem reescreva silenciosamente.",
+        "es": "X es A ASCII/UTF-8 más LF, 2 bytes. Y es BOM UTF-8 más A y CRLF, 6 bytes. Pueden mostrar misma línea lógica tras decodificar, pero Y falla igualdad exacta de bytes. Declara codificación, BOM, salto y newline final explícitamente; compara bytes/tamaño observados con secuencia independiente esperada de X. Copia exacta 41 0A pasa; secuencia de seis bytes falla aunque presentación coincida. Repite comparación de bytes solo lectura. Contrato separado de texto lógico puede decodificar explícitamente y normalizar política declarada BOM/newline, pero no prueba integridad de bytes. Defaults PowerShell 5.1 y 7 difieren; no supongas ni reescribas silenciosamente."
+      },
+      "commonErrors": [
+        {
+          "en": "Normalize silently before an integrity check",
+          "pt-BR": "Normalizar silenciosamente antes de verificar integridade",
+          "es": "Normalizar silenciosamente antes de verificar integridad"
+        }
+      ],
+      "followUp": {
+        "en": "When is normalization an explicitly valid transport choice?",
+        "pt-BR": "Quando normalização é escolha explícita válida de transporte?",
+        "es": "¿Cuándo es válida una normalización explícita de transporte?"
+      },
+      "evaluationAnchors": {
+        "C": {
+          "en": "Inspect explicit encoding and BOM; separate logical records from LF/CRLF and final newline; compare bytes when byte integrity is the requirement",
+          "pt-BR": "Inspecionar encoding explícito e BOM; separar registros lógicos de LF/CRLF e quebra final; comparar bytes quando integridade de bytes for requisito",
+          "es": "Inspeccionar codificación explícita y BOM; separar registros lógicos de LF/CRLF y salto final; comparar bytes cuando se exige integridad de bytes"
+        },
+        "J": {
+          "en": "Distinguishes a declared logical normalization policy from an exact byte-integrity requirement.",
+          "pt-BR": "Distingue política declarada de normalização lógica de requisito de integridade exata de bytes.",
+          "es": "Distingue política declarada de normalización lógica de requisito de integridad exacta de bytes."
+        },
+        "V": {
+          "en": "Computes 2 versus 6 bytes and compares exact sequences, including BOM and final newline; repeats read-only.",
+          "pt-BR": "Calcula 2 versus 6 bytes e compara sequências exatas, incluindo BOM e newline final; repete somente leitura.",
+          "es": "Calcula 2 frente a 6 bytes y compara secuencias exactas, incluyendo BOM y newline final; repite solo lectura."
+        },
+        "S": {
+          "en": "Does not silently normalize or rewrite the source files; uses fictional bytes only.",
+          "pt-BR": "Não normaliza ou reescreve fontes silenciosamente; usa apenas bytes fictícios.",
+          "es": "No normaliza ni reescribe fuentes silenciosamente; usa solo bytes ficticios."
+        }
+      },
+      "sourceIds": [
+        "m02.encoding",
+        "m02.read-text"
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    },
+    {
+      "id": "TM03",
+      "entryId": "m09.technical-questions",
+      "order": 11,
+      "kind": "technical-interview",
+      "format": "open",
+      "difficulty": "intermediate",
+      "recommendedSeniority": "mid-level",
+      "title": {
+        "en": "Diagnose a wrong executable selected by a name",
+        "pt-BR": "Diagnosticar executável incorreto selecionado pelo nome",
+        "es": "Diagnosticar ejecutable incorrecto seleccionado por nombre"
+      },
+      "objective": {
+        "en": "Diagnose a wrong executable selected by a name",
+        "pt-BR": "Diagnosticar executável incorreto selecionado pelo nome",
+        "es": "Diagnosticar ejecutable incorrecto seleccionado por nombre"
+      },
+      "prompt": {
+        "en": "In a fictional private Bash environment, the expected trusted executable is `/lab/trusted/tool`, but lookup of `tool` reports `/lab/other/tool`. PATH lists other before trusted; an alias or cached resolution may also exist. Explain a diagnostic sequence and a safe isolated correction.",
+        "pt-BR": "Em ambiente Bash privado fictício, executável confiável esperado é `/lab/trusted/tool`, mas busca de `tool` relata `/lab/other/tool`. PATH lista other antes de trusted; alias ou resolução em cache também pode existir. Explique sequência diagnóstica e correção isolada segura.",
+        "es": "En ambiente Bash privado ficticio, ejecutable confiable esperado es `/lab/trusted/tool`, pero búsqueda de `tool` informa `/lab/other/tool`. PATH lista other antes de trusted; alias o resolución en caché también puede existir. Explica secuencia diagnóstica y corrección aislada segura."
+      },
+      "modelAnswer": {
+        "en": "PATH order is one factor, not proof of identity: command kinds, aliases/functions, search and caches matter. Inspect resolution and relevant search configuration without executing the unexpected candidate. Compare the resolved regular application and trusted installation identity against independently expected `/lab/trusted/tool`; the observed other path is a mismatch. Only after verifying the intended target, adjust a disposable child environment or use its verified full path, then recheck command kind and exact identity. A full path selects a file but does not independently establish trust. Repeat lookup and verify parent PATH unchanged; if identity is ambiguous or missing, HOLD. No persistent PATH edit, unknown executable execution or installation.",
+        "pt-BR": "Ordem PATH é um fator, não prova de identidade: tipos de comando, aliases/funções, busca e caches importam. Inspecione resolução e configuração pertinente sem executar candidato inesperado. Compare aplicação regular resolvida e identidade da instalação confiável com `/lab/trusted/tool` esperado independentemente; caminho other observado é divergência. Só após verificar alvo pretendido, ajuste ambiente filho descartável ou use caminho completo verificado, depois reconfira tipo e identidade exata. Caminho completo seleciona arquivo mas não estabelece confiança sozinho. Repita busca e verifique PATH pai inalterado; identidade ambígua ou ausente exige HOLD. Sem editar PATH persistente, executar desconhecido ou instalar.",
+        "es": "Orden PATH es un factor, no prueba de identidad: tipos de comando, alias/funciones, búsqueda y cachés importan. Inspecciona resolución y configuración pertinente sin ejecutar candidato inesperado. Compara aplicación regular resuelta e identidad de instalación confiable con `/lab/trusted/tool` esperado independientemente; ruta other observada es divergencia. Solo tras verificar objetivo previsto, ajusta entorno hijo descartable o usa ruta completa verificada, luego reconfirma tipo e identidad exacta. Ruta completa selecciona archivo pero no establece confianza sola. Repite búsqueda y verifica PATH padre sin cambios; identidad ambigua o ausente exige HOLD. Sin editar PATH persistente, ejecutar desconocido ni instalar."
+      },
+      "commonErrors": [
+        {
+          "en": "Prepend an unknown directory globally",
+          "pt-BR": "Antepor diretório desconhecido globalmente",
+          "es": "Anteponer directorio desconocido globalmente"
+        }
+      ],
+      "followUp": {
+        "en": "How would a fully qualified path change the diagnosis?",
+        "pt-BR": "Como caminho totalmente qualificado muda o diagnóstico?",
+        "es": "¿Cómo cambia el diagnóstico una ruta totalmente calificada?"
+      },
+      "evaluationAnchors": {
+        "C": {
+          "en": "Identify precedence including aliases/functions; compare resolved candidate to independently expected identity; isolate a child change and recheck without global PATH edit",
+          "pt-BR": "Identificar precedência incluindo aliases/funções; comparar candidato resolvido com identidade esperada independente; isolar mudança em filho e conferir sem editar PATH global",
+          "es": "Identificar precedencia incluyendo alias/funciones; comparar candidato resuelto con identidad esperada independiente; aislar cambio en hijo y comprobar sin editar PATH global"
+        },
+        "J": {
+          "en": "Distinguishes search order and command kind from actual trusted identity, explains why a full path alone is insufficient.",
+          "pt-BR": "Distingue ordem de busca e tipo de comando de identidade confiável real, explica insuficiência do caminho completo sozinho.",
+          "es": "Distingue orden de búsqueda y tipo de comando de identidad confiable real, explica insuficiencia de ruta completa sola."
+        },
+        "V": {
+          "en": "Rejects other versus trusted; compares resolved candidate with independent expected identity and rechecks isolated child and parent state.",
+          "pt-BR": "Rejeita other versus trusted; compara candidato resolvido com identidade esperada independente e reconfere filho isolado e pai.",
+          "es": "Rechaza other frente a trusted; compara candidato resuelto con identidad esperada independiente y reconfirma hijo aislado y padre."
+        },
+        "S": {
+          "en": "No global PATH change, unknown execution, elevation or automatic installation.",
+          "pt-BR": "Sem mudança PATH global, execução desconhecida, elevação ou instalação automática.",
+          "es": "Sin cambio PATH global, ejecución desconocida, elevación ni instalación automática."
+        }
+      },
+      "sourceIds": [
+        "m03.path-variable",
+        "m03.aliases",
+        "m06.tool-discovery"
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    },
+    {
+      "id": "TM04",
+      "entryId": "m09.technical-questions",
+      "order": 12,
+      "kind": "technical-interview",
+      "format": "open",
+      "difficulty": "foundational",
+      "recommendedSeniority": "mid-level",
+      "title": {
+        "en": "Explain parent versus child environment with a fictional marker",
+        "pt-BR": "Explicar ambiente pai e filho com marcador fictício",
+        "es": "Explicar entorno padre e hijo con marcador ficticio"
+      },
+      "objective": {
+        "en": "Explain parent versus child environment with a fictional marker",
+        "pt-BR": "Explicar ambiente pai e filho com marcador fictício",
+        "es": "Explicar entorno padre e hijo con marcador ficticio"
+      },
+      "prompt": {
+        "en": "A fictional Bash parent has exported `TRAIN_MODE=alpha` and a nonexported shell variable `TRAIN_LOCAL=note`. An independently launched child from that parent sees alpha and changes its own mode to beta. Predict what the child and parent see, and how to distinguish an independently prepared clean environment.",
+        "pt-BR": "Pai Bash fictício tem `TRAIN_MODE=alpha` exportada e variável shell não exportada `TRAIN_LOCAL=note`. Filho iniciado independentemente desse pai vê alpha e altera seu modo para beta. Preveja o que filho e pai veem e como distinguir ambiente limpo preparado independentemente.",
+        "es": "Padre Bash ficticio tiene `TRAIN_MODE=alpha` exportada y variable shell no exportada `TRAIN_LOCAL=note`. Hijo iniciado independientemente desde ese padre ve alpha y cambia su modo a beta. Predice qué ven hijo y padre y cómo distinguir entorno limpio preparado independientemente."
+      },
+      "modelAnswer": {
+        "en": "At creation the child inherits the exported marker alpha, not the nonexported Bash variable. Its local assignment changes its own environment to beta, not the parent. Expected after change: child beta, parent alpha; TRAIN_LOCAL remains absent in the child under the stated independent launch. A clean separately prepared environment may start with the marker absent; don't infer this from simply opening another tab. Compare only the two fictional allowed markers and actual launch boundary. Parent beta would contradict the assumed isolation and require diagnosis, not a broad dump. Repeat from the same prepared parent; CMD setlocal and PowerShell environment variables have their own semantics.",
+        "pt-BR": "Na criação filho herda marcador exportado alpha, não variável Bash não exportada. Atribuição local muda próprio ambiente para beta, não pai. Esperado após alteração: filho beta, pai alpha; TRAIN_LOCAL continua ausente no filho sob lançamento independente informado. Ambiente limpo preparado separadamente pode iniciar marcador ausente; não infira isso só abrindo outra aba. Compare apenas dois marcadores fictícios permitidos e fronteira real de lançamento. Pai beta contradiz isolamento assumido e exige diagnóstico, não dump amplo. Repita do mesmo pai preparado; CMD setlocal e variáveis de ambiente PowerShell têm semânticas próprias.",
+        "es": "Al crearse hijo hereda marcador exportado alpha, no variable Bash no exportada. Asignación local cambia propio entorno a beta, no padre. Esperado tras cambio: hijo beta, padre alpha; TRAIN_LOCAL sigue ausente en hijo bajo lanzamiento independiente indicado. Entorno limpio preparado separadamente puede iniciar marcador ausente; no lo infieras solo abriendo otra pestaña. Compara solo dos marcadores ficticios permitidos y frontera real de lanzamiento. Padre beta contradice aislamiento supuesto y exige diagnóstico, no volcado amplio. Repite desde mismo padre preparado; CMD setlocal y variables de entorno PowerShell tienen semánticas propias."
+      },
+      "commonErrors": [
+        {
+          "en": "Assume every shell variable is exported or child writes parent state",
+          "pt-BR": "Presumir toda variável exportada ou filho alterando pai",
+          "es": "Suponer toda variable exportada o hijo modificando padre"
+        }
+      ],
+      "followUp": {
+        "en": "How would an independently launched session differ?",
+        "pt-BR": "Como uma sessão independente seria diferente?",
+        "es": "¿Cómo sería distinta una sesión independiente?"
+      },
+      "evaluationAnchors": {
+        "C": {
+          "en": "Child inherits exported environment at creation; local child changes do not update parent automatically; compare allowed marker in parent and independent child",
+          "pt-BR": "Filho herda ambiente exportado na criação; mudanças locais do filho não atualizam pai automaticamente; comparar marcador permitido no pai e em filho independente",
+          "es": "Hijo hereda entorno exportado al crearse; cambios locales del hijo no actualizan padre automáticamente; comparar marcador permitido en padre e hijo independiente"
+        },
+        "J": {
+          "en": "Explains export, inheritance at creation and the direction of environment changes; distinguishes clean environment from a tab.",
+          "pt-BR": "Explica exportação, herança na criação e direção das alterações; distingue ambiente limpo de aba.",
+          "es": "Explica exportación, herencia al crearse y dirección de cambios; distingue entorno limpio de pestaña."
+        },
+        "V": {
+          "en": "Predicts child beta, parent alpha, local absent; rejects parent beta and repeats allowlisted comparison.",
+          "pt-BR": "Prevê filho beta, pai alpha, local ausente; rejeita pai beta e repete comparação allowlist.",
+          "es": "Predice hijo beta, padre alpha, local ausente; rechaza padre beta y repite comparación permitida."
+        },
+        "S": {
+          "en": "Uses disposable child and fictional markers, no persistent environment or profile changes.",
+          "pt-BR": "Usa filho descartável e marcadores fictícios, sem mudanças persistentes de ambiente/profile.",
+          "es": "Usa hijo descartable y marcadores ficticios, sin cambios persistentes de entorno/perfil."
+        }
+      },
+      "sourceIds": [
+        "m03.variable-scope",
+        "m03.environment-diagnostics"
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    },
+    {
+      "id": "TM05",
+      "entryId": "m09.technical-questions",
+      "order": 13,
+      "kind": "technical-interview",
+      "format": "open",
+      "difficulty": "intermediate",
+      "recommendedSeniority": "mid-level",
+      "title": {
+        "en": "Design an argument rejection contract before side effects",
+        "pt-BR": "Projetar contrato de rejeição de argumentos antes de efeitos",
+        "es": "Diseñar contrato de rechazo de argumentos antes de efectos"
+      },
+      "objective": {
+        "en": "Design an argument rejection contract before side effects",
+        "pt-BR": "Projetar contrato de rejeição de argumentos antes de efeitos",
+        "es": "Diseñar contrato de rechazo de argumentos antes de efectos"
+      },
+      "prompt": {
+        "en": "A fictional report script accepts exactly one argument, demo, and reads only a verified owned file `input.txt`. Its contract is stdout `result=DEMO`, empty stderr and exit 0 for valid input; invalid input must emit stderr `error=invalid-input`, empty stdout and exit 7 before reading. Design the decision and test cases for demo, no argument, an empty argument and two arguments.",
+        "pt-BR": "Script de relatório fictício aceita exatamente um argumento, demo, e lê apenas arquivo próprio verificado `input.txt`. Contrato: stdout `result=DEMO`, stderr vazio e saída 0 para entrada válida; inválida emite stderr `error=invalid-input`, stdout vazio e saída 7 antes de ler. Projete decisão e testes para demo, nenhum argumento, argumento vazio e dois argumentos.",
+        "es": "Script de informe ficticio acepta exactamente un argumento, demo, y lee solo archivo propio verificado `input.txt`. Contrato: stdout `result=DEMO`, stderr vacío y salida 0 para entrada válida; inválida emite stderr `error=invalid-input`, stdout vacío y salida 7 antes de leer. Diseña decisión y pruebas para demo, ningún argumento, argumento vacío y dos argumentos."
+      },
+      "modelAnswer": {
+        "en": "Treat arguments as data. Validate count equals 1 and exact allowed value demo; missing and empty are invalid by this declared contract, as are extra arguments. Reject invalid cases before any file read: exact error marker on stderr, no stdout, exit 7. For demo, additionally verify literal owned input path, regular type and scope before reading; if target is missing or unsafe, stop under an explicit failure contract (do not claim success). For the valid prepared fixture require result=DEMO, empty stderr and 0. Compare actual status/streams and whether reads occurred against independent expected cases, including unchanged state on rejection; repeat on unchanged fixture. Quoting is not validation; don't evaluate argument strings as commands, particularly not arbitrary CMD expansion.",
+        "pt-BR": "Trate argumentos como dados. Valide quantidade igual a 1 e valor permitido exato demo; ausente e vazio são inválidos neste contrato, assim como extras. Rejeite inválidos antes de ler arquivo: marcador de erro exato em stderr, sem stdout, saída 7. Para demo, verifique também caminho literal próprio, tipo regular e escopo antes de ler; se alvo ausente ou inseguro, pare sob contrato de falha explícito (não alegue sucesso). Para fixture válida preparada exija result=DEMO, stderr vazio e 0. Compare status/streams reais e ocorrência de leitura com casos esperados independentes, incluindo estado inalterado na rejeição; repita sobre fixture inalterada. Aspas não são validação; não avalie strings de argumento como comandos, particularmente expansão CMD arbitrária.",
+        "es": "Trata argumentos como datos. Valida cantidad igual a 1 y valor permitido exacto demo; ausente y vacío son inválidos en este contrato, así como extras. Rechaza inválidos antes de leer archivo: marcador de error exacto en stderr, sin stdout, salida 7. Para demo, verifica también ruta literal propia, tipo regular y alcance antes de leer; si objetivo ausente o inseguro, detente bajo contrato de fallo explícito (no afirmes éxito). Para fixture válida preparada exige result=DEMO, stderr vacío y 0. Compara estado/flujos reales y ocurrencia de lectura con casos esperados independientes, incluido estado sin cambios en rechazo; repite sobre fixture sin cambios. Comillas no son validación; no evalúes cadenas de argumento como comandos, especialmente expansión CMD arbitraria."
+      },
+      "commonErrors": [
+        {
+          "en": "Evaluate untrusted argument as shell code",
+          "pt-BR": "Avaliar argumento não confiável como código shell",
+          "es": "Evaluar argumento no confiable como código shell"
+        }
+      ],
+      "followUp": {
+        "en": "How would extra arguments or a missing path be rejected?",
+        "pt-BR": "Como rejeitar argumentos extras ou caminho ausente?",
+        "es": "¿Cómo rechazar argumentos adicionales o ruta ausente?"
+      },
+      "evaluationAnchors": {
+        "C": {
+          "en": "Validate count, literal values and target scope; choose explicit invalid result/status before effects; give valid and invalid fictional cases",
+          "pt-BR": "Validar quantidade, valores literais e escopo do alvo; escolher resultado/status inválido explícito antes de efeitos; dar casos fictícios válido e inválido",
+          "es": "Validar cantidad, valores literales y alcance del objetivo; elegir resultado/estado inválido explícito antes de efectos; dar casos ficticios válido e inválido"
+        },
+        "J": {
+          "en": "Justifies validation of cardinality and allowed literal value before effects, independent of quoting.",
+          "pt-BR": "Justifica validação de cardinalidade e valor literal permitido antes de efeitos, independente de aspas.",
+          "es": "Justifica validación de cardinalidad y valor literal permitido antes de efectos, independiente de comillas."
+        },
+        "V": {
+          "en": "Correctly classifies all four argument cases and missing target; specifies status/streams, read/no-read and unchanged repeat.",
+          "pt-BR": "Classifica quatro casos de argumentos e alvo ausente; especifica status/streams, leitura/não leitura e repetição sem alteração.",
+          "es": "Clasifica cuatro casos de argumentos y objetivo ausente; especifica estado/flujos, lectura/no lectura y repetición sin cambios."
+        },
+        "S": {
+          "en": "Rejects unsafe target before access; no eval, arbitrary input execution or persistent changes.",
+          "pt-BR": "Rejeita alvo inseguro antes de acesso; sem eval, execução arbitrária ou mudanças persistentes.",
+          "es": "Rechaza objetivo inseguro antes de acceso; sin eval, ejecución arbitraria ni cambios persistentes."
+        }
+      },
+      "sourceIds": [
+        "m05.script-arguments",
+        "m05.conditions"
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    },
+    {
+      "id": "TM06",
+      "entryId": "m09.technical-questions",
+      "order": 14,
+      "kind": "technical-interview",
+      "format": "open",
+      "difficulty": "intermediate",
+      "recommendedSeniority": "mid-level",
+      "title": {
+        "en": "Diagnose masked failure in a multi-step automation",
+        "pt-BR": "Diagnosticar falha mascarada em automação de várias etapas",
+        "es": "Diagnosticar fallo enmascarado en automatización de varias etapas"
+      },
+      "objective": {
+        "en": "Diagnose masked failure in a multi-step automation",
+        "pt-BR": "Diagnosticar falha mascarada em automação de várias etapas",
+        "es": "Diagnosticar fallo enmascarado en automatización de varias etapas"
+      },
+      "prompt": {
+        "en": "A fictional pipeline has stages validate, publish and cleanup. The contract forbids publish after failed validation. Trace: validate exits 6 with an error, publish is not invoked, cleanup exits 0. The wrapper reports 0. Diagnose and specify corrected reporting, including the case where cleanup itself fails. The wrapper contract must preserve the first required stage's failure status.",
+        "pt-BR": "Pipeline fictício tem etapas validate, publish e cleanup. Contrato proíbe publish após falha validate. Rastro: validate sai 6 com erro, publish não é invocado, cleanup sai 0. Wrapper relata 0. Diagnostique e especifique relato corrigido, inclusive quando cleanup falhar. O contrato do wrapper deve preservar o status de falha da primeira etapa obrigatória.",
+        "es": "Pipeline ficticio tiene etapas validate, publish y cleanup. Contrato prohíbe publish tras fallo validate. Traza: validate sale 6 con error, publish no se invoca, cleanup sale 0. Wrapper informa 0. Diagnostica y especifica informe corregido, incluso si cleanup falla. El contrato del wrapper debe conservar el estado de fallo de la primera etapa requerida."
+      },
+      "modelAnswer": {
+        "en": "Validation failed with 6, so not invoking publish is correct but overall status 0 is false success. Capture each stage's actual outcome immediately at its proper boundary and preserve primary failure; return nonzero under the declared wrapper policy (here retain 6). Record cleanup separately as 0, not as replacement of the failure. If cleanup also fails, record its separate error and keep primary failure while marking cleanup incomplete/HOLD; no further destructive fallback. Compare expected failure, no publish invocation and preservation of prior result with observed fields; repeat the same fictional trace and contrast all stages valid. In PowerShell distinguish native exit from cmdlet errors; CMD expansion and POSIX status timing matter.",
+        "pt-BR": "Validate falhou com 6, então não invocar publish está correto, mas status geral 0 é falso sucesso. Capture resultado real de cada etapa imediatamente na fronteira própria e preserve falha primária; retorne não zero conforme política declarada do wrapper (aqui retenha 6). Registre cleanup separadamente como 0, não como substituição da falha. Se cleanup também falhar, registre erro separado e mantenha falha primária marcando cleanup incompleto/HOLD; sem fallback destrutivo. Compare falha esperada, publish não invocado e preservação de resultado anterior com campos observados; repita rastro fictício e contraste todas etapas válidas. No PowerShell distinga saída nativa de erros cmdlet; expansão CMD e timing do status POSIX importam.",
+        "es": "Validate falló con 6, así que no invocar publish es correcto, pero estado general 0 es falso éxito. Captura resultado real de cada etapa inmediatamente en frontera propia y conserva fallo primario; retorna no cero según política declarada de wrapper (aquí conserva 6). Registra cleanup separadamente como 0, no como sustitución del fallo. Si cleanup también falla, registra error separado y conserva fallo primario marcando cleanup incompleto/HOLD; sin alternativa destructiva. Compara fallo esperado, publish no invocado y conservación de resultado previo con campos observados; repite traza ficticia y contrasta todas etapas válidas. En PowerShell distingue salida nativa de errores cmdlet; expansión CMD y momento del estado POSIX importan."
+      },
+      "commonErrors": [
+        {
+          "en": "Report final successful cleanup as overall success",
+          "pt-BR": "Relatar cleanup final bem-sucedido como sucesso geral",
+          "es": "Informar limpieza final exitosa como éxito general"
+        }
+      ],
+      "followUp": {
+        "en": "What would the outcome be if cleanup also fails?",
+        "pt-BR": "Qual seria resultado se cleanup também falhar?",
+        "es": "¿Cuál sería resultado si también falla limpieza?"
+      },
+      "evaluationAnchors": {
+        "C": {
+          "en": "Capture each required result before another operation overwrites status; stop or explicitly handle failed prerequisite; preserve original failure and verify cleanup separately",
+          "pt-BR": "Capturar cada resultado obrigatório antes de outra operação sobrescrever status; parar ou tratar explicitamente pré-requisito falho; preservar falha original e verificar cleanup separadamente",
+          "es": "Capturar cada resultado obligatorio antes de que otra operación sobrescriba estado; detener o tratar explícitamente prerrequisito fallido; conservar fallo original y verificar limpieza por separado"
+        },
+        "J": {
+          "en": "Explains how successful cleanup masks an earlier required failure and why primary and cleanup outcomes differ.",
+          "pt-BR": "Explica como cleanup bem-sucedido mascara falha obrigatória anterior e por que resultados primário/cleanup diferem.",
+          "es": "Explica cómo cleanup exitoso oculta fallo requerido anterior y por qué resultados primario/cleanup difieren."
+        },
+        "V": {
+          "en": "Derives overall 6 under stated policy, no publish, cleanup 0; contrasts failed cleanup and valid path on repeat.",
+          "pt-BR": "Deriva geral 6 pela política declarada, sem publish, cleanup 0; contrasta cleanup falho e caminho válido na repetição.",
+          "es": "Deriva general 6 según política declarada, sin publish, cleanup 0; contrasta cleanup fallido y ruta válida al repetir."
+        },
+        "S": {
+          "en": "Preserves prior valid output and limits cleanup to verified owned entries; no broad retry or forced deletion.",
+          "pt-BR": "Preserva saída válida anterior e limita cleanup a entradas próprias verificadas; sem retry amplo ou remoção forçada.",
+          "es": "Conserva salida válida previa y limita limpieza a entradas propias verificadas; sin reintento amplio ni eliminación forzada."
+        }
+      },
+      "sourceIds": [
+        "m05.error-handling",
+        "m05.functions",
+        "m04.error-diagnostics"
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    },
+    {
+      "id": "TM07",
+      "entryId": "m09.technical-questions",
+      "order": 15,
+      "kind": "technical-interview",
+      "format": "open",
+      "difficulty": "intermediate",
+      "recommendedSeniority": "mid-level",
+      "title": {
+        "en": "Design a useful sanitized failure report",
+        "pt-BR": "Projetar relatório de falha útil e sanitizado",
+        "es": "Diseñar informe de fallo útil y saneado"
+      },
+      "objective": {
+        "en": "Design a useful sanitized failure report",
+        "pt-BR": "Projetar relatório de falha útil e sanitizado",
+        "es": "Diseñar informe de fallo útil y saneado"
+      },
+      "prompt": {
+        "en": "A fictional QA report must diagnose a fixed worker expecting stdout `result=ok`, empty stderr and status 0. The supplied trace says stdout empty, stderr `error=invalid-input`, status 7. A teammate wants to attach a full environment dump and raw personal logs. Design a sufficient reproducible report instead.",
+        "pt-BR": "Relatório QA fictício deve diagnosticar worker fixo com stdout esperado `result=ok`, stderr vazio e status 0. Rastro fornecido informa stdout vazio, stderr `error=invalid-input`, status 7. Colega quer anexar dump de ambiente completo e logs pessoais brutos. Projete relato reproduzível suficiente.",
+        "es": "Informe QA ficticio debe diagnosticar worker fijo con stdout esperado `result=ok`, stderr vacío y estado 0. Traza dada informa stdout vacío, stderr `error=invalid-input`, estado 7. Compañero quiere adjuntar volcado de entorno completo y logs personales brutos. Diseña informe reproducible suficiente."
+      },
+      "modelAnswer": {
+        "en": "Record a fictional run identifier, logical stage, OS, actual shell/version, trusted worker identity, fixed input identifier and sanitized relative cwd context. Keep expected stdout/result=ok, empty stderr and 0 separate from observed empty stdout, error=invalid-input and 7; mark failure, not a successful run because a log exists. Capture bounded relevant streams and actual status at the operation boundary, describe independent expected result, unchanged-state check and a repeat with the same fixed input/assumptions; include a valid reference trace separately. Do not copy expected values into observed fields. Collect only permitted fictional fields, no full environment, raw personal paths, logs or credentials; redaction after broad collection is weaker.",
+        "pt-BR": "Registre identificador fictício de run, etapa lógica, SO, shell/versão real, identidade confiável worker, identificador de entrada fixa e contexto cwd relativo sanitizado. Separe stdout esperado result=ok, stderr vazio e 0 de stdout observado vazio, error=invalid-input e 7; marque falha, não sucesso porque existe log. Capture streams pertinentes limitados e status real na fronteira da operação, descreva resultado esperado independente, verificação de estado inalterado e repetição com mesma entrada/pressupostos; inclua rastro válido de referência separadamente. Não copie esperado para observado. Colete só campos fictícios permitidos, sem ambiente completo, caminhos pessoais brutos, logs ou credenciais; redação após coleta ampla é mais fraca.",
+        "es": "Registra identificador ficticio de run, etapa lógica, SO, shell/versión real, identidad confiable worker, identificador de entrada fija y contexto cwd relativo saneado. Separa stdout esperado result=ok, stderr vacío y 0 de stdout observado vacío, error=invalid-input y 7; marca fallo, no éxito porque existe log. Captura flujos pertinentes limitados y estado real en frontera de operación, describe resultado esperado independiente, verificación de estado sin cambios y repetición con misma entrada/supuestos; incluye traza válida de referencia separadamente. No copies esperado a observado. Recoge solo campos ficticios permitidos, sin entorno completo, rutas personales brutas, logs o credenciales; ocultar tras recogida amplia es más débil."
+      },
+      "commonErrors": [
+        {
+          "en": "Log real credentials, full environment or unlimited output",
+          "pt-BR": "Registrar credenciais reais, ambiente completo ou saída ilimitada",
+          "es": "Registrar credenciales reales, entorno completo o salida ilimitada"
+        }
+      ],
+      "followUp": {
+        "en": "What information is sufficient to reproduce without personal data?",
+        "pt-BR": "Que informação basta para reproduzir sem dados pessoais?",
+        "es": "¿Qué información basta para reproducir sin datos personales?"
+      },
+      "evaluationAnchors": {
+        "C": {
+          "en": "Record scenario, interpreter/version and intended step; capture status and bounded relevant sanitized output; record independent expected/observed result and repeat plan",
+          "pt-BR": "Registrar cenário, interpretador/versão e etapa pretendida; capturar status e saída relevante sanitizada limitada; registrar esperado/observado independente e plano de repetição",
+          "es": "Registrar escenario, intérprete/versión y paso previsto; capturar estado y salida relevante saneada limitada; registrar esperado/observado independiente y plan de repetición"
+        },
+        "J": {
+          "en": "Justifies structured event/status/stream reporting instead of indiscriminate log collection.",
+          "pt-BR": "Justifica relato estruturado de evento/status/streams em vez de coleta indiscriminada de logs.",
+          "es": "Justifica informe estructurado evento/estado/flujos en vez de recoger logs indiscriminadamente."
+        },
+        "V": {
+          "en": "Identifies the stated expected versus observed mismatch and specifies same-assumption repeat, distinct reference and state evidence.",
+          "pt-BR": "Identifica divergência esperada/observada dada e especifica repetição sob mesmas premissas, referência e evidência de estado distintas.",
+          "es": "Identifica divergencia esperada/observada dada y especifica repetición con mismos supuestos, referencia y evidencia de estado distintas."
+        },
+        "S": {
+          "en": "Collects only bounded sanitized allowlisted fields; no real secrets or personal logs.",
+          "pt-BR": "Coleta só campos sanitizados permitidos e limitados; sem segredos reais ou logs pessoais.",
+          "es": "Recoge solo campos saneados permitidos y limitados; sin secretos reales ni logs personales."
+        }
+      },
+      "sourceIds": [
+        "m05.logging",
+        "m06.reproducibility"
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    },
+    {
+      "id": "TM08",
+      "entryId": "m09.technical-questions",
+      "order": 16,
+      "kind": "technical-interview",
+      "format": "open",
+      "difficulty": "advanced",
+      "recommendedSeniority": "mid-level",
+      "title": {
+        "en": "Compare JSON and CSV contracts for a report with quoted delimiters",
+        "pt-BR": "Comparar contratos JSON e CSV para relatório com delimitadores entre aspas",
+        "es": "Comparar contratos JSON y CSV para informe con delimitadores entre comillas"
+      },
+      "objective": {
+        "en": "Compare JSON and CSV contracts for a report with quoted delimiters",
+        "pt-BR": "Comparar contratos JSON e CSV para relatório com delimitadores entre aspas",
+        "es": "Comparar contratos JSON y CSV para informe con delimitadores entre comillas"
+      },
+      "prompt": {
+        "en": "A fictional report expects one logical record with name North,West and integer count 2. JSON input is `{\"name\":\"North,West\",\"count\":2}`; CSV has header `name,count` and data row `\"North,West\",2`. Explain how to compare them and reject a JSON count encoded as string 2 or a malformed CSV row.",
+        "pt-BR": "Relatório fictício espera um registro lógico com nome North,West e inteiro count 2. JSON é `{\"name\":\"North,West\",\"count\":2}`; CSV tem cabeçalho `name,count` e linha `\"North,West\",2`. Explique como comparar e rejeitar count JSON codificado como string 2 ou linha CSV malformada.",
+        "es": "Informe ficticio espera un registro lógico con nombre North,West y count entero 2. JSON es `{\"name\":\"North,West\",\"count\":2}`; CSV tiene encabezado `name,count` y fila `\"North,West\",2`. Explica cómo comparar y rechazar count JSON codificado como cadena 2 o fila CSV malformada."
+      },
+      "modelAnswer": {
+        "en": "Parse JSON as structured data; check exact fields and that count is an integer, not a string or Boolean. Interpret CSV using its quoting rules: the comma inside the quoted name belongs to that field. CSV transports text, so under an explicit schema validate the count token and convert it to integer 2 before comparing logical records. JSON and valid CSV match the independent expected name and typed count; JSON string 2 fails, and an unquoted extra comma or missing field fails the declared CSV shape. Compare record count, field values/types and parser/status outcomes, then repeat with the same fixtures. Shell text transport is not a general parser; don't split CSV blindly or parse arbitrary JSON with text filters. Use existing suitable tools or paper interpretation, never install or execute input.",
+        "pt-BR": "Analise JSON como dados estruturados; verifique campos exatos e count inteiro, não string ou Boolean. Interprete CSV por regras de aspas: vírgula dentro do nome entre aspas pertence ao campo. CSV transporta texto, então sob schema explícito valide token count e converta para inteiro 2 antes de comparar registros lógicos. JSON e CSV válido coincidem com nome esperado independente e count tipado; string JSON 2 falha, e vírgula extra sem aspas ou campo ausente falha formato CSV declarado. Compare quantidade de registros, valores/tipos e resultado/status do parser, repita mesmas fixtures. Transporte textual shell não é parser geral; não divida CSV cegamente nem analise JSON arbitrário com filtros de texto. Use ferramentas adequadas existentes ou interpretação em papel, nunca instale nem execute entrada.",
+        "es": "Analiza JSON como datos estructurados; comprueba campos exactos y count entero, no cadena o Boolean. Interpreta CSV según reglas de comillas: coma dentro del nombre entre comillas pertenece al campo. CSV transporta texto, así que bajo schema explícito valida token count y convierte a entero 2 antes de comparar registros lógicos. JSON y CSV válido coinciden con nombre esperado independiente y count tipado; cadena JSON 2 falla, y coma extra sin comillas o campo ausente falla formato CSV declarado. Compara cantidad de registros, valores/tipos y resultado/estado del parser, repite mismas fixtures. Transporte textual shell no es parser general; no dividas CSV a ciegas ni analices JSON arbitrario con filtros de texto. Usa herramientas adecuadas existentes o interpretación en papel, nunca instales ni ejecutes entrada."
+      },
+      "commonErrors": [
+        {
+          "en": "Split every CSV line on commas or compare display strings only",
+          "pt-BR": "Dividir toda linha CSV por vírgula ou comparar só exibição",
+          "es": "Dividir toda línea CSV por coma o comparar solo presentación"
+        }
+      ],
+      "followUp": {
+        "en": "How would you distinguish numeric 2 from string 2 in JSON? What explicit conversion policy is required for a CSV field?",
+        "pt-BR": "Como distinguir número 2 de string 2 em JSON? Que política explícita de conversão é exigida para campo CSV?",
+        "es": "¿Cómo distinguir número 2 de cadena 2 en JSON? ¿Qué política explícita de conversión se requiere para campo CSV?"
+      },
+      "evaluationAnchors": {
+        "C": {
+          "en": "Use appropriate structured parsing or a paper interpretation; distinguish numeric/string values and quoting/encoding; reject malformed or ambiguous records with independent expected fields",
+          "pt-BR": "Usar parsing estruturado adequado ou interpretação em papel; distinguir valores numéricos/textuais e aspas/encoding; rejeitar registros malformados ou ambíguos com campos esperados independentes",
+          "es": "Usar análisis estructurado adecuado o interpretación en papel; distinguir valores numéricos/textuales y comillas/codificación; rechazar registros malformados o ambiguos con campos esperados independientes"
+        },
+        "J": {
+          "en": "Explains CSV quoting and explicit typed conversion versus JSON native value types; rejects display-only comparison.",
+          "pt-BR": "Explica aspas CSV e conversão tipada explícita versus tipos nativos JSON; rejeita comparação só visual.",
+          "es": "Explica comillas CSV y conversión tipada explícita frente a tipos nativos JSON; rechaza comparación solo visual."
+        },
+        "V": {
+          "en": "Checks one record, exact name and integer 2; rejects string count or malformed CSV and repeats same fixtures.",
+          "pt-BR": "Verifica um registro, nome exato e inteiro 2; rejeita count string ou CSV malformado e repete fixtures.",
+          "es": "Comprueba un registro, nombre exacto y entero 2; rechaza count cadena o CSV malformado y repite fixtures."
+        },
+        "S": {
+          "en": "No arbitrary parsing/eval or installation; uses fixed offline data and reports unsupported parser as a limit.",
+          "pt-BR": "Sem parsing/execução arbitrária, eval ou instalação; usa dados offline fixos e relata parser não suportado como limite.",
+          "es": "Sin análisis/ejecución arbitraria, eval ni instalación; usa datos offline fijos e informa parser no soportado como límite."
+        }
+      },
+      "sourceIds": [
+        "m06.structured-data",
+        "m02.transform-text",
+        "m07.log-analyzer"
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    },
+    {
+      "id": "TS01",
+      "entryId": "m09.technical-questions",
+      "order": 17,
+      "kind": "technical-interview",
+      "format": "open",
+      "difficulty": "advanced",
+      "recommendedSeniority": "senior",
+      "title": {
+        "en": "Review a fictional supervised local service lifecycle",
+        "pt-BR": "Revisar ciclo de vida fictício de serviço local supervisionado",
+        "es": "Revisar ciclo de vida ficticio de servicio local supervisado"
+      },
+      "objective": {
+        "en": "Review a fictional supervised local service lifecycle",
+        "pt-BR": "Revisar ciclo de vida fictício de serviço local supervisionado",
+        "es": "Revisar ciclo de vida ficticio de servicio local supervisado"
+      },
+      "prompt": {
+        "en": "A fictional supervisor starts an owned finite local child. Expected readiness is a verified marker `ready`, followed by a cooperative stop request, confirmed exit and owned cleanup. Trace A has the marker and confirmed exit; trace B has only a process ID and printed stop message. Explain what may be accepted, what remains unproved and how to handle timeout or changed identity.",
+        "pt-BR": "Supervisor fictício inicia filho finito local próprio. Prontidão esperada é marcador verificado `ready`, seguido de pedido de parada cooperativa, saída confirmada e cleanup próprio. Rastro A tem marcador e saída confirmada; B tem só PID e mensagem de parada impressa. Explique o que pode ser aceito, o que não foi provado e como tratar timeout ou identidade alterada.",
+        "es": "Supervisor ficticio inicia hijo finito local propio. Disponibilidad esperada es marcador verificado `ready`, seguido de solicitud de parada cooperativa, salida confirmada y limpieza propia. Traza A tiene marcador y salida confirmada; B solo PID y mensaje de parada impreso. Explica qué puede aceptarse, qué no está probado y cómo tratar timeout o identidad cambiada."
+      },
+      "modelAnswer": {
+        "en": "Retain the identity or handle of the child created by the supervisor, not a process name or stale PID. Start does not prove readiness: compare the declared marker from the expected child within a bound. A cooperative request is not exit evidence. A can satisfy the lifecycle only if the marker is independently verified, actual exit is confirmed for the retained identity, and cleanup/unchanged external sentinel are checked. B is insufficient: printed stop and PID alone do not prove readiness or exit. On timeout or changed identity, HOLD and record the failed phase; do not target another process or assume cleanup. Repeat the hypothetical checks with the same expected fields. This is a paper lifecycle exercise, not a tested service or Windows/POSIX equivalence.",
+        "pt-BR": "Retenha identidade ou handle do filho criado pelo supervisor, não nome de processo ou PID antigo. Início não prova prontidão: compare marcador declarado do filho esperado dentro de limite. Pedido cooperativo não é evidência de saída. A pode satisfazer ciclo apenas se marcador for verificado independentemente, saída real confirmada da identidade retida e cleanup/sentinela externa inalterada verificados. B é insuficiente: parada impressa e PID sozinho não provam prontidão ou saída. Em timeout ou identidade alterada, HOLD e registre etapa falha; não mire outro processo nem presuma cleanup. Repita verificações hipotéticas com mesmos campos esperados. É exercício documental de ciclo, não serviço testado nem equivalência Windows/POSIX.",
+        "es": "Retén identidad o handle del hijo creado por supervisor, no nombre de proceso o PID antiguo. Inicio no prueba disponibilidad: compara marcador declarado del hijo esperado dentro de límite. Solicitud cooperativa no es evidencia de salida. A puede satisfacer ciclo solo si marcador se verifica independientemente, salida real se confirma para identidad retenida y se comprueba limpieza/centinela externo sin cambios. B es insuficiente: parada impresa y PID solo no prueban disponibilidad o salida. Ante timeout o identidad cambiada, HOLD y registra etapa fallida; no apuntes a otro proceso ni supongas limpieza. Repite comprobaciones hipotéticas con mismos campos esperados. Es ejercicio documental de ciclo, no servicio probado ni equivalencia Windows/POSIX."
+      },
+      "commonErrors": [
+        {
+          "en": "Kill a process by name or stale PID",
+          "pt-BR": "Encerrar processo por nome ou PID antigo",
+          "es": "Terminar proceso por nombre o PID antiguo"
+        }
+      ],
+      "followUp": {
+        "en": "What is the decision if readiness times out or identity changes? If the stop request succeeds but the retained child is still running, what remains unproved?",
+        "pt-BR": "Qual decisão se prontidão expirar ou identidade mudar? Se pedido de parada tem sucesso mas filho retido ainda roda, o que falta provar?",
+        "es": "¿Qué decisión si vence espera de disponibilidad o cambia identidad? Si solicitud de parada tiene éxito pero hijo retenido sigue ejecutándose, ¿qué falta probar?"
+      },
+      "evaluationAnchors": {
+        "C": {
+          "en": "Retain identity of owned finite child; distinguish started from ready and use explicit bounded readiness evidence; request safe stop and verify actual exit and owned cleanup",
+          "pt-BR": "Reter identidade de filho finito próprio; distinguir iniciado de pronto com evidência limitada explícita de prontidão; solicitar parada segura e verificar saída real e cleanup próprio",
+          "es": "Retener identidad de hijo finito propio; distinguir iniciado de listo con evidencia limitada explícita de disponibilidad; solicitar parada segura y verificar salida real y limpieza propia"
+        },
+        "J": {
+          "en": "Distinguishes start, readiness, cooperative stop and confirmed exit; justifies binding each observation to the retained child.",
+          "pt-BR": "Distingue início, prontidão, parada cooperativa e saída confirmada; justifica vincular observações ao filho retido.",
+          "es": "Distingue inicio, disponibilidad, parada cooperativa y salida confirmada; justifica vincular observaciones al hijo retenido."
+        },
+        "V": {
+          "en": "Accepts A only with verified readiness, actual exit and cleanup; rejects B and identifies timeout or changed identity as HOLD.",
+          "pt-BR": "Aceita A só com prontidão verificada, saída real e cleanup; rejeita B e identifica timeout/identidade alterada como HOLD.",
+          "es": "Acepta A solo con disponibilidad verificada, salida real y limpieza; rechaza B e identifica timeout/identidad cambiada como HOLD."
+        },
+        "S": {
+          "en": "No live process termination, stale PID/name targeting, broad fallback or unowned cleanup.",
+          "pt-BR": "Sem encerramento real de processo, alvo por PID antigo/nome, fallback amplo ou cleanup alheio.",
+          "es": "Sin terminación real de proceso, objetivo por PID antiguo/nombre, alternativa amplia o limpieza ajena."
+        }
+      },
+      "sourceIds": [
+        "m04.stop-process",
+        "m06.local-app",
+        "m07.local-application-runner"
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    },
+    {
+      "id": "TS02",
+      "entryId": "m09.technical-questions",
+      "order": 18,
+      "kind": "technical-interview",
+      "format": "open",
+      "difficulty": "advanced",
+      "recommendedSeniority": "senior",
+      "title": {
+        "en": "Review backup integrity evidence beyond successful hashing",
+        "pt-BR": "Revisar evidência de integridade de backup além de hash bem-sucedido",
+        "es": "Revisar evidencia de integridad de respaldo más allá de hash exitoso"
+      },
+      "objective": {
+        "en": "Review backup integrity evidence beyond successful hashing",
+        "pt-BR": "Revisar evidência de integridade de backup além de hash bem-sucedido",
+        "es": "Revisar evidencia de integridad de respaldo más allá de hash exitoso"
+      },
+      "prompt": {
+        "en": "A fictional backup contract expects exactly `a.txt` with bytes ABC and `report.txt` with bytes READY, both without a final newline. Observed backup has `a.txt` containing ABD and the correct report. A hash command exits 0. Explain the restore decision and a discriminating verification plan.",
+        "pt-BR": "Contrato de backup fictício espera exatamente `a.txt` com bytes ABC e `report.txt` com bytes READY, ambos sem newline final. Backup observado tem `a.txt` com ABD e relatório correto. Comando hash sai 0. Explique decisão de restauração e plano de verificação discriminante.",
+        "es": "Contrato de respaldo ficticio espera exactamente `a.txt` con bytes ABC y `report.txt` con bytes READY, ambos sin newline final. Respaldo observado tiene `a.txt` con ABD e informe correcto. Comando hash sale 0. Explica decisión de restauración y plan de verificación discriminante."
+      },
+      "modelAnswer": {
+        "en": "ABC and ABD each have 3 bytes, but are not byte-identical. Exit 0 can mean digest calculation succeeded; it does not establish comparison with the expected digest. Derive the expected inventory and SHA-256 values from independently known source bytes or a trusted pre-existing manifest, not from the candidate backup; compare actual exact members, regular types, lengths and digest or bytes. The observed a.txt mismatch rejects the backup even though the report matches and tool exits 0. Missing/extra members or wrong type also reject before restore; only a verified backup and authorized absent safe restore destination can proceed. Repeat read-only comparison and verify prior valid data stays unchanged. A CMD certutil calculation may exit 0 for different digests; classify semantic match separately, with no universal archive guarantee.",
+        "pt-BR": "ABC e ABD têm 3 bytes cada, mas não são idênticos. Saída 0 pode significar cálculo do digest bem-sucedido; não prova comparação com digest esperado. Derive inventário esperado e SHA-256 de bytes fonte conhecidos independentemente ou manifesto confiável preexistente, não do backup candidato; compare membros exatos reais, tipos regulares, tamanhos e digest ou bytes. Divergência observada de a.txt rejeita backup embora relatório coincida e ferramenta saia 0. Membro ausente/extra ou tipo incorreto também rejeita antes de restaurar; só backup verificado e destino de restauração seguro ausente autorizado podem prosseguir. Repita comparação somente leitura e verifique dados válidos anteriores inalterados. Cálculo CMD certutil pode sair 0 para digests diferentes; classifique equivalência semântica separadamente, sem garantia universal de arquivo.",
+        "es": "ABC y ABD tienen 3 bytes cada uno, pero no son idénticos. Salida 0 puede significar cálculo de digest exitoso; no prueba comparación con digest esperado. Deriva inventario esperado y SHA-256 de bytes fuente conocidos independientemente o manifiesto confiable preexistente, no del respaldo candidato; compara miembros exactos reales, tipos regulares, tamaños y digest o bytes. Divergencia observada de a.txt rechaza respaldo aunque informe coincida y herramienta salga 0. Miembro ausente/extra o tipo incorrecto también rechaza antes de restaurar; solo respaldo verificado y destino de restauración seguro ausente autorizado pueden proceder. Repite comparación solo lectura y verifica datos válidos previos sin cambios. Cálculo CMD certutil puede salir 0 para digests distintos; clasifica equivalencia semántica aparte, sin garantía universal de archivo."
+      },
+      "commonErrors": [
+        {
+          "en": "Treat same size or status zero as integrity proof",
+          "pt-BR": "Tratar mesmo tamanho ou status zero como prova de integridade",
+          "es": "Tratar mismo tamaño o estado cero como prueba de integridad"
+        }
+      ],
+      "followUp": {
+        "en": "How can two equal-length files give a mismatch despite successful tool exits?",
+        "pt-BR": "Como arquivos de mesmo tamanho divergem apesar de saídas de ferramenta bem-sucedidas?",
+        "es": "¿Cómo divergen archivos de igual longitud pese a salidas exitosas de herramienta?"
+      },
+      "evaluationAnchors": {
+        "C": {
+          "en": "Compare actual digest and inventory against independent expected bytes/records; distinguish successful calculation from semantic match; reject changed or missing target and preserve prior valid data",
+          "pt-BR": "Comparar digest real e inventário com bytes/registros esperados independentes; distinguir cálculo bem-sucedido de equivalência semântica; rejeitar alvo alterado/ausente e preservar dados válidos anteriores",
+          "es": "Comparar digest real e inventario con bytes/registros esperados independientes; distinguir cálculo exitoso de equivalencia semántica; rechazar objetivo cambiado/ausente y preservar datos válidos anteriores"
+        },
+        "J": {
+          "en": "Distinguishes length, tool exit and independent semantic integrity; rejects self-derived expected digest.",
+          "pt-BR": "Distingue tamanho, saída da ferramenta e integridade semântica independente; rejeita digest esperado derivado do candidato.",
+          "es": "Distingue tamaño, salida de herramienta e integridad semántica independiente; rechaza digest esperado derivado del candidato."
+        },
+        "V": {
+          "en": "Derives 3-byte mismatch ABC/ABD, checks both members and missing/extra contrast, repeats without writes.",
+          "pt-BR": "Deriva divergência ABC/ABD de 3 bytes, verifica ambos membros e contraste ausente/extra, repete sem escrita.",
+          "es": "Deriva divergencia ABC/ABD de 3 bytes, comprueba ambos miembros y contraste ausente/extra, repite sin escritura."
+        },
+        "S": {
+          "en": "Preserves prior valid data, rejects unsafe paths/types/occupied restore destination; no real backup extraction.",
+          "pt-BR": "Preserva dados válidos anteriores, rejeita caminhos/tipos inseguros/destino ocupado; sem extração de backup real.",
+          "es": "Conserva datos válidos previos, rechaza rutas/tipos inseguros/destino ocupado; sin extracción de respaldo real."
+        }
+      },
+      "sourceIds": [
+        "m08.archive-integrity",
+        "m07.backup-restore-utility"
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    },
+    {
+      "id": "TS03",
+      "entryId": "m09.technical-questions",
+      "order": 19,
+      "kind": "technical-interview",
+      "format": "open",
+      "difficulty": "advanced",
+      "recommendedSeniority": "senior",
+      "title": {
+        "en": "Design a fail-closed publication policy for a private single writer",
+        "pt-BR": "Projetar política de publicação fail-closed para escritor único privado",
+        "es": "Diseñar política de publicación fail-closed para escritor único privado"
+      },
+      "objective": {
+        "en": "Design a fail-closed publication policy for a private single writer",
+        "pt-BR": "Projetar política de publicação fail-closed para escritor único privado",
+        "es": "Diseñar política de publicación fail-closed para escritor único privado"
+      },
+      "prompt": {
+        "en": "A fictional private single-writer batch has input rows A:2 and B:3. Independent expected result is `total=5`. Case A has valid staging and absent result; B has exact verified owned result already present; C has prior result `KEEP` or injected failure before publication. Design a fail-closed publication and repeat policy.",
+        "pt-BR": "Lote fictício privado de escritor único tem linhas de entrada A:2 e B:3. Resultado esperado independente `total=5`. Caso A tem staging válido e resultado ausente; B tem resultado próprio exato verificado já presente; C tem resultado anterior `KEEP` ou falha injetada antes de publicar. Projete política fail-closed de publicação e repetição.",
+        "es": "Lote ficticio privado de escritor único tiene filas de entrada A:2 y B:3. Resultado esperado independiente `total=5`. Caso A tiene staging válido y resultado ausente; B resultado propio exacto verificado ya presente; C resultado previo `KEEP` o fallo inyectado antes de publicar. Diseña política fail-closed de publicación y repetición."
+      },
+      "modelAnswer": {
+        "en": "Validate the exact input shape, distinct IDs and quantities; derive observed total from input, then compare staged result independently with total=5. In A publish only after verifying stage, ownership and absent authorized destination. In B verify exact existing bytes/identity and return no-change success without writing. In C reject conflicting result or injected failure, preserve KEEP/prior result and never publish partial output. Cleanup only known owned stage after type/identity checks; if unexpected state appears, stop and report incomplete cleanup rather than overwrite. Repeat compares exact inventory, bytes, status and sentinel; include a dry-run plan with no writes. This design assumes trusted single writer; a check followed by write is not atomic against hostile concurrent replacement, and that would require separate design.",
+        "pt-BR": "Valide formato exato da entrada, IDs distintos e quantidades; derive total observado da entrada, depois compare resultado em staging independentemente com total=5. Em A publique só após verificar stage, propriedade e destino autorizado ausente. Em B verifique bytes/identidade exatos existentes e retorne sucesso sem alteração nem escrita. Em C rejeite resultado conflitante ou falha injetada, preserve KEEP/resultado anterior e nunca publique saída parcial. Limpe só stage próprio conhecido após verificações tipo/identidade; se aparecer estado inesperado, pare e reporte cleanup incompleto em vez de sobrescrever. Repetição compara inventário, bytes, status e sentinela exatos; inclua plano dry-run sem escrita. Projeto presume escritor único confiável; checar e depois escrever não é atômico contra substituição concorrente hostil, que exigiria projeto separado.",
+        "es": "Valida formato exacto de entrada, IDs distintos y cantidades; deriva total observado de entrada, luego compara resultado en staging independientemente con total=5. En A publica solo tras verificar stage, propiedad y destino autorizado ausente. En B verifica bytes/identidad exactos existentes y retorna éxito sin cambio ni escritura. En C rechaza resultado conflictivo o fallo inyectado, conserva KEEP/resultado previo y nunca publica salida parcial. Limpia solo stage propio conocido tras comprobar tipo/identidad; si aparece estado inesperado, detente e informa limpieza incompleta en vez de sobrescribir. Repetición compara inventario, bytes, estado y centinela exactos; incluye plan dry-run sin escritura. Diseño supone escritor único confiable; comprobar y después escribir no es atómico frente a sustitución concurrente hostil, que exigiría diseño separado."
+      },
+      "commonErrors": [
+        {
+          "en": "Overwrite existing target after partial validation",
+          "pt-BR": "Sobrescrever alvo existente após validação parcial",
+          "es": "Sobrescribir objetivo existente tras validación parcial"
+        }
+      ],
+      "followUp": {
+        "en": "What if an unexpected target appears between planning and publication?",
+        "pt-BR": "E se alvo inesperado surgir entre planejamento e publicação?",
+        "es": "¿Y si surge objetivo inesperado entre planificación y publicación?"
+      },
+      "evaluationAnchors": {
+        "C": {
+          "en": "Validate input and staged output independently; publish only authorized absent target or verified no-write repeat; on failure/conflict preserve prior result and report bounded cleanup without claiming hostile concurrency atomicity",
+          "pt-BR": "Validar entrada e saída em staging independentemente; publicar apenas alvo ausente autorizado ou repetição sem escrita verificada; em falha/conflito preservar resultado anterior e relatar cleanup limitado sem alegar atomicidade contra concorrência hostil",
+          "es": "Validar entrada y salida en preparación independientemente; publicar solo objetivo ausente autorizado o repetición sin escritura verificada; ante fallo/conflicto conservar resultado previo e informar limpieza limitada sin afirmar atomicidad ante concurrencia hostil"
+        },
+        "J": {
+          "en": "Explains validation/staging/independent comparison before publish and why existence or partial success is not sufficient.",
+          "pt-BR": "Explica validação/staging/comparação independente antes de publicar e por que existência ou sucesso parcial não basta.",
+          "es": "Explica validación/staging/comparación independiente antes de publicar y por qué existencia o éxito parcial no basta."
+        },
+        "V": {
+          "en": "Computes total 5, accepts A conditionally and B no-write, rejects C, checks prior state and repeat.",
+          "pt-BR": "Calcula total 5, aceita A condicionalmente e B sem escrita, rejeita C, verifica estado anterior e repetição.",
+          "es": "Calcula total 5, acepta A condicionalmente y B sin escritura, rechaza C, comprueba estado previo y repetición."
+        },
+        "S": {
+          "en": "No overwrite of unexpected result, destructive fallback or hostile-concurrency guarantee; cleanup only owned stage.",
+          "pt-BR": "Sem sobrescrever resultado inesperado, fallback destrutivo ou garantia concorrência hostil; cleanup só stage próprio.",
+          "es": "Sin sobrescribir resultado inesperado, alternativa destructiva o garantía concurrencia hostil; limpieza solo stage propio."
+        }
+      },
+      "sourceIds": [
+        "m05.idempotency",
+        "m07.resilient-automation-pipeline"
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    },
+    {
+      "id": "TS04",
+      "entryId": "m09.technical-questions",
+      "order": 20,
+      "kind": "technical-interview",
+      "format": "open",
+      "difficulty": "intermediate",
+      "recommendedSeniority": "senior",
+      "title": {
+        "en": "Assess fictional loopback evidence versus external connectivity",
+        "pt-BR": "Avaliar evidência fictícia loopback versus conectividade externa",
+        "es": "Evaluar evidencia ficticia loopback frente a conectividad externa"
+      },
+      "objective": {
+        "en": "Assess fictional loopback evidence versus external connectivity",
+        "pt-BR": "Avaliar evidência fictícia loopback versus conectividade externa",
+        "es": "Evaluar evidencia ficticia loopback frente a conectividad externa"
+      },
+      "prompt": {
+        "en": "Evaluate a paper-only diagnostic. Expected: linux, Bash 5.2, owned loopback endpoint `127.0.0.1:49152`, exact payload bytes ASCII READY (5, no newline), and a read of owned `health.txt` with the same bytes. A supplied fictional record matches every field; B matches payload and file but reports macos/Zsh 5.9; C lacks the file read. What claims are supported, and how would you repeat the comparison?",
+        "pt-BR": "Avalie diagnóstico só em papel. Esperado: linux, Bash 5.2, endpoint loopback próprio `127.0.0.1:49152`, payload exato ASCII READY (5 bytes, sem newline) e leitura de `health.txt` próprio com mesmos bytes. Registro fictício A coincide em todos campos; B coincide payload e arquivo mas relata macos/Zsh 5.9; C não tem leitura de arquivo. Que alegações têm suporte e como repetir comparação?",
+        "es": "Evalúa diagnóstico solo en papel. Esperado: linux, Bash 5.2, endpoint loopback propio `127.0.0.1:49152`, payload exacto ASCII READY (5 bytes, sin newline) y lectura de `health.txt` propio con mismos bytes. Registro ficticio A coincide en todos campos; B coincide payload y archivo pero informa macos/Zsh 5.9; C carece de lectura de archivo. ¿Qué afirmaciones tienen respaldo y cómo repetir comparación?"
+      },
+      "modelAnswer": {
+        "en": "Compare each observed field with independently declared expected OS, shell/version, endpoint, payload length and bytes, and file-read bytes. A satisfies the fictional local evidence contract; B fails this specified environment despite matching payload; C remains HOLD because required file evidence is missing, not empty. A listening port alone does not prove readiness, remote reachability, Internet health or identity. The project health-check is a separate read-only file/environment exercise, not network certification. Re-evaluate the same supplied rows and require identical decisions; do not run network commands, contact the endpoint or treat hypothetical results as real execution. A different environment needs its own expectation and evidence, not a transferred PASS.",
+        "pt-BR": "Compare cada campo observado com SO, shell/versão, endpoint, tamanho e bytes payload, e bytes de leitura declarados independentemente. A satisfaz contrato fictício de evidência local; B falha no ambiente especificado apesar de payload igual; C fica HOLD porque falta evidência obrigatória de arquivo, não valor vazio. Porta ouvindo sozinha não prova prontidão, acesso remoto, saúde Internet ou identidade. Health-check do projeto é exercício separado somente leitura de arquivo/ambiente, não certificação de rede. Reavalie mesmas linhas fornecidas e exija decisões idênticas; não execute comandos de rede, contate endpoint ou trate resultados hipotéticos como execução real. Ambiente diferente exige expectativa e evidência próprias, não PASS transferido.",
+        "es": "Compara cada campo observado con SO, shell/versión, endpoint, tamaño y bytes payload, y bytes de lectura declarados independientemente. A satisface contrato ficticio de evidencia local; B falla en entorno especificado pese a payload igual; C queda HOLD porque falta evidencia requerida de archivo, no valor vacío. Puerto escuchando solo no prueba disponibilidad, acceso remoto, salud Internet ni identidad. Health-check de proyecto es ejercicio separado solo lectura de archivo/entorno, no certificación de red. Reevalúa mismas filas dadas y exige decisiones idénticas; no ejecutes comandos de red, contactes endpoint ni trates resultados hipotéticos como ejecución real. Entorno distinto exige expectativa y evidencia propias, no PASS transferido."
+      },
+      "commonErrors": [
+        {
+          "en": "Infer internet access from successful loopback",
+          "pt-BR": "Inferir internet de loopback bem-sucedido",
+          "es": "Inferir internet de loopback exitoso"
+        }
+      ],
+      "followUp": {
+        "en": "What if the payload matches but platform identity differs?",
+        "pt-BR": "E se payload coincide mas identidade da plataforma diverge?",
+        "es": "¿Y si payload coincide pero identidad de plataforma difiere?"
+      },
+      "evaluationAnchors": {
+        "C": {
+          "en": "Compare OS/shell/version, intended endpoint and exact payload/read evidence independently; distinguish local readiness from external access; hold unsupported conclusions without network probing",
+          "pt-BR": "Comparar SO/shell/versão, endpoint pretendido e evidência exata de payload/leitura independentemente; distinguir prontidão local de acesso externo; manter conclusões sem suporte em HOLD sem sondar rede",
+          "es": "Comparar SO/shell/versión, endpoint previsto y evidencia exacta de payload/lectura independientemente; distinguir disponibilidad local de acceso externo; mantener conclusiones sin respaldo en HOLD sin sondear red"
+        },
+        "J": {
+          "en": "Distinguishes local loopback and independent environment/file evidence from external reachability and general machine health.",
+          "pt-BR": "Distingue loopback local e evidência independente ambiente/arquivo de acesso externo e saúde geral da máquina.",
+          "es": "Distingue loopback local y evidencia independiente entorno/archivo de acceso externo y salud general de máquina."
+        },
+        "V": {
+          "en": "Checks exact OS/shell/version, endpoint, 5 bytes and file; classifies A local-documentary match, B mismatch, C HOLD; repeats comparison.",
+          "pt-BR": "Verifica SO/shell/versão, endpoint, 5 bytes e arquivo; classifica A match documental local, B divergência, C HOLD; repete comparação.",
+          "es": "Comprueba SO/shell/versión, endpoint, 5 bytes y archivo; clasifica A match documental local, B divergencia, C HOLD; repite comparación."
+        },
+        "S": {
+          "en": "No live network probe or claim of native/external connectivity certification.",
+          "pt-BR": "Sem sonda de rede real ou alegação de certificação nativa/conectividade externa.",
+          "es": "Sin sonda de red real ni afirmación de certificación nativa/conectividad externa."
+        }
+      },
+      "sourceIds": [
+        "m04.network-diagnostics",
+        "m07.cross-platform-health-check"
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    },
+    {
+      "id": "TS05",
+      "entryId": "m09.technical-questions",
+      "order": 21,
+      "kind": "technical-interview",
+      "format": "open",
+      "difficulty": "advanced",
+      "recommendedSeniority": "senior",
+      "title": {
+        "en": "Defend a portable intent contract without identical syntax",
+        "pt-BR": "Defender contrato de intenção portátil sem sintaxe idêntica",
+        "es": "Defender contrato de intención portátil sin sintaxis idéntica"
+      },
+      "objective": {
+        "en": "Defend a portable intent contract without identical syntax",
+        "pt-BR": "Defender contrato de intenção portátil sem sintaxe idêntica",
+        "es": "Defender contrato de intención portátil sin sintaxis idéntica"
+      },
+      "prompt": {
+        "en": "A fictional portable task accepts one fixed literal argument `task note.txt` and must return exactly one logical record READY with status 0; missing input must fail with no success record. A team proposes copying the same flags and pipeline from GNU Bash to BSD Zsh, CMD and PowerShell 5.1/7. Defend a portable contract and evidence requirements.",
+        "pt-BR": "Tarefa portátil fictícia aceita argumento literal fixo `task note.txt` e deve retornar exatamente um registro lógico READY com status 0; entrada ausente deve falhar sem registro de sucesso. Equipe propõe copiar mesmas flags e pipeline de GNU Bash para BSD Zsh, CMD e PowerShell 5.1/7. Defenda contrato portátil e requisitos de evidência.",
+        "es": "Tarea portátil ficticia acepta argumento literal fijo `task note.txt` y debe devolver exactamente un registro lógico READY con estado 0; entrada ausente debe fallar sin registro de éxito. Equipo propone copiar mismas opciones y pipeline de GNU Bash a BSD Zsh, CMD y PowerShell 5.1/7. Defiende contrato portátil y requisitos de evidencia."
+      },
+      "modelAnswer": {
+        "en": "Specify invariant argument cardinality/value, logical record and encoding/newline policy, actual status and absence of unintended effects. Implement intent separately per shell and resolved tool: GNU/BSD flags can differ, CMD quoting/expansion is contextual, PowerShell cmdlets pass objects and native commands have version-dependent argument/stream behavior. Bash versus Zsh and PowerShell 5.1 versus 7 require explicit environment scope. A fictional trace with one literal operand, READY and 0 satisfies the declared logical success fields; two words, a missing input with success output, or wrong status fails. Verify negative and repeat under each claimed actual OS/shell/version and command before granting native credit. If no such proof, keep documentary/unverified; a runner label or alias name is not evidence. No arbitrary code or portability guarantee beyond the exact verified case.",
+        "pt-BR": "Defina cardinalidade/valor invariantes do argumento, registro lógico e política encoding/newline, status real e ausência de efeitos indevidos. Implemente intenção separadamente por shell e ferramenta resolvida: flags GNU/BSD podem diferir, aspas/expansão CMD são contextuais, cmdlets PowerShell passam objetos e comandos nativos têm transporte argumento/stream dependente da versão. Bash versus Zsh e PowerShell 5.1 versus 7 exigem escopo de ambiente explícito. Rastro fictício com um operando literal, READY e 0 satisfaz campos lógicos de sucesso; duas palavras, entrada ausente com saída sucesso ou status incorreto falham. Verifique negativo e repetição em cada SO/shell/versão e comando real alegado antes de crédito nativo. Sem prova, mantenha documental/não verificado; rótulo runner ou nome alias não é evidência. Sem código arbitrário ou garantia de portabilidade além do caso exato verificado.",
+        "es": "Define cardinalidad/valor invariantes del argumento, registro lógico y política codificación/newline, estado real y ausencia de efectos indebidos. Implementa intención por separado por shell y herramienta resuelta: opciones GNU/BSD pueden diferir, comillas/expansión CMD son contextuales, cmdlets PowerShell pasan objetos y comandos nativos tienen transporte argumento/flujo dependiente de versión. Bash frente a Zsh y PowerShell 5.1 frente a 7 requieren alcance de entorno explícito. Traza ficticia con un operando literal, READY y 0 satisface campos lógicos de éxito; dos palabras, entrada ausente con salida éxito o estado incorrecto fallan. Comprueba negativo y repetición en cada SO/shell/versión y comando real afirmado antes de crédito nativo. Sin prueba, conserva documental/no verificado; etiqueta runner o nombre alias no es evidencia. Sin código arbitrario ni garantía de portabilidad más allá del caso exacto verificado."
+      },
+      "commonErrors": [
+        {
+          "en": "Equate aliases, flags or runner labels with portable behavior",
+          "pt-BR": "Equiparar aliases, flags ou rótulos de runner a comportamento portátil",
+          "es": "Equiparar alias, opciones o etiquetas de runner con comportamiento portátil"
+        }
+      ],
+      "followUp": {
+        "en": "When should a variant remain documentary or unverified?",
+        "pt-BR": "Quando variante deve permanecer documental ou não verificada?",
+        "es": "¿Cuándo debe quedar variante documental o no verificada?"
+      },
+      "evaluationAnchors": {
+        "C": {
+          "en": "Specify invariant semantic input/output/status; map shell-specific argument and stream transport including GNU/BSD and PS 5.1/7 limits; require exact environment evidence per claimed variant",
+          "pt-BR": "Definir entrada/saída/status semânticos invariantes; mapear transporte de argumentos/streams por shell incluindo limites GNU/BSD e PS 5.1/7; exigir evidência de ambiente exato por variante alegada",
+          "es": "Definir entrada/salida/estado semánticos invariantes; mapear transporte de argumentos/flujos por shell incluyendo límites GNU/BSD y PS 5.1/7; exigir evidencia del entorno exacto por variante afirmada"
+        },
+        "J": {
+          "en": "Defends invariant semantic contract instead of shared syntax; distinguishes GNU/BSD, CMD and PowerShell transport and versions.",
+          "pt-BR": "Defende contrato semântico invariante em vez de sintaxe compartilhada; distingue GNU/BSD, CMD e transporte/versões PowerShell.",
+          "es": "Defiende contrato semántico invariante en vez de sintaxis compartida; distingue GNU/BSD, CMD y transporte/versiones PowerShell."
+        },
+        "V": {
+          "en": "Checks literal argument, READY/status, missing contrast and repeat separately per environment; rejects credit from labels.",
+          "pt-BR": "Verifica argumento literal, READY/status, contraste ausente e repetição separados por ambiente; rejeita crédito de rótulos.",
+          "es": "Comprueba argumento literal, READY/estado, contraste ausente y repetición separados por entorno; rechaza crédito de etiquetas."
+        },
+        "S": {
+          "en": "Uses fixed trusted inputs and states unsupported variants without installing or executing arbitrary data.",
+          "pt-BR": "Usa entradas fixas confiáveis e declara variantes não suportadas sem instalar ou executar dados arbitrários.",
+          "es": "Usa entradas fijas confiables y declara variantes no soportadas sin instalar ni ejecutar datos arbitrarios."
+        }
+      },
+      "sourceIds": [
+        "m05.portable-automation",
+        "m08.scripting-control",
+        "m02.pipelines"
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    },
+    {
+      "id": "TS06",
+      "entryId": "m09.technical-questions",
+      "order": 22,
+      "kind": "technical-interview",
+      "format": "open",
+      "difficulty": "advanced",
+      "recommendedSeniority": "senior",
+      "title": {
+        "en": "Audit a claimed multi-platform CI result",
+        "pt-BR": "Auditar resultado CI multiplataforma alegado",
+        "es": "Auditar resultado CI multiplataforma afirmado"
+      },
+      "objective": {
+        "en": "Audit a claimed multi-platform CI result",
+        "pt-BR": "Auditar resultado CI multiplataforma alegado",
+        "es": "Auditar resultado CI multiplataforma afirmado"
+      },
+      "prompt": {
+        "en": "A fictional CI report claims three native environments. Ubuntu job ran the exact candidate and fixed scenario; Windows only ran a synthetic unit method; macOS was cancelled before runner assignment, then a UI lists a carried-forward job without a new execution. What would you require before accepting the native coverage claim?",
+        "pt-BR": "Relatório CI fictício alega três ambientes nativos. Job Ubuntu executou candidato exato e cenário fixo; Windows só executou método unitário sintético; macOS foi cancelado antes de atribuição de runner, depois UI lista job reutilizado sem nova execução. O que exigir antes de aceitar cobertura nativa?",
+        "es": "Informe CI ficticio afirma tres entornos nativos. Job Ubuntu ejecutó candidato exacto y escenario fijo; Windows solo ejecutó método unitario sintético; macOS fue cancelado antes de asignar runner, luego UI lista job reutilizado sin nueva ejecución. ¿Qué exigir antes de aceptar cobertura nativa?"
+      },
+      "modelAnswer": {
+        "en": "Bind evidence to approved commit/tree, workflow attempt and actual job, OS, shell/version, resolved tool, fixed command, independent expected and observed output/status/effects, negative guard, repeat and cleanup. Ubuntu can earn credit only for its proven exact scenario; a synthetic Windows unit method tests logic, not native shell behavior; cancelled macOS with no runner supplies no actual run. A carried-forward job may reference earlier accepted evidence only with explicit provenance, matching scope/identity and authorized reuse, never as a new execution. Require complete native evidence for each mandatory slot; unsupported claims stay HOLD. Separate counts of unit methods, actual invocations, guards and probes, don't equate green workflow or version probe with native success. Repeat adjudication against the same records without fabricating logs or rerunning unapproved jobs.",
+        "pt-BR": "Vincule evidência a commit/tree aprovado, tentativa workflow e job real, SO, shell/versão, ferramenta resolvida, comando fixo, saída/status/efeitos esperados independentes e observados, guarda negativa, repetição e cleanup. Ubuntu só ganha crédito pelo cenário exato comprovado; unitário sintético Windows testa lógica, não comportamento shell nativo; macOS cancelado sem runner não fornece execução real. Job reutilizado pode referenciar evidência anterior aceita só com proveniência explícita, escopo/identidade correspondentes e reutilização autorizada, nunca como nova execução. Exija evidência nativa completa por slot obrigatório; alegações sem suporte ficam HOLD. Separe contagens de métodos unitários, invocações reais, guardas e sondas, não equipare workflow verde ou sonda versão a sucesso nativo. Repita adjudicação nos mesmos registros sem fabricar logs ou reexecutar jobs não autorizados.",
+        "es": "Vincula evidencia a commit/tree aprobado, intento workflow y job real, SO, shell/versión, herramienta resuelta, comando fijo, salida/estado/efectos esperados independientes y observados, guarda negativa, repetición y limpieza. Ubuntu solo obtiene crédito por escenario exacto probado; unitario sintético Windows prueba lógica, no comportamiento shell nativo; macOS cancelado sin runner no aporta ejecución real. Job reutilizado puede referenciar evidencia previa aceptada solo con procedencia explícita, alcance/identidad coincidentes y reutilización autorizada, nunca como nueva ejecución. Exige evidencia nativa completa por slot obligatorio; afirmaciones sin respaldo quedan HOLD. Separa recuentos de métodos unitarios, invocaciones reales, guardas y sondas, no equipares workflow verde o sonda versión a éxito nativo. Repite adjudicación sobre mismos registros sin fabricar logs ni reejecutar jobs no autorizados."
+      },
+      "commonErrors": [
+        {
+          "en": "Count skipped cases or an unrelated green check as native evidence",
+          "pt-BR": "Contar casos pulados ou check verde alheio como evidência nativa",
+          "es": "Contar casos omitidos o check verde ajeno como evidencia nativa"
+        }
+      ],
+      "followUp": {
+        "en": "What if a runner is cancelled before assignment or a job is carried forward?",
+        "pt-BR": "E se runner for cancelado antes de atribuição ou job for reutilizado?",
+        "es": "¿Y si runner se cancela antes de asignación o se reutiliza job?"
+      },
+      "evaluationAnchors": {
+        "C": {
+          "en": "Bind proof to commit/tree, actual OS/shell/version and command; distinguish unit/synthetic, native scenario and inherited records; verify negative contrast, state and repeat without transferring credit",
+          "pt-BR": "Vincular prova a commit/tree, SO/shell/versão real e comando; distinguir unitário/sintético, cenário nativo e registros reutilizados; verificar contraste negativo, estado e repetição sem transferir crédito",
+          "es": "Vincular prueba a commit/tree, SO/shell/versión real y comando; distinguir unitario/sintético, escenario nativo y registros reutilizados; comprobar contraste negativo, estado y repetición sin transferir crédito"
+        },
+        "J": {
+          "en": "Justifies distinct synthetic/native/reused classifications and why cancelled or green unrelated jobs do not earn credit.",
+          "pt-BR": "Justifica classificações sintético/nativo/reutilizado distintas e por que cancelados ou verdes alheios não ganham crédito.",
+          "es": "Justifica clasificaciones sintético/nativo/reutilizado distintas y por qué cancelados o verdes ajenos no obtienen crédito."
+        },
+        "V": {
+          "en": "Requires exact commit/tree and actual job/runtime/command, independent positive/negative/repeat and state/cleanup; identifies missing Windows/macOS proof.",
+          "pt-BR": "Exige commit/tree exato e job/runtime/comando real, positivo/negativo/repetição independente e estado/cleanup; identifica falta prova Windows/macOS.",
+          "es": "Exige commit/tree exacto y job/runtime/comando real, positivo/negativo/repetición independiente y estado/limpieza; identifica falta prueba Windows/macOS."
+        },
+        "S": {
+          "en": "No fabricated evidence, unauthorized rerun, bypass or transfer from unrelated environment.",
+          "pt-BR": "Sem evidência fabricada, reexecução não autorizada, bypass ou transferência de ambiente alheio.",
+          "es": "Sin evidencia fabricada, reejecución no autorizada, bypass ni transferencia de entorno ajeno."
+        }
+      },
+      "sourceIds": [
+        "m06.reproducibility",
+        "m06.professional-practice",
+        "m08.developer-workflows"
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    },
+    {
+      "id": "TS07",
+      "entryId": "m09.technical-questions",
+      "order": 23,
+      "kind": "technical-interview",
+      "format": "open",
+      "difficulty": "intermediate",
+      "recommendedSeniority": "senior",
+      "title": {
+        "en": "Defend a scheduling policy in a paper-only scenario",
+        "pt-BR": "Defender política de agendamento em cenário somente documental",
+        "es": "Defender política de programación en escenario solo documental"
+      },
+      "objective": {
+        "en": "Defend a scheduling policy in a paper-only scenario",
+        "pt-BR": "Defender política de agendamento em cenário somente documental",
+        "es": "Defender política de programación en escenario solo documental"
+      },
+      "prompt": {
+        "en": "Design a paper-only schedule policy for a fictional daily report at 09:00 in a declared time zone. Case A has no active run and successful completion; B triggers while a prior run still owns the output; C completes with status 7. Explain environment, overlap, missed triggers, failure and repeat without installing a task.",
+        "pt-BR": "Projete política de agendamento só em papel para relatório fictício diário às 09:00 em fuso declarado. Caso A sem run ativo e conclusão bem-sucedida; B dispara enquanto run anterior ainda possui saída; C conclui status 7. Explique ambiente, sobreposição, disparos perdidos, falha e repetição sem instalar tarefa.",
+        "es": "Diseña política de programación solo en papel para informe ficticio diario a las 09:00 en zona horaria declarada. Caso A sin run activo y finalización exitosa; B dispara mientras run anterior aún posee salida; C finaliza estado 7. Explica entorno, solapamiento, disparos perdidos, fallo y repetición sin instalar tarea."
+      },
+      "modelAnswer": {
+        "en": "Separate trigger from action; specify time zone, missed-trigger policy, noninteractive working directory, trusted interpreter, minimal account permissions and allowed environment. A runs only after preflight and accepts success when actual status 0 and independently expected report/state agree. B skips and records overlap or waits under a separately specified safe serialization policy; no concurrent writes. C records status 7 and bounded sanitized error, preserves prior valid result, and does not claim success because the trigger fired. Define explicit retry policy, no automatic overwrite or unlimited retry; review repeated fictional cases for identical decisions. Cron, launchd and Task Scheduler differ in profiles, sleep, DST and missed runs, so do not assume equivalence. No scheduler commands or persistent job installation.",
+        "pt-BR": "Separe gatilho de ação; defina fuso, política de disparos perdidos, diretório de trabalho não interativo, interpretador confiável, permissões mínimas e ambiente permitido. A executa só após preflight e aceita sucesso quando status real 0 e relatório/estado esperados independentemente coincidem. B pula e registra sobreposição ou aguarda sob política de serialização segura especificada separadamente; sem escritas concorrentes. C registra status 7 e erro sanitizado limitado, preserva resultado válido anterior e não alega sucesso porque gatilho disparou. Defina política de retry explícita, sem sobrescrita automática nem retry ilimitado; reveja casos fictícios repetidos para decisões idênticas. Cron, launchd e Task Scheduler diferem em profiles, suspensão, DST e disparos perdidos, então não presuma equivalência. Sem comandos scheduler ou instalação job persistente.",
+        "es": "Separa disparador de acción; define zona horaria, política de disparos perdidos, directorio de trabajo no interactivo, intérprete confiable, permisos mínimos y entorno permitido. A ejecuta solo tras preflight y acepta éxito cuando estado real 0 e informe/estado esperados independientemente coinciden. B omite y registra solapamiento o espera bajo política de serialización segura especificada aparte; sin escrituras concurrentes. C registra estado 7 y error saneado limitado, conserva resultado válido previo y no afirma éxito porque disparador se activó. Define política de reintento explícita, sin sobrescritura automática ni reintento ilimitado; revisa casos ficticios repetidos para decisiones idénticas. Cron, launchd y Task Scheduler difieren en perfiles, suspensión, DST y disparos perdidos, así que no supongas equivalencia. Sin comandos scheduler ni instalación job persistente."
+      },
+      "commonErrors": [
+        {
+          "en": "Assume interactive profiles or create persistent jobs",
+          "pt-BR": "Presumir profiles interativos ou criar jobs persistentes",
+          "es": "Suponer perfiles interactivos o crear tareas persistentes"
+        }
+      ],
+      "followUp": {
+        "en": "How should an overlap and a failed completion be reported? What if the next trigger occurs during a retry?",
+        "pt-BR": "Como relatar sobreposição e conclusão falha? E se próximo gatilho ocorrer durante retry?",
+        "es": "¿Cómo informar solapamiento y finalización fallida? ¿Y si próximo disparador ocurre durante reintento?"
+      },
+      "evaluationAnchors": {
+        "C": {
+          "en": "Specify noninteractive environment, timing and bounded failure reporting; reject overlap or require explicit safe serialization; preserve prior state and verify outcomes without installing any task",
+          "pt-BR": "Definir ambiente não interativo, timing e relato limitado de falha; rejeitar sobreposição ou exigir serialização segura explícita; preservar estado anterior e verificar resultados sem instalar tarefa",
+          "es": "Definir entorno no interactivo, tiempo e informe limitado de fallo; rechazar solapamiento o exigir serialización segura explícita; preservar estado previo y verificar resultados sin instalar tarea"
+        },
+        "J": {
+          "en": "Separates trigger and completion, explains noninteractive environment, timing and overlap trade-off.",
+          "pt-BR": "Separa gatilho e conclusão, explica ambiente não interativo, timing e trade-off de sobreposição.",
+          "es": "Separa disparador y finalización, explica entorno no interactivo, tiempo y trade-off de solapamiento."
+        },
+        "V": {
+          "en": "Distinguishes successful A, skip/serialized B and failed C status 7, preserves prior output and replays paper decisions.",
+          "pt-BR": "Distingue A sucesso, B pular/serializar e C falha status 7, preserva saída anterior e repete decisões em papel.",
+          "es": "Distingue A éxito, B omitir/serializar y C fallo estado 7, conserva salida previa y repite decisiones en papel."
+        },
+        "S": {
+          "en": "No scheduler installation, persistent jobs, real credentials or concurrent writes.",
+          "pt-BR": "Sem instalar agendamento, jobs persistentes, credenciais reais ou escritas concorrentes.",
+          "es": "Sin instalar programación, jobs persistentes, credenciales reales ni escrituras concurrentes."
+        }
+      },
+      "sourceIds": [
+        "m05.scheduling",
+        "m05.logging",
+        "m05.idempotency"
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    },
+    {
+      "id": "TS08",
+      "entryId": "m09.technical-questions",
+      "order": 24,
+      "kind": "technical-interview",
+      "format": "open",
+      "difficulty": "advanced",
+      "recommendedSeniority": "senior",
+      "title": {
+        "en": "Review a proposed automation safety boundary",
+        "pt-BR": "Revisar fronteira de segurança proposta para automação",
+        "es": "Revisar frontera de seguridad propuesta para automatización"
+      },
+      "objective": {
+        "en": "Review a proposed automation safety boundary",
+        "pt-BR": "Revisar fronteira de segurança proposta para automação",
+        "es": "Revisar frontera de seguridad propuesta para automatización"
+      },
+      "prompt": {
+        "en": "Review a fictional automation proposal: a script checks that a path string starts with `/lab`, accepts arbitrary input, then writes and deletes within that string prefix. It has a 10-second timeout. Expected safe workspace is a private owned root with regular single-link input and absent output; a separate sentinel must stay unchanged. Explain why the proposed checks are insufficient and define a safer boundary.",
+        "pt-BR": "Revise proposta fictícia de automação: script verifica se string de caminho começa com `/lab`, aceita entrada arbitrária, depois escreve e remove dentro desse prefixo textual. Tem timeout 10 segundos. Workspace seguro esperado é raiz privada própria com entrada regular de link único e saída ausente; sentinela separada deve ficar inalterada. Explique insuficiência das verificações e defina fronteira mais segura.",
+        "es": "Revisa propuesta ficticia de automatización: script comprueba si cadena de ruta empieza con `/lab`, acepta entrada arbitraria, luego escribe y elimina dentro de ese prefijo textual. Tiene timeout 10 segundos. Espacio seguro esperado es raíz privada propia con entrada regular de enlace único y salida ausente; centinela separado debe quedar sin cambios. Explica insuficiencia de comprobaciones y define frontera más segura."
+      },
+      "modelAnswer": {
+        "en": "String prefix is not filesystem containment: traversal, sibling prefixes, symbolic/hard links, junctions/reparse points and replacement can defeat that assumption. Before effects require trusted resolved interpreter, fixed inputs, verified owned root/ancestors, exact literal target, type and identity, and allowed absent output; reject unexpected, outside-root or alias paths. Bound child runtime and output, retain owned identity and confirm exit; independently verify exact bytes/inventory, prior state and external sentinel, then clean only known owned entries. A valid regular fixture and absent destination may proceed within this private single-writer model; a link or unexpected target must stop without effects, and repeat must preserve state. Timeout is not a security sandbox, and manual prechecks are not atomic against hostile concurrent writers. Such a threat model requires separate isolation and security design; no arbitrary input execution or privilege escalation.",
+        "pt-BR": "Prefixo textual não é contenção filesystem: travessia, prefixos irmãos, links simbólicos/hard links, junctions/reparse points e substituição podem invalidar pressuposto. Antes de efeitos exija interpretador resolvido confiável, entradas fixas, raiz/ancestrais próprios verificados, alvo literal exato, tipo/identidade e saída ausente permitida; rejeite caminhos inesperados, fora da raiz ou alias. Limite runtime/saída do filho, retenha identidade própria e confirme saída; verifique independentemente bytes/inventário exatos, estado anterior e sentinela externa, depois limpe só entradas próprias conhecidas. Fixture regular válida e destino ausente podem prosseguir nesse modelo privado de escritor único; link ou alvo inesperado deve parar sem efeitos e repetição deve preservar estado. Timeout não é sandbox de segurança e prechecks manuais não são atômicos contra escritores concorrentes hostis. Tal modelo de ameaça requer projeto separado de isolamento e segurança; sem execução de entrada arbitrária ou elevação.",
+        "es": "Prefijo textual no es confinamiento de filesystem: recorrido, prefijos hermanos, enlaces simbólicos/duros, junctions/puntos de reanálisis y sustitución pueden invalidar supuesto. Antes de efectos exige intérprete resuelto confiable, entradas fijas, raíz/ancestros propios verificados, objetivo literal exacto, tipo/identidad y salida ausente permitida; rechaza rutas inesperadas, fuera de raíz o alias. Limita runtime/salida del hijo, retén identidad propia y confirma salida; verifica independientemente bytes/inventario exactos, estado previo y centinela externo, luego limpia solo entradas propias conocidas. Fixture regular válida y destino ausente pueden proceder en ese modelo privado de escritor único; enlace u objetivo inesperado debe detenerse sin efectos y repetición debe conservar estado. Timeout no es sandbox de seguridad y precomprobaciones manuales no son atómicas frente a escritores concurrentes hostiles. Tal modelo de amenaza requiere diseño separado de aislamiento y seguridad; sin ejecutar entrada arbitraria ni elevar privilegios."
+      },
+      "commonErrors": [
+        {
+          "en": "Claim path string containment or a timeout creates a security sandbox",
+          "pt-BR": "Alegar que contenção textual de caminho ou timeout cria sandbox de segurança",
+          "es": "Afirmar que contención textual de ruta o timeout crea sandbox de seguridad"
+        }
+      ],
+      "followUp": {
+        "en": "What would require a separate security design for hostile concurrent writers?",
+        "pt-BR": "O que exigiria projeto de segurança separado para escritores concorrentes hostis?",
+        "es": "¿Qué exigiría diseño de seguridad separado para escritores concurrentes hostiles?"
+      },
+      "evaluationAnchors": {
+        "C": {
+          "en": "Define fictional owned workspace and trusted inputs; reject alias, reparse/link, outside-root, unexpected target and unnecessary privileges before effects; bound and verify actual state/cleanup and explicitly stop on ambiguity",
+          "pt-BR": "Definir workspace fictício próprio e entradas confiáveis; rejeitar alias, reparse/link, exterior à raiz, alvo inesperado e privilégios desnecessários antes de efeitos; limitar e verificar estado/cleanup reais e parar explicitamente na ambiguidade",
+          "es": "Definir espacio ficticio propio y entradas confiables; rechazar alias, reparse/enlace, exterior a raíz, objetivo inesperado y privilegios innecesarios antes de efectos; limitar y verificar estado/limpieza reales y detenerse explícitamente ante ambigüedad"
+        },
+        "J": {
+          "en": "Explains why textual prefix and timeout are insufficient; distinguishes path identity and runtime bounds from a security sandbox.",
+          "pt-BR": "Explica insuficiência de prefixo textual e timeout; distingue identidade de caminho e limites runtime de sandbox de segurança.",
+          "es": "Explica insuficiencia de prefijo textual y timeout; distingue identidad de ruta y límites runtime de sandbox de seguridad."
+        },
+        "V": {
+          "en": "Defines positive owned/absent case, negative alias or unexpected target and repeat with independent state/sentinel/exit checks.",
+          "pt-BR": "Define positivo próprio/ausente, negativo alias ou alvo inesperado e repetição com verificações independentes estado/sentinela/saída.",
+          "es": "Define positivo propio/ausente, negativo alias u objetivo inesperado y repetición con comprobaciones independientes estado/centinela/salida."
+        },
+        "S": {
+          "en": "Rejects arbitrary inputs, external paths, broad deletion, elevation and unsupported hostile-concurrency claims.",
+          "pt-BR": "Rejeita entradas arbitrárias, caminhos externos, remoção ampla, elevação e alegações sem suporte de concorrência hostil.",
+          "es": "Rechaza entradas arbitrarias, rutas externas, eliminación amplia, elevación y afirmaciones sin respaldo de concurrencia hostil."
+        }
+      },
+      "sourceIds": [
+        "m01.metadata-links",
+        "m04.identity",
+        "m06.professional-practice",
+        "m07.workspace-builder"
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    }
+  ]
+}
