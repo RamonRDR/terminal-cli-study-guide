@@ -12,8 +12,8 @@
 - 07 · Scripts e automação: encerrada
 - 08 · CLI profissional: encerrada
 - 09 · Projetos práticos: encerrada
-- 10 · Referência de comandos: planejamento 10A (implementação pendente)
-- 11 · Quizzes e desafios: planejada
+- 10 · Referência de comandos: encerrada
+- 11 · Quizzes e desafios: candidato de validação 11C (gates pendentes)
 - 12 · Entrevistas técnicas: planejada
 - 13 · Simulados: planejada
 - 14 · Fundação Learning Hub: planejada
@@ -81,3 +81,23 @@ Main `2d37762c6d74112c6d29246b352d16b4594b3d04` · tree `116a627e0b98f6916edb2d5
 10A só planejamento: 14 categorias M08 existentes/120 IDs de intenção propostos, 42 futuros arquivos localizados, catálogo/schema canônicos independentes, 720 classificações de compatibilidade planejadas, 12 slots nativos complementares propostos compactação/hash (2/4/6). 80 publicados/8 planejados e 240 arquivos curriculares localizados são metas só após 10B; sem materialização M08, código ou CI na 10A. 24 critérios pendentes. 10B–10E com autorizações separadas.
 
 [M08](specs/command-reference/README.pt-BR.md).
+
+## Sprint 10 · CLOSED / Sprint 11A
+
+Sprint 10 CLOSED em 10/12/2026, 24/24 aceitos; 11/19 (57,89%). PR #11 squash assinado, tree aprovada idêntica e parent único, branch excluída, Ruleset 28407104 ativo. Workflow real push/main 48565842873 tentativa 2 SUCCESS: Ubuntu/Windows tentativa 1 jobs 149220230702/149220230575 preservados, somente macOS tentativa 2 job 149262103743 reexecutado após cancelamento sem runner; causa interna indeterminada. 555 unitários, 60 etapas, 12 slots M08, 52 chamadas, seis sondas shell e 12 ferramentas, 800 contrastes, 38 controles Desktop, quatro processos/oito expressões suplementares. 80/8, 240 arquivos localizados, 198 blobs anteriores preservados. Ressalvas históricas mantidas; sem certificação adicional de segurança.
+
+Main `5909566b81e7db2a74569259e88e76c1feb6ebc8` · tree `ec2368db9b3567ba15605bec39d3a61dc9c1b043` · parent `2d37762c6d74112c6d29246b352d16b4594b3d04` · manifest `0b1179ffce69dd4ee86651de425f193afb46fdaa` · Ruleset 28407104 · [Sprint 10 closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/11#issuecomment-7590910894) · [CI attempt 2](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/48565842873/attempts/2).
+
+11A somente planejamento: 36 quizzes (12/12/12) e 12 desafios (4/4/4), quatro entradas M09 existentes, 12 arquivos futuros localizados; 18 slots nativos obrigatórios planejados (3/6/9), 54 células documentais/não verificadas; 24 AC pendentes. Meta só após publicação 84/4, 252 arquivos. Sem materialização ou nova validação em 11A; 11B–11E aprovações separadas.
+
+[M09 · Sprint 11](specs/quizzes-challenges/README.pt-BR.md).
+
+## Candidato de implementação 11B
+
+Materializados 48 registros canônicos (36 quizzes, 12 desafios) e 12 páginas localizadas; catálogo e schema independente 1.0.0, conferidor de projeção determinística somente leitura. Manifesto 0.2.0 altera exatamente quatro status de entradas (84 publicadas/4 planejadas, 252 arquivos curriculares). Três expectativas de testes existentes reconciliam contagens/IDs e caminho ainda planejado sem mudar número de testes. 18 células planned-native e 54 documentais/não verificadas, zero crédito nativo. Checagens estruturais em memória do subconjunto do schema emitido e inventário nominal exato feitas na geração; verificações Python integrais, auditoria semântica, regressões negativas e evidência CI nativa adiadas, não alegadas. Sem novo harness/workflow, merge, release ou integração. 24 critérios finais sujeitos a evidência e adjudicação.
+
+[M09](specs/quizzes-challenges/README.pt-BR.md).
+
+## Candidato de validação 11C
+
+T10–T12 implementadas: parser JSON UTF-8 estrito (rejeita chaves duplicadas, constantes/números não finitos), subconjunto do schema fixado e identidade aprovada do catálogo/manifesto, comparação independente do inventário da spec e tokens de código localizados, projeção byte a byte, correção/rubrica tipadas e 20 métodos unitários discriminantes. Harness M09 fixo usa seis ambientes estabelecidos, guardas de lab próprio herdadas e execução limitada (10 s/64 KiB amostrados por fluxo); verifica bytes, identidade, inventário, estado pai e sentinela externa. Só scripts fixos confiáveis, sem execução de aluno/catálogo/Markdown. Totais planejados: 205 métodos por runner (185 mantidos + 20 novos), 615 execuções agregadas, 63 etapas CI, 18 slots, 48 chamadas de cenário (8 por shell), 18 não invocações guardadas, seis sondas shell e seis chamadas de sonda hash; identidades de ferramentas de leitura verificadas separadamente, sem contar como sondas hash. CJ01 linha exata; CM01 fluxos exatos e saída real 0/6 do filho; CS01 SHA-256 independente de bytes fixos, igualdade/divergência e guarda de ausência; sem alegação de exit nativo de divergência CMD. 54 células documentais seguem não verificadas, toda evidência de catálogo planejada/sem crédito até adjudicação. Sem alegar crédito nativo ou resultado real de teste antes dos logs CI. Sem nova autorização de auditoria/merge. Pins de contratos aprovados exatos aplicam-se ao candidato Sprint 11 e exigem evolução explícita em sprints de publicação futuras.
