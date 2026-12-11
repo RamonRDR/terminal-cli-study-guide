@@ -12,8 +12,8 @@
 - 07 · Shell Scripting & Automation: closed
 - 08 · Professional Developer CLI: closed
 - 09 · Practical Projects: closed
-- 10 · Command Reference: 10A planning (implementation pending)
-- 11 · Quizzes & Challenges: planned
+- 10 · Command Reference: closed
+- 11 · Quizzes & Challenges: 11C validation candidate (gates pending)
 - 12 · Technical Interviews: planned
 - 13 · Mock Interviews: planned
 - 14 · Learning Hub Foundation: planned
@@ -81,3 +81,23 @@ Main `2d37762c6d74112c6d29246b352d16b4594b3d04` · tree `116a627e0b98f6916edb2d5
 10A planning only: 14 existing M08 categories/120 proposed intent IDs, 42 future localized files, independent canonical catalog/schema, 720 planned compatibility classifications, 12 proposed archive/hash native gap slots (2/4/6). 80 published/8 planned and 240 localized curricular files are targets after 10B only; no M08 materialization, code or CI in 10A. 24 acceptance criteria pending. 10B–10E separately authorized.
 
 [M08](specs/command-reference/README.md).
+
+## Sprint 10 · CLOSED / Sprint 11A
+
+Sprint 10 CLOSED on 2026-12-10, 24/24 accepted; 11/19 (57.89%). PR #11 signed squash, identical approved tree and single parent, branch removed, Ruleset 28407104 active. Actual push/main workflow 48565842873 attempt 2 SUCCESS: Ubuntu/Windows actual attempt 1 jobs 149220230702/149220230575 preserved, macOS attempt 2 job 149262103743 only retried after cancellation without runner; root cause undetermined. 555 unit executions, 60 steps, 12 M08 slots, 52 calls, six shell and 12 tool probes, 800 contrasts, 38 Desktop controls, four supplementary processes/eight expressions. 80/8, 240 localized files, 198 earlier blobs preserved. All historical limitations retained; no additional security certification.
+
+Main `5909566b81e7db2a74569259e88e76c1feb6ebc8` · tree `ec2368db9b3567ba15605bec39d3a61dc9c1b043` · parent `2d37762c6d74112c6d29246b352d16b4594b3d04` · manifest `0b1179ffce69dd4ee86651de425f193afb46fdaa` · Ruleset 28407104 · [Sprint 10 closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/11#issuecomment-7590910894) · [CI attempt 2](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/48565842873/attempts/2).
+
+11A planning only: 36 quizzes (12/12/12) and 12 challenges (4/4/4), four existing M09 entries, 12 future localized files; 18 planned required native slots (3/6/9), 54 documentary/unverified cells; all 24 AC pending. Target only after publication 84/4, 252 files. No materialization or new validation in 11A; 11B–11E separate approvals.
+
+[M09 · Sprint 11](specs/quizzes-challenges/README.md).
+
+## 11B implementation candidate
+
+Materialized 48 canonical assessment records (36 quizzes, 12 challenges) and 12 localized pages; catalog and independent schema 1.0.0, read-only deterministic projection checker. The manifest 0.2.0 changes exactly four entry statuses (84 published/4 planned, 252 curricular files). Three existing test expectations reconcile publication counts/IDs and the still-planned path without changing the number of tests. 18 planned-native and 54 documentary/unverified challenge cells, zero native credit. In-memory structural checks against the emitted schema subset and exact nominal inventory performed during generation; full Python repository checks, semantic audit, negative regressions and native CI evidence are deferred, not claimed. No new harness/workflow, merge, release or integration. All 24 final criteria remain subject to evidence and adjudication.
+
+[M09](specs/quizzes-challenges/README.md).
+
+## 11C validation candidate
+
+T10–T12 implemented: strict UTF-8 JSON parser (duplicate keys, nonfinite constants/numbers rejected), pinned schema subset and approved catalog/manifest identity, independently matched specification inventory and localized code tokens, byte-exact projection, typed grading/rubric and 20 discriminating unit methods. Fixed M09 harness uses the six established shell environments, inherited owned-lab guards and bounded execution (10 s/64 KiB sampled per stream); checks exact bytes, identity, inventory, parent state and external sentinel. Only trusted fixed scripts, no learner/catalog/Markdown execution. Planned totals: 205 methods per runner (185 retained + 20 new), 615 aggregate executions, 63 CI steps, 18 slots, 48 scenario calls (8 per shell), 18 guarded non-invocations, six shell and six hash-probe calls; read-tool identities separately checked, not counted as hash probe calls. CJ01 exact line; CM01 exact streams and 0/6 actual child exit; CS01 independent fixed-byte SHA-256 match/mismatch and missing guard; no native mismatch exit claim for CMD. 54 documentary cells remain unverified, all catalog evidence remains planned/uncredited pending adjudication. No native credit or actual test result claimed before real CI logs. No new review/merge authorization. Exact approved contract pins apply to this Sprint 11 candidate and require explicit evolution in later publication sprints.
