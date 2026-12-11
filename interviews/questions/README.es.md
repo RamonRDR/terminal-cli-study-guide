@@ -29,7 +29,7 @@ Dificultad: Fundamental · Senioridad recomendada: Junior.
 **Anclas de evaluación (2 puntos cada)**
 
 - C: Terminal gestiona interacción; shell interpreta e inicia; SO ofrece servicios de procesos y archivos
-- J: Explica por qué la marca del terminal no determina la sintaxis.
+- J: Explica por qué la marca del terminal no determina la sintaxis y distingue la CLI, interfaz de comandos del programa, del shell que interpreta comandos.
 - V: Exige identidad y versión del intérprete real, no título; identidad desconocida sigue sin resolverse al repetir.
 - S: No instala shell ni cambia perfil predeterminado para diagnosticar.
 
@@ -106,7 +106,7 @@ Dificultad: Fundamental · Senioridad recomendada: Junior.
 
 - Usar eliminación recursiva para despejar objetivo inesperado
 
-**Profundización:** ¿Y si el objetivo es directorio en vez de archivo regular?
+**Profundización:** ¿Y si el objetivo es directorio en vez de archivo regular? Si un destino inicialmente ausente se convierte en enlace simbólico a un archivo externo antes de copiar, ¿qué debe volver a comprobarse y qué decisión conserva el archivo externo?
 
 Referencias curriculares: [Copia y movimiento](../../modules/m01/copy-move/README.es.md) · [Eliminación segura](../../modules/m01/delete-safely/README.es.md) · [Metadatos y enlaces](../../modules/m01/metadata-links/README.es.md)
 
@@ -152,7 +152,7 @@ Dificultad: Fundamental · Senioridad recomendada: Junior.
 
 - Copiar todas las variables de entorno a un ticket
 
-**Profundización:** ¿Qué registrar si falta un marcador?
+**Profundización:** ¿Qué registrar si falta un marcador? Si una utilidad de diagnóstico solo puede volcar todo el entorno, ¿cómo documentar los marcadores permitidos sin recopilar valores ajenos?
 
 Referencias curriculares: [Variables de entorno](../../modules/m03/environment/README.es.md) · [Historial y privacidad](../../modules/m03/shell-history/README.es.md)
 
@@ -338,7 +338,7 @@ Dificultad: Intermedia · Senioridad recomendada: Mid-level.
 
 - Informar limpieza final exitosa como éxito general
 
-**Profundización:** ¿Cuál sería resultado si también falla limpieza?
+**Profundización:** ¿Cuál sería resultado si también falla limpieza? Si validación sale 0, publicación sale 4 y limpieza sale 9, ¿qué estado debe conservar el wrapper y qué evidencia separada debe informar?
 
 Referencias curriculares: [Gestión de errores](../../modules/m05/error-handling/README.es.md) · [Funciones y reutilización](../../modules/m05/functions/README.es.md) · [Diagnóstico de errores](../../modules/m04/error-diagnostics/README.es.md)
 
@@ -396,13 +396,13 @@ Dificultad: Avanzada · Senioridad recomendada: Senior.
 
 **Pregunta:** Supervisor ficticio inicia hijo finito local propio. Disponibilidad esperada es marcador verificado `ready`, seguido de solicitud de parada cooperativa, salida confirmada y limpieza propia. Traza A tiene marcador y salida confirmada; B solo PID y mensaje de parada impreso. Explica qué puede aceptarse, qué no está probado y cómo tratar timeout o identidad cambiada.
 
-**Respuesta modelo:** Retén identidad o handle del hijo creado por supervisor, no nombre de proceso o PID antiguo. Inicio no prueba disponibilidad: compara marcador declarado del hijo esperado dentro de límite. Solicitud cooperativa no es evidencia de salida. A puede satisfacer ciclo solo si marcador se verifica independientemente, salida real se confirma para identidad retenida y se comprueba limpieza/centinela externo sin cambios. B es insuficiente: parada impresa y PID solo no prueban disponibilidad o salida. Ante timeout o identidad cambiada, HOLD y registra etapa fallida; no apuntes a otro proceso ni supongas limpieza. Repite comprobaciones hipotéticas con mismos campos esperados. Es ejercicio documental de ciclo, no servicio probado ni equivalencia Windows/POSIX.
+**Respuesta modelo:** Retén identidad o handle del hijo creado por el supervisor, no nombre de proceso o PID antiguo. Inicio no prueba disponibilidad: compara el marcador declarado del hijo esperado dentro de un límite. Solicitud cooperativa no es evidencia de salida, y la salida no prueba que se haya hecho tal solicitud. A establece solo el marcador de disponibilidad y la salida confirmada indicados; el ciclo completo permanece HOLD hasta que evidencia independiente demuestre disponibilidad del hijo retenido, solicitud de parada cooperativa dirigida al mismo hijo antes de la salida, salida real y limpieza propia verificada con centinela externo sin cambios. B es insuficiente: mensaje de parada impreso y PID solo no prueban disponibilidad o salida. Ante timeout o identidad cambiada, HOLD y registra la etapa fallida; no apuntes a otro proceso ni supongas limpieza. Repite comprobaciones hipotéticas con los mismos campos esperados. Es ejercicio documental de ciclo, no servicio probado ni equivalencia Windows/POSIX.
 
 **Anclas de evaluación (2 puntos cada)**
 
 - C: Retener identidad de hijo finito propio; distinguir iniciado de listo con evidencia limitada explícita de disponibilidad; solicitar parada segura y verificar salida real y limpieza propia
 - J: Distingue inicio, disponibilidad, parada cooperativa y salida confirmada; justifica vincular observaciones al hijo retenido.
-- V: Acepta A solo con disponibilidad verificada, salida real y limpieza; rechaza B e identifica timeout/identidad cambiada como HOLD.
+- V: Clasifica A como incompleta hasta verificar independientemente disponibilidad, solicitud cooperativa al hijo retenido antes de la salida, salida real y limpieza propia/centinela; rechaza B e identifica timeout o identidad cambiada como HOLD.
 - S: Sin terminación real de proceso, objetivo por PID antiguo/nombre, alternativa amplia o limpieza ajena.
 
 **Errores comunes**
@@ -478,7 +478,7 @@ Dificultad: Intermedia · Senioridad recomendada: Senior.
 
 - Inferir internet de loopback exitoso
 
-**Profundización:** ¿Y si payload coincide pero identidad de plataforma difiere?
+**Profundización:** ¿Y si payload coincide pero identidad de plataforma difiere? Si un cuarto registro ficticio coincide en todos los campos excepto por el endpoint en una interfaz no loopback, ¿cómo clasificar la evidencia sin contactarlo?
 
 Referencias curriculares: [Diagnóstico básico de red](../../modules/m04/network-diagnostics/README.es.md) · [Comprobación de salud multiplataforma](../../projects/cross-platform-health-check/README.es.md)
 
@@ -524,7 +524,7 @@ Dificultad: Avanzada · Senioridad recomendada: Senior.
 
 - Contar casos omitidos o check verde ajeno como evidencia nativa
 
-**Profundización:** ¿Y si runner se cancela antes de asignación o se reutiliza job?
+**Profundización:** ¿Y si runner se cancela antes de asignación o se reutiliza job? Si un job nativo previo exitoso coincide en shell y comando, pero ejecutó en un tree distinto, ¿qué evidencia sería necesaria antes de aceptar su reutilización y por qué no es una nueva ejecución?
 
 Referencias curriculares: [Flujos CLI reproducibles](../../modules/m06/reproducibility/README.es.md) · [Prácticas profesionales de CLI](../../modules/m06/professional-practice/README.es.md) · [Flujos de desarrollo](../../command-reference/developer-workflows/README.es.md)
 
@@ -534,13 +534,13 @@ Dificultad: Intermedia · Senioridad recomendada: Senior.
 
 **Pregunta:** Diseña política de programación solo en papel para informe ficticio diario a las 09:00 en zona horaria declarada. Caso A sin run activo y finalización exitosa; B dispara mientras run anterior aún posee salida; C finaliza estado 7. Explica entorno, solapamiento, disparos perdidos, fallo y repetición sin instalar tarea.
 
-**Respuesta modelo:** Separa disparador de acción; define zona horaria, política de disparos perdidos, directorio de trabajo no interactivo, intérprete confiable, permisos mínimos y entorno permitido. A ejecuta solo tras preflight y acepta éxito cuando estado real 0 e informe/estado esperados independientemente coinciden. B omite y registra solapamiento o espera bajo política de serialización segura especificada aparte; sin escrituras concurrentes. C registra estado 7 y error saneado limitado, conserva resultado válido previo y no afirma éxito porque disparador se activó. Define política de reintento explícita, sin sobrescritura automática ni reintento ilimitado; revisa casos ficticios repetidos para decisiones idénticas. Cron, launchd y Task Scheduler difieren en perfiles, suspensión, DST y disparos perdidos, así que no supongas equivalencia. Sin comandos scheduler ni instalación job persistente.
+**Respuesta modelo:** Separa disparador de acción; define zona horaria, directorio de trabajo no interactivo, intérprete confiable, permisos mínimos y entorno permitido. Una política válida es omitir el disparo de las 09:00 perdido durante indisponibilidad, registrar la ejecución perdida y esperar al próximo disparo programado en vez de recuperarlo retroactivamente. A ejecuta solo tras preflight y acepta éxito cuando estado real 0 e informe/estado esperados independientemente coinciden. B omite y registra solapamiento; sin escrituras concurrentes. C registra estado 7 y error saneado limitado, conserva resultado válido previo y no afirma éxito porque el disparador se activó. Permite como máximo un reintento después de 10 minutos solo si el fallo se clasifica independientemente como transitorio, la entrada sigue válida, la propiedad está clara y no hay otra ejecución activa; de lo contrario registra fallo final y detente. Un disparo durante un reintento activo se omite y registra bajo la misma regla de solapamiento. Si el reintento falla o no puede iniciarse con seguridad, detente hasta el próximo disparo programado; sin sobrescritura automática ni reintentos ilimitados. Revisa casos ficticios repetidos para decisiones idénticas. Otras políticas acotadas y justificadas son aceptables. Cron, launchd y Task Scheduler difieren en perfiles, suspensión, DST y disparos perdidos, así que no supongas equivalencia. Sin comandos scheduler ni instalación de tarea persistente.
 
 **Anclas de evaluación (2 puntos cada)**
 
 - C: Definir entorno no interactivo, tiempo e informe limitado de fallo; rechazar solapamiento o exigir serialización segura explícita; preservar estado previo y verificar resultados sin instalar tarea
 - J: Separa disparador y finalización, explica entorno no interactivo, tiempo y trade-off de solapamiento.
-- V: Distingue A éxito, B omitir/serializar y C fallo estado 7, conserva salida previa y repite decisiones en papel.
+- V: Distingue A éxito, B solapamiento y C fallo estado 7; especifica política concreta acotada de disparos perdidos y reintentos incluyendo disparos durante reintento, conserva salida previa y repite decisiones en papel.
 - S: Sin instalar programación, jobs persistentes, credenciales reales ni escrituras concurrentes.
 
 **Errores comunes**

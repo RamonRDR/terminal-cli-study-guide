@@ -29,7 +29,7 @@ Dificuldade: Fundamental · Senioridade recomendada: Junior.
 **Âncoras de avaliação (2 pontos cada)**
 
 - C: Terminal gerencia interação; shell interpreta e inicia; SO fornece serviços de processos e arquivos
-- J: Explica por que a marca do terminal não determina a sintaxe.
+- J: Explica por que a marca do terminal não determina a sintaxe e distingue a CLI, interface de comandos do programa, do shell que interpreta comandos.
 - V: Exige identidade e versão do interpretador real, não título; identidade desconhecida continua não resolvida na repetição.
 - S: Não instala shell nem altera profile padrão para diagnosticar.
 
@@ -106,7 +106,7 @@ Dificuldade: Fundamental · Senioridade recomendada: Junior.
 
 - Usar remoção recursiva para limpar alvo inesperado
 
-**Aprofundamento:** E se o alvo for diretório em vez de arquivo regular?
+**Aprofundamento:** E se o alvo for diretório em vez de arquivo regular? Se um destino inicialmente ausente se tornar link simbólico para arquivo externo antes da cópia, o que deve ser reconferido e qual decisão preserva o arquivo externo?
 
 Referências curriculares: [Cópia e movimentação](../../modules/m01/copy-move/README.pt-BR.md) · [Exclusão segura](../../modules/m01/delete-safely/README.pt-BR.md) · [Metadados e links](../../modules/m01/metadata-links/README.pt-BR.md)
 
@@ -152,7 +152,7 @@ Dificuldade: Fundamental · Senioridade recomendada: Junior.
 
 - Copiar todas variáveis de ambiente para chamado
 
-**Aprofundamento:** O que registrar se marcador estiver ausente?
+**Aprofundamento:** O que registrar se marcador estiver ausente? Se um utilitário de diagnóstico só puder despejar todo o ambiente, como documentar os marcadores permitidos sem coletar valores alheios?
 
 Referências curriculares: [Variáveis de ambiente](../../modules/m03/environment/README.pt-BR.md) · [Histórico e privacidade](../../modules/m03/shell-history/README.pt-BR.md)
 
@@ -338,7 +338,7 @@ Dificuldade: Intermediária · Senioridade recomendada: Mid-level.
 
 - Relatar cleanup final bem-sucedido como sucesso geral
 
-**Aprofundamento:** Qual seria resultado se cleanup também falhar?
+**Aprofundamento:** Qual seria resultado se cleanup também falhar? Se validação sair 0, publicação sair 4 e cleanup sair 9, qual status o wrapper deve manter e qual evidência separada deve relatar?
 
 Referências curriculares: [Tratamento de erros](../../modules/m05/error-handling/README.pt-BR.md) · [Funções e reutilização](../../modules/m05/functions/README.pt-BR.md) · [Diagnóstico de erros](../../modules/m04/error-diagnostics/README.pt-BR.md)
 
@@ -348,7 +348,7 @@ Dificuldade: Intermediária · Senioridade recomendada: Mid-level.
 
 **Pergunta:** Relatório QA fictício deve diagnosticar worker fixo com stdout esperado `result=ok`, stderr vazio e status 0. Rastro fornecido informa stdout vazio, stderr `error=invalid-input`, status 7. Colega quer anexar dump de ambiente completo e logs pessoais brutos. Projete relato reproduzível suficiente.
 
-**Resposta-modelo:** Registre identificador fictício de run, etapa lógica, SO, shell/versão real, identidade confiável worker, identificador de entrada fixa e contexto cwd relativo sanitizado. Separe stdout esperado result=ok, stderr vazio e 0 de stdout observado vazio, error=invalid-input e 7; marque falha, não sucesso porque existe log. Capture streams pertinentes limitados e status real na fronteira da operação, descreva resultado esperado independente, verificação de estado inalterado e repetição com mesma entrada/pressupostos; inclua rastro válido de referência separadamente. Não copie esperado para observado. Colete só campos fictícios permitidos, sem ambiente completo, caminhos pessoais brutos, logs ou credenciais; redação após coleta ampla é mais fraca.
+**Resposta-modelo:** Registre identificador fictício de run, etapa lógica, SO, shell/versão real, identidade confiável worker, identificador de entrada fixa e contexto cwd relativo sanitizado. Separe stdout esperado result=ok, stderr vazio e 0 de stdout observado vazio, error=invalid-input e 7; marque falha, não sucesso porque existe log. Capture streams pertinentes limitados e status real na fronteira da operação, descreva resultado esperado independente, verificação de estado inalterado e repetição com mesma entrada/pressupostos; inclua rastro válido de referência separadamente. Não copie esperado para observado. Colete só campos fictícios permitidos, sem ambiente completo, caminhos pessoais brutos, logs ou credenciais; mascaramento de dados após coleta ampla é mais fraca.
 
 **Âncoras de avaliação (2 pontos cada)**
 
@@ -396,13 +396,13 @@ Dificuldade: Avançada · Senioridade recomendada: Senior.
 
 **Pergunta:** Supervisor fictício inicia filho finito local próprio. Prontidão esperada é marcador verificado `ready`, seguido de pedido de parada cooperativa, saída confirmada e cleanup próprio. Rastro A tem marcador e saída confirmada; B tem só PID e mensagem de parada impressa. Explique o que pode ser aceito, o que não foi provado e como tratar timeout ou identidade alterada.
 
-**Resposta-modelo:** Retenha identidade ou handle do filho criado pelo supervisor, não nome de processo ou PID antigo. Início não prova prontidão: compare marcador declarado do filho esperado dentro de limite. Pedido cooperativo não é evidência de saída. A pode satisfazer ciclo apenas se marcador for verificado independentemente, saída real confirmada da identidade retida e cleanup/sentinela externa inalterada verificados. B é insuficiente: parada impressa e PID sozinho não provam prontidão ou saída. Em timeout ou identidade alterada, HOLD e registre etapa falha; não mire outro processo nem presuma cleanup. Repita verificações hipotéticas com mesmos campos esperados. É exercício documental de ciclo, não serviço testado nem equivalência Windows/POSIX.
+**Resposta-modelo:** Retenha identidade ou handle do filho criado pelo supervisor, não nome de processo ou PID antigo. Início não prova prontidão: compare o marcador declarado do filho esperado dentro de um limite. Pedido cooperativo não é evidência de saída, e a saída não prova que esse pedido foi feito. A estabelece apenas o marcador de prontidão e a saída confirmada informados; o ciclo completo permanece HOLD até que evidência independente comprove prontidão do filho retido, pedido de parada cooperativa dirigido ao mesmo filho antes da saída, saída real e cleanup próprio verificado com sentinela externa inalterada. B é insuficiente: mensagem de parada impressa e PID sozinho não provam prontidão ou saída. Em timeout ou identidade alterada, HOLD e registre a etapa falha; não mire outro processo nem presuma cleanup. Repita verificações hipotéticas com os mesmos campos esperados. É exercício documental de ciclo, não serviço testado nem equivalência Windows/POSIX.
 
 **Âncoras de avaliação (2 pontos cada)**
 
 - C: Reter identidade de filho finito próprio; distinguir iniciado de pronto com evidência limitada explícita de prontidão; solicitar parada segura e verificar saída real e cleanup próprio
 - J: Distingue início, prontidão, parada cooperativa e saída confirmada; justifica vincular observações ao filho retido.
-- V: Aceita A só com prontidão verificada, saída real e cleanup; rejeita B e identifica timeout/identidade alterada como HOLD.
+- V: Classifica A como incompleto até verificar independentemente prontidão, pedido cooperativo ao filho retido antes da saída, saída real e cleanup próprio/sentinela; rejeita B e identifica timeout ou identidade alterada como HOLD.
 - S: Sem encerramento real de processo, alvo por PID antigo/nome, fallback amplo ou cleanup alheio.
 
 **Erros comuns**
@@ -478,7 +478,7 @@ Dificuldade: Intermediária · Senioridade recomendada: Senior.
 
 - Inferir internet de loopback bem-sucedido
 
-**Aprofundamento:** E se payload coincide mas identidade da plataforma diverge?
+**Aprofundamento:** E se payload coincide mas identidade da plataforma diverge? Se um quarto registro fictício coincidir em todos os campos exceto pelo endpoint em interface não loopback, como classificar a evidência sem contatá-lo?
 
 Referências curriculares: [Diagnóstico básico de rede](../../modules/m04/network-diagnostics/README.pt-BR.md) · [Verificação de saúde multiplataforma](../../projects/cross-platform-health-check/README.pt-BR.md)
 
@@ -524,7 +524,7 @@ Dificuldade: Avançada · Senioridade recomendada: Senior.
 
 - Contar casos pulados ou check verde alheio como evidência nativa
 
-**Aprofundamento:** E se runner for cancelado antes de atribuição ou job for reutilizado?
+**Aprofundamento:** E se runner for cancelado antes de atribuição ou job for reutilizado? Se um job nativo anterior bem-sucedido coincidir em shell e comando, mas tiver executado em tree diferente, qual evidência seria necessária antes de aceitar reutilização e por que não é nova execução?
 
 Referências curriculares: [Fluxos CLI reproduzíveis](../../modules/m06/reproducibility/README.pt-BR.md) · [Práticas profissionais de CLI](../../modules/m06/professional-practice/README.pt-BR.md) · [Fluxos de desenvolvimento](../../command-reference/developer-workflows/README.pt-BR.md)
 
@@ -534,13 +534,13 @@ Dificuldade: Intermediária · Senioridade recomendada: Senior.
 
 **Pergunta:** Projete política de agendamento só em papel para relatório fictício diário às 09:00 em fuso declarado. Caso A sem run ativo e conclusão bem-sucedida; B dispara enquanto run anterior ainda possui saída; C conclui status 7. Explique ambiente, sobreposição, disparos perdidos, falha e repetição sem instalar tarefa.
 
-**Resposta-modelo:** Separe gatilho de ação; defina fuso, política de disparos perdidos, diretório de trabalho não interativo, interpretador confiável, permissões mínimas e ambiente permitido. A executa só após preflight e aceita sucesso quando status real 0 e relatório/estado esperados independentemente coincidem. B pula e registra sobreposição ou aguarda sob política de serialização segura especificada separadamente; sem escritas concorrentes. C registra status 7 e erro sanitizado limitado, preserva resultado válido anterior e não alega sucesso porque gatilho disparou. Defina política de retry explícita, sem sobrescrita automática nem retry ilimitado; reveja casos fictícios repetidos para decisões idênticas. Cron, launchd e Task Scheduler diferem em profiles, suspensão, DST e disparos perdidos, então não presuma equivalência. Sem comandos scheduler ou instalação job persistente.
+**Resposta-modelo:** Separe gatilho de ação; defina fuso, diretório de trabalho não interativo, interpretador confiável, permissões mínimas e ambiente permitido. Uma política válida é pular o disparo das 09:00 perdido durante indisponibilidade, registrar a execução perdida e aguardar o próximo disparo programado em vez de recuperar retroativamente. A executa só após preflight e aceita sucesso quando status real 0 e relatório/estado esperados independentemente coincidem. B pula e registra sobreposição; sem escritas concorrentes. C registra status 7 e erro sanitizado limitado, preserva resultado válido anterior e não alega sucesso porque o gatilho disparou. Permita no máximo uma nova tentativa após 10 minutos somente se a falha for classificada independentemente como transitória, a entrada continuar válida, a propriedade estiver clara e não houver outra execução ativa; caso contrário registre falha final e pare. Um disparo durante nova tentativa ativa é pulado e registrado pela mesma regra de sobreposição. Se a tentativa falhar ou não puder iniciar com segurança, pare até o próximo disparo programado; sem sobrescrita automática nem tentativas ilimitadas. Reveja casos fictícios repetidos para decisões idênticas. Outras políticas limitadas e justificadas são aceitáveis. Cron, launchd e Task Scheduler diferem em profiles, suspensão, DST e disparos perdidos, então não presuma equivalência. Sem comandos scheduler ou instalação de job persistente.
 
 **Âncoras de avaliação (2 pontos cada)**
 
 - C: Definir ambiente não interativo, timing e relato limitado de falha; rejeitar sobreposição ou exigir serialização segura explícita; preservar estado anterior e verificar resultados sem instalar tarefa
 - J: Separa gatilho e conclusão, explica ambiente não interativo, timing e trade-off de sobreposição.
-- V: Distingue A sucesso, B pular/serializar e C falha status 7, preserva saída anterior e repete decisões em papel.
+- V: Distingue A sucesso, B sobreposição e C falha status 7; especifica política concreta limitada de disparos perdidos e novas tentativas incluindo disparos durante tentativa, preserva saída anterior e repete decisões em papel.
 - S: Sem instalar agendamento, jobs persistentes, credenciais reais ou escritas concorrentes.
 
 **Erros comuns**

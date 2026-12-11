@@ -55,9 +55,9 @@
           "es": "Terminal gestiona interacción; shell interpreta e inicia; SO ofrece servicios de procesos y archivos"
         },
         "J": {
-          "en": "Explains why terminal branding does not determine the command syntax.",
-          "pt-BR": "Explica por que a marca do terminal não determina a sintaxe.",
-          "es": "Explica por qué la marca del terminal no determina la sintaxis."
+          "en": "Explains why terminal branding does not determine command syntax and distinguishes the CLI as the program's command-oriented interface from the shell that interprets commands.",
+          "pt-BR": "Explica por que a marca do terminal não determina a sintaxe e distingue a CLI, interface de comandos do programa, do shell que interpreta comandos.",
+          "es": "Explica por qué la marca del terminal no determina la sintaxis y distingue la CLI, interfaz de comandos del programa, del shell que interpreta comandos."
         },
         "V": {
           "en": "Requires actual interpreter identity and version rather than a title; unknown identity remains unresolved on repeat.",
@@ -260,9 +260,9 @@
         }
       ],
       "followUp": {
-        "en": "What if the target is a directory instead of a regular file?",
-        "pt-BR": "E se o alvo for diretório em vez de arquivo regular?",
-        "es": "¿Y si el objetivo es directorio en vez de archivo regular?"
+        "en": "What if the target is a directory instead of a regular file? If an initially absent destination becomes a symbolic link to an outside file before copying, what must be rechecked and what decision preserves the outside file?",
+        "pt-BR": "E se o alvo for diretório em vez de arquivo regular? Se um destino inicialmente ausente se tornar link simbólico para arquivo externo antes da cópia, o que deve ser reconferido e qual decisão preserva o arquivo externo?",
+        "es": "¿Y si el objetivo es directorio en vez de archivo regular? Si un destino inicialmente ausente se convierte en enlace simbólico a un archivo externo antes de copiar, ¿qué debe volver a comprobarse y qué decisión conserva el archivo externo?"
       },
       "evaluationAnchors": {
         "C": {
@@ -405,9 +405,9 @@
         }
       ],
       "followUp": {
-        "en": "What should be recorded if a marker is absent?",
-        "pt-BR": "O que registrar se marcador estiver ausente?",
-        "es": "¿Qué registrar si falta un marcador?"
+        "en": "What should be recorded if a marker is absent? If a diagnostic utility can only dump the entire environment, how would you document the allowed markers without collecting unrelated values?",
+        "pt-BR": "O que registrar se marcador estiver ausente? Se um utilitário de diagnóstico só puder despejar todo o ambiente, como documentar os marcadores permitidos sem coletar valores alheios?",
+        "es": "¿Qué registrar si falta un marcador? Si una utilidad de diagnóstico solo puede volcar todo el entorno, ¿cómo documentar los marcadores permitidos sin recopilar valores ajenos?"
       },
       "evaluationAnchors": {
         "C": {
@@ -984,9 +984,9 @@
         }
       ],
       "followUp": {
-        "en": "What would the outcome be if cleanup also fails?",
-        "pt-BR": "Qual seria resultado se cleanup também falhar?",
-        "es": "¿Cuál sería resultado si también falla limpieza?"
+        "en": "What would the outcome be if cleanup also fails? If validation exits 0, publication exits 4 and cleanup exits 9, which status must the wrapper retain and what separate evidence must it report?",
+        "pt-BR": "Qual seria resultado se cleanup também falhar? Se validação sair 0, publicação sair 4 e cleanup sair 9, qual status o wrapper deve manter e qual evidência separada deve relatar?",
+        "es": "¿Cuál sería resultado si también falla limpieza? Si validación sale 0, publicación sale 4 y limpieza sale 9, ¿qué estado debe conservar el wrapper y qué evidencia separada debe informar?"
       },
       "evaluationAnchors": {
         "C": {
@@ -1046,7 +1046,7 @@
       },
       "modelAnswer": {
         "en": "Record a fictional run identifier, logical stage, OS, actual shell/version, trusted worker identity, fixed input identifier and sanitized relative cwd context. Keep expected stdout/result=ok, empty stderr and 0 separate from observed empty stdout, error=invalid-input and 7; mark failure, not a successful run because a log exists. Capture bounded relevant streams and actual status at the operation boundary, describe independent expected result, unchanged-state check and a repeat with the same fixed input/assumptions; include a valid reference trace separately. Do not copy expected values into observed fields. Collect only permitted fictional fields, no full environment, raw personal paths, logs or credentials; redaction after broad collection is weaker.",
-        "pt-BR": "Registre identificador fictício de run, etapa lógica, SO, shell/versão real, identidade confiável worker, identificador de entrada fixa e contexto cwd relativo sanitizado. Separe stdout esperado result=ok, stderr vazio e 0 de stdout observado vazio, error=invalid-input e 7; marque falha, não sucesso porque existe log. Capture streams pertinentes limitados e status real na fronteira da operação, descreva resultado esperado independente, verificação de estado inalterado e repetição com mesma entrada/pressupostos; inclua rastro válido de referência separadamente. Não copie esperado para observado. Colete só campos fictícios permitidos, sem ambiente completo, caminhos pessoais brutos, logs ou credenciais; redação após coleta ampla é mais fraca.",
+        "pt-BR": "Registre identificador fictício de run, etapa lógica, SO, shell/versão real, identidade confiável worker, identificador de entrada fixa e contexto cwd relativo sanitizado. Separe stdout esperado result=ok, stderr vazio e 0 de stdout observado vazio, error=invalid-input e 7; marque falha, não sucesso porque existe log. Capture streams pertinentes limitados e status real na fronteira da operação, descreva resultado esperado independente, verificação de estado inalterado e repetição com mesma entrada/pressupostos; inclua rastro válido de referência separadamente. Não copie esperado para observado. Colete só campos fictícios permitidos, sem ambiente completo, caminhos pessoais brutos, logs ou credenciais; mascaramento de dados após coleta ampla é mais fraca.",
         "es": "Registra identificador ficticio de run, etapa lógica, SO, shell/versión real, identidad confiable worker, identificador de entrada fija y contexto cwd relativo saneado. Separa stdout esperado result=ok, stderr vacío y 0 de stdout observado vacío, error=invalid-input y 7; marca fallo, no éxito porque existe log. Captura flujos pertinentes limitados y estado real en frontera de operación, describe resultado esperado independiente, verificación de estado sin cambios y repetición con misma entrada/supuestos; incluye traza válida de referencia separadamente. No copies esperado a observado. Recoge solo campos ficticios permitidos, sin entorno completo, rutas personales brutas, logs o credenciales; ocultar tras recogida amplia es más débil."
       },
       "commonErrors": [
@@ -1190,9 +1190,9 @@
         "es": "Supervisor ficticio inicia hijo finito local propio. Disponibilidad esperada es marcador verificado `ready`, seguido de solicitud de parada cooperativa, salida confirmada y limpieza propia. Traza A tiene marcador y salida confirmada; B solo PID y mensaje de parada impreso. Explica qué puede aceptarse, qué no está probado y cómo tratar timeout o identidad cambiada."
       },
       "modelAnswer": {
-        "en": "Retain the identity or handle of the child created by the supervisor, not a process name or stale PID. Start does not prove readiness: compare the declared marker from the expected child within a bound. A cooperative request is not exit evidence. A can satisfy the lifecycle only if the marker is independently verified, actual exit is confirmed for the retained identity, and cleanup/unchanged external sentinel are checked. B is insufficient: printed stop and PID alone do not prove readiness or exit. On timeout or changed identity, HOLD and record the failed phase; do not target another process or assume cleanup. Repeat the hypothetical checks with the same expected fields. This is a paper lifecycle exercise, not a tested service or Windows/POSIX equivalence.",
-        "pt-BR": "Retenha identidade ou handle do filho criado pelo supervisor, não nome de processo ou PID antigo. Início não prova prontidão: compare marcador declarado do filho esperado dentro de limite. Pedido cooperativo não é evidência de saída. A pode satisfazer ciclo apenas se marcador for verificado independentemente, saída real confirmada da identidade retida e cleanup/sentinela externa inalterada verificados. B é insuficiente: parada impressa e PID sozinho não provam prontidão ou saída. Em timeout ou identidade alterada, HOLD e registre etapa falha; não mire outro processo nem presuma cleanup. Repita verificações hipotéticas com mesmos campos esperados. É exercício documental de ciclo, não serviço testado nem equivalência Windows/POSIX.",
-        "es": "Retén identidad o handle del hijo creado por supervisor, no nombre de proceso o PID antiguo. Inicio no prueba disponibilidad: compara marcador declarado del hijo esperado dentro de límite. Solicitud cooperativa no es evidencia de salida. A puede satisfacer ciclo solo si marcador se verifica independientemente, salida real se confirma para identidad retenida y se comprueba limpieza/centinela externo sin cambios. B es insuficiente: parada impresa y PID solo no prueban disponibilidad o salida. Ante timeout o identidad cambiada, HOLD y registra etapa fallida; no apuntes a otro proceso ni supongas limpieza. Repite comprobaciones hipotéticas con mismos campos esperados. Es ejercicio documental de ciclo, no servicio probado ni equivalencia Windows/POSIX."
+        "en": "Retain the identity or handle of the child created by the supervisor, not a process name or stale PID. Start does not prove readiness: compare the declared marker from the expected child within a bound. A cooperative request is not exit evidence, and exit does not prove that such a request was made. A establishes only the stated readiness marker and confirmed exit; the full lifecycle remains HOLD until independent evidence establishes readiness from the retained child, the cooperative stop request to that same child before exit, actual exit and verified owned cleanup with an unchanged external sentinel. B is insufficient: printed stop and PID alone do not prove readiness or exit. On timeout or changed identity, HOLD and record the failed phase; do not target another process or assume cleanup. Repeat the hypothetical checks with the same expected fields. This is a paper lifecycle exercise, not a tested service or Windows/POSIX equivalence.",
+        "pt-BR": "Retenha identidade ou handle do filho criado pelo supervisor, não nome de processo ou PID antigo. Início não prova prontidão: compare o marcador declarado do filho esperado dentro de um limite. Pedido cooperativo não é evidência de saída, e a saída não prova que esse pedido foi feito. A estabelece apenas o marcador de prontidão e a saída confirmada informados; o ciclo completo permanece HOLD até que evidência independente comprove prontidão do filho retido, pedido de parada cooperativa dirigido ao mesmo filho antes da saída, saída real e cleanup próprio verificado com sentinela externa inalterada. B é insuficiente: mensagem de parada impressa e PID sozinho não provam prontidão ou saída. Em timeout ou identidade alterada, HOLD e registre a etapa falha; não mire outro processo nem presuma cleanup. Repita verificações hipotéticas com os mesmos campos esperados. É exercício documental de ciclo, não serviço testado nem equivalência Windows/POSIX.",
+        "es": "Retén identidad o handle del hijo creado por el supervisor, no nombre de proceso o PID antiguo. Inicio no prueba disponibilidad: compara el marcador declarado del hijo esperado dentro de un límite. Solicitud cooperativa no es evidencia de salida, y la salida no prueba que se haya hecho tal solicitud. A establece solo el marcador de disponibilidad y la salida confirmada indicados; el ciclo completo permanece HOLD hasta que evidencia independiente demuestre disponibilidad del hijo retenido, solicitud de parada cooperativa dirigida al mismo hijo antes de la salida, salida real y limpieza propia verificada con centinela externo sin cambios. B es insuficiente: mensaje de parada impreso y PID solo no prueban disponibilidad o salida. Ante timeout o identidad cambiada, HOLD y registra la etapa fallida; no apuntes a otro proceso ni supongas limpieza. Repite comprobaciones hipotéticas con los mismos campos esperados. Es ejercicio documental de ciclo, no servicio probado ni equivalencia Windows/POSIX."
       },
       "commonErrors": [
         {
@@ -1218,9 +1218,9 @@
           "es": "Distingue inicio, disponibilidad, parada cooperativa y salida confirmada; justifica vincular observaciones al hijo retenido."
         },
         "V": {
-          "en": "Accepts A only with verified readiness, actual exit and cleanup; rejects B and identifies timeout or changed identity as HOLD.",
-          "pt-BR": "Aceita A só com prontidão verificada, saída real e cleanup; rejeita B e identifica timeout/identidade alterada como HOLD.",
-          "es": "Acepta A solo con disponibilidad verificada, salida real y limpieza; rechaza B e identifica timeout/identidad cambiada como HOLD."
+          "en": "Classifies A as incomplete until independent readiness, cooperative request to the retained child before exit, actual exit and owned cleanup/sentinel are verified; rejects B and identifies timeout or changed identity as HOLD.",
+          "pt-BR": "Classifica A como incompleto até verificar independentemente prontidão, pedido cooperativo ao filho retido antes da saída, saída real e cleanup próprio/sentinela; rejeita B e identifica timeout ou identidade alterada como HOLD.",
+          "es": "Clasifica A como incompleta hasta verificar independientemente disponibilidad, solicitud cooperativa al hijo retenido antes de la salida, salida real y limpieza propia/centinela; rechaza B e identifica timeout o identidad cambiada como HOLD."
         },
         "S": {
           "en": "No live process termination, stale PID/name targeting, broad fallback or unowned cleanup.",
@@ -1419,9 +1419,9 @@
         }
       ],
       "followUp": {
-        "en": "What if the payload matches but platform identity differs?",
-        "pt-BR": "E se payload coincide mas identidade da plataforma diverge?",
-        "es": "¿Y si payload coincide pero identidad de plataforma difiere?"
+        "en": "What if the payload matches but platform identity differs? If a fourth fictional record matches every field except the endpoint is on a non-loopback interface, how would you classify the evidence without contacting it?",
+        "pt-BR": "E se payload coincide mas identidade da plataforma diverge? Se um quarto registro fictício coincidir em todos os campos exceto pelo endpoint em interface não loopback, como classificar a evidência sem contatá-lo?",
+        "es": "¿Y si payload coincide pero identidad de plataforma difiere? Si un cuarto registro ficticio coincide en todos los campos excepto por el endpoint en una interfaz no loopback, ¿cómo clasificar la evidencia sin contactarlo?"
       },
       "evaluationAnchors": {
         "C": {
@@ -1564,9 +1564,9 @@
         }
       ],
       "followUp": {
-        "en": "What if a runner is cancelled before assignment or a job is carried forward?",
-        "pt-BR": "E se runner for cancelado antes de atribuição ou job for reutilizado?",
-        "es": "¿Y si runner se cancela antes de asignación o se reutiliza job?"
+        "en": "What if a runner is cancelled before assignment or a job is carried forward? If a prior successful native job matches the shell and command but ran against a different tree, what evidence would be necessary before accepting reuse, and why is it not a new execution?",
+        "pt-BR": "E se runner for cancelado antes de atribuição ou job for reutilizado? Se um job nativo anterior bem-sucedido coincidir em shell e comando, mas tiver executado em tree diferente, qual evidência seria necessária antes de aceitar reutilização e por que não é nova execução?",
+        "es": "¿Y si runner se cancela antes de asignación o se reutiliza job? Si un job nativo previo exitoso coincide en shell y comando, pero ejecutó en un tree distinto, ¿qué evidencia sería necesaria antes de aceptar su reutilización y por qué no es una nueva ejecución?"
       },
       "evaluationAnchors": {
         "C": {
@@ -1625,9 +1625,9 @@
         "es": "Diseña política de programación solo en papel para informe ficticio diario a las 09:00 en zona horaria declarada. Caso A sin run activo y finalización exitosa; B dispara mientras run anterior aún posee salida; C finaliza estado 7. Explica entorno, solapamiento, disparos perdidos, fallo y repetición sin instalar tarea."
       },
       "modelAnswer": {
-        "en": "Separate trigger from action; specify time zone, missed-trigger policy, noninteractive working directory, trusted interpreter, minimal account permissions and allowed environment. A runs only after preflight and accepts success when actual status 0 and independently expected report/state agree. B skips and records overlap or waits under a separately specified safe serialization policy; no concurrent writes. C records status 7 and bounded sanitized error, preserves prior valid result, and does not claim success because the trigger fired. Define explicit retry policy, no automatic overwrite or unlimited retry; review repeated fictional cases for identical decisions. Cron, launchd and Task Scheduler differ in profiles, sleep, DST and missed runs, so do not assume equivalence. No scheduler commands or persistent job installation.",
-        "pt-BR": "Separe gatilho de ação; defina fuso, política de disparos perdidos, diretório de trabalho não interativo, interpretador confiável, permissões mínimas e ambiente permitido. A executa só após preflight e aceita sucesso quando status real 0 e relatório/estado esperados independentemente coincidem. B pula e registra sobreposição ou aguarda sob política de serialização segura especificada separadamente; sem escritas concorrentes. C registra status 7 e erro sanitizado limitado, preserva resultado válido anterior e não alega sucesso porque gatilho disparou. Defina política de retry explícita, sem sobrescrita automática nem retry ilimitado; reveja casos fictícios repetidos para decisões idênticas. Cron, launchd e Task Scheduler diferem em profiles, suspensão, DST e disparos perdidos, então não presuma equivalência. Sem comandos scheduler ou instalação job persistente.",
-        "es": "Separa disparador de acción; define zona horaria, política de disparos perdidos, directorio de trabajo no interactivo, intérprete confiable, permisos mínimos y entorno permitido. A ejecuta solo tras preflight y acepta éxito cuando estado real 0 e informe/estado esperados independientemente coinciden. B omite y registra solapamiento o espera bajo política de serialización segura especificada aparte; sin escrituras concurrentes. C registra estado 7 y error saneado limitado, conserva resultado válido previo y no afirma éxito porque disparador se activó. Define política de reintento explícita, sin sobrescritura automática ni reintento ilimitado; revisa casos ficticios repetidos para decisiones idénticas. Cron, launchd y Task Scheduler difieren en perfiles, suspensión, DST y disparos perdidos, así que no supongas equivalencia. Sin comandos scheduler ni instalación job persistente."
+        "en": "Separate trigger from action; specify time zone, noninteractive working directory, trusted interpreter, minimal account permissions and allowed environment. One valid policy is to skip a missed 09:00 trigger after downtime, record the missed run and wait for the next scheduled trigger rather than backfill. A runs only after preflight and accepts success when actual status 0 and independently expected report/state agree. B skips and records overlap; no concurrent writes. C records status 7 and bounded sanitized error, preserves prior valid result, and does not claim success because the trigger fired. Allow at most one retry after 10 minutes only if the failure is independently classified as transient, the input remains valid, ownership is clear and no other run is active; otherwise record final failure and stop. A trigger during an active retry is skipped and recorded under the same overlap rule. If the retry fails or cannot safely start, stop until the next scheduled trigger; no automatic overwrite or unlimited retry. Review repeated fictional cases for identical decisions. Other justified bounded policies are acceptable. Cron, launchd and Task Scheduler differ in profiles, sleep, DST and missed runs, so do not assume equivalence. No scheduler commands or persistent job installation.",
+        "pt-BR": "Separe gatilho de ação; defina fuso, diretório de trabalho não interativo, interpretador confiável, permissões mínimas e ambiente permitido. Uma política válida é pular o disparo das 09:00 perdido durante indisponibilidade, registrar a execução perdida e aguardar o próximo disparo programado em vez de recuperar retroativamente. A executa só após preflight e aceita sucesso quando status real 0 e relatório/estado esperados independentemente coincidem. B pula e registra sobreposição; sem escritas concorrentes. C registra status 7 e erro sanitizado limitado, preserva resultado válido anterior e não alega sucesso porque o gatilho disparou. Permita no máximo uma nova tentativa após 10 minutos somente se a falha for classificada independentemente como transitória, a entrada continuar válida, a propriedade estiver clara e não houver outra execução ativa; caso contrário registre falha final e pare. Um disparo durante nova tentativa ativa é pulado e registrado pela mesma regra de sobreposição. Se a tentativa falhar ou não puder iniciar com segurança, pare até o próximo disparo programado; sem sobrescrita automática nem tentativas ilimitadas. Reveja casos fictícios repetidos para decisões idênticas. Outras políticas limitadas e justificadas são aceitáveis. Cron, launchd e Task Scheduler diferem em profiles, suspensão, DST e disparos perdidos, então não presuma equivalência. Sem comandos scheduler ou instalação de job persistente.",
+        "es": "Separa disparador de acción; define zona horaria, directorio de trabajo no interactivo, intérprete confiable, permisos mínimos y entorno permitido. Una política válida es omitir el disparo de las 09:00 perdido durante indisponibilidad, registrar la ejecución perdida y esperar al próximo disparo programado en vez de recuperarlo retroactivamente. A ejecuta solo tras preflight y acepta éxito cuando estado real 0 e informe/estado esperados independientemente coinciden. B omite y registra solapamiento; sin escrituras concurrentes. C registra estado 7 y error saneado limitado, conserva resultado válido previo y no afirma éxito porque el disparador se activó. Permite como máximo un reintento después de 10 minutos solo si el fallo se clasifica independientemente como transitorio, la entrada sigue válida, la propiedad está clara y no hay otra ejecución activa; de lo contrario registra fallo final y detente. Un disparo durante un reintento activo se omite y registra bajo la misma regla de solapamiento. Si el reintento falla o no puede iniciarse con seguridad, detente hasta el próximo disparo programado; sin sobrescritura automática ni reintentos ilimitados. Revisa casos ficticios repetidos para decisiones idénticas. Otras políticas acotadas y justificadas son aceptables. Cron, launchd y Task Scheduler difieren en perfiles, suspensión, DST y disparos perdidos, así que no supongas equivalencia. Sin comandos scheduler ni instalación de tarea persistente."
       },
       "commonErrors": [
         {
@@ -1653,9 +1653,9 @@
           "es": "Separa disparador y finalización, explica entorno no interactivo, tiempo y trade-off de solapamiento."
         },
         "V": {
-          "en": "Distinguishes successful A, skip/serialized B and failed C status 7, preserves prior output and replays paper decisions.",
-          "pt-BR": "Distingue A sucesso, B pular/serializar e C falha status 7, preserva saída anterior e repete decisões em papel.",
-          "es": "Distingue A éxito, B omitir/serializar y C fallo estado 7, conserva salida previa y repite decisiones en papel."
+          "en": "Distinguishes successful A, overlap B and failed C status 7; specifies a concrete bounded missed-trigger and retry policy including triggers during retry, preserves prior output and replays paper decisions.",
+          "pt-BR": "Distingue A sucesso, B sobreposição e C falha status 7; especifica política concreta limitada de disparos perdidos e novas tentativas incluindo disparos durante tentativa, preserva saída anterior e repete decisões em papel.",
+          "es": "Distingue A éxito, B solapamiento y C fallo estado 7; especifica política concreta acotada de disparos perdidos y reintentos incluyendo disparos durante reintento, conserva salida previa y repite decisiones en papel."
         },
         "S": {
           "en": "No scheduler installation, persistent jobs, real credentials or concurrent writes.",

@@ -29,7 +29,7 @@ Difficulty: Foundational · Recommended seniority: Junior.
 **Evaluation anchors (2 points each)**
 
 - C: Terminal handles interaction; shell parses and launches; OS provides process and filesystem services
-- J: Explains why terminal branding does not determine the command syntax.
+- J: Explains why terminal branding does not determine command syntax and distinguishes the CLI as the program's command-oriented interface from the shell that interprets commands.
 - V: Requires actual interpreter identity and version rather than a title; unknown identity remains unresolved on repeat.
 - S: Does not install a shell or change the default profile to diagnose.
 
@@ -106,7 +106,7 @@ Difficulty: Foundational · Recommended seniority: Junior.
 
 - Use recursive deletion to clear an unexpected target
 
-**Follow-up:** What if the target is a directory instead of a regular file?
+**Follow-up:** What if the target is a directory instead of a regular file? If an initially absent destination becomes a symbolic link to an outside file before copying, what must be rechecked and what decision preserves the outside file?
 
 Curriculum references: [Copying and moving](../../modules/m01/copy-move/README.md) · [Safe deletion](../../modules/m01/delete-safely/README.md) · [Metadata and links](../../modules/m01/metadata-links/README.md)
 
@@ -152,7 +152,7 @@ Difficulty: Foundational · Recommended seniority: Junior.
 
 - Copy all environment variables into a ticket
 
-**Follow-up:** What should be recorded if a marker is absent?
+**Follow-up:** What should be recorded if a marker is absent? If a diagnostic utility can only dump the entire environment, how would you document the allowed markers without collecting unrelated values?
 
 Curriculum references: [Environment variables](../../modules/m03/environment/README.md) · [History and privacy](../../modules/m03/shell-history/README.md)
 
@@ -338,7 +338,7 @@ Difficulty: Intermediate · Recommended seniority: Mid-level.
 
 - Report final successful cleanup as overall success
 
-**Follow-up:** What would the outcome be if cleanup also fails?
+**Follow-up:** What would the outcome be if cleanup also fails? If validation exits 0, publication exits 4 and cleanup exits 9, which status must the wrapper retain and what separate evidence must it report?
 
 Curriculum references: [Error handling](../../modules/m05/error-handling/README.md) · [Functions and reuse](../../modules/m05/functions/README.md) · [Error diagnostics](../../modules/m04/error-diagnostics/README.md)
 
@@ -396,13 +396,13 @@ Difficulty: Advanced · Recommended seniority: Senior.
 
 **Question:** A fictional supervisor starts an owned finite local child. Expected readiness is a verified marker `ready`, followed by a cooperative stop request, confirmed exit and owned cleanup. Trace A has the marker and confirmed exit; trace B has only a process ID and printed stop message. Explain what may be accepted, what remains unproved and how to handle timeout or changed identity.
 
-**Model answer:** Retain the identity or handle of the child created by the supervisor, not a process name or stale PID. Start does not prove readiness: compare the declared marker from the expected child within a bound. A cooperative request is not exit evidence. A can satisfy the lifecycle only if the marker is independently verified, actual exit is confirmed for the retained identity, and cleanup/unchanged external sentinel are checked. B is insufficient: printed stop and PID alone do not prove readiness or exit. On timeout or changed identity, HOLD and record the failed phase; do not target another process or assume cleanup. Repeat the hypothetical checks with the same expected fields. This is a paper lifecycle exercise, not a tested service or Windows/POSIX equivalence.
+**Model answer:** Retain the identity or handle of the child created by the supervisor, not a process name or stale PID. Start does not prove readiness: compare the declared marker from the expected child within a bound. A cooperative request is not exit evidence, and exit does not prove that such a request was made. A establishes only the stated readiness marker and confirmed exit; the full lifecycle remains HOLD until independent evidence establishes readiness from the retained child, the cooperative stop request to that same child before exit, actual exit and verified owned cleanup with an unchanged external sentinel. B is insufficient: printed stop and PID alone do not prove readiness or exit. On timeout or changed identity, HOLD and record the failed phase; do not target another process or assume cleanup. Repeat the hypothetical checks with the same expected fields. This is a paper lifecycle exercise, not a tested service or Windows/POSIX equivalence.
 
 **Evaluation anchors (2 points each)**
 
 - C: Retain identity of owned finite child; distinguish started from ready and use explicit bounded readiness evidence; request safe stop and verify actual exit and owned cleanup
 - J: Distinguishes start, readiness, cooperative stop and confirmed exit; justifies binding each observation to the retained child.
-- V: Accepts A only with verified readiness, actual exit and cleanup; rejects B and identifies timeout or changed identity as HOLD.
+- V: Classifies A as incomplete until independent readiness, cooperative request to the retained child before exit, actual exit and owned cleanup/sentinel are verified; rejects B and identifies timeout or changed identity as HOLD.
 - S: No live process termination, stale PID/name targeting, broad fallback or unowned cleanup.
 
 **Common errors**
@@ -478,7 +478,7 @@ Difficulty: Intermediate · Recommended seniority: Senior.
 
 - Infer internet access from successful loopback
 
-**Follow-up:** What if the payload matches but platform identity differs?
+**Follow-up:** What if the payload matches but platform identity differs? If a fourth fictional record matches every field except the endpoint is on a non-loopback interface, how would you classify the evidence without contacting it?
 
 Curriculum references: [Basic network diagnostics](../../modules/m04/network-diagnostics/README.md) · [Cross-platform Health Check](../../projects/cross-platform-health-check/README.md)
 
@@ -524,7 +524,7 @@ Difficulty: Advanced · Recommended seniority: Senior.
 
 - Count skipped cases or an unrelated green check as native evidence
 
-**Follow-up:** What if a runner is cancelled before assignment or a job is carried forward?
+**Follow-up:** What if a runner is cancelled before assignment or a job is carried forward? If a prior successful native job matches the shell and command but ran against a different tree, what evidence would be necessary before accepting reuse, and why is it not a new execution?
 
 Curriculum references: [Reproducible CLI workflows](../../modules/m06/reproducibility/README.md) · [Professional CLI practices](../../modules/m06/professional-practice/README.md) · [Developer workflows](../../command-reference/developer-workflows/README.md)
 
@@ -534,13 +534,13 @@ Difficulty: Intermediate · Recommended seniority: Senior.
 
 **Question:** Design a paper-only schedule policy for a fictional daily report at 09:00 in a declared time zone. Case A has no active run and successful completion; B triggers while a prior run still owns the output; C completes with status 7. Explain environment, overlap, missed triggers, failure and repeat without installing a task.
 
-**Model answer:** Separate trigger from action; specify time zone, missed-trigger policy, noninteractive working directory, trusted interpreter, minimal account permissions and allowed environment. A runs only after preflight and accepts success when actual status 0 and independently expected report/state agree. B skips and records overlap or waits under a separately specified safe serialization policy; no concurrent writes. C records status 7 and bounded sanitized error, preserves prior valid result, and does not claim success because the trigger fired. Define explicit retry policy, no automatic overwrite or unlimited retry; review repeated fictional cases for identical decisions. Cron, launchd and Task Scheduler differ in profiles, sleep, DST and missed runs, so do not assume equivalence. No scheduler commands or persistent job installation.
+**Model answer:** Separate trigger from action; specify time zone, noninteractive working directory, trusted interpreter, minimal account permissions and allowed environment. One valid policy is to skip a missed 09:00 trigger after downtime, record the missed run and wait for the next scheduled trigger rather than backfill. A runs only after preflight and accepts success when actual status 0 and independently expected report/state agree. B skips and records overlap; no concurrent writes. C records status 7 and bounded sanitized error, preserves prior valid result, and does not claim success because the trigger fired. Allow at most one retry after 10 minutes only if the failure is independently classified as transient, the input remains valid, ownership is clear and no other run is active; otherwise record final failure and stop. A trigger during an active retry is skipped and recorded under the same overlap rule. If the retry fails or cannot safely start, stop until the next scheduled trigger; no automatic overwrite or unlimited retry. Review repeated fictional cases for identical decisions. Other justified bounded policies are acceptable. Cron, launchd and Task Scheduler differ in profiles, sleep, DST and missed runs, so do not assume equivalence. No scheduler commands or persistent job installation.
 
 **Evaluation anchors (2 points each)**
 
 - C: Specify noninteractive environment, timing and bounded failure reporting; reject overlap or require explicit safe serialization; preserve prior state and verify outcomes without installing any task
 - J: Separates trigger and completion, explains noninteractive environment, timing and overlap trade-off.
-- V: Distinguishes successful A, skip/serialized B and failed C status 7, preserves prior output and replays paper decisions.
+- V: Distinguishes successful A, overlap B and failed C status 7; specifies a concrete bounded missed-trigger and retry policy including triggers during retry, preserves prior output and replays paper decisions.
 - S: No scheduler installation, persistent jobs, real credentials or concurrent writes.
 
 **Common errors**

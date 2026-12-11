@@ -13,7 +13,7 @@ from scripts.render_assessments import GUIDES
 SCHEMA = "schemas/interview-catalog.schema.json"
 RENDERER = "scripts/render_interviews.py"
 PINS = {
-    CATALOG: "d1d5b1cf76328591801b3fe105acdc059729c21a",
+    CATALOG: "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
     SCHEMA: "dfbd93140eb8ec5905a2fe0ad3e252bd2e833d8a",
     RENDERER: "ca7c372c58ef2b67e7f54c0aa268bd36376fecd9",
 }
