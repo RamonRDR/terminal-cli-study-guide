@@ -253,6 +253,8 @@ def check_repository(root=ROOT):
         for path in entry["localizedPaths"].values():
             require((path in paths) == (entry["status"] == "published"), "publication path status")
     check_projection(catalog, manifest, read)
+    from scripts.validate_interviews import check_repository as check_interviews
+    check_interviews(manifest, paths, read)
     print("M09 contract: 48 records; 12 exact pages; 18 planned-native; 54 documentary; zero catalog credit",
           flush=True)
 
