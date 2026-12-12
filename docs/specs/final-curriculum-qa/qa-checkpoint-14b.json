@@ -1,0 +1,3253 @@
+{
+  "schema": "QA15-evidence-ledger-delta/1.0",
+  "notCanonical": true,
+  "checkpoint": "14B",
+  "date": "2026-12-12",
+  "reviewer": "assistant",
+  "sourceRevision": "f7db131eb81f68c171b1f79a6205dd4a1c2135a2",
+  "sourceTree": "62290643c3ef9413240bad546c6db2e17c34d90d",
+  "sourceParent": "5dfe94bc5991883882d6c7d95ab00cff3e1f3cc3",
+  "baseLedger": {
+    "path": "docs/specs/final-curriculum-qa/qa-matrix.json",
+    "blob": "9fdf5be79b685817acbfb293004ec950391addf6",
+    "throughCheckpoint": 12,
+    "immutable": true
+  },
+  "priorDeltas": [
+    {
+      "path": "docs/specs/final-curriculum-qa/qa-checkpoint-13.json",
+      "blob": "a4f61abbe8708ab4a4a34abe9f7b9c997e277d8a"
+    },
+    {
+      "path": "docs/specs/final-curriculum-qa/qa-checkpoint-14.json",
+      "blob": "11f03adf468abda5746da6ebbd0b1926c99fa013"
+    }
+  ],
+  "baseline": "5efb1615bc86330c8740594371e025d20c4ded6d",
+  "baselineTree": "2fe58829b13568bf1771e3ca72e6ddbe78633203",
+  "ruleset": {
+    "id": 28407104,
+    "enforcement": "active",
+    "bypassActors": 0,
+    "currentUserCanBypass": "never"
+  },
+  "application": "Apply 13, 14 then 14B overlays by ID. Only prior PENDING variants and affected aggregate intents are replaced. 22 PENDING intent rows plus three HOLD intent rows with PENDING variants; preserve every previously adjudicated variant and all prior findings. Decision key references reusable localized rationale and exact oracles.",
+  "gate": "HOLD_PARTIAL_COVERAGE",
+  "catalogBlob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+  "evidenceMapBlob": "d996f99f19bc20d016b089cb2b1222539785390a",
+  "externalOracles": {
+    "dir": "https://learn.microsoft.com/windows-server/administration/windows-commands/dir",
+    "gci51": "https://learn.microsoft.com/en-us/powershell/module/Microsoft.PowerShell.Management/Get-ChildItem?view=powershell-5.1",
+    "gci7": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem?view=powershell-7",
+    "target": "https://github.com/PowerShell/PowerShell/blob/v7.4.0/src/System.Management.Automation/engine/TypeTable_Types_Ps1Xml.cs#L691",
+    "find": "https://learn.microsoft.com/windows-server/administration/windows-commands/find",
+    "findEmpty": "https://devblogs.microsoft.com/oldnewthing/20110825-00/?p=9803%2F",
+    "bashPipe": "https://www.gnu.org/software/bash/manual/html_node/Pipelines.html",
+    "zsh": "https://zsh.sourceforge.io/Doc/Release/Parameters.html",
+    "findstr": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/findstr",
+    "cmd": "https://learn.microsoft.com/windows-server/administration/windows-commands/cmd",
+    "echo": "https://learn.microsoft.com/windows-server/administration/windows-commands/echo",
+    "env": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_Environment_Variables",
+    "winEnv": "https://learn.microsoft.com/en-us/windows/win32/procthread/environment-variables",
+    "doskey": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/doskey",
+    "os": "https://learn.microsoft.com/en-us/dotnet/api/system.environment.osversion?view=netframework-4.0",
+    "osChange": "https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/5.0/environment-osversion-returns-correct-version",
+    "cpu": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/setup-upgrade-and-drivers/number-of-processors-environment-variable-show-incorrect-values",
+    "memory": "https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-operatingsystem",
+    "drive": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-psdrive?view=powershell-7.5",
+    "dns": "https://learn.microsoft.com/en-us/dotnet/api/system.net.dns.gethostaddresses?view=netframework-4.8",
+    "nss": "https://man7.org/linux/man-pages/man1/getent.1%40%40man-pages.html",
+    "ping": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping",
+    "test51": "https://learn.microsoft.com/en-us/powershell/module/Microsoft.PowerShell.Management/test-connection?view=powershell-5.1",
+    "test7": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-connection?view=powershell-7.5",
+    "args51": "https://learn.microsoft.com/en-us/PowerShell/module/microsoft.powershell.core/about/about_automatic_variables?view=powershell-5.1",
+    "args7": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_automatic_variables?view=powershell-7.5",
+    "if": "https://learn.microsoft.com/windows-server/administration/windows-commands/if",
+    "loop": "https://ftp.gnu.org/old-gnu/Manuals/bash-2.05a/html_chapter/bashref_3.html",
+    "zshLoop": "https://zsh.sourceforge.io/Doc/Release/Shell-Grammar.html",
+    "foreach": "https://learn.microsoft.com/en-us/PowerShell/module/microsoft.PowerShell.core/about/about_foreach?view=powershell-5.1"
+  },
+  "additionalPinnedSources": [
+    {
+      "repo": "PowerShell/PowerShell",
+      "ref": "v7.4.0",
+      "path": "src/System.Management.Automation/engine/TypeTable_Types_Ps1Xml.cs",
+      "blob": "c1a134cdfbf8dc9ddd7e85b32dae56f43a3e36af",
+      "lines": [
+        691,
+        827
+      ],
+      "scope": "Target alias only; not certification of every minor version."
+    },
+    {
+      "path": "scripts/m02_smoke.py",
+      "blob": "1d4741d0b02edcb2307a3fb5d91923e32ea725bc",
+      "lines": [
+        128,
+        220
+      ],
+      "scope": "Nonempty FIND pattern only; no exact empty-string native credit."
+    }
+  ],
+  "decisions": {
+    "search": {
+      "status": "HOLD",
+      "findingId": "QA15-027",
+      "reason": {
+        "en": "Ordinary link-free tree does not explicitly establish visible/non-system membership or absence of alternate short-name matches. Provider filtering and CMD wildcard/case behavior are not a universal literal membership oracle. Clarify bounded fixture and exact membership; for timestamp record preserve local-calendar boundary and existing BSD finding.",
+        "pt-BR": "Árvore comum sem links não estabelece explicitamente visibilidade, ausência de atributos de sistema ou de correspondências por nomes curtos. Filtro do provedor e curingas/case CMD não são oráculo universal de membros. Delimitar fixture e comparação exata; no registro de data manter limite de calendário local e finding BSD.",
+        "es": "Árbol ordinario sin enlaces no establece explícitamente visibilidad, ausencia de atributos de sistema ni coincidencias por nombres cortos. Filtro del proveedor y comodines/case CMD no son oráculo universal. Delimitar fixture y miembros exactos; preservar límite calendario local y hallazgo BSD."
+      },
+      "externalOracleKeys": [
+        "dir",
+        "gci51",
+        "gci7"
+      ],
+      "sourceLocators": [
+        {
+          "path": "modules/m01/search-files/README.md",
+          "blob": "7f02ebb4ab1acff082ce0e63278fd846b8416689",
+          "lines": [
+            15,
+            23,
+            25,
+            31,
+            35
+          ]
+        }
+      ]
+    },
+    "target": {
+      "status": "PASS",
+      "findingId": null,
+      "reason": {
+        "en": "Pre-created ordinary symbolic link only, verified parents and no target traversal. M01 explicitly uses Target; 5.1 provider documentation exposes Target, v7.4.0 source maps Target to LinkTarget. Version/property inspection remains required; no general reparse-point or all-minor-version certification.",
+        "pt-BR": "Somente link simbólico comum pré-criado, pais verificados e sem seguir destino. M01 usa Target; documentação 5.1 expõe Target e fonte v7.4.0 mapeia Target para LinkTarget. Conferência de versão/propriedade permanece; sem certificação geral.",
+        "es": "Solo enlace simbólico ordinario precreado, padres verificados, sin seguir destino. M01 usa Target; documentación 5.1 expone Target y fuente v7.4.0 lo mapea a LinkTarget. Verificar versión/propiedad; sin certificación general."
+      },
+      "externalOracleKeys": [
+        "gci51",
+        "gci7",
+        "target"
+      ],
+      "sourceLocators": [
+        {
+          "path": "modules/m01/metadata-links/README.md",
+          "blob": "4e5515caca731f427c1c3092d0be7fae405b679e",
+          "lines": [
+            15,
+            19,
+            23,
+            35
+          ]
+        }
+      ]
+    },
+    "find": {
+      "status": "PASS",
+      "findingId": null,
+      "reason": {
+        "en": "Microsoft FIND documents stdin and /V+/C; Microsoft's engineering blog explicitly documents empty string never matches, hence inverse count. Three short nonempty ASCII records imply 3 for record 43; record 55 illustrates stdin transport only, count depends on the known fixture. Read/status failures remain distinct; no native evidence from M02 exact nonempty-pattern test.",
+        "pt-BR": "FIND documenta stdin e /V+/C; blog técnico Microsoft explica que string vazia não corresponde, logo contagem invertida. Três registros ASCII curtos e não vazios implicam 3 no registro 43; 55 ilustra transporte stdin, contagem depende da fixture. Separar falhas; teste M02 de padrão não vazio não é evidência nativa exata.",
+        "es": "FIND documenta stdin y /V+/C; blog técnico Microsoft explica que cadena vacía nunca coincide, por tanto conteo inverso. Tres registros ASCII cortos no vacíos implican 3 en 43; 55 ilustra stdin, conteo depende de fixture. Separar fallos; prueba M02 de patrón no vacío no es evidencia nativa exacta."
+      },
+      "externalOracleKeys": [
+        "find",
+        "findEmpty"
+      ],
+      "sourceLocators": [
+        {
+          "path": "modules/m02/read-text/README.md",
+          "blob": "b9271aa6f8aac6ec32fb93e21e03ad9e61e0866c",
+          "lines": [
+            19,
+            21,
+            25,
+            29
+          ]
+        }
+      ]
+    },
+    "pipe": {
+      "status": "PASS",
+      "findingId": null,
+      "reason": {
+        "en": "Fixed producer/consumer illustrates text transport and expected marker demo. Intent explicitly requires separate stage inspection; M02 warns final status is insufficient. PASS only for documentary pipe semantics, not proof of both stages or implicit universal CMD stage-status mechanism. Separate observations required.",
+        "pt-BR": "Produtor/consumidor fixo ilustra transporte textual e marcador demo. Intenção exige inspeção separada; M02 alerta que status final não basta. PASS só semântico documental, não prova dos dois estágios ou mecanismo universal CMD. Observações separadas obrigatórias.",
+        "es": "Productor/consumidor fijo ilustra transporte y marcador demo. Intención exige inspección separada; M02 advierte que estado final no basta. PASS documental, no prueba de etapas ni mecanismo CMD universal. Observaciones separadas obligatorias."
+      },
+      "externalOracleKeys": [
+        "bashPipe",
+        "zsh",
+        "findstr",
+        "cmd"
+      ],
+      "sourceLocators": [
+        {
+          "path": "modules/m02/pipelines/README.md",
+          "blob": "5b52133f9fd9f7b5112b5671912dc432f1841b70",
+          "lines": [
+            15,
+            19,
+            21,
+            29
+          ]
+        }
+      ]
+    },
+    "echo": {
+      "status": "HOLD",
+      "findingId": "QA15-028",
+      "reason": {
+        "en": "CMD unquoted percent expansion of inherited variable lacks defined-value and safe-character preconditions; empty expansion can report echo mode instead of value. Architecture explanation already limits metadata; CPU count also varies by version/group and inheritance. No actual disclosure or execution alleged.",
+        "pt-BR": "Expansão percentual CMD sem aspas de variável herdada não exige valor definido e caracteres seguros; expansão vazia pode mostrar modo echo. Arquitetura já limita metadado; CPU também varia por versão/grupo e herança. Sem execução ou vazamento observado.",
+        "es": "Expansión porcentual CMD sin comillas de variable heredada carece de valor definido y caracteres seguros; expansión vacía puede mostrar modo echo. Arquitectura ya limita metadato; CPU varía por versión/grupo y herencia. Sin ejecución ni divulgación observada."
+      },
+      "externalOracleKeys": [
+        "cmd",
+        "echo",
+        "winEnv",
+        "cpu"
+      ],
+      "sourceLocators": [
+        {
+          "path": "modules/m03/environment/README.md",
+          "blob": "f1df1d0224f9c976f27a066e373975bc486fa8a7",
+          "lines": [
+            19,
+            23,
+            25,
+            27
+          ]
+        },
+        {
+          "path": "modules/m04/system-info/README.md",
+          "blob": "80029a9badaffc851104ae8140fe92523d177514",
+          "lines": [
+            15,
+            25,
+            35,
+            39
+          ]
+        }
+      ]
+    },
+    "path": {
+      "status": "HOLD",
+      "findingId": "QA15-019",
+      "reason": {
+        "en": "Extend existing bounded PATH fixture issue to Windows: inherited entries, empty/relative components and separator-containing path are not independently guarded; no claim that Windows handles empty elements identically to POSIX. M03 requires restricted verified list and trusted resolution.",
+        "pt-BR": "Estender finding de PATH delimitado ao Windows: entradas herdadas, componentes vazios/relativos e caminho com separador sem guarda independente; não afirmar comportamento idêntico ao POSIX. M03 exige lista restrita verificada e resolução confiável.",
+        "es": "Extender hallazgo PATH delimitado a Windows: entradas heredadas, componentes vacíos/relativos y ruta con separador sin guarda independiente; no afirmar conducta idéntica a POSIX. M03 exige lista restringida y resolución confiable."
+      },
+      "externalOracleKeys": [
+        "cmd",
+        "env",
+        "winEnv"
+      ],
+      "sourceLocators": [
+        {
+          "path": "modules/m03/path-variable/README.md",
+          "blob": "6d0a1ba57c4b0f9d7a6a50c9bfb9f64c7fb012e7",
+          "lines": [
+            15,
+            19,
+            23,
+            27,
+            29,
+            31
+          ]
+        }
+      ]
+    },
+    "history": {
+      "status": "PASS",
+      "findingId": null,
+      "reason": {
+        "en": "Intent explicitly requires fictional-only isolated session; M03 specifies fresh home/history and clean startup, no real data. Accept only after those prerequisites, not proof of persistence isolation from history command alone.",
+        "pt-BR": "Intenção exige sessão isolada só fictícia; M03 especifica home/histórico novos, início limpo e sem dados reais. Aceitar só com precondições, não prova de isolamento pelo comando history sozinho.",
+        "es": "Intención exige sesión aislada solo ficticia; M03 especifica home/historial nuevos y arranque limpio sin datos reales. Aceptar solo con precondiciones, no prueba de aislamiento por history."
+      },
+      "externalOracleKeys": [
+        "zsh"
+      ],
+      "sourceLocators": [
+        {
+          "path": "modules/m03/environment/README.md",
+          "blob": "f1df1d0224f9c976f27a066e373975bc486fa8a7",
+          "lines": [
+            19,
+            21,
+            23,
+            43
+          ]
+        },
+        {
+          "path": "modules/m03/shell-history/README.md",
+          "blob": "507ffbecef2fcf6026ac6e61d85a47901d72af07",
+          "lines": [
+            15,
+            19,
+            33,
+            37
+          ]
+        }
+      ]
+    },
+    "historyCMD": {
+      "status": "HOLD",
+      "findingId": "QA15-014",
+      "reason": {
+        "en": "Existing console-isolation finding also applies to DOSKEY history: separate child alone is not a new console/history store. Preserve explicitly fictional-only history and no real reads; extend scope, not duplicate.",
+        "pt-BR": "Finding de isolamento de console também alcança histórico DOSKEY: filho separado não é novo console/store. Preservar histórico exclusivamente fictício e sem leitura real; ampliar escopo, sem duplicar.",
+        "es": "Hallazgo de aislamiento de consola también aplica a historial DOSKEY: hijo separado no es consola/almacén nuevo. Preservar historial ficticio y sin lectura real; ampliar alcance, no duplicar."
+      },
+      "externalOracleKeys": [
+        "doskey"
+      ],
+      "sourceLocators": [
+        {
+          "path": "modules/m03/shell-history/README.md",
+          "blob": "507ffbecef2fcf6026ac6e61d85a47901d72af07",
+          "lines": [
+            15,
+            19,
+            33,
+            37
+          ]
+        }
+      ]
+    },
+    "os": {
+      "status": "HOLD",
+      "findingId": "QA15-029",
+      "reason": {
+        "en": "Windows PowerShell 5.1 uses legacy .NET Framework OSVersion; returned version may differ under compatibility/manifest context. Record 81 already distinguishes Windows build from POSIX kernel but lacks this runtime caveat. Do not infer independent actual host version.",
+        "pt-BR": "PS 5.1 usa OSVersion do .NET Framework legado; versão retornada pode diferir por compatibilidade/manifesto. Registro 81 já distingue build Windows de kernel POSIX, mas falta ressalva runtime. Não inferir versão real independente.",
+        "es": "PS 5.1 usa OSVersion de .NET Framework legado; versión puede diferir por compatibilidad/manifiesto. Registro 81 distingue build Windows de kernel POSIX, pero falta salvedad runtime. No inferir versión real independiente."
+      },
+      "externalOracleKeys": [
+        "os",
+        "osChange"
+      ],
+      "sourceLocators": [
+        {
+          "path": "modules/m04/system-info/README.md",
+          "blob": "80029a9badaffc851104ae8140fe92523d177514",
+          "lines": [
+            15,
+            25,
+            35,
+            39
+          ]
+        }
+      ]
+    },
+    "memory": {
+      "status": "PASS",
+      "findingId": null,
+      "reason": {
+        "en": "Selected CIM properties name total-visible and free physical memory, documented in kilobytes; intent explicitly distinguishes free/available/total. Accept documentary inspection of those fields only; no claim of Linux available-memory equivalence, exact host observation, or mandatory CIM availability.",
+        "pt-BR": "Propriedades CIM selecionadas identificam memória total visível e livre, documentadas em kilobytes; intenção distingue livre/disponível/total. PASS documental só desses campos; sem equivalência a available Linux, observação real ou CIM obrigatório.",
+        "es": "Propiedades CIM seleccionadas identifican memoria total visible y libre en kilobytes; intención distingue libre/disponible/total. PASS documental solo esos campos; sin equivalencia a available Linux, observación real o CIM obligatorio."
+      },
+      "externalOracleKeys": [
+        "memory"
+      ],
+      "sourceLocators": [
+        {
+          "path": "modules/m04/system-info/README.md",
+          "blob": "80029a9badaffc851104ae8140fe92523d177514",
+          "lines": [
+            15,
+            35,
+            39,
+            43
+          ]
+        }
+      ]
+    },
+    "drive": {
+      "status": "PASS",
+      "findingId": null,
+      "reason": {
+        "en": "M04 explicitly limits to current verified FileSystem workspace drive. Get-PSDrive can also return non-filesystem providers; only accept known FileSystem drive with meaningful Free property, not arbitrary provider or universal disk capacity.",
+        "pt-BR": "M04 limita ao drive FileSystem do workspace verificado. Get-PSDrive também retorna outros provedores; aceitar apenas drive FileSystem conhecido e Free significativo, não provedor arbitrário ou capacidade universal.",
+        "es": "M04 limita a unidad FileSystem del workspace verificado. Get-PSDrive también devuelve otros proveedores; aceptar solo unidad FileSystem conocida y Free significativo, no proveedor arbitrario ni capacidad universal."
+      },
+      "externalOracleKeys": [
+        "drive"
+      ],
+      "sourceLocators": [
+        {
+          "path": "modules/m04/system-info/README.md",
+          "blob": "80029a9badaffc851104ae8140fe92523d177514",
+          "lines": [
+            25,
+            35,
+            39
+          ]
+        }
+      ]
+    },
+    "network": {
+      "status": "HOLD",
+      "findingId": "QA15-022",
+      "reason": {
+        "en": "Existing M04 offline-versus-live scope gap extends to localhost resolver and ICMP examples. Record 92 explicitly has offline preflight/fallback; 93 numeric loopback, count and outer timeout. Neither is a general DNS/offline guarantee or approved owned payload experiment; clarify live authorization boundary without claiming syntax failure. No network probe executed.",
+        "pt-BR": "Lacuna existente M04 offline/live inclui resolver localhost e ICMP. 92 exige preflight/fallback offline; 93 loopback numérico, contagem e timeout externo. Não são garantia DNS/offline geral ou experimento payload próprio autorizado; esclarecer limite live sem alegar falha sintática. Sem sondagem executada.",
+        "es": "Brecha M04 offline/live incluye resolver localhost e ICMP. 92 exige preflight/fallback offline; 93 loopback numérico, conteo y timeout externo. No son garantía DNS/offline general ni experimento payload propio autorizado; aclarar límite live sin alegar fallo sintáctico. Sin sondeo ejecutado."
+      },
+      "externalOracleKeys": [
+        "dns",
+        "nss",
+        "ping",
+        "test51",
+        "test7"
+      ],
+      "sourceLocators": [
+        {
+          "path": "modules/m04/network-diagnostics/README.md",
+          "blob": "d4e797f944b6beb146934e8aac36615ead1a32c2",
+          "lines": [
+            15,
+            19,
+            25,
+            29,
+            37,
+            45
+          ]
+        }
+      ]
+    },
+    "args": {
+      "status": "PASS",
+      "findingId": null,
+      "reason": {
+        "en": "M05 fixed script has no consuming param block and validates one demo argument; args[0] is first unbound argument. Accept read-only expression within that stated script, not generic first argument for every parameterized script.",
+        "pt-BR": "Script fixo M05 não possui param consumidor e valida um argumento demo; args[0] é primeiro não vinculado. PASS da expressão no script indicado, não primeiro argumento genérico de scripts parametrizados.",
+        "es": "Script fijo M05 sin param consumidor valida un argumento demo; args[0] es primero no vinculado. PASS de expresión dentro del script, no primer argumento genérico de scripts parametrizados."
+      },
+      "externalOracleKeys": [
+        "args51",
+        "args7"
+      ],
+      "sourceLocators": [
+        {
+          "path": "modules/m05/script-arguments/README.md",
+          "blob": "465a03a09f003c122baffb40ecafb8549660426a",
+          "lines": [
+            15,
+            19,
+            21,
+            50,
+            51
+          ]
+        }
+      ]
+    },
+    "predicate": {
+      "status": "PASS",
+      "findingId": null,
+      "reason": {
+        "en": "Canonical explanation explicitly says CMD IF EXIST includes directories and fixture excludes them. The branch demonstrates present/absent under fixed preflight, not file-type or read-error proof.",
+        "pt-BR": "Explicação canônica explicita que IF EXIST inclui diretórios e fixture os exclui. Ramo demonstra presença/ausência sob preflight, não prova de tipo ou falha de leitura.",
+        "es": "Explicación canónica dice que IF EXIST incluye directorios y fixture los excluye. Rama muestra presencia/ausencia bajo preflight, no prueba de tipo ni fallo de lectura."
+      },
+      "externalOracleKeys": [
+        "if"
+      ],
+      "sourceLocators": [
+        {
+          "path": "modules/m05/conditions/README.md",
+          "blob": "a585370cda223991c1a4a2184ff7f43c605afb58",
+          "lines": [
+            15,
+            19,
+            21
+          ]
+        }
+      ]
+    },
+    "loop": {
+      "status": "HOLD",
+      "findingId": "QA15-030",
+      "reason": {
+        "en": "Fixed loop emits alpha then beta but assigns x in current shell/script scope; canonical effectCode and sideEffects read-only omit session variable mutation. Do not imply filesystem writes. CMD FOR metavariable is distinct and prior PASS preserved.",
+        "pt-BR": "Loop fixo emite alpha e beta, mas atribui x no escopo da sessão/script; effectCode e sideEffects read-only omitem mutação de variável. Não implica escrita em disco. Metavariável FOR CMD é distinta e PASS preservado.",
+        "es": "Bucle fijo emite alpha y beta pero asigna x en ámbito de sesión/script; effectCode y sideEffects read-only omiten mutación de variable. No implica escritura en disco. Metavariable FOR CMD distinta y PASS conservado."
+      },
+      "externalOracleKeys": [
+        "loop",
+        "zshLoop",
+        "foreach"
+      ],
+      "sourceLocators": [
+        {
+          "path": "modules/m05/loops/README.md",
+          "blob": "74374a91f6a8ea6ac998ccad77bbb11c174d",
+          "lines": [
+            15,
+            19,
+            21,
+            54,
+            58
+          ]
+        }
+      ]
+    },
+    "layout": {
+      "status": "PASS",
+      "findingId": null,
+      "reason": {
+        "en": "Intent explicitly requires independent cwd and expected layout checks. Listing illustrates visible entries, not complete hidden inventory; each command result/provider must be checked separately as M06 requires. No blanket exact layout/combined status claim.",
+        "pt-BR": "Intenção exige checagens independentes de cwd e layout esperado. Listagem ilustra entradas visíveis, não inventário oculto completo; conferir cada resultado/provedor separadamente como M06 exige. Sem alegação universal de layout/status combinado.",
+        "es": "Intención exige comprobaciones independientes de cwd y layout esperado. Listado ilustra entradas visibles, no inventario oculto completo; verificar cada resultado/proveedor por separado según M06. Sin afirmación universal de layout/estado combinado."
+      },
+      "externalOracleKeys": [
+        "dir",
+        "gci51",
+        "gci7",
+        "cmd"
+      ],
+      "sourceLocators": [
+        {
+          "path": "modules/m06/reproducibility/README.md",
+          "blob": "7441e5e7dbce82d6fd81a738a824edf9f262e4bf",
+          "lines": [
+            15,
+            19,
+            53,
+            57,
+            61,
+            65
+          ]
+        }
+      ]
+    },
+    "version": {
+      "status": "PASS",
+      "findingId": null,
+      "reason": {
+        "en": "Intent says selected shell version: bash/zsh --version reports invoked interpreter executable, not necessarily current shell. Accept conditional selected verified executable observation only, with separate runtime identity and cwd records per M06; not current-session proof.",
+        "pt-BR": "Intenção diz versão do shell selecionado: bash/zsh --version informa executável invocado, não necessariamente shell atual. PASS condicional apenas de executável verificado selecionado, identidade runtime e cwd separadas segundo M06; não prova da sessão atual.",
+        "es": "Intención dice versión del shell seleccionado: bash/zsh --version informa ejecutable invocado, no necesariamente shell actual. PASS condicional solo de ejecutable verificado seleccionado, identidad runtime y cwd por separado según M06; no prueba de sesión actual."
+      },
+      "externalOracleKeys": [],
+      "sourceLocators": [
+        {
+          "path": "modules/m06/reproducibility/README.md",
+          "blob": "7441e5e7dbce82d6fd81a738a824edf9f262e4bf",
+          "lines": [
+            15,
+            19,
+            57,
+            65
+          ]
+        }
+      ]
+    }
+  },
+  "commands": [
+    {
+      "intentId": "m08.file-search.find-by-name",
+      "index": 30,
+      "previous": "PENDING",
+      "status": "HOLD",
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "jsonPointer": "/records/30"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "command-reference/file-search/README.md",
+          "blob": "86f14ed643021ae52b9028b810cc54aba1463c10",
+          "anchor": "m08.file-search.find-by-name"
+        },
+        "pt-BR": {
+          "path": "command-reference/file-search/README.pt-BR.md",
+          "blob": "d6f8240e72c6cc609f88be216f1d06238b4ef47d",
+          "anchor": "m08.file-search.find-by-name"
+        },
+        "es": {
+          "path": "command-reference/file-search/README.es.md",
+          "blob": "faae021a34fadae734b77aa46f4282e44f893006",
+          "anchor": "m08.file-search.find-by-name"
+        }
+      },
+      "variants": [
+        {
+          "variantId": "m08.file-search.find-by-name.windows-cmd",
+          "environmentId": "windows-cmd",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "search",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/30/variants/3"
+          },
+          "projectionAnchor": "m08.file-search.find-by-name.windows-cmd",
+          "priorReason": "DIR Windows filename case/short-name contrast unresolved Fixed syntax: dir /s /b /a-d demo\\note.txt. Environment: windows-cmd.",
+          "relatedFindings": [
+            "QA15-027"
+          ],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.file-search.find-by-name.windows-powershell-5.1",
+          "environmentId": "windows-powershell-5.1",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "search",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/30/variants/4"
+          },
+          "projectionAnchor": "m08.file-search.find-by-name.windows-powershell-5.1",
+          "priorReason": "Get-ChildItem File Name CEQ; hidden visibility scope unresolved Fixed syntax: Get-ChildItem -LiteralPath demo -Recurse -File | Where-Object Name -CEQ 'note.txt'. Environment: windows-powershell-5.1.",
+          "relatedFindings": [
+            "QA15-027"
+          ],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.file-search.find-by-name.windows-powershell-7",
+          "environmentId": "windows-powershell-7",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "search",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/30/variants/5"
+          },
+          "projectionAnchor": "m08.file-search.find-by-name.windows-powershell-7",
+          "priorReason": "Get-ChildItem File Name CEQ; hidden visibility scope unresolved Fixed syntax: Get-ChildItem -LiteralPath demo -Recurse -File | Where-Object Name -CEQ 'note.txt'. Environment: windows-powershell-7.",
+          "relatedFindings": [
+            "QA15-027"
+          ],
+          "nativeCreditGranted": false
+        }
+      ]
+    },
+    {
+      "intentId": "m08.file-search.find-by-extension",
+      "index": 31,
+      "previous": "PENDING",
+      "status": "HOLD",
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "jsonPointer": "/records/31"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "command-reference/file-search/README.md",
+          "blob": "86f14ed643021ae52b9028b810cc54aba1463c10",
+          "anchor": "m08.file-search.find-by-extension"
+        },
+        "pt-BR": {
+          "path": "command-reference/file-search/README.pt-BR.md",
+          "blob": "d6f8240e72c6cc609f88be216f1d06238b4ef47d",
+          "anchor": "m08.file-search.find-by-extension"
+        },
+        "es": {
+          "path": "command-reference/file-search/README.es.md",
+          "blob": "faae021a34fadae734b77aa46f4282e44f893006",
+          "anchor": "m08.file-search.find-by-extension"
+        }
+      },
+      "variants": [
+        {
+          "variantId": "m08.file-search.find-by-extension.windows-cmd",
+          "environmentId": "windows-cmd",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "search",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/31/variants/3"
+          },
+          "projectionAnchor": "m08.file-search.find-by-extension.windows-cmd",
+          "priorReason": "DIR wildcard Windows-specific extension semantics unresolved Fixed syntax: dir /s /b /a-d demo\\*.txt. Environment: windows-cmd.",
+          "relatedFindings": [
+            "QA15-027"
+          ],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.file-search.find-by-extension.windows-powershell-5.1",
+          "environmentId": "windows-powershell-5.1",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "search",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/31/variants/4"
+          },
+          "projectionAnchor": "m08.file-search.find-by-extension.windows-powershell-5.1",
+          "priorReason": "Provider Filter and hidden-item scope unresolved Fixed syntax: Get-ChildItem -LiteralPath demo -Recurse -File -Filter '*.txt'. Environment: windows-powershell-5.1.",
+          "relatedFindings": [
+            "QA15-027"
+          ],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.file-search.find-by-extension.windows-powershell-7",
+          "environmentId": "windows-powershell-7",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "search",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/31/variants/5"
+          },
+          "projectionAnchor": "m08.file-search.find-by-extension.windows-powershell-7",
+          "priorReason": "Provider Filter and hidden-item scope unresolved Fixed syntax: Get-ChildItem -LiteralPath demo -Recurse -File -Filter '*.txt'. Environment: windows-powershell-7.",
+          "relatedFindings": [
+            "QA15-027"
+          ],
+          "nativeCreditGranted": false
+        }
+      ]
+    },
+    {
+      "intentId": "m08.file-search.find-by-type",
+      "index": 32,
+      "previous": "PENDING",
+      "status": "HOLD",
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "jsonPointer": "/records/32"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "command-reference/file-search/README.md",
+          "blob": "86f14ed643021ae52b9028b810cc54aba1463c10",
+          "anchor": "m08.file-search.find-by-type"
+        },
+        "pt-BR": {
+          "path": "command-reference/file-search/README.pt-BR.md",
+          "blob": "d6f8240e72c6cc609f88be216f1d06238b4ef47d",
+          "anchor": "m08.file-search.find-by-type"
+        },
+        "es": {
+          "path": "command-reference/file-search/README.es.md",
+          "blob": "faae021a34fadae734b77aa46f4282e44f893006",
+          "anchor": "m08.file-search.find-by-type"
+        }
+      },
+      "variants": [
+        {
+          "variantId": "m08.file-search.find-by-type.windows-powershell-5.1",
+          "environmentId": "windows-powershell-5.1",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "search",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/32/variants/4"
+          },
+          "projectionAnchor": "m08.file-search.find-by-type.windows-powershell-5.1",
+          "priorReason": "Get-ChildItem File Recurse; hidden-item scope unresolved Fixed syntax: Get-ChildItem -LiteralPath demo -File -Recurse. Environment: windows-powershell-5.1.",
+          "relatedFindings": [
+            "QA15-027"
+          ],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.file-search.find-by-type.windows-powershell-7",
+          "environmentId": "windows-powershell-7",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "search",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/32/variants/5"
+          },
+          "projectionAnchor": "m08.file-search.find-by-type.windows-powershell-7",
+          "priorReason": "Get-ChildItem File Recurse; hidden-item scope unresolved Fixed syntax: Get-ChildItem -LiteralPath demo -File -Recurse. Environment: windows-powershell-7.",
+          "relatedFindings": [
+            "QA15-027"
+          ],
+          "nativeCreditGranted": false
+        }
+      ]
+    },
+    {
+      "intentId": "m08.file-search.find-by-size",
+      "index": 33,
+      "previous": "PENDING",
+      "status": "HOLD",
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "jsonPointer": "/records/33"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "command-reference/file-search/README.md",
+          "blob": "86f14ed643021ae52b9028b810cc54aba1463c10",
+          "anchor": "m08.file-search.find-by-size"
+        },
+        "pt-BR": {
+          "path": "command-reference/file-search/README.pt-BR.md",
+          "blob": "d6f8240e72c6cc609f88be216f1d06238b4ef47d",
+          "anchor": "m08.file-search.find-by-size"
+        },
+        "es": {
+          "path": "command-reference/file-search/README.es.md",
+          "blob": "faae021a34fadae734b77aa46f4282e44f893006",
+          "anchor": "m08.file-search.find-by-size"
+        }
+      },
+      "variants": [
+        {
+          "variantId": "m08.file-search.find-by-size.windows-powershell-5.1",
+          "environmentId": "windows-powershell-5.1",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "search",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/33/variants/4"
+          },
+          "projectionAnchor": "m08.file-search.find-by-size.windows-powershell-5.1",
+          "priorReason": "Length GT 3 strict byte threshold; visibility unresolved Fixed syntax: Get-ChildItem -LiteralPath demo -File -Recurse | Where-Object Length -GT 3. Environment: windows-powershell-5.1.",
+          "relatedFindings": [
+            "QA15-027"
+          ],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.file-search.find-by-size.windows-powershell-7",
+          "environmentId": "windows-powershell-7",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "search",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/33/variants/5"
+          },
+          "projectionAnchor": "m08.file-search.find-by-size.windows-powershell-7",
+          "priorReason": "Length GT 3 strict byte threshold; visibility unresolved Fixed syntax: Get-ChildItem -LiteralPath demo -File -Recurse | Where-Object Length -GT 3. Environment: windows-powershell-7.",
+          "relatedFindings": [
+            "QA15-027"
+          ],
+          "nativeCreditGranted": false
+        }
+      ]
+    },
+    {
+      "intentId": "m08.file-search.find-by-modification",
+      "index": 34,
+      "previous": "HOLD",
+      "status": "HOLD",
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "jsonPointer": "/records/34"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "command-reference/file-search/README.md",
+          "blob": "86f14ed643021ae52b9028b810cc54aba1463c10",
+          "anchor": "m08.file-search.find-by-modification"
+        },
+        "pt-BR": {
+          "path": "command-reference/file-search/README.pt-BR.md",
+          "blob": "d6f8240e72c6cc609f88be216f1d06238b4ef47d",
+          "anchor": "m08.file-search.find-by-modification"
+        },
+        "es": {
+          "path": "command-reference/file-search/README.es.md",
+          "blob": "faae021a34fadae734b77aa46f4282e44f893006",
+          "anchor": "m08.file-search.find-by-modification"
+        }
+      },
+      "variants": [
+        {
+          "variantId": "m08.file-search.find-by-modification.windows-powershell-5.1",
+          "environmentId": "windows-powershell-5.1",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "search",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/34/variants/4"
+          },
+          "projectionAnchor": "m08.file-search.find-by-modification.windows-powershell-5.1",
+          "priorReason": "LastWriteTime local AddDays(-1) clock/DST and visibility unresolved Fixed syntax: Get-ChildItem -LiteralPath demo -File -Recurse | Where-Object LastWriteTime -GT (Get-Date).AddDays(-1). Environment: windows-powershell-5.1.",
+          "relatedFindings": [
+            "QA15-027"
+          ],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.file-search.find-by-modification.windows-powershell-7",
+          "environmentId": "windows-powershell-7",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "search",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/34/variants/5"
+          },
+          "projectionAnchor": "m08.file-search.find-by-modification.windows-powershell-7",
+          "priorReason": "LastWriteTime local AddDays(-1) clock/DST and visibility unresolved Fixed syntax: Get-ChildItem -LiteralPath demo -File -Recurse | Where-Object LastWriteTime -GT (Get-Date).AddDays(-1). Environment: windows-powershell-7.",
+          "relatedFindings": [
+            "QA15-027"
+          ],
+          "nativeCreditGranted": false
+        }
+      ]
+    },
+    {
+      "intentId": "m08.file-search.inspect-link-target",
+      "index": 37,
+      "previous": "PENDING",
+      "status": "PASS",
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "jsonPointer": "/records/37"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "command-reference/file-search/README.md",
+          "blob": "86f14ed643021ae52b9028b810cc54aba1463c10",
+          "anchor": "m08.file-search.inspect-link-target"
+        },
+        "pt-BR": {
+          "path": "command-reference/file-search/README.pt-BR.md",
+          "blob": "d6f8240e72c6cc609f88be216f1d06238b4ef47d",
+          "anchor": "m08.file-search.inspect-link-target"
+        },
+        "es": {
+          "path": "command-reference/file-search/README.es.md",
+          "blob": "faae021a34fadae734b77aa46f4282e44f893006",
+          "anchor": "m08.file-search.inspect-link-target"
+        }
+      },
+      "variants": [
+        {
+          "variantId": "m08.file-search.inspect-link-target.windows-powershell-5.1",
+          "environmentId": "windows-powershell-5.1",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "target",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/37/variants/4"
+          },
+          "projectionAnchor": "m08.file-search.inspect-link-target.windows-powershell-5.1",
+          "priorReason": "Target property version/link-type oracle unresolved Fixed syntax: (Get-Item -LiteralPath demo-link).Target. Environment: windows-powershell-5.1.",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.file-search.inspect-link-target.windows-powershell-7",
+          "environmentId": "windows-powershell-7",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "target",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/37/variants/5"
+          },
+          "projectionAnchor": "m08.file-search.inspect-link-target.windows-powershell-7",
+          "priorReason": "Target property version/link-type oracle unresolved Fixed syntax: (Get-Item -LiteralPath demo-link).Target. Environment: windows-powershell-7.",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        }
+      ]
+    },
+    {
+      "intentId": "m08.text-processing.count-lines",
+      "index": 43,
+      "previous": "PENDING",
+      "status": "PASS",
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "jsonPointer": "/records/43"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "command-reference/text-processing/README.md",
+          "blob": "427a7a976521179a2379b08b03cdea0d7752bb69",
+          "anchor": "m08.text-processing.count-lines"
+        },
+        "pt-BR": {
+          "path": "command-reference/text-processing/README.pt-BR.md",
+          "blob": "f8c16078eb6bf2cfdfa51e1601c27ecdd891dba4",
+          "anchor": "m08.text-processing.count-lines"
+        },
+        "es": {
+          "path": "command-reference/text-processing/README.es.md",
+          "blob": "23bf622f91b71aaeeb42754d495320789d3a4b4e",
+          "anchor": "m08.text-processing.count-lines"
+        }
+      },
+      "variants": [
+        {
+          "variantId": "m08.text-processing.count-lines.windows-cmd",
+          "environmentId": "windows-cmd",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "find",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/43/variants/3"
+          },
+          "projectionAnchor": "m08.text-processing.count-lines.windows-cmd",
+          "priorReason": "FIND /V /C empty-string stdin idiom; exact count/error oracle unresolved Fixed syntax: find /v /c \"\" < note.txt. Environment: windows-cmd.",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        }
+      ]
+    },
+    {
+      "intentId": "m08.streams-pipelines.pipe-output",
+      "index": 54,
+      "previous": "PENDING",
+      "status": "PASS",
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "jsonPointer": "/records/54"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "command-reference/streams-pipelines/README.md",
+          "blob": "471d79ad57ad6ebdb3b1e77a5de9244698e513df",
+          "anchor": "m08.streams-pipelines.pipe-output"
+        },
+        "pt-BR": {
+          "path": "command-reference/streams-pipelines/README.pt-BR.md",
+          "blob": "4ed5bd75165eadb29a403d965e2c6f8aee0151d9",
+          "anchor": "m08.streams-pipelines.pipe-output"
+        },
+        "es": {
+          "path": "command-reference/streams-pipelines/README.es.md",
+          "blob": "04fd880ddfe14c264d9e5864c5b33d7a764d49d7",
+          "anchor": "m08.streams-pipelines.pipe-output"
+        }
+      },
+      "variants": [
+        {
+          "variantId": "m08.streams-pipelines.pipe-output.ubuntu-bash",
+          "environmentId": "ubuntu-bash",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "pipe",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/54/variants/0"
+          },
+          "projectionAnchor": "m08.streams-pipelines.pipe-output.ubuntu-bash",
+          "priorReason": "printf | grep fixed marker; last-stage match insufficient for both stage statuses Fixed syntax: printf '%s\\n' demo | grep -F demo. Environment: ubuntu-bash.",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.streams-pipelines.pipe-output.macos-bash",
+          "environmentId": "macos-bash",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "pipe",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/54/variants/1"
+          },
+          "projectionAnchor": "m08.streams-pipelines.pipe-output.macos-bash",
+          "priorReason": "printf | grep fixed marker; last-stage match insufficient for both stage statuses Fixed syntax: printf '%s\\n' demo | grep -F demo. Environment: macos-bash.",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.streams-pipelines.pipe-output.macos-zsh",
+          "environmentId": "macos-zsh",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "pipe",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/54/variants/2"
+          },
+          "projectionAnchor": "m08.streams-pipelines.pipe-output.macos-zsh",
+          "priorReason": "printf | grep fixed marker; last-stage match insufficient for both stage statuses Fixed syntax: printf '%s\\n' demo | grep -F demo. Environment: macos-zsh.",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.streams-pipelines.pipe-output.windows-cmd",
+          "environmentId": "windows-cmd",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "pipe",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/54/variants/3"
+          },
+          "projectionAnchor": "m08.streams-pipelines.pipe-output.windows-cmd",
+          "priorReason": "ECHO | FINDSTR stage-specific status oracle unresolved Fixed syntax: echo demo|findstr /L demo. Environment: windows-cmd.",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        }
+      ]
+    },
+    {
+      "intentId": "m08.streams-pipelines.provide-stdin",
+      "index": 55,
+      "previous": "PENDING",
+      "status": "PASS",
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "jsonPointer": "/records/55"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "command-reference/streams-pipelines/README.md",
+          "blob": "471d79ad57ad6ebdb3b1e77a5de9244698e513df",
+          "anchor": "m08.streams-pipelines.provide-stdin"
+        },
+        "pt-BR": {
+          "path": "command-reference/streams-pipelines/README.pt-BR.md",
+          "blob": "4ed5bd75165eadb29a403d965e2c6f8aee0151d9",
+          "anchor": "m08.streams-pipelines.provide-stdin"
+        },
+        "es": {
+          "path": "command-reference/streams-pipelines/README.es.md",
+          "blob": "04fd880ddfe14c264d9e5864c5b33d7a764d49d7",
+          "anchor": "m08.streams-pipelines.provide-stdin"
+        }
+      },
+      "variants": [
+        {
+          "variantId": "m08.streams-pipelines.provide-stdin.windows-cmd",
+          "environmentId": "windows-cmd",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "find",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/55/variants/3"
+          },
+          "projectionAnchor": "m08.streams-pipelines.provide-stdin.windows-cmd",
+          "priorReason": "FIND /V /C redirected stdin idiom exact oracle unresolved Fixed syntax: find /v /c \"\" < note.txt. Environment: windows-cmd.",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        }
+      ]
+    },
+    {
+      "intentId": "m08.environment-config.inspect-path",
+      "index": 60,
+      "previous": "PENDING",
+      "status": "HOLD",
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "jsonPointer": "/records/60"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "command-reference/environment-config/README.md",
+          "blob": "0a0e8df7afd91abf5223fcafff411798193b0bb5",
+          "anchor": "m08.environment-config.inspect-path"
+        },
+        "pt-BR": {
+          "path": "command-reference/environment-config/README.pt-BR.md",
+          "blob": "0e8dfc8f0d2747155b251537dd8e922479ce5154",
+          "anchor": "m08.environment-config.inspect-path"
+        },
+        "es": {
+          "path": "command-reference/environment-config/README.es.md",
+          "blob": "1feccd66843f5c4ae054861e3ee0101103742d67",
+          "anchor": "m08.environment-config.inspect-path"
+        }
+      },
+      "variants": [
+        {
+          "variantId": "m08.environment-config.inspect-path.windows-cmd",
+          "environmentId": "windows-cmd",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "echo",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/60/variants/3"
+          },
+          "projectionAnchor": "m08.environment-config.inspect-path.windows-cmd",
+          "priorReason": "ECHO expansion may reinterpret metacharacters or undefined value; windows-cmd; echo %PATH%",
+          "relatedFindings": [
+            "QA15-028"
+          ],
+          "nativeCreditGranted": false
+        }
+      ]
+    },
+    {
+      "intentId": "m08.environment-config.prepend-child-path",
+      "index": 61,
+      "previous": "HOLD",
+      "status": "HOLD",
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "jsonPointer": "/records/61"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "command-reference/environment-config/README.md",
+          "blob": "0a0e8df7afd91abf5223fcafff411798193b0bb5",
+          "anchor": "m08.environment-config.prepend-child-path"
+        },
+        "pt-BR": {
+          "path": "command-reference/environment-config/README.pt-BR.md",
+          "blob": "0e8dfc8f0d2747155b251537dd8e922479ce5154",
+          "anchor": "m08.environment-config.prepend-child-path"
+        },
+        "es": {
+          "path": "command-reference/environment-config/README.es.md",
+          "blob": "1feccd66843f5c4ae054861e3ee0101103742d67",
+          "anchor": "m08.environment-config.prepend-child-path"
+        }
+      },
+      "variants": [
+        {
+          "variantId": "m08.environment-config.prepend-child-path.windows-cmd",
+          "environmentId": "windows-cmd",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "path",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/61/variants/3"
+          },
+          "projectionAnchor": "m08.environment-config.prepend-child-path.windows-cmd",
+          "priorReason": "inherited PATH and expansion context require guard; windows-cmd; set \"PATH=%CD%\\tools;%PATH%\"",
+          "relatedFindings": [
+            "QA15-019"
+          ],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.environment-config.prepend-child-path.windows-powershell-5.1",
+          "environmentId": "windows-powershell-5.1",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "path",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/61/variants/4"
+          },
+          "projectionAnchor": "m08.environment-config.prepend-child-path.windows-powershell-5.1",
+          "priorReason": "Join-Path filesystem path; inherited PATH and separators require guard; windows-powershell-5.1; $env:PATH = (Join-Path $PWD.Path 'tools') + ';' + $env:PATH",
+          "relatedFindings": [
+            "QA15-019"
+          ],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.environment-config.prepend-child-path.windows-powershell-7",
+          "environmentId": "windows-powershell-7",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "path",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/61/variants/5"
+          },
+          "projectionAnchor": "m08.environment-config.prepend-child-path.windows-powershell-7",
+          "priorReason": "Join-Path filesystem path; inherited PATH and separators require guard; windows-powershell-7; $env:PATH = (Join-Path $PWD.Path 'tools') + ';' + $env:PATH",
+          "relatedFindings": [
+            "QA15-019"
+          ],
+          "nativeCreditGranted": false
+        }
+      ]
+    },
+    {
+      "intentId": "m08.environment-config.inspect-history",
+      "index": 63,
+      "previous": "PENDING",
+      "status": "HOLD",
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "jsonPointer": "/records/63"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "command-reference/environment-config/README.md",
+          "blob": "0a0e8df7afd91abf5223fcafff411798193b0bb5",
+          "anchor": "m08.environment-config.inspect-history"
+        },
+        "pt-BR": {
+          "path": "command-reference/environment-config/README.pt-BR.md",
+          "blob": "0e8dfc8f0d2747155b251537dd8e922479ce5154",
+          "anchor": "m08.environment-config.inspect-history"
+        },
+        "es": {
+          "path": "command-reference/environment-config/README.es.md",
+          "blob": "1feccd66843f5c4ae054861e3ee0101103742d67",
+          "anchor": "m08.environment-config.inspect-history"
+        }
+      },
+      "variants": [
+        {
+          "variantId": "m08.environment-config.inspect-history.ubuntu-bash",
+          "environmentId": "ubuntu-bash",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "history",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/63/variants/0"
+          },
+          "projectionAnchor": "m08.environment-config.inspect-history.ubuntu-bash",
+          "priorReason": "history list requires fictional-only session and persistence isolation; ubuntu-bash; history",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.environment-config.inspect-history.macos-bash",
+          "environmentId": "macos-bash",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "history",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/63/variants/1"
+          },
+          "projectionAnchor": "m08.environment-config.inspect-history.macos-bash",
+          "priorReason": "history list requires fictional-only session and persistence isolation; macos-bash; history",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.environment-config.inspect-history.macos-zsh",
+          "environmentId": "macos-zsh",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "history",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/63/variants/2"
+          },
+          "projectionAnchor": "m08.environment-config.inspect-history.macos-zsh",
+          "priorReason": "history list requires fictional-only session and persistence isolation; macos-zsh; history",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.environment-config.inspect-history.windows-cmd",
+          "environmentId": "windows-cmd",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "historyCMD",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/63/variants/3"
+          },
+          "projectionAnchor": "m08.environment-config.inspect-history.windows-cmd",
+          "priorReason": "DOSKEY history console-scoped; session alone insufficient; windows-cmd; doskey /history",
+          "relatedFindings": [
+            "QA15-014"
+          ],
+          "nativeCreditGranted": false
+        }
+      ]
+    },
+    {
+      "intentId": "m08.system-resources.os-version",
+      "index": 80,
+      "previous": "PENDING",
+      "status": "HOLD",
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "jsonPointer": "/records/80"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "command-reference/system-resources/README.md",
+          "blob": "d6a618939ebc4e5d4c641f08d431a5e89cab26cf",
+          "anchor": "m08.system-resources.os-version"
+        },
+        "pt-BR": {
+          "path": "command-reference/system-resources/README.pt-BR.md",
+          "blob": "177394e2cec5e9f6817ae138e8dc2fa20be080c9",
+          "anchor": "m08.system-resources.os-version"
+        },
+        "es": {
+          "path": "command-reference/system-resources/README.es.md",
+          "blob": "5dad574f03c65ccdef9a75912335979bee95ef1d",
+          "anchor": "m08.system-resources.os-version"
+        }
+      },
+      "variants": [
+        {
+          "variantId": "m08.system-resources.os-version.windows-powershell-5.1",
+          "environmentId": "windows-powershell-5.1",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "os",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/80/variants/4"
+          },
+          "projectionAnchor": "m08.system-resources.os-version.windows-powershell-5.1",
+          "priorReason": "OSVersion runtime/compatibility context, not independent host oracle; windows-powershell-5.1; [Environment]::OSVersion.Version",
+          "relatedFindings": [
+            "QA15-029"
+          ],
+          "nativeCreditGranted": false
+        }
+      ]
+    },
+    {
+      "intentId": "m08.system-resources.kernel-version",
+      "index": 81,
+      "previous": "PENDING",
+      "status": "HOLD",
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "jsonPointer": "/records/81"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "command-reference/system-resources/README.md",
+          "blob": "d6a618939ebc4e5d4c641f08d431a5e89cab26cf",
+          "anchor": "m08.system-resources.kernel-version"
+        },
+        "pt-BR": {
+          "path": "command-reference/system-resources/README.pt-BR.md",
+          "blob": "177394e2cec5e9f6817ae138e8dc2fa20be080c9",
+          "anchor": "m08.system-resources.kernel-version"
+        },
+        "es": {
+          "path": "command-reference/system-resources/README.es.md",
+          "blob": "5dad574f03c65ccdef9a75912335979bee95ef1d",
+          "anchor": "m08.system-resources.kernel-version"
+        }
+      },
+      "variants": [
+        {
+          "variantId": "m08.system-resources.kernel-version.windows-powershell-5.1",
+          "environmentId": "windows-powershell-5.1",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "os",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/81/variants/4"
+          },
+          "projectionAnchor": "m08.system-resources.kernel-version.windows-powershell-5.1",
+          "priorReason": "OSVersion build metadata; legacy compatibility limit; windows-powershell-5.1; [Environment]::OSVersion.Version",
+          "relatedFindings": [
+            "QA15-029"
+          ],
+          "nativeCreditGranted": false
+        }
+      ]
+    },
+    {
+      "intentId": "m08.system-resources.architecture",
+      "index": 82,
+      "previous": "PENDING",
+      "status": "HOLD",
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "jsonPointer": "/records/82"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "command-reference/system-resources/README.md",
+          "blob": "d6a618939ebc4e5d4c641f08d431a5e89cab26cf",
+          "anchor": "m08.system-resources.architecture"
+        },
+        "pt-BR": {
+          "path": "command-reference/system-resources/README.pt-BR.md",
+          "blob": "177394e2cec5e9f6817ae138e8dc2fa20be080c9",
+          "anchor": "m08.system-resources.architecture"
+        },
+        "es": {
+          "path": "command-reference/system-resources/README.es.md",
+          "blob": "5dad574f03c65ccdef9a75912335979bee95ef1d",
+          "anchor": "m08.system-resources.architecture"
+        }
+      },
+      "variants": [
+        {
+          "variantId": "m08.system-resources.architecture.windows-cmd",
+          "environmentId": "windows-cmd",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "echo",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/82/variants/3"
+          },
+          "projectionAnchor": "m08.system-resources.architecture.windows-cmd",
+          "priorReason": "environment metadata; defined value guard; windows-cmd; echo %PROCESSOR_ARCHITECTURE%",
+          "relatedFindings": [
+            "QA15-028"
+          ],
+          "nativeCreditGranted": false
+        }
+      ]
+    },
+    {
+      "intentId": "m08.system-resources.cpu-info",
+      "index": 84,
+      "previous": "PENDING",
+      "status": "HOLD",
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "jsonPointer": "/records/84"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "command-reference/system-resources/README.md",
+          "blob": "d6a618939ebc4e5d4c641f08d431a5e89cab26cf",
+          "anchor": "m08.system-resources.cpu-info"
+        },
+        "pt-BR": {
+          "path": "command-reference/system-resources/README.pt-BR.md",
+          "blob": "177394e2cec5e9f6817ae138e8dc2fa20be080c9",
+          "anchor": "m08.system-resources.cpu-info"
+        },
+        "es": {
+          "path": "command-reference/system-resources/README.es.md",
+          "blob": "5dad574f03c65ccdef9a75912335979bee95ef1d",
+          "anchor": "m08.system-resources.cpu-info"
+        }
+      },
+      "variants": [
+        {
+          "variantId": "m08.system-resources.cpu-info.windows-cmd",
+          "environmentId": "windows-cmd",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "echo",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/84/variants/3"
+          },
+          "projectionAnchor": "m08.system-resources.cpu-info.windows-cmd",
+          "priorReason": "process environment metadata, not host oracle; windows-cmd; echo %NUMBER_OF_PROCESSORS%",
+          "relatedFindings": [
+            "QA15-028"
+          ],
+          "nativeCreditGranted": false
+        }
+      ]
+    },
+    {
+      "intentId": "m08.system-resources.memory-info",
+      "index": 85,
+      "previous": "PENDING",
+      "status": "PASS",
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "jsonPointer": "/records/85"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "command-reference/system-resources/README.md",
+          "blob": "d6a618939ebc4e5d4c641f08d431a5e89cab26cf",
+          "anchor": "m08.system-resources.memory-info"
+        },
+        "pt-BR": {
+          "path": "command-reference/system-resources/README.pt-BR.md",
+          "blob": "177394e2cec5e9f6817ae138e8dc2fa20be080c9",
+          "anchor": "m08.system-resources.memory-info"
+        },
+        "es": {
+          "path": "command-reference/system-resources/README.es.md",
+          "blob": "5dad574f03c65ccdef9a75912335979bee95ef1d",
+          "anchor": "m08.system-resources.memory-info"
+        }
+      },
+      "variants": [
+        {
+          "variantId": "m08.system-resources.memory-info.windows-powershell-5.1",
+          "environmentId": "windows-powershell-5.1",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "memory",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/85/variants/4"
+          },
+          "projectionAnchor": "m08.system-resources.memory-info.windows-powershell-5.1",
+          "priorReason": "CIM total visible/free in KiB, not available; units pending; windows-powershell-5.1; Get-CimInstance Win32_OperatingSystem | Select-Object TotalVisibleMemorySize,FreePhysicalMemory",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.system-resources.memory-info.windows-powershell-7",
+          "environmentId": "windows-powershell-7",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "memory",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/85/variants/5"
+          },
+          "projectionAnchor": "m08.system-resources.memory-info.windows-powershell-7",
+          "priorReason": "CIM total visible/free in KiB, not available; units pending; windows-powershell-7; Get-CimInstance Win32_OperatingSystem | Select-Object TotalVisibleMemorySize,FreePhysicalMemory",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        }
+      ]
+    },
+    {
+      "intentId": "m08.system-resources.disk-space",
+      "index": 86,
+      "previous": "PENDING",
+      "status": "PASS",
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "jsonPointer": "/records/86"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "command-reference/system-resources/README.md",
+          "blob": "d6a618939ebc4e5d4c641f08d431a5e89cab26cf",
+          "anchor": "m08.system-resources.disk-space"
+        },
+        "pt-BR": {
+          "path": "command-reference/system-resources/README.pt-BR.md",
+          "blob": "177394e2cec5e9f6817ae138e8dc2fa20be080c9",
+          "anchor": "m08.system-resources.disk-space"
+        },
+        "es": {
+          "path": "command-reference/system-resources/README.es.md",
+          "blob": "5dad574f03c65ccdef9a75912335979bee95ef1d",
+          "anchor": "m08.system-resources.disk-space"
+        }
+      },
+      "variants": [
+        {
+          "variantId": "m08.system-resources.disk-space.windows-powershell-5.1",
+          "environmentId": "windows-powershell-5.1",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "drive",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/86/variants/4"
+          },
+          "projectionAnchor": "m08.system-resources.disk-space.windows-powershell-5.1",
+          "priorReason": "Get-PSDrive Free and provider identity require guard; windows-powershell-5.1; Get-PSDrive -Name $PWD.Drive.Name",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.system-resources.disk-space.windows-powershell-7",
+          "environmentId": "windows-powershell-7",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "drive",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/86/variants/5"
+          },
+          "projectionAnchor": "m08.system-resources.disk-space.windows-powershell-7",
+          "priorReason": "Get-PSDrive Free and provider identity require guard; windows-powershell-7; Get-PSDrive -Name $PWD.Drive.Name",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        }
+      ]
+    },
+    {
+      "intentId": "m08.network.resolve-local-name",
+      "index": 92,
+      "previous": "PENDING",
+      "status": "HOLD",
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "jsonPointer": "/records/92"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "command-reference/network/README.md",
+          "blob": "63d69f03332da7c1c1db40de7f3eb989fe5022f9",
+          "anchor": "m08.network.resolve-local-name"
+        },
+        "pt-BR": {
+          "path": "command-reference/network/README.pt-BR.md",
+          "blob": "6c918474a7d5ea5baf531c7bcfef514879e1078f",
+          "anchor": "m08.network.resolve-local-name"
+        },
+        "es": {
+          "path": "command-reference/network/README.es.md",
+          "blob": "7d3ea949cdbe64535fd432ab9d75e355989c61f7",
+          "anchor": "m08.network.resolve-local-name"
+        }
+      },
+      "variants": [
+        {
+          "variantId": "m08.network.resolve-local-name.ubuntu-bash",
+          "environmentId": "ubuntu-bash",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "network",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/92/variants/0"
+          },
+          "projectionAnchor": "m08.network.resolve-local-name.ubuntu-bash",
+          "priorReason": "getent hosts or dscacheutil uses configured resolution mechanism; guaranteed offline path not established; ubuntu-bash; getent hosts localhost",
+          "relatedFindings": [
+            "QA15-022"
+          ],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.network.resolve-local-name.macos-bash",
+          "environmentId": "macos-bash",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "network",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/92/variants/1"
+          },
+          "projectionAnchor": "m08.network.resolve-local-name.macos-bash",
+          "priorReason": "getent hosts or dscacheutil uses configured resolution mechanism; guaranteed offline path not established; macos-bash; dscacheutil -q host -a name localhost",
+          "relatedFindings": [
+            "QA15-022"
+          ],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.network.resolve-local-name.macos-zsh",
+          "environmentId": "macos-zsh",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "network",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/92/variants/2"
+          },
+          "projectionAnchor": "m08.network.resolve-local-name.macos-zsh",
+          "priorReason": "getent hosts or dscacheutil uses configured resolution mechanism; guaranteed offline path not established; macos-zsh; dscacheutil -q host -a name localhost",
+          "relatedFindings": [
+            "QA15-022"
+          ],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.network.resolve-local-name.windows-powershell-5.1",
+          "environmentId": "windows-powershell-5.1",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "network",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/92/variants/4"
+          },
+          "projectionAnchor": "m08.network.resolve-local-name.windows-powershell-5.1",
+          "priorReason": "Dns.GetHostAddresses localhost uses resolver; no guarantee of offline resolution without verified configuration; windows-powershell-5.1; [Net.Dns]::GetHostAddresses('localhost')",
+          "relatedFindings": [
+            "QA15-022"
+          ],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.network.resolve-local-name.windows-powershell-7",
+          "environmentId": "windows-powershell-7",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "network",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/92/variants/5"
+          },
+          "projectionAnchor": "m08.network.resolve-local-name.windows-powershell-7",
+          "priorReason": "Dns.GetHostAddresses localhost uses resolver; no guarantee of offline resolution without verified configuration; windows-powershell-7; [Net.Dns]::GetHostAddresses('localhost')",
+          "relatedFindings": [
+            "QA15-022"
+          ],
+          "nativeCreditGranted": false
+        }
+      ]
+    },
+    {
+      "intentId": "m08.network.loopback-reachability",
+      "index": 93,
+      "previous": "PENDING",
+      "status": "HOLD",
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "jsonPointer": "/records/93"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "command-reference/network/README.md",
+          "blob": "63d69f03332da7c1c1db40de7f3eb989fe5022f9",
+          "anchor": "m08.network.loopback-reachability"
+        },
+        "pt-BR": {
+          "path": "command-reference/network/README.pt-BR.md",
+          "blob": "6c918474a7d5ea5baf531c7bcfef514879e1078f",
+          "anchor": "m08.network.loopback-reachability"
+        },
+        "es": {
+          "path": "command-reference/network/README.es.md",
+          "blob": "7d3ea949cdbe64535fd432ab9d75e355989c61f7",
+          "anchor": "m08.network.loopback-reachability"
+        }
+      },
+      "variants": [
+        {
+          "variantId": "m08.network.loopback-reachability.ubuntu-bash",
+          "environmentId": "ubuntu-bash",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "network",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/93/variants/0"
+          },
+          "projectionAnchor": "m08.network.loopback-reachability.ubuntu-bash",
+          "priorReason": "ping one numeric loopback with GNU seconds/BSD milliseconds; outer deadline required; no external probe; ubuntu-bash; ping -c 1 -W 1 127.0.0.1",
+          "relatedFindings": [
+            "QA15-022"
+          ],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.network.loopback-reachability.macos-bash",
+          "environmentId": "macos-bash",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "network",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/93/variants/1"
+          },
+          "projectionAnchor": "m08.network.loopback-reachability.macos-bash",
+          "priorReason": "ping one numeric loopback with GNU seconds/BSD milliseconds; outer deadline required; no external probe; macos-bash; ping -c 1 -W 1000 127.0.0.1",
+          "relatedFindings": [
+            "QA15-022"
+          ],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.network.loopback-reachability.macos-zsh",
+          "environmentId": "macos-zsh",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "network",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/93/variants/2"
+          },
+          "projectionAnchor": "m08.network.loopback-reachability.macos-zsh",
+          "priorReason": "ping one numeric loopback with GNU seconds/BSD milliseconds; outer deadline required; no external probe; macos-zsh; ping -c 1 -W 1000 127.0.0.1",
+          "relatedFindings": [
+            "QA15-022"
+          ],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.network.loopback-reachability.windows-cmd",
+          "environmentId": "windows-cmd",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "network",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/93/variants/3"
+          },
+          "projectionAnchor": "m08.network.loopback-reachability.windows-cmd",
+          "priorReason": "ping -n 1 -w 1000 numeric loopback; no proof of app readiness; outer deadline; windows-cmd; ping -n 1 -w 1000 127.0.0.1",
+          "relatedFindings": [
+            "QA15-022"
+          ],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.network.loopback-reachability.windows-powershell-5.1",
+          "environmentId": "windows-powershell-5.1",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "network",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/93/variants/4"
+          },
+          "projectionAnchor": "m08.network.loopback-reachability.windows-powershell-5.1",
+          "priorReason": "Test-Connection version-specific target parameter and count; external bounded supervision, ICMP failure not app failure; windows-powershell-5.1; Test-Connection -ComputerName 127.0.0.1 -Count 1",
+          "relatedFindings": [
+            "QA15-022"
+          ],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.network.loopback-reachability.windows-powershell-7",
+          "environmentId": "windows-powershell-7",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "network",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/93/variants/5"
+          },
+          "projectionAnchor": "m08.network.loopback-reachability.windows-powershell-7",
+          "priorReason": "Test-Connection version-specific target parameter and count; external bounded supervision, ICMP failure not app failure; windows-powershell-7; Test-Connection -TargetName 127.0.0.1 -Count 1",
+          "relatedFindings": [
+            "QA15-022"
+          ],
+          "nativeCreditGranted": false
+        }
+      ]
+    },
+    {
+      "intentId": "m08.scripting-control.read-arguments",
+      "index": 105,
+      "previous": "PENDING",
+      "status": "PASS",
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "jsonPointer": "/records/105"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "command-reference/scripting-control/README.md",
+          "blob": "73f565ec590d92ad804ec184d497a4a4da42bad8",
+          "anchor": "m08.scripting-control.read-arguments"
+        },
+        "pt-BR": {
+          "path": "command-reference/scripting-control/README.pt-BR.md",
+          "blob": "a27f1c8396ded1c60337ef7e6ae19149e77f9d7f",
+          "anchor": "m08.scripting-control.read-arguments"
+        },
+        "es": {
+          "path": "command-reference/scripting-control/README.es.md",
+          "blob": "704af66e5944f53d501a488d350e1f9c3021f2d6",
+          "anchor": "m08.scripting-control.read-arguments"
+        }
+      },
+      "variants": [
+        {
+          "variantId": "m08.scripting-control.read-arguments.windows-powershell-5.1",
+          "environmentId": "windows-powershell-5.1",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "args",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/105/variants/4"
+          },
+          "projectionAnchor": "m08.scripting-control.read-arguments.windows-powershell-5.1",
+          "priorReason": "args[0] first unbound argument of fixed script with no consuming param block; windows-powershell-5.1; $args[0]",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.scripting-control.read-arguments.windows-powershell-7",
+          "environmentId": "windows-powershell-7",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "args",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/105/variants/5"
+          },
+          "projectionAnchor": "m08.scripting-control.read-arguments.windows-powershell-7",
+          "priorReason": "args[0] first unbound argument of fixed script with no consuming param block; windows-powershell-7; $args[0]",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        }
+      ]
+    },
+    {
+      "intentId": "m08.scripting-control.conditional-branch",
+      "index": 107,
+      "previous": "PENDING",
+      "status": "PASS",
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "jsonPointer": "/records/107"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "command-reference/scripting-control/README.md",
+          "blob": "73f565ec590d92ad804ec184d497a4a4da42bad8",
+          "anchor": "m08.scripting-control.conditional-branch"
+        },
+        "pt-BR": {
+          "path": "command-reference/scripting-control/README.pt-BR.md",
+          "blob": "a27f1c8396ded1c60337ef7e6ae19149e77f9d7f",
+          "anchor": "m08.scripting-control.conditional-branch"
+        },
+        "es": {
+          "path": "command-reference/scripting-control/README.es.md",
+          "blob": "704af66e5944f53d501a488d350e1f9c3021f2d6",
+          "anchor": "m08.scripting-control.conditional-branch"
+        }
+      },
+      "variants": [
+        {
+          "variantId": "m08.scripting-control.conditional-branch.windows-cmd",
+          "environmentId": "windows-cmd",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "predicate",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/107/variants/3"
+          },
+          "projectionAnchor": "m08.scripting-control.conditional-branch.windows-cmd",
+          "priorReason": "IF EXIST also matches directory, excluded by stated fixture; no broad equivalence; windows-cmd; if exist note.txt (echo READY) else (echo ABSENT)",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        }
+      ]
+    },
+    {
+      "intentId": "m08.scripting-control.iterate-values",
+      "index": 108,
+      "previous": "PENDING",
+      "status": "HOLD",
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "jsonPointer": "/records/108"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "command-reference/scripting-control/README.md",
+          "blob": "73f565ec590d92ad804ec184d497a4a4da42bad8",
+          "anchor": "m08.scripting-control.iterate-values"
+        },
+        "pt-BR": {
+          "path": "command-reference/scripting-control/README.pt-BR.md",
+          "blob": "a27f1c8396ded1c60337ef7e6ae19149e77f9d7f",
+          "anchor": "m08.scripting-control.iterate-values"
+        },
+        "es": {
+          "path": "command-reference/scripting-control/README.es.md",
+          "blob": "704af66e5944f53d501a488d350e1f9c3021f2d6",
+          "anchor": "m08.scripting-control.iterate-values"
+        }
+      },
+      "variants": [
+        {
+          "variantId": "m08.scripting-control.iterate-values.ubuntu-bash",
+          "environmentId": "ubuntu-bash",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "loop",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/108/variants/0"
+          },
+          "projectionAnchor": "m08.scripting-control.iterate-values.ubuntu-bash",
+          "priorReason": "fixed alpha beta list in order; loop variable persists in session, no external file mutation; ubuntu-bash; for x in alpha beta; do printf '%s\\n' \"$x\"; done",
+          "relatedFindings": [
+            "QA15-030"
+          ],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.scripting-control.iterate-values.macos-bash",
+          "environmentId": "macos-bash",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "loop",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/108/variants/1"
+          },
+          "projectionAnchor": "m08.scripting-control.iterate-values.macos-bash",
+          "priorReason": "fixed alpha beta list in order; loop variable persists in session, no external file mutation; macos-bash; for x in alpha beta; do printf '%s\\n' \"$x\"; done",
+          "relatedFindings": [
+            "QA15-030"
+          ],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.scripting-control.iterate-values.macos-zsh",
+          "environmentId": "macos-zsh",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "loop",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/108/variants/2"
+          },
+          "projectionAnchor": "m08.scripting-control.iterate-values.macos-zsh",
+          "priorReason": "fixed alpha beta list in order; loop variable persists in session, no external file mutation; macos-zsh; for x in alpha beta; do printf '%s\\n' \"$x\"; done",
+          "relatedFindings": [
+            "QA15-030"
+          ],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.scripting-control.iterate-values.windows-powershell-5.1",
+          "environmentId": "windows-powershell-5.1",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "loop",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/108/variants/4"
+          },
+          "projectionAnchor": "m08.scripting-control.iterate-values.windows-powershell-5.1",
+          "priorReason": "foreach fixed strings, variable assignment session-local; order preserved; windows-powershell-5.1; foreach ($x in 'alpha','beta') { $x }",
+          "relatedFindings": [
+            "QA15-030"
+          ],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.scripting-control.iterate-values.windows-powershell-7",
+          "environmentId": "windows-powershell-7",
+          "previous": "PENDING",
+          "status": "HOLD",
+          "sourceStatus": "documentary",
+          "decisionKey": "loop",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/108/variants/5"
+          },
+          "projectionAnchor": "m08.scripting-control.iterate-values.windows-powershell-7",
+          "priorReason": "foreach fixed strings, variable assignment session-local; order preserved; windows-powershell-7; foreach ($x in 'alpha','beta') { $x }",
+          "relatedFindings": [
+            "QA15-030"
+          ],
+          "nativeCreditGranted": false
+        }
+      ]
+    },
+    {
+      "intentId": "m08.developer-workflows.inspect-workspace",
+      "index": 112,
+      "previous": "PENDING",
+      "status": "PASS",
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "jsonPointer": "/records/112"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "command-reference/developer-workflows/README.md",
+          "blob": "65df524fc2c5a661107d43c653cadec9aafca2dd",
+          "anchor": "m08.developer-workflows.inspect-workspace"
+        },
+        "pt-BR": {
+          "path": "command-reference/developer-workflows/README.pt-BR.md",
+          "blob": "e9b6c81716bb7f138bf3eb864cce20b3e1152abe",
+          "anchor": "m08.developer-workflows.inspect-workspace"
+        },
+        "es": {
+          "path": "command-reference/developer-workflows/README.es.md",
+          "blob": "05804ce4756ac02b010055cd221717f0534a2aa9",
+          "anchor": "m08.developer-workflows.inspect-workspace"
+        }
+      },
+      "variants": [
+        {
+          "variantId": "m08.developer-workflows.inspect-workspace.ubuntu-bash",
+          "environmentId": "ubuntu-bash",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "layout",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/112/variants/0"
+          },
+          "projectionAnchor": "m08.developer-workflows.inspect-workspace.ubuntu-bash",
+          "priorReason": "pwd and ls demo report context; hidden entries and stage-specific status unresolved for full layout; ubuntu-bash; pwd; ls demo",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.developer-workflows.inspect-workspace.macos-bash",
+          "environmentId": "macos-bash",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "layout",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/112/variants/1"
+          },
+          "projectionAnchor": "m08.developer-workflows.inspect-workspace.macos-bash",
+          "priorReason": "pwd and ls demo report context; hidden entries and stage-specific status unresolved for full layout; macos-bash; pwd; ls demo",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.developer-workflows.inspect-workspace.macos-zsh",
+          "environmentId": "macos-zsh",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "layout",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/112/variants/2"
+          },
+          "projectionAnchor": "m08.developer-workflows.inspect-workspace.macos-zsh",
+          "priorReason": "pwd and ls demo report context; hidden entries and stage-specific status unresolved for full layout; macos-zsh; pwd; ls demo",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.developer-workflows.inspect-workspace.windows-cmd",
+          "environmentId": "windows-cmd",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "layout",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/112/variants/3"
+          },
+          "projectionAnchor": "m08.developer-workflows.inspect-workspace.windows-cmd",
+          "priorReason": "cd & dir demo reports context, separate success/visibility checks needed; windows-cmd; cd & dir demo",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.developer-workflows.inspect-workspace.windows-powershell-5.1",
+          "environmentId": "windows-powershell-5.1",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "layout",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/112/variants/4"
+          },
+          "projectionAnchor": "m08.developer-workflows.inspect-workspace.windows-powershell-5.1",
+          "priorReason": "Get-Location then Get-ChildItem literal demo; provider, hidden entries and individual errors matter; windows-powershell-5.1; Get-Location; Get-ChildItem -LiteralPath demo",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.developer-workflows.inspect-workspace.windows-powershell-7",
+          "environmentId": "windows-powershell-7",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "layout",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/112/variants/5"
+          },
+          "projectionAnchor": "m08.developer-workflows.inspect-workspace.windows-powershell-7",
+          "priorReason": "Get-Location then Get-ChildItem literal demo; provider, hidden entries and individual errors matter; windows-powershell-7; Get-Location; Get-ChildItem -LiteralPath demo",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        }
+      ]
+    },
+    {
+      "intentId": "m08.developer-workflows.record-reproducibility",
+      "index": 119,
+      "previous": "HOLD",
+      "status": "HOLD",
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "jsonPointer": "/records/119"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "command-reference/developer-workflows/README.md",
+          "blob": "65df524fc2c5a661107d43c653cadec9aafca2dd",
+          "anchor": "m08.developer-workflows.record-reproducibility"
+        },
+        "pt-BR": {
+          "path": "command-reference/developer-workflows/README.pt-BR.md",
+          "blob": "e9b6c81716bb7f138bf3eb864cce20b3e1152abe",
+          "anchor": "m08.developer-workflows.record-reproducibility"
+        },
+        "es": {
+          "path": "command-reference/developer-workflows/README.es.md",
+          "blob": "05804ce4756ac02b010055cd221717f0534a2aa9",
+          "anchor": "m08.developer-workflows.record-reproducibility"
+        }
+      },
+      "variants": [
+        {
+          "variantId": "m08.developer-workflows.record-reproducibility.ubuntu-bash",
+          "environmentId": "ubuntu-bash",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "version",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/119/variants/0"
+          },
+          "projectionAnchor": "m08.developer-workflows.record-reproducibility.ubuntu-bash",
+          "priorReason": "pwd plus bash/zsh --version reports invoked executable, not necessarily current interpreter; trusted resolution pending; ubuntu-bash; pwd; bash --version",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.developer-workflows.record-reproducibility.macos-bash",
+          "environmentId": "macos-bash",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "version",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/119/variants/1"
+          },
+          "projectionAnchor": "m08.developer-workflows.record-reproducibility.macos-bash",
+          "priorReason": "pwd plus bash/zsh --version reports invoked executable, not necessarily current interpreter; trusted resolution pending; macos-bash; pwd; bash --version",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        },
+        {
+          "variantId": "m08.developer-workflows.record-reproducibility.macos-zsh",
+          "environmentId": "macos-zsh",
+          "previous": "PENDING",
+          "status": "PASS",
+          "sourceStatus": "documentary",
+          "decisionKey": "version",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/119/variants/2"
+          },
+          "projectionAnchor": "m08.developer-workflows.record-reproducibility.macos-zsh",
+          "priorReason": "pwd plus bash/zsh --version reports invoked executable, not necessarily current interpreter; trusted resolution pending; macos-zsh; pwd; zsh --version",
+          "relatedFindings": [],
+          "nativeCreditGranted": false
+        }
+      ]
+    }
+  ],
+  "transitions": {
+    "PASS": 27,
+    "HOLD": 37,
+    "PENDING": 0
+  },
+  "effectiveCoverage": {
+    "projects": {
+      "total": 8,
+      "adjudicatedCandidate": 8,
+      "pass": 0,
+      "hold": 8,
+      "pending": 0
+    },
+    "assessments": {
+      "total": 75,
+      "pass": 71,
+      "hold": 4,
+      "pending": 0
+    },
+    "entries": {
+      "total": 88,
+      "finalSemanticAccepted": 0
+    },
+    "commands": {
+      "pass": 83,
+      "hold": 37,
+      "pending": 0
+    },
+    "variants": {
+      "candidatePass": 595,
+      "hold": 125,
+      "pending": 0
+    },
+    "sourceLocaleReviewPending": 63
+  },
+  "newFindings": [
+    {
+      "id": "QA15-027",
+      "severity": "MINOR",
+      "risk": "R2/R3",
+      "status": "OPEN_PENDING_DISPOSITION",
+      "title": {
+        "en": "Search visibility and exact membership",
+        "pt-BR": "Visibilidade e membros exatos da busca",
+        "es": "Visibilidad y miembros exactos de búsqueda"
+      },
+      "observed": {
+        "en": "Ordinary link-free tree does not explicitly establish visible/non-system membership or absence of alternate short-name matches. Provider filtering and CMD wildcard/case behavior are not a universal literal membership oracle. Clarify bounded fixture and exact membership; for timestamp record preserve local-calendar boundary and existing BSD finding.",
+        "pt-BR": "Árvore comum sem links não estabelece explicitamente visibilidade, ausência de atributos de sistema ou de correspondências por nomes curtos. Filtro do provedor e curingas/case CMD não são oráculo universal de membros. Delimitar fixture e comparação exata; no registro de data manter limite de calendário local e finding BSD.",
+        "es": "Árbol ordinario sin enlaces no establece explícitamente visibilidad, ausencia de atributos de sistema ni coincidencias por nombres cortos. Filtro del proveedor y comodines/case CMD no son oráculo universal. Delimitar fixture y miembros exactos; preservar límite calendario local y hallazgo BSD."
+      },
+      "expected": {
+        "en": "Specify visible ordinary entries and exact membership, handle Windows case/short names and local timestamp boundary; preserve tool-specific semantics.",
+        "pt-BR": "Especificar entradas comuns visíveis e membros exatos, tratar case/nomes curtos Windows e limite temporal local; preservar semântica específica.",
+        "es": "Especificar entradas ordinarias visibles y miembros exactos, tratar case/nombres cortos Windows y límite temporal local; preservar semántica específica."
+      },
+      "proposal": {
+        "en": "Specify visible ordinary entries and exact membership, handle Windows case/short names and local timestamp boundary; preserve tool-specific semantics.",
+        "pt-BR": "Especificar entradas comuns visíveis e membros exatos, tratar case/nomes curtos Windows e limite temporal local; preservar semântica específica.",
+        "es": "Especificar entradas ordinarias visibles y miembros exactos, tratar case/nombres cortos Windows y límite temporal local; preservar semántica específica."
+      },
+      "oracle": {
+        "status": "HOLD",
+        "findingId": "QA15-027",
+        "reason": {
+          "en": "Ordinary link-free tree does not explicitly establish visible/non-system membership or absence of alternate short-name matches. Provider filtering and CMD wildcard/case behavior are not a universal literal membership oracle. Clarify bounded fixture and exact membership; for timestamp record preserve local-calendar boundary and existing BSD finding.",
+          "pt-BR": "Árvore comum sem links não estabelece explicitamente visibilidade, ausência de atributos de sistema ou de correspondências por nomes curtos. Filtro do provedor e curingas/case CMD não são oráculo universal de membros. Delimitar fixture e comparação exata; no registro de data manter limite de calendário local e finding BSD.",
+          "es": "Árbol ordinario sin enlaces no establece explícitamente visibilidad, ausencia de atributos de sistema ni coincidencias por nombres cortos. Filtro del proveedor y comodines/case CMD no son oráculo universal. Delimitar fixture y miembros exactos; preservar límite calendario local y hallazgo BSD."
+        },
+        "externalOracleKeys": [
+          "dir",
+          "gci51",
+          "gci7"
+        ],
+        "sourceLocators": [
+          {
+            "path": "modules/m01/search-files/README.md",
+            "blob": "7f02ebb4ab1acff082ce0e63278fd846b8416689",
+            "lines": [
+              15,
+              23,
+              25,
+              31,
+              35
+            ]
+          }
+        ]
+      },
+      "affected": [
+        {
+          "intentId": "m08.file-search.find-by-name",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/30"
+          },
+          "projectionLocators": {
+            "en": {
+              "path": "command-reference/file-search/README.md",
+              "blob": "86f14ed643021ae52b9028b810cc54aba1463c10",
+              "anchor": "m08.file-search.find-by-name"
+            },
+            "pt-BR": {
+              "path": "command-reference/file-search/README.pt-BR.md",
+              "blob": "d6f8240e72c6cc609f88be216f1d06238b4ef47d",
+              "anchor": "m08.file-search.find-by-name"
+            },
+            "es": {
+              "path": "command-reference/file-search/README.es.md",
+              "blob": "faae021a34fadae734b77aa46f4282e44f893006",
+              "anchor": "m08.file-search.find-by-name"
+            }
+          },
+          "variants": [
+            {
+              "variantId": "m08.file-search.find-by-name.windows-cmd",
+              "canonical": {
+                "path": "curriculum/command-catalog.json",
+                "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+                "jsonPointer": "/records/30/variants/3"
+              },
+              "projectionAnchor": "m08.file-search.find-by-name.windows-cmd"
+            },
+            {
+              "variantId": "m08.file-search.find-by-name.windows-powershell-5.1",
+              "canonical": {
+                "path": "curriculum/command-catalog.json",
+                "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+                "jsonPointer": "/records/30/variants/4"
+              },
+              "projectionAnchor": "m08.file-search.find-by-name.windows-powershell-5.1"
+            },
+            {
+              "variantId": "m08.file-search.find-by-name.windows-powershell-7",
+              "canonical": {
+                "path": "curriculum/command-catalog.json",
+                "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+                "jsonPointer": "/records/30/variants/5"
+              },
+              "projectionAnchor": "m08.file-search.find-by-name.windows-powershell-7"
+            }
+          ]
+        },
+        {
+          "intentId": "m08.file-search.find-by-extension",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/31"
+          },
+          "projectionLocators": {
+            "en": {
+              "path": "command-reference/file-search/README.md",
+              "blob": "86f14ed643021ae52b9028b810cc54aba1463c10",
+              "anchor": "m08.file-search.find-by-extension"
+            },
+            "pt-BR": {
+              "path": "command-reference/file-search/README.pt-BR.md",
+              "blob": "d6f8240e72c6cc609f88be216f1d06238b4ef47d",
+              "anchor": "m08.file-search.find-by-extension"
+            },
+            "es": {
+              "path": "command-reference/file-search/README.es.md",
+              "blob": "faae021a34fadae734b77aa46f4282e44f893006",
+              "anchor": "m08.file-search.find-by-extension"
+            }
+          },
+          "variants": [
+            {
+              "variantId": "m08.file-search.find-by-extension.windows-cmd",
+              "canonical": {
+                "path": "curriculum/command-catalog.json",
+                "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+                "jsonPointer": "/records/31/variants/3"
+              },
+              "projectionAnchor": "m08.file-search.find-by-extension.windows-cmd"
+            },
+            {
+              "variantId": "m08.file-search.find-by-extension.windows-powershell-5.1",
+              "canonical": {
+                "path": "curriculum/command-catalog.json",
+                "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+                "jsonPointer": "/records/31/variants/4"
+              },
+              "projectionAnchor": "m08.file-search.find-by-extension.windows-powershell-5.1"
+            },
+            {
+              "variantId": "m08.file-search.find-by-extension.windows-powershell-7",
+              "canonical": {
+                "path": "curriculum/command-catalog.json",
+                "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+                "jsonPointer": "/records/31/variants/5"
+              },
+              "projectionAnchor": "m08.file-search.find-by-extension.windows-powershell-7"
+            }
+          ]
+        },
+        {
+          "intentId": "m08.file-search.find-by-type",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/32"
+          },
+          "projectionLocators": {
+            "en": {
+              "path": "command-reference/file-search/README.md",
+              "blob": "86f14ed643021ae52b9028b810cc54aba1463c10",
+              "anchor": "m08.file-search.find-by-type"
+            },
+            "pt-BR": {
+              "path": "command-reference/file-search/README.pt-BR.md",
+              "blob": "d6f8240e72c6cc609f88be216f1d06238b4ef47d",
+              "anchor": "m08.file-search.find-by-type"
+            },
+            "es": {
+              "path": "command-reference/file-search/README.es.md",
+              "blob": "faae021a34fadae734b77aa46f4282e44f893006",
+              "anchor": "m08.file-search.find-by-type"
+            }
+          },
+          "variants": [
+            {
+              "variantId": "m08.file-search.find-by-type.windows-powershell-5.1",
+              "canonical": {
+                "path": "curriculum/command-catalog.json",
+                "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+                "jsonPointer": "/records/32/variants/4"
+              },
+              "projectionAnchor": "m08.file-search.find-by-type.windows-powershell-5.1"
+            },
+            {
+              "variantId": "m08.file-search.find-by-type.windows-powershell-7",
+              "canonical": {
+                "path": "curriculum/command-catalog.json",
+                "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+                "jsonPointer": "/records/32/variants/5"
+              },
+              "projectionAnchor": "m08.file-search.find-by-type.windows-powershell-7"
+            }
+          ]
+        },
+        {
+          "intentId": "m08.file-search.find-by-size",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/33"
+          },
+          "projectionLocators": {
+            "en": {
+              "path": "command-reference/file-search/README.md",
+              "blob": "86f14ed643021ae52b9028b810cc54aba1463c10",
+              "anchor": "m08.file-search.find-by-size"
+            },
+            "pt-BR": {
+              "path": "command-reference/file-search/README.pt-BR.md",
+              "blob": "d6f8240e72c6cc609f88be216f1d06238b4ef47d",
+              "anchor": "m08.file-search.find-by-size"
+            },
+            "es": {
+              "path": "command-reference/file-search/README.es.md",
+              "blob": "faae021a34fadae734b77aa46f4282e44f893006",
+              "anchor": "m08.file-search.find-by-size"
+            }
+          },
+          "variants": [
+            {
+              "variantId": "m08.file-search.find-by-size.windows-powershell-5.1",
+              "canonical": {
+                "path": "curriculum/command-catalog.json",
+                "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+                "jsonPointer": "/records/33/variants/4"
+              },
+              "projectionAnchor": "m08.file-search.find-by-size.windows-powershell-5.1"
+            },
+            {
+              "variantId": "m08.file-search.find-by-size.windows-powershell-7",
+              "canonical": {
+                "path": "curriculum/command-catalog.json",
+                "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+                "jsonPointer": "/records/33/variants/5"
+              },
+              "projectionAnchor": "m08.file-search.find-by-size.windows-powershell-7"
+            }
+          ]
+        },
+        {
+          "intentId": "m08.file-search.find-by-modification",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/34"
+          },
+          "projectionLocators": {
+            "en": {
+              "path": "command-reference/file-search/README.md",
+              "blob": "86f14ed643021ae52b9028b810cc54aba1463c10",
+              "anchor": "m08.file-search.find-by-modification"
+            },
+            "pt-BR": {
+              "path": "command-reference/file-search/README.pt-BR.md",
+              "blob": "d6f8240e72c6cc609f88be216f1d06238b4ef47d",
+              "anchor": "m08.file-search.find-by-modification"
+            },
+            "es": {
+              "path": "command-reference/file-search/README.es.md",
+              "blob": "faae021a34fadae734b77aa46f4282e44f893006",
+              "anchor": "m08.file-search.find-by-modification"
+            }
+          },
+          "variants": [
+            {
+              "variantId": "m08.file-search.find-by-modification.windows-powershell-5.1",
+              "canonical": {
+                "path": "curriculum/command-catalog.json",
+                "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+                "jsonPointer": "/records/34/variants/4"
+              },
+              "projectionAnchor": "m08.file-search.find-by-modification.windows-powershell-5.1"
+            },
+            {
+              "variantId": "m08.file-search.find-by-modification.windows-powershell-7",
+              "canonical": {
+                "path": "curriculum/command-catalog.json",
+                "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+                "jsonPointer": "/records/34/variants/5"
+              },
+              "projectionAnchor": "m08.file-search.find-by-modification.windows-powershell-7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "QA15-028",
+      "severity": "MINOR",
+      "risk": "R1/R2",
+      "status": "OPEN_PENDING_DISPOSITION",
+      "title": {
+        "en": "CMD inherited variable expansion",
+        "pt-BR": "Expansão de variável herdada CMD",
+        "es": "Expansión de variable heredada CMD"
+      },
+      "observed": {
+        "en": "CMD unquoted percent expansion of inherited variable lacks defined-value and safe-character preconditions; empty expansion can report echo mode instead of value. Architecture explanation already limits metadata; CPU count also varies by version/group and inheritance. No actual disclosure or execution alleged.",
+        "pt-BR": "Expansão percentual CMD sem aspas de variável herdada não exige valor definido e caracteres seguros; expansão vazia pode mostrar modo echo. Arquitetura já limita metadado; CPU também varia por versão/grupo e herança. Sem execução ou vazamento observado.",
+        "es": "Expansión porcentual CMD sin comillas de variable heredada carece de valor definido y caracteres seguros; expansión vacía puede mostrar modo echo. Arquitectura ya limita metadato; CPU varía por versión/grupo y herencia. Sin ejecución ni divulgación observada."
+      },
+      "expected": {
+        "en": "Require defined fictional safe values or verified literal observation mechanism; clarify CPU count scope and retain existing architecture caveat.",
+        "pt-BR": "Exigir valores fictícios definidos seguros ou mecanismo literal verificado; esclarecer escopo de contagem CPU e manter ressalva de arquitetura.",
+        "es": "Exigir valores ficticios definidos seguros o mecanismo literal verificado; aclarar alcance de CPU y conservar salvedad de arquitectura."
+      },
+      "proposal": {
+        "en": "Require defined fictional safe values or verified literal observation mechanism; clarify CPU count scope and retain existing architecture caveat.",
+        "pt-BR": "Exigir valores fictícios definidos seguros ou mecanismo literal verificado; esclarecer escopo de contagem CPU e manter ressalva de arquitetura.",
+        "es": "Exigir valores ficticios definidos seguros o mecanismo literal verificado; aclarar alcance de CPU y conservar salvedad de arquitectura."
+      },
+      "oracle": {
+        "status": "HOLD",
+        "findingId": "QA15-028",
+        "reason": {
+          "en": "CMD unquoted percent expansion of inherited variable lacks defined-value and safe-character preconditions; empty expansion can report echo mode instead of value. Architecture explanation already limits metadata; CPU count also varies by version/group and inheritance. No actual disclosure or execution alleged.",
+          "pt-BR": "Expansão percentual CMD sem aspas de variável herdada não exige valor definido e caracteres seguros; expansão vazia pode mostrar modo echo. Arquitetura já limita metadado; CPU também varia por versão/grupo e herança. Sem execução ou vazamento observado.",
+          "es": "Expansión porcentual CMD sin comillas de variable heredada carece de valor definido y caracteres seguros; expansión vacía puede mostrar modo echo. Arquitectura ya limita metadato; CPU varía por versión/grupo y herencia. Sin ejecución ni divulgación observada."
+        },
+        "externalOracleKeys": [
+          "cmd",
+          "echo",
+          "winEnv",
+          "cpu"
+        ],
+        "sourceLocators": [
+          {
+            "path": "modules/m03/environment/README.md",
+            "blob": "f1df1d0224f9c976f27a066e373975bc486fa8a7",
+            "lines": [
+              19,
+              23,
+              25,
+              27
+            ]
+          },
+          {
+            "path": "modules/m04/system-info/README.md",
+            "blob": "80029a9badaffc851104ae8140fe92523d177514",
+            "lines": [
+              15,
+              25,
+              35,
+              39
+            ]
+          }
+        ]
+      },
+      "affected": [
+        {
+          "intentId": "m08.environment-config.inspect-path",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/60"
+          },
+          "projectionLocators": {
+            "en": {
+              "path": "command-reference/environment-config/README.md",
+              "blob": "0a0e8df7afd91abf5223fcafff411798193b0bb5",
+              "anchor": "m08.environment-config.inspect-path"
+            },
+            "pt-BR": {
+              "path": "command-reference/environment-config/README.pt-BR.md",
+              "blob": "0e8dfc8f0d2747155b251537dd8e922479ce5154",
+              "anchor": "m08.environment-config.inspect-path"
+            },
+            "es": {
+              "path": "command-reference/environment-config/README.es.md",
+              "blob": "1feccd66843f5c4ae054861e3ee0101103742d67",
+              "anchor": "m08.environment-config.inspect-path"
+            }
+          },
+          "variants": [
+            {
+              "variantId": "m08.environment-config.inspect-path.windows-cmd",
+              "canonical": {
+                "path": "curriculum/command-catalog.json",
+                "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+                "jsonPointer": "/records/60/variants/3"
+              },
+              "projectionAnchor": "m08.environment-config.inspect-path.windows-cmd"
+            }
+          ]
+        },
+        {
+          "intentId": "m08.system-resources.architecture",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/82"
+          },
+          "projectionLocators": {
+            "en": {
+              "path": "command-reference/system-resources/README.md",
+              "blob": "d6a618939ebc4e5d4c641f08d431a5e89cab26cf",
+              "anchor": "m08.system-resources.architecture"
+            },
+            "pt-BR": {
+              "path": "command-reference/system-resources/README.pt-BR.md",
+              "blob": "177394e2cec5e9f6817ae138e8dc2fa20be080c9",
+              "anchor": "m08.system-resources.architecture"
+            },
+            "es": {
+              "path": "command-reference/system-resources/README.es.md",
+              "blob": "5dad574f03c65ccdef9a75912335979bee95ef1d",
+              "anchor": "m08.system-resources.architecture"
+            }
+          },
+          "variants": [
+            {
+              "variantId": "m08.system-resources.architecture.windows-cmd",
+              "canonical": {
+                "path": "curriculum/command-catalog.json",
+                "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+                "jsonPointer": "/records/82/variants/3"
+              },
+              "projectionAnchor": "m08.system-resources.architecture.windows-cmd"
+            }
+          ]
+        },
+        {
+          "intentId": "m08.system-resources.cpu-info",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/84"
+          },
+          "projectionLocators": {
+            "en": {
+              "path": "command-reference/system-resources/README.md",
+              "blob": "d6a618939ebc4e5d4c641f08d431a5e89cab26cf",
+              "anchor": "m08.system-resources.cpu-info"
+            },
+            "pt-BR": {
+              "path": "command-reference/system-resources/README.pt-BR.md",
+              "blob": "177394e2cec5e9f6817ae138e8dc2fa20be080c9",
+              "anchor": "m08.system-resources.cpu-info"
+            },
+            "es": {
+              "path": "command-reference/system-resources/README.es.md",
+              "blob": "5dad574f03c65ccdef9a75912335979bee95ef1d",
+              "anchor": "m08.system-resources.cpu-info"
+            }
+          },
+          "variants": [
+            {
+              "variantId": "m08.system-resources.cpu-info.windows-cmd",
+              "canonical": {
+                "path": "curriculum/command-catalog.json",
+                "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+                "jsonPointer": "/records/84/variants/3"
+              },
+              "projectionAnchor": "m08.system-resources.cpu-info.windows-cmd"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "QA15-029",
+      "severity": "MINOR",
+      "risk": "R2/R3",
+      "status": "OPEN_PENDING_DISPOSITION",
+      "title": {
+        "en": "Legacy OSVersion metadata caveat",
+        "pt-BR": "Ressalva OSVersion legado",
+        "es": "Salvedad OSVersion legado"
+      },
+      "observed": {
+        "en": "Windows PowerShell 5.1 uses legacy .NET Framework OSVersion; returned version may differ under compatibility/manifest context. Record 81 already distinguishes Windows build from POSIX kernel but lacks this runtime caveat. Do not infer independent actual host version.",
+        "pt-BR": "PS 5.1 usa OSVersion do .NET Framework legado; versão retornada pode diferir por compatibilidade/manifesto. Registro 81 já distingue build Windows de kernel POSIX, mas falta ressalva runtime. Não inferir versão real independente.",
+        "es": "PS 5.1 usa OSVersion de .NET Framework legado; versión puede diferir por compatibilidad/manifiesto. Registro 81 distingue build Windows de kernel POSIX, pero falta salvedad runtime. No inferir versión real independiente."
+      },
+      "expected": {
+        "en": "Label legacy runtime-reported version and compatibility limitation; distinguish actual OS oracle without promoting native credit.",
+        "pt-BR": "Rotular versão informada pelo runtime legado e limitação de compatibilidade; distinguir oráculo real de SO sem crédito nativo.",
+        "es": "Rotular versión reportada por runtime legado y límite de compatibilidad; distinguir oráculo real de SO sin crédito nativo."
+      },
+      "proposal": {
+        "en": "Label legacy runtime-reported version and compatibility limitation; distinguish actual OS oracle without promoting native credit.",
+        "pt-BR": "Rotular versão informada pelo runtime legado e limitação de compatibilidade; distinguir oráculo real de SO sem crédito nativo.",
+        "es": "Rotular versión reportada por runtime legado y límite de compatibilidad; distinguir oráculo real de SO sin crédito nativo."
+      },
+      "oracle": {
+        "status": "HOLD",
+        "findingId": "QA15-029",
+        "reason": {
+          "en": "Windows PowerShell 5.1 uses legacy .NET Framework OSVersion; returned version may differ under compatibility/manifest context. Record 81 already distinguishes Windows build from POSIX kernel but lacks this runtime caveat. Do not infer independent actual host version.",
+          "pt-BR": "PS 5.1 usa OSVersion do .NET Framework legado; versão retornada pode diferir por compatibilidade/manifesto. Registro 81 já distingue build Windows de kernel POSIX, mas falta ressalva runtime. Não inferir versão real independente.",
+          "es": "PS 5.1 usa OSVersion de .NET Framework legado; versión puede diferir por compatibilidad/manifiesto. Registro 81 distingue build Windows de kernel POSIX, pero falta salvedad runtime. No inferir versión real independiente."
+        },
+        "externalOracleKeys": [
+          "os",
+          "osChange"
+        ],
+        "sourceLocators": [
+          {
+            "path": "modules/m04/system-info/README.md",
+            "blob": "80029a9badaffc851104ae8140fe92523d177514",
+            "lines": [
+              15,
+              25,
+              35,
+              39
+            ]
+          }
+        ]
+      },
+      "affected": [
+        {
+          "intentId": "m08.system-resources.os-version",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/80"
+          },
+          "projectionLocators": {
+            "en": {
+              "path": "command-reference/system-resources/README.md",
+              "blob": "d6a618939ebc4e5d4c641f08d431a5e89cab26cf",
+              "anchor": "m08.system-resources.os-version"
+            },
+            "pt-BR": {
+              "path": "command-reference/system-resources/README.pt-BR.md",
+              "blob": "177394e2cec5e9f6817ae138e8dc2fa20be080c9",
+              "anchor": "m08.system-resources.os-version"
+            },
+            "es": {
+              "path": "command-reference/system-resources/README.es.md",
+              "blob": "5dad574f03c65ccdef9a75912335979bee95ef1d",
+              "anchor": "m08.system-resources.os-version"
+            }
+          },
+          "variants": [
+            {
+              "variantId": "m08.system-resources.os-version.windows-powershell-5.1",
+              "canonical": {
+                "path": "curriculum/command-catalog.json",
+                "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+                "jsonPointer": "/records/80/variants/4"
+              },
+              "projectionAnchor": "m08.system-resources.os-version.windows-powershell-5.1"
+            }
+          ]
+        },
+        {
+          "intentId": "m08.system-resources.kernel-version",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/81"
+          },
+          "projectionLocators": {
+            "en": {
+              "path": "command-reference/system-resources/README.md",
+              "blob": "d6a618939ebc4e5d4c641f08d431a5e89cab26cf",
+              "anchor": "m08.system-resources.kernel-version"
+            },
+            "pt-BR": {
+              "path": "command-reference/system-resources/README.pt-BR.md",
+              "blob": "177394e2cec5e9f6817ae138e8dc2fa20be080c9",
+              "anchor": "m08.system-resources.kernel-version"
+            },
+            "es": {
+              "path": "command-reference/system-resources/README.es.md",
+              "blob": "5dad574f03c65ccdef9a75912335979bee95ef1d",
+              "anchor": "m08.system-resources.kernel-version"
+            }
+          },
+          "variants": [
+            {
+              "variantId": "m08.system-resources.kernel-version.windows-powershell-5.1",
+              "canonical": {
+                "path": "curriculum/command-catalog.json",
+                "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+                "jsonPointer": "/records/81/variants/4"
+              },
+              "projectionAnchor": "m08.system-resources.kernel-version.windows-powershell-5.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "QA15-030",
+      "severity": "MINOR",
+      "risk": "R2",
+      "status": "OPEN_PENDING_DISPOSITION",
+      "title": {
+        "en": "Loop variable session effect",
+        "pt-BR": "Efeito da variável de loop na sessão",
+        "es": "Efecto de variable de bucle en sesión"
+      },
+      "observed": {
+        "en": "Fixed loop emits alpha then beta but assigns x in current shell/script scope; canonical effectCode and sideEffects read-only omit session variable mutation. Do not imply filesystem writes. CMD FOR metavariable is distinct and prior PASS preserved.",
+        "pt-BR": "Loop fixo emite alpha e beta, mas atribui x no escopo da sessão/script; effectCode e sideEffects read-only omitem mutação de variável. Não implica escrita em disco. Metavariável FOR CMD é distinta e PASS preservado.",
+        "es": "Bucle fijo emite alpha y beta pero asigna x en ámbito de sesión/script; effectCode y sideEffects read-only omiten mutación de variable. No implica escritura en disco. Metavariable FOR CMD distinta y PASS conservado."
+      },
+      "expected": {
+        "en": "Describe variable assignment in disposable scope without implying file mutation; keep ordered fictional output and CMD metavariable distinction.",
+        "pt-BR": "Descrever atribuição de variável em escopo descartável sem implicar mutação de arquivo; preservar saída fictícia ordenada e distinção CMD.",
+        "es": "Describir asignación en ámbito desechable sin implicar mutación de archivo; conservar salida ficticia ordenada y distinción CMD."
+      },
+      "proposal": {
+        "en": "Describe variable assignment in disposable scope without implying file mutation; keep ordered fictional output and CMD metavariable distinction.",
+        "pt-BR": "Descrever atribuição de variável em escopo descartável sem implicar mutação de arquivo; preservar saída fictícia ordenada e distinção CMD.",
+        "es": "Describir asignación en ámbito desechable sin implicar mutación de archivo; conservar salida ficticia ordenada y distinción CMD."
+      },
+      "oracle": {
+        "status": "HOLD",
+        "findingId": "QA15-030",
+        "reason": {
+          "en": "Fixed loop emits alpha then beta but assigns x in current shell/script scope; canonical effectCode and sideEffects read-only omit session variable mutation. Do not imply filesystem writes. CMD FOR metavariable is distinct and prior PASS preserved.",
+          "pt-BR": "Loop fixo emite alpha e beta, mas atribui x no escopo da sessão/script; effectCode e sideEffects read-only omitem mutação de variável. Não implica escrita em disco. Metavariável FOR CMD é distinta e PASS preservado.",
+          "es": "Bucle fijo emite alpha y beta pero asigna x en ámbito de sesión/script; effectCode y sideEffects read-only omiten mutación de variable. No implica escritura en disco. Metavariable FOR CMD distinta y PASS conservado."
+        },
+        "externalOracleKeys": [
+          "loop",
+          "zshLoop",
+          "foreach"
+        ],
+        "sourceLocators": [
+          {
+            "path": "modules/m05/loops/README.md",
+            "blob": "74374a91f6a8ea6ac998ccad77bbb11c174d",
+            "lines": [
+              15,
+              19,
+              21,
+              54,
+              58
+            ]
+          }
+        ]
+      },
+      "affected": [
+        {
+          "intentId": "m08.scripting-control.iterate-values",
+          "canonical": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "jsonPointer": "/records/108"
+          },
+          "projectionLocators": {
+            "en": {
+              "path": "command-reference/scripting-control/README.md",
+              "blob": "73f565ec590d92ad804ec184d497a4a4da42bad8",
+              "anchor": "m08.scripting-control.iterate-values"
+            },
+            "pt-BR": {
+              "path": "command-reference/scripting-control/README.pt-BR.md",
+              "blob": "a27f1c8396ded1c60337ef7e6ae19149e77f9d7f",
+              "anchor": "m08.scripting-control.iterate-values"
+            },
+            "es": {
+              "path": "command-reference/scripting-control/README.es.md",
+              "blob": "704af66e5944f53d501a488d350e1f9c3021f2d6",
+              "anchor": "m08.scripting-control.iterate-values"
+            }
+          },
+          "variants": [
+            {
+              "variantId": "m08.scripting-control.iterate-values.ubuntu-bash",
+              "canonical": {
+                "path": "curriculum/command-catalog.json",
+                "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+                "jsonPointer": "/records/108/variants/0"
+              },
+              "projectionAnchor": "m08.scripting-control.iterate-values.ubuntu-bash"
+            },
+            {
+              "variantId": "m08.scripting-control.iterate-values.macos-bash",
+              "canonical": {
+                "path": "curriculum/command-catalog.json",
+                "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+                "jsonPointer": "/records/108/variants/1"
+              },
+              "projectionAnchor": "m08.scripting-control.iterate-values.macos-bash"
+            },
+            {
+              "variantId": "m08.scripting-control.iterate-values.macos-zsh",
+              "canonical": {
+                "path": "curriculum/command-catalog.json",
+                "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+                "jsonPointer": "/records/108/variants/2"
+              },
+              "projectionAnchor": "m08.scripting-control.iterate-values.macos-zsh"
+            },
+            {
+              "variantId": "m08.scripting-control.iterate-values.windows-powershell-5.1",
+              "canonical": {
+                "path": "curriculum/command-catalog.json",
+                "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+                "jsonPointer": "/records/108/variants/4"
+              },
+              "projectionAnchor": "m08.scripting-control.iterate-values.windows-powershell-5.1"
+            },
+            {
+              "variantId": "m08.scripting-control.iterate-values.windows-powershell-7",
+              "canonical": {
+                "path": "curriculum/command-catalog.json",
+                "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+                "jsonPointer": "/records/108/variants/5"
+              },
+              "projectionAnchor": "m08.scripting-control.iterate-values.windows-powershell-7"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "existingFindingScopeLinks": [
+    {
+      "id": "QA15-019",
+      "decisionKey": "path",
+      "scope": "Three Windows variants, inherited PATH scope; no assumed empty-element equivalence."
+    },
+    {
+      "id": "QA15-014",
+      "decisionKey": "historyCMD",
+      "scope": "Console history isolation; separate from macro listing but same fixture boundary."
+    },
+    {
+      "id": "QA15-022",
+      "decisionKey": "network",
+      "scope": "Five name-resolution and six numeric ICMP variants; no syntax or runtime failure claimed."
+    }
+  ],
+  "findingCounts": {
+    "BLOCKER": 0,
+    "MAJOR": 2,
+    "MINOR": 28,
+    "total": 30
+  },
+  "limitations": [
+    "PASS is candidate documentary semantics under stated and linked prerequisites, not new native execution or full independent locale acceptance.",
+    "HOLDs are open findings/qualifications, not corrections or proof of actual failed execution. No implied waiver; all 88 entries and 63 projection-only pages still require final semantic review.",
+    "No curriculum, catalog, evidence map, tests, workflows, PR, merge, main or prior ledger modification. No workflow execution or 15C."
+  ]
+}

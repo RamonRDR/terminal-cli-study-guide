@@ -538,3 +538,11 @@ Leer base inmutable y delta 13 con [delta del checkpoint 14](qa-checkpoint-14.js
 Totales efectivos: 74 PASS / 24 HOLD / 22 PENDING intenciones; 568 PASS / 88 HOLD / 64 PENDING variantes. Nuevo QA15-026 MINOR cubre registros 0/113, 4 variantes Windows de búsqueda (candidatos frente a resolución confiable). QA15-017 vinculado a dos variantes PowerShell de copia de árbol; QA15-001/004 a dos variantes PS5.1 de jobs. 26 hallazgos abiertos: 2 MAJOR, 24 MINOR, 0 BLOCKER. Sin cambio de crédito nativo.
 
 Gate B HOLD. PENDING restantes exigen oráculos puntuales de fuentes/fixtures/estado, especialmente visibilidad, semántica CMD, metadatos de plataforma, límites resolver/loopback, argumentos/bucles/predicados y layout. Quedan 88 disposiciones de entradas, 63 páginas solo proyectadas, ocho proyectos HOLD, cuatro evaluaciones HOLD, consolidación y revisión independiente. Sin correcciones ni workflows.
+
+## Checkpoint 14B · Disposiciones candidatas residuales finales M08
+
+22 intenciones PENDING más tres intenciones HOLD con variantes residuales, las 64 variantes adjudicadas: 27 PASS candidato y 37 HOLD; 0 PENDING. M08 efectivo: 83 PASS / 37 HOLD / 0 PENDING intenciones y 595 PASS / 125 HOLD / 0 PENDING variantes. Se conservan todas las variantes previamente adjudicadas.
+
+Leer base, deltas 13 y 14, después [14B](qa-checkpoint-14b.json). QA15-027 visibilidad/miembros de búsqueda, QA15-028 expansión de variable heredada CMD, QA15-029 salvedad OSVersion legado, QA15-030 efecto de variable de bucle en sesión; todos MINOR. Ampliados QA15-019 PATH Windows, QA15-014 historial DOSKEY y QA15-022 límite offline/live. 30 hallazgos abiertos: 2 MAJOR, 28 MINOR, 0 BLOCKER. Documentación Microsoft y fragmentos de fuentes fijadas distinguen ejemplos documentales de evidencia nativa.
+
+Gate B HOLD. Sin ejecución ni crédito nuevo. Restan disposiciones finales de entradas, paridad de idiomas de fuentes, navegación, prerrequisitos, consolidación de hallazgos y revisión independiente; HOLD de proyectos/evaluaciones intactos. Sin correcciones ni workflows.

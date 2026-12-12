@@ -538,3 +538,11 @@ Ler base imutável e delta 13 com [delta do checkpoint 14](qa-checkpoint-14.json
 Totais efetivos: 74 PASS / 24 HOLD / 22 PENDING intenções; 568 PASS / 88 HOLD / 64 PENDING variantes. Novo QA15-026 MINOR cobre registros 0/113, 4 variantes Windows de busca (candidatos versus resolução confiável). QA15-017 vinculado a duas variantes PowerShell de cópia de árvore; QA15-001/004 a duas variantes PS5.1 de jobs. 26 findings abertos: 2 MAJOR, 24 MINOR, 0 BLOCKER. Sem mudança de crédito nativo.
 
 Gate B HOLD. PENDING restantes exigem oráculos pontuais de fontes/fixtures/status, especialmente visibilidade, semântica CMD, metadados de plataforma, limites resolver/loopback, argumentos/loops/predicados e layout. Restam 88 disposições de entradas, 63 páginas somente projetadas, oito projetos HOLD, quatro avaliações HOLD, consolidação e revisão independente. Sem correções ou workflows.
+
+## Checkpoint 14B · Disposições candidatas residuais finais M08
+
+22 intenções PENDING mais três intenções HOLD com variantes residuais, todas as 64 variantes adjudicadas: 27 PASS candidato e 37 HOLD; 0 PENDING. M08 efetivo: 83 PASS / 37 HOLD / 0 PENDING intenções e 595 PASS / 125 HOLD / 0 PENDING variantes. Todas as variantes anteriormente adjudicadas preservadas.
+
+Ler base, deltas 13 e 14, depois [14B](qa-checkpoint-14b.json). QA15-027 visibilidade/membros de busca, QA15-028 expansão de variável herdada CMD, QA15-029 ressalva OSVersion legado, QA15-030 efeito de variável de loop na sessão; todos MINOR. Ampliados QA15-019 PATH Windows, QA15-014 histórico DOSKEY e QA15-022 limite offline/live. 30 findings abertos: 2 MAJOR, 28 MINOR, 0 BLOCKER. Documentação Microsoft e trechos de fontes fixadas distinguem exemplos documentais de evidência nativa.
+
+Gate B HOLD. Sem execução ou crédito novo. Restam disposições finais de entradas, paridade de idiomas das fontes, navegação, pré-requisitos, consolidação dos findings e revisão independente; HOLD de projetos/avaliações intactos. Sem correções ou workflows.

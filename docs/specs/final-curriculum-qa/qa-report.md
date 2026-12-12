@@ -538,3 +538,11 @@ Read the immutable base and checkpoint-13 delta with [checkpoint-14 delta](qa-ch
 Effective totals: 74 PASS / 24 HOLD / 22 PENDING intents; 568 PASS / 88 HOLD / 64 PENDING variants. New QA15-026 MINOR covers records 0/113, 4 Windows lookup variants (candidate discovery versus trusted application resolution). Existing QA15-017 linked to two PowerShell tree-copy variants; QA15-001/004 linked to two PS5.1 job variants. 26 open findings: 2 MAJOR, 24 MINOR, 0 BLOCKER. No native credit change.
 
 Gate B HOLD. Remaining PENDING require targeted source/fixture/status oracles, especially visibility, CMD semantics, platform metadata, resolver/loopback boundaries, argument/loop predicates and layout. 88 entry dispositions, 63 projection-only pages, eight project HOLD, four assessment HOLD, consolidated findings and independent sign-off remain. No fixes or workflows.
+
+## Checkpoint 14B · M08 final residual candidate dispositions
+
+22 PENDING intents plus three existing HOLD intents with residual variants, all 64 variants adjudicated: 27 candidate PASS and 37 HOLD; 0 PENDING. Effective M08: 83 PASS / 37 HOLD / 0 PENDING intents and 595 PASS / 125 HOLD / 0 PENDING variants. All previously adjudicated variants preserved.
+
+Read base, deltas 13 and 14, then [14B](qa-checkpoint-14b.json). QA15-027 search visibility/membership, QA15-028 CMD inherited variable expansion, QA15-029 legacy OSVersion caveat, QA15-030 loop variable session effect; all MINOR. Extend existing QA15-019 Windows PATH, QA15-014 DOSKEY console history and QA15-022 offline/live scope. 30 open findings: 2 MAJOR, 28 MINOR, 0 BLOCKER. Microsoft documentation and pinned source excerpts distinguish fixed documentary examples from native evidence.
+
+Gate B HOLD. No new execution or credit. Final entry dispositions, source-locale parity, navigation, prerequisites, finding consolidation and independent sign-off remain; project/assessment HOLD unchanged. No fixes or workflows.
