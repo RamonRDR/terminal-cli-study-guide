@@ -13,8 +13,8 @@
 - 08 · CLI profissional: encerrada
 - 09 · Projetos práticos: encerrada
 - 10 · Referência de comandos: encerrada
-- 11 · Quizzes e desafios: candidato de validação 11C (gates pendentes)
-- 12 · Entrevistas técnicas: planejada
+- 11 · Quizzes e desafios: encerrada
+- 12 · Entrevistas técnicas: candidata de conteúdo 12B
 - 13 · Simulados: planejada
 - 14 · Fundação Learning Hub: planejada
 - 15 · QA curricular final: planejada
@@ -101,3 +101,17 @@ Materializados 48 registros canônicos (36 quizzes, 12 desafios) e 12 páginas l
 ## Candidato de validação 11C
 
 T10–T12 implementadas: parser JSON UTF-8 estrito (rejeita chaves duplicadas, constantes/números não finitos), subconjunto do schema fixado e identidade aprovada do catálogo/manifesto, comparação independente do inventário da spec e tokens de código localizados, projeção byte a byte, correção/rubrica tipadas e 20 métodos unitários discriminantes. Harness M09 fixo usa seis ambientes estabelecidos, guardas de lab próprio herdadas e execução limitada (10 s/64 KiB amostrados por fluxo); verifica bytes, identidade, inventário, estado pai e sentinela externa. Só scripts fixos confiáveis, sem execução de aluno/catálogo/Markdown. Totais planejados: 205 métodos por runner (185 mantidos + 20 novos), 615 execuções agregadas, 63 etapas CI, 18 slots, 48 chamadas de cenário (8 por shell), 18 não invocações guardadas, seis sondas shell e seis chamadas de sonda hash; identidades de ferramentas de leitura verificadas separadamente, sem contar como sondas hash. CJ01 linha exata; CM01 fluxos exatos e saída real 0/6 do filho; CS01 SHA-256 independente de bytes fixos, igualdade/divergência e guarda de ausência; sem alegação de exit nativo de divergência CMD. 54 células documentais seguem não verificadas, toda evidência de catálogo planejada/sem crédito até adjudicação. Sem alegar crédito nativo ou resultado real de teste antes dos logs CI. Sem nova autorização de auditoria/merge. Pins de contratos aprovados exatos aplicam-se ao candidato Sprint 11 e exigem evolução explícita em sprints de publicação futuras.
+
+## Sprint 11 / Sprint 12A
+
+Sprint 11 encerrada, AC-11.01–24 PASS, 24/24. Main assinada `6edbf85703e6a05c0c773ef5c874984b39cec933`, tree aprovada `ba14c474f6c1e9d3af204861623cae0fce1885d5`, parent único `5909566b81e7db2a74569259e88e76c1feb6ebc8`, feature excluída, Ruleset 28407104 intacto. Push/main real tentativa 1 SUCCESS: 618 unitários, 63 etapas, 18 slots M09, 48 chamadas, 18 guardas, seis shell/seis registros hash, 800 contrastes PS, 38 Desktop, quatro processos/oito expressões. FMA-11.01–04 CLOSED. 84/4, 252 arquivos, 48 avaliações. [Encerramento](https://github.com/RamonRDR/terminal-cli-study-guide/pull/12#issuecomment-7633595905) · [CI](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/48866084130).
+
+12A apenas planejamento: 24 perguntas técnicas abertas 8/8/8; manifesto possui uma entrada technical-questions e três páginas reservadas (nove seções localizadas de nível, não nove arquivos); 24 registros documentais/manuais, zero novos slots nativos. Atual 84/4, 252 arquivos; meta 85/3, 255 somente após 12B. 24 AC aguardam evidência final, 12B–12E autorizações separadas. Progresso 12/19 (63,16%).
+
+[Sprint 12](specs/technical-interviews/README.pt-BR.md).
+
+## 12B · Implementation candidate
+
+12B materializa 24 registros discursivos 8/8/8, com enunciados, respostas-modelo, erros comuns, aprofundamentos e quatro âncoras humanas específicas C/J/V/S localizados completos. Três páginas reservadas exatas, nove seções de nível e 72 ocorrências localizadas; 52 IDs fonte publicados distintos (conceitos canônicos EN inspecionados, 156 caminhos de locale conferidos). 24 documentais/manuais, zero slots nativos/crédito novo. Rubrica 0/1/2 por dimensão, 0–8, 7–8 satisfatório/5–6 revisar/0–4 insuficiente e veto crítico. Catálogo/schema independente 1.0.0; renderer somente leitura reutiliza helpers de caminho confiável/JSON estrito. Manifesto muda exatamente um status; 85/3, 255 arquivos, 72 avaliações materializadas. 252 blobs curriculares e catálogo/schema/projeções anteriores intactos. Validador anterior altera apenas pin manifesto e contagem 84→85; testes curriculares atualizam entrada/contagem e escolhem mock ainda planejado para colisão; métodos preservados. Checagens estruturais/subset schema e tokens de código localizados em memória, sem execução Python/CI integral ou auditoria semântica final independente alegada; 12C–12E pendentes. Sem PR, merge, release ou Sprint 13.
+
+Catalog `d1d5b1cf76328591801b3fe105acdc059729c21a` · Schema `dfbd93140eb8ec5905a2fe0ad3e252bd2e833d8a` · Renderer `ca7c372c58ef2b67e7f54c0aa268bd36376fecd9` · Manifest `e51a3c2ae548bd2e3ddbfe71d490dc73fa92b3d1`.

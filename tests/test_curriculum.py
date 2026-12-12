@@ -40,7 +40,8 @@ class CurriculumTests(unittest.TestCase):
         actual = [e for m in self.published["modules"] for e in m["entries"]]
         self.assertEqual([e["id"] for e in actual if e["status"] == "published"],
                          [e["id"] for e in actual if e["moduleId"] in ("M00", "M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08")
-                          or e["id"] in ("m09.quiz-junior", "m09.quiz-mid", "m09.quiz-senior", "m09.challenges")])
+                          or e["id"] in ("m09.quiz-junior", "m09.quiz-mid", "m09.quiz-senior", "m09.challenges",
+                                      "m09.technical-questions")])
         self.assertEqual(self.published["status"], "in-progress")
 
     def test_negative_fixtures(self):
@@ -125,7 +126,7 @@ class CurriculumTests(unittest.TestCase):
 
     def test_published_trilingual_files(self):
         paths, contents = self.publication_data()
-        self.assertEqual(len(contents), 252)
+        self.assertEqual(len(contents), 255)
         self.assertEqual(validate_manifest(self.published, self.schema, paths, contents), [])
 
     def test_missing_published_locale_and_wrong_case(self):
@@ -150,7 +151,7 @@ class CurriculumTests(unittest.TestCase):
 
     def test_planned_collision_after_publication(self):
         paths, contents = self.publication_data()
-        planned = self.published["modules"][9]["entries"][4]["localizedPaths"]["en"]
+        planned = self.published["modules"][9]["entries"][5]["localizedPaths"]["en"]
         self.assertTrue(any("planned path already tracked" in e for e in
                             validate_manifest(self.published, self.schema, paths + [planned], contents)))
 
