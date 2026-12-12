@@ -729,6 +729,85 @@ class RealPinTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "^" + reason + "$"):
                     consumer.consume(self.repo, self.lock_file(lock, f"nested-negative-{index}.json"))
 
+    def test_reference_entity_extraction(self):
+        body = (
+            '<a id="a&amp;amp;b"></a><a href="#a&amp;amp;b">html</a>\n'
+            '<a name="n&amp;#38;b"></a><a href="#n&amp;#38;b">numeric</a>\n'
+            '[inline](#a&amp;amp;b) [full][ref] [ref][] [ref]\n'
+            '![image](&#76;ICENSE) <img src="&#76;ICENSE">\n'
+            '[![i](LICENSE "]]")](#a&amp;amp;b "\x60")\n'
+            '[percent](#p%2526q) <a id="p%26q"></a>\n\n'
+            '[ref]: #n&amp;#38;b "title"\n'
+        )
+        targets, anchors = consumer.document_references(
+            body, consumer.ReferenceBudget(deadline()))
+        self.assertCountEqual(targets, [
+            "#a&amp;b", "#n&#38;b", "#a&amp;b", "#n&#38;b",
+            "#n&#38;b", "#n&#38;b", "#n&#38;b", "LICENSE",
+            "LICENSE", "LICENSE", "#a&amp;b", "#p%2526q",
+        ])
+        self.assertEqual(anchors, {"a&amp;b", "n&#38;b", "p%26q"})
+        for literal, expected in (("&amp;", "amp"), ("&lt;", "lt"),
+                                  ("&#65;", "65"), ("&amp;amp;", "ampamp")):
+            with self.subTest(literal=literal):
+                targets, anchors = consumer.document_references(
+                    "# \x60" + literal + "\x60", consumer.ReferenceBudget(deadline()))
+                self.assertEqual(targets, [])
+                self.assertEqual(anchors, {expected})
+        self.assertEqual(consumer.document_references(
+            "# Text &amp; More", consumer.ReferenceBudget(deadline()))[1],
+            {"text--more"})
+
+    def test_reference_entity_positives_end_to_end(self):
+        raw = (
+            '# Fixture\n\n'
+            '<a id="a&amp;b"></a><a href="#a&amp;b">ordinary</a>\n'
+            '<a id="a&amp;amp;b"></a><a href="#a&amp;amp;b">nested</a>\n'
+            '<a name="n&amp;#38;b"></a><a href="#n&amp;#38;b">numeric nested</a>\n'
+            '<a id="num&#38;b"></a><a href="#num&#38;b">numeric</a>\n'
+            '<a id="p%26q"></a><a href="#p%2526q">percent literal</a>\n'
+            '<a href="#a%26b">percent</a>\n'
+            '[inline](#a&amp;amp;b) [full][ref] [ref][] [ref]\n'
+            '![image](&#76;ICENSE) <img src="&#76;ICENSE">\n'
+            '[path](%52EADME.md) <a href="%52EADME.md">path</a>\n'
+            '[![i](LICENSE "]]")](#a&amp;amp;b "\x60")\n\n'
+            '[ref]: #n&amp;#38;b "title"\n\n'
+            '# \x60&amp;\x60\n\n[code](#amp)\n\n'
+            '# \x60&lt;\x60\n\n[code](#lt)\n\n'
+            '# \x60&#65;\x60\n\n[code](#65)\n\n'
+            '# \x60&amp;amp;\x60\n\n[code](#ampamp)\n\n'
+            '# Text &amp; More\n\n[heading](#text--more)\n'
+        ).encode()
+        lock = self.synthetic("fixture-only.md", raw)
+        self.assertEqual(consumer.consume(self.repo, self.lock_file(lock, "entities-positive.json"))[0],
+                         EXPECTED[0] + 1)
+
+    def test_reference_entity_negatives_end_to_end(self):
+        anchor = "invalid local reference anchor"
+        path = "invalid local reference"
+        cases = (
+            ('<a id="a&amp;b"></a><a href="#a&amp;amp;b">jump</a>', anchor),
+            ('<a id="a&amp;b"></a><a href="#a&amp;#38;b">jump</a>', anchor),
+            ('<a id="a&amp;amp;b"></a><a href="#a&amp;b">jump</a>', anchor),
+            ('<a name="a&amp;b"></a>[jump](#a&amp;amp;b)', anchor),
+            ('<a id="a&amp;b"></a>[jump][ref]\n\n[ref]: #a&amp;amp;b', anchor),
+            ('<a id="a&amp;b"></a><a href="#a%2526b">jump</a>', anchor),
+            ('<a id="a&amp;b"></a><a href="#A%26b">jump</a>', anchor),
+            ('<img src="&amp;#76;ICENSE">', path),
+            ('![image](&amp;#76;ICENSE)', path),
+            ('[path](%2552EADME.md)', path),
+            ('<a href="README.md#%ZZ">jump</a>', path),
+            ('<a href="README.md&#9;">jump</a>', path),
+            ('[path](README.md&#9;)', path),
+            ('# \x60&#65;\x60\n\n[jump](#a)', anchor),
+            ('# \x60&amp;amp;\x60\n\n[jump](#amp)', anchor),
+        )
+        for index, (body, reason) in enumerate(cases):
+            with self.subTest(index=index):
+                lock = self.synthetic("fixture-only.md", ("# Fixture\n\n" + body + "\n").encode())
+                with self.assertRaisesRegex(ValueError, "^" + reason + "$"):
+                    consumer.consume(self.repo, self.lock_file(lock, f"entities-negative-{index}.json"))
+
     def test_supported_references_end_to_end(self):
         # Every local target exists in the pinned inventory; code examples are inert.
         raw = (

@@ -547,7 +547,11 @@ def reference_key(label):
 
 
 def destination(raw):
-    return raw[1:-1] if raw.startswith("<") and raw.endswith(">") else raw
+    """Normalize raw Markdown destinations once, before shared URL validation."""
+    raw = raw[1:-1] if raw.startswith("<") and raw.endswith(">") else raw
+    require(not any(ord(c) < 32 or ord(c) == 127 for c in raw),
+            "invalid local reference")
+    return unescape(raw)
 
 
 class ReferenceHTML(HTMLParser):
@@ -568,6 +572,7 @@ class ReferenceHTML(HTMLParser):
             if name in ACTIVE_ATTRIBUTES:
                 require((tag, name) in {("a", "href"), ("img", "src")} and bool(value),
                         "unsupported active HTML reference")
+                # HTMLParser has already decoded attribute entities once.
                 self.targets.append(value)
             require(not name.startswith("on") and name != "style", "unsupported active HTML attribute")
         require(tag not in {"script", "iframe", "object", "embed", "base", "link", "meta",
@@ -591,9 +596,10 @@ def heading_slug(value, definitions, literals):
 
     value = REFERENCE_LINK.sub(visible_reference, value)
     value = SHORT_REFERENCE.sub(lambda m: m[1] if reference_key(m[1]) in definitions else m[0], value)
-    # Restore only literal code text, never reinterpret it as Markdown.
+    # Normalize ordinary text only; code tokens retain their literal text.
+    value = unescape(value)
     value = re.sub(r"\0[0-9]+\0", lambda m: literals[m[0]], value)
-    value = unescape(value).strip().lower()
+    value = value.strip().lower()
     return "".join("-" if c == " " else c for c in value
                    if c in " -_" or unicodedata.category(c)[0] in "LMN")
 
@@ -716,9 +722,8 @@ def validate_references(root, contents, files, deadline):
     for source, (targets, _) in documents.items():
         for target in targets:
             remaining(deadline)
-            require(not any(ord(c) < 32 or ord(c) == 127 for c in target),
-                    "invalid local reference")
-            target = unescape(target)
+            # Both Markdown destinations and HTML attributes are already
+            # entity-normalized. Do not decode entities again here.
             require(target == target.strip() and not any(ord(c) < 32 or ord(c) == 127 for c in target),
                     "invalid local reference")
             parsed = urlsplit(target)
