@@ -108,7 +108,7 @@ class InterviewTests(unittest.TestCase):
         for mutate in (
             lambda e: e["m00.terminal-concepts"].__setitem__("status", "planned"),
             lambda e: e[ENTRY].__setitem__("status", "planned"),
-            lambda e: e["m09.mock-junior"].__setitem__("status", "published"),
+            lambda e: e["m09.mock-junior"].__setitem__("status", "planned"),
             lambda e: e[ENTRY]["localizedPaths"].__setitem__("es", "../README.es.md"),
             lambda e: e["m00.terminal-concepts"]["localizedPaths"].__setitem__("es", "/README.es.md"),
             lambda e: e["m00.terminal-concepts"]["localizedPaths"].__setitem__("es", e["m00.terminal-concepts"]["localizedPaths"]["en"]),

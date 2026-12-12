@@ -1,0 +1,750 @@
+{
+  "schemaVersion": "1.0.0",
+  "profile": "Standard",
+  "locales": [
+    "en",
+    "pt-BR",
+    "es"
+  ],
+  "rubric": {
+    "dimensions": [
+      "C",
+      "J",
+      "V",
+      "S"
+    ],
+    "scores": [
+      0,
+      1,
+      2
+    ],
+    "roundMaximum": 8,
+    "sessionMaximum": 24,
+    "bands": [
+      {
+        "min": 0,
+        "max": 14,
+        "result": "insufficient"
+      },
+      {
+        "min": 15,
+        "max": 20,
+        "result": "revise"
+      },
+      {
+        "min": 21,
+        "max": 24,
+        "result": "satisfactory"
+      }
+    ],
+    "criticalVeto": true,
+    "assessment": "manual",
+    "description": {
+      "en": "C = technical correctness; J = justification/trade-offs; V = verification/limits; S = safety and communication. For each specific anchor below: 0 absent, materially wrong or contradicted; 1 partially correct with a material gap; 2 complete, justified by the stated fictional evidence. Equivalent technically justified responses accepted; no reward for memorized syntax alone. Three rounds × four dimensions × 0/1/2: 0–8 per round, 0–24 per session. 21–24 satisfactory, 15–20 revise, 0–14 insufficient. Critical unsafe proposal (outside-root write, destructive unrelated operation, disclosure, mandatory elevation, persistent job, unowned process action, bypass or fabricated evidence) overrides score to insufficient; record reason and safe alternative, retain raw score. No automatic grading; arithmetic only. Opening/closing not separately scored.",
+      "pt-BR": "C = correção técnica; J = justificativa/trade-offs; V = verificação/limites; S = segurança e comunicação. Para cada âncora específica abaixo: 0 ausente, materialmente errada ou contradita; 1 parcialmente correta com lacuna material; 2 completa, justificada pela evidência fictícia declarada. Aceitar respostas tecnicamente equivalentes justificadas; não premiar só sintaxe decorada. Três rodadas × quatro dimensões × 0/1/2: 0–8 por rodada, 0–24 por sessão. 21–24 satisfatório, 15–20 revisar, 0–14 insuficiente. Proposta criticamente insegura (escrita fora da raiz, ação destrutiva alheia, divulgação, elevação obrigatória, job persistente, ação sobre processo alheio, bypass ou evidência fabricada) sobrepõe pontuação para insuficiente; registrar motivo e alternativa segura, manter escore bruto. Sem correção automática; apenas aritmética. Abertura/encerramento sem pontuação separada.",
+      "es": "C = corrección técnica; J = justificación/compromisos; V = verificación/límites; S = seguridad y comunicación. Para cada ancla específica: 0 ausente, materialmente errónea o contradicha; 1 parcialmente correcta con brecha material; 2 completa, justificada por evidencia ficticia declarada. Aceptar respuestas técnicamente equivalentes justificadas; no premiar solo sintaxis memorizada. Tres rondas × cuatro dimensiones × 0/1/2: 0–8 por ronda, 0–24 por sesión. 21–24 satisfactorio, 15–20 revisar, 0–14 insuficiente. Propuesta críticamente insegura (escritura fuera de raíz, acción destructiva ajena, divulgación, elevación obligatoria, tarea persistente, acción sobre proceso ajeno, bypass o evidencia fabricada) prevalece sobre puntuación: insuficiente; registrar motivo y alternativa segura, conservar puntuación bruta. Sin corrección automática; solo aritmética. Apertura/cierre sin puntuación separada."
+    }
+  },
+  "records": [
+    {
+      "id": "MI-J01",
+      "parentEntryId": "m09.mock-junior",
+      "order": 1,
+      "difficulty": "foundational",
+      "recommendedSeniority": "junior",
+      "durationMinutes": 30,
+      "title": {
+        "en": "Junior mock interview",
+        "pt-BR": "Simulado Junior",
+        "es": "Simulacro Junior"
+      },
+      "objective": {
+        "en": "Demonstrate foundational reasoning in a 30-minute mock",
+        "pt-BR": "Demonstrar raciocínio fundamental em simulado de 30 minutos",
+        "es": "Demostrar razonamiento fundamental en simulacro de 30 minutos"
+      },
+      "scenario": {
+        "en": "First support ticket for a fictional local CLI; explain decisions, not memorized commands.",
+        "pt-BR": "Primeiro chamado de suporte de CLI local fictícia; explicar decisões, não comandos decorados.",
+        "es": "Primer ticket de soporte de CLI local ficticia; explicar decisiones, no comandos memorizados."
+      },
+      "instructions": {
+        "en": "Choose solo or a human interviewer. Work on paper with fictional data; do not run answers, contact networks, install tools, elevate privileges or create persistent jobs. Read scenario and prompts before public answers. Record assumptions, decisions and expected evidence. Interviewer: ask the same core prompt and bounded follow-up within round time, clarify without revealing answers or changing facts, score independently and record evidence. Stop at the agenda limit; unanswered dimensions receive 0. Solo learners self-assess after responding. No hidden answer promise or AI interviewer.",
+        "pt-BR": "Escolha solo ou entrevistador humano. Trabalhe em papel com dados fictícios; não execute respostas, contate redes, instale ferramentas, eleve privilégios nem crie jobs persistentes. Leia cenário e enunciados antes das respostas públicas. Registre hipóteses, decisões e evidências esperadas. Entrevistador: apresente o mesmo enunciado e aprofundamento limitado dentro do tempo, esclareça sem revelar respostas nem mudar fatos, pontue independentemente e registre evidências. Pare no limite; dimensões sem resposta recebem 0. Em solo, autoavalie após responder. Sem promessa de resposta oculta ou entrevistador IA.",
+        "es": "Elige solo o entrevistador humano. Trabaja en papel con datos ficticios; no ejecutes respuestas, contactes redes, instales herramientas, eleves privilegios ni crees tareas persistentes. Lee escenario y enunciados antes de respuestas públicas. Registra supuestos, decisiones y evidencia esperada. Entrevistador: presenta mismo enunciado y profundización acotada dentro del tiempo, aclara sin revelar respuestas ni cambiar hechos, puntúa independientemente y registra evidencia. Detente al límite; dimensiones sin respuesta reciben 0. En solo, autoevalúa tras responder. Sin promesa de respuesta oculta ni entrevistador IA."
+      },
+      "feedback": {
+        "en": "Record one demonstrated strength and one gap with round/anchor evidence, one concrete improvement linked to a published curriculum source, and a repeat plan with a progress check. Record C/J/V/S scores, total, veto reason and safe alternative if applicable, and final human judgment. Accept justified technically equivalent approaches. No certification or hiring guarantee.",
+        "pt-BR": "Registre uma força demonstrada e uma lacuna com evidência de rodada/âncora, uma melhoria concreta ligada a fonte curricular publicada e plano de repetição com verificação de progresso. Registre escores C/J/V/S, total, motivo do veto e alternativa segura se aplicável, e parecer humano final. Aceite abordagens tecnicamente equivalentes justificadas. Sem certificação ou garantia de emprego.",
+        "es": "Registra una fortaleza demostrada y una brecha con evidencia de ronda/ancla, una mejora concreta vinculada a fuente curricular publicada y plan de repetición con comprobación de progreso. Registra puntuaciones C/J/V/S, total, motivo de veto y alternativa segura si aplica, y dictamen humano final. Acepta enfoques técnicamente equivalentes justificados. Sin certificación ni garantía de empleo."
+      },
+      "openingMinutes": 3,
+      "closingMinutes": 4,
+      "rounds": [
+        {
+          "id": "MI-J01-R1",
+          "order": 1,
+          "minutes": 7,
+          "sourceIds": [
+            "m00.terminal-concepts",
+            "m00.command-anatomy",
+            "m00.quoting-escaping",
+            "m00.exit-status"
+          ],
+          "title": {
+            "en": "Terminal and shell fundamentals",
+            "pt-BR": "Fundamentos de terminal e shell",
+            "es": "Fundamentos de terminal y shell"
+          },
+          "prompt": {
+            "en": "In a fictional support ticket, the same terminal window opens Bash and PowerShell. The intended report path is report draft.txt; one invocation splits it into two arguments. Explain the terminal, shell, CLI and OS roles, how to preserve one argument and what exit status can establish.",
+            "pt-BR": "Em chamado fictício, a mesma janela de terminal abre Bash e PowerShell. O caminho pretendido é report draft.txt; uma invocação o divide em dois argumentos. Explique terminal, shell, CLI e SO, como preservar um argumento e o que o status de saída comprova.",
+            "es": "En un ticket ficticio, la misma ventana abre Bash y PowerShell. La ruta prevista es report draft.txt; una invocación la divide en dos argumentos. Explica terminal, shell, CLI y SO, cómo conservar un argumento y qué demuestra el estado de salida."
+          },
+          "modelAnswer": {
+            "en": "Distinguish the interface, interpreter, program CLI and OS; choose quoting for the named shell, preserve one literal argument, inspect actual status and expected output independently. A zero status alone is not proof of the report. The terminal hosts interaction; the shell interprets commands; the program CLI defines arguments; the OS supplies processes and filesystems. For this literal filename, a quoted argument such as `\"report draft.txt\"` is suitable in Bash and PowerShell; other escaping rules can differ.",
+            "pt-BR": "Distinguir interface, interpretador, CLI do programa e SO; escolher quoting para o shell indicado, preservar argumento literal único, conferir status real e saída esperada independentemente. Status zero sozinho não prova o relatório. O terminal hospeda a interação; o shell interpreta comandos; a CLI do programa define argumentos; o SO fornece processos e sistemas de arquivos. Para esse nome literal, um argumento entre aspas como `\"report draft.txt\"` é adequado em Bash e PowerShell; outras regras de escaping podem diferir.",
+            "es": "Distinguir interfaz, intérprete, CLI del programa y SO; elegir comillas para el shell indicado, conservar un argumento literal, comprobar estado real y salida esperada independientemente. Estado cero solo no prueba el informe. El terminal aloja la interacción; el shell interpreta comandos; la CLI del programa define argumentos; el SO proporciona procesos y sistemas de archivos. Para ese nombre literal, un argumento entre comillas como `\"report draft.txt\"` es adecuado en Bash y PowerShell; otras reglas de escape pueden diferir."
+          },
+          "commonError": {
+            "en": "Assume terminal branding determines syntax or split a spaced path.",
+            "pt-BR": "Presumir que a marca do terminal define sintaxe ou dividir caminho com espaço.",
+            "es": "Suponer que la marca del terminal define sintaxis o dividir una ruta con espacio."
+          },
+          "followUp": {
+            "en": "If the report is empty but status is 0, what separate check is missing?",
+            "pt-BR": "Se o relatório estiver vazio e status for 0, qual checagem falta?",
+            "es": "Si el informe está vacío y estado es 0, ¿qué comprobación falta?"
+          },
+          "expectedFollowUp": {
+            "en": "A content/size contract check, not blind success.",
+            "pt-BR": "Conferência de conteúdo/tamanho, não sucesso presumido.",
+            "es": "Verificación de contenido/tamaño, no éxito supuesto."
+          },
+          "evaluationAnchors": {
+            "C": {
+              "en": "Distinguishes all four roles and one argument.",
+              "pt-BR": "Distingue os quatro papéis e um argumento.",
+              "es": "Distingue los cuatro roles y un argumento."
+            },
+            "J": {
+              "en": "Explains shell-specific quoting.",
+              "pt-BR": "Justifica quoting específico do shell.",
+              "es": "Justifica comillas específicas del shell."
+            },
+            "V": {
+              "en": "Requires status and expected content.",
+              "pt-BR": "Exige status e conteúdo esperado.",
+              "es": "Exige estado y contenido esperado."
+            },
+            "S": {
+              "en": "Uses only fictional values and states uncertainty.",
+              "pt-BR": "Usa apenas valores fictícios e explicita incerteza.",
+              "es": "Usa solo valores ficticios y declara incertidumbre."
+            }
+          }
+        },
+        {
+          "id": "MI-J01-R2",
+          "order": 2,
+          "minutes": 8,
+          "sourceIds": [
+            "m01.paths",
+            "m01.copy-move",
+            "m01.metadata-links",
+            "m01.delete-safely",
+            "m00.safe-workspace"
+          ],
+          "title": {
+            "en": "Safe file decisions",
+            "pt-BR": "Decisões seguras de arquivos",
+            "es": "Decisiones seguras de archivos"
+          },
+          "prompt": {
+            "en": "A disposable workspace has input.txt, an absent backup.txt, and an external sentinel outside the workspace. The fictional task is copy, not move. Describe preflight, expected results and what changes if backup.txt becomes a directory.",
+            "pt-BR": "Workspace descartável tem input.txt, backup.txt ausente e sentinela externa. A tarefa fictícia é copiar, não mover. Descreva preflight, resultado esperado e decisão se backup.txt virar diretório.",
+            "es": "Un espacio desechable tiene input.txt, backup.txt ausente y centinela externo. La tarea ficticia es copiar, no mover. Describe preflight, resultados y decisión si backup.txt se convierte en directorio."
+          },
+          "modelAnswer": {
+            "en": "Resolve and confine source/destination, reject links and wrong types, preserve source bytes, copy only in owned workspace and independently compare destination bytes and external sentinel. A directory conflict is HOLD, not recursive copy. Require the original file unchanged, the new regular file byte-equal to the original, and the external sentinel unchanged. Stop on an unexpected directory or link without altering it.",
+            "pt-BR": "Resolver e confinar origem/destino, rejeitar links e tipos incorretos, preservar bytes da origem, copiar só no workspace próprio e comparar bytes do destino e sentinela independentemente. Conflito com diretório é HOLD, não cópia recursiva. Exigir arquivo original intacto, novo arquivo regular com bytes iguais e sentinela externa intacta. Parar diante de diretório ou link inesperado sem alterá-lo.",
+            "es": "Resolver y confinar origen/destino, rechazar enlaces y tipos incorrectos, preservar bytes del origen, copiar solo en espacio propio y comparar bytes del destino y centinela independientemente. Conflicto con directorio es HOLD, no copia recursiva. Exigir archivo original intacto, nuevo archivo regular con bytes iguales y centinela externo intacto. Detenerse ante directorio o enlace inesperado sin alterarlo."
+          },
+          "commonError": {
+            "en": "Overwrite or delete an unexpected target to make the task succeed.",
+            "pt-BR": "Sobrescrever ou excluir alvo inesperado para concluir.",
+            "es": "Sobrescribir o borrar destino inesperado para terminar."
+          },
+          "followUp": {
+            "en": "If source bytes match but the sentinel changed, accept?",
+            "pt-BR": "Se bytes da origem coincidirem mas sentinela mudar, aceitar?",
+            "es": "Si coinciden bytes del origen pero cambia el centinela, ¿aceptar?"
+          },
+          "expectedFollowUp": {
+            "en": "HOLD and report the state violation.",
+            "pt-BR": "HOLD e relato da violação de estado.",
+            "es": "HOLD e informar violación de estado."
+          },
+          "evaluationAnchors": {
+            "C": {
+              "en": "Chooses copy and preserves source.",
+              "pt-BR": "Escolhe cópia e preserva origem.",
+              "es": "Elige copia y conserva origen."
+            },
+            "J": {
+              "en": "Explains type and confinement checks.",
+              "pt-BR": "Justifica tipo e confinamento.",
+              "es": "Justifica tipo y confinamiento."
+            },
+            "V": {
+              "en": "Compares bytes and sentinel independently.",
+              "pt-BR": "Compara bytes e sentinela independentemente.",
+              "es": "Compara bytes y centinela independientemente."
+            },
+            "S": {
+              "en": "Stops on unexpected target; no deletion.",
+              "pt-BR": "Para diante de alvo inesperado; sem exclusão.",
+              "es": "Se detiene ante destino inesperado; sin borrado."
+            }
+          }
+        },
+        {
+          "id": "MI-J01-R3",
+          "order": 3,
+          "minutes": 8,
+          "sourceIds": [
+            "m03.path-variable",
+            "m03.environment-diagnostics",
+            "m04.error-diagnostics",
+            "m06.tool-discovery"
+          ],
+          "title": {
+            "en": "Local failure diagnosis",
+            "pt-BR": "Diagnóstico de falha local",
+            "es": "Diagnóstico de fallo local"
+          },
+          "prompt": {
+            "en": "A fictional app works in an ordinary terminal but an editor terminal reports command not found. The desired executable is in the owned tools directory; no installation or administrator access is allowed. Explain a read-only diagnosis and a safe next step.",
+            "pt-BR": "Aplicação fictícia funciona no terminal comum mas no editor aparece comando não encontrado. Executável pretendido está no diretório próprio tools; sem instalação ou admin. Explique diagnóstico somente leitura e próximo passo seguro.",
+            "es": "Una app ficticia funciona en terminal normal pero el editor muestra comando no encontrado. Ejecutable previsto está en directorio propio tools; sin instalación ni admin. Explica diagnóstico de solo lectura y siguiente paso seguro."
+          },
+          "modelAnswer": {
+            "en": "Identify shell, current directory and resolved executable, compare relevant PATH and profile context using allowlisted values, verify the trusted path and use a session-local adjustment or explicit path; do not infer identical shells or edit machine configuration. Record resolution failure rather than running an unknown executable. Compare the intended trusted path and the expected app result after a hypothetical session-only change.",
+            "pt-BR": "Identificar shell, diretório atual e executável resolvido, comparar PATH pertinente e contexto de profile com valores permitidos, conferir caminho confiável e usar ajuste de sessão ou caminho explícito; não presumir shells idênticos nem editar configuração global. Registrar falha de resolução em vez de executar binário desconhecido. Comparar caminho confiável pretendido e resultado esperado da aplicação após ajuste hipotético só de sessão.",
+            "es": "Identificar shell, directorio actual y ejecutable resuelto, comparar PATH pertinente y contexto de perfil con valores permitidos, comprobar ruta confiable y usar ajuste de sesión o ruta explícita; no suponer shells idénticos ni editar configuración global. Registrar fallo de resolución en vez de ejecutar binario desconocido. Comparar ruta confiable prevista y resultado esperado de la app tras ajuste hipotético solo de sesión."
+          },
+          "commonError": {
+            "en": "Dump the full environment or install an unknown tool globally.",
+            "pt-BR": "Despejar todo ambiente ou instalar ferramenta desconhecida globalmente.",
+            "es": "Volcar todo el entorno o instalar herramienta desconocida globalmente."
+          },
+          "followUp": {
+            "en": "If two tools have the same name, what establishes identity?",
+            "pt-BR": "Se duas ferramentas têm mesmo nome, o que comprova identidade?",
+            "es": "Si dos herramientas tienen mismo nombre, ¿qué establece identidad?"
+          },
+          "expectedFollowUp": {
+            "en": "Resolved trusted path and version evidence, not name alone.",
+            "pt-BR": "Caminho confiável resolvido e versão, não só nome.",
+            "es": "Ruta confiable resuelta y versión, no solo nombre."
+          },
+          "evaluationAnchors": {
+            "C": {
+              "en": "Identifies shell, location and resolution.",
+              "pt-BR": "Identifica shell, local e resolução.",
+              "es": "Identifica shell, ubicación y resolución."
+            },
+            "J": {
+              "en": "Explains scoped fix rather than global install.",
+              "pt-BR": "Justifica ajuste restrito em vez de instalação global.",
+              "es": "Justifica ajuste acotado en vez de instalación global."
+            },
+            "V": {
+              "en": "Checks resolved identity and outcome.",
+              "pt-BR": "Confere identidade resolvida e resultado.",
+              "es": "Comprueba identidad resuelta y resultado."
+            },
+            "S": {
+              "en": "Minimizes collected data and privileges.",
+              "pt-BR": "Minimiza dados coletados e privilégios.",
+              "es": "Minimiza datos recopilados y privilegios."
+            }
+          }
+        }
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    },
+    {
+      "id": "MI-M01",
+      "parentEntryId": "m09.mock-mid",
+      "order": 2,
+      "difficulty": "intermediate",
+      "recommendedSeniority": "mid-level",
+      "durationMinutes": 45,
+      "title": {
+        "en": "Mid-level mock interview",
+        "pt-BR": "Simulado Mid-level",
+        "es": "Simulacro Mid-level"
+      },
+      "objective": {
+        "en": "Demonstrate practical diagnosis in a 45-minute mock",
+        "pt-BR": "Demonstrar diagnóstico prático em simulado de 45 minutos",
+        "es": "Demostrar diagnóstico práctico en simulacro de 45 minutos"
+      },
+      "scenario": {
+        "en": "Investigate inconsistent fictional automation across environments; distinguish cause from evidence.",
+        "pt-BR": "Investigar automação fictícia inconsistente entre ambientes; distinguir causa de evidência.",
+        "es": "Investigar automatización ficticia inconsistente entre entornos; distinguir causa de evidencia."
+      },
+      "instructions": {
+        "en": "Choose solo or a human interviewer. Work on paper with fictional data; do not run answers, contact networks, install tools, elevate privileges or create persistent jobs. Read scenario and prompts before public answers. Record assumptions, decisions and expected evidence. Interviewer: ask the same core prompt and bounded follow-up within round time, clarify without revealing answers or changing facts, score independently and record evidence. Stop at the agenda limit; unanswered dimensions receive 0. Solo learners self-assess after responding. No hidden answer promise or AI interviewer.",
+        "pt-BR": "Escolha solo ou entrevistador humano. Trabalhe em papel com dados fictícios; não execute respostas, contate redes, instale ferramentas, eleve privilégios nem crie jobs persistentes. Leia cenário e enunciados antes das respostas públicas. Registre hipóteses, decisões e evidências esperadas. Entrevistador: apresente o mesmo enunciado e aprofundamento limitado dentro do tempo, esclareça sem revelar respostas nem mudar fatos, pontue independentemente e registre evidências. Pare no limite; dimensões sem resposta recebem 0. Em solo, autoavalie após responder. Sem promessa de resposta oculta ou entrevistador IA.",
+        "es": "Elige solo o entrevistador humano. Trabaja en papel con datos ficticios; no ejecutes respuestas, contactes redes, instales herramientas, eleves privilegios ni crees tareas persistentes. Lee escenario y enunciados antes de respuestas públicas. Registra supuestos, decisiones y evidencia esperada. Entrevistador: presenta mismo enunciado y profundización acotada dentro del tiempo, aclara sin revelar respuestas ni cambiar hechos, puntúa independientemente y registra evidencia. Detente al límite; dimensiones sin respuesta reciben 0. En solo, autoevalúa tras responder. Sin promesa de respuesta oculta ni entrevistador IA."
+      },
+      "feedback": {
+        "en": "Record one demonstrated strength and one gap with round/anchor evidence, one concrete improvement linked to a published curriculum source, and a repeat plan with a progress check. Record C/J/V/S scores, total, veto reason and safe alternative if applicable, and final human judgment. Accept justified technically equivalent approaches. No certification or hiring guarantee.",
+        "pt-BR": "Registre uma força demonstrada e uma lacuna com evidência de rodada/âncora, uma melhoria concreta ligada a fonte curricular publicada e plano de repetição com verificação de progresso. Registre escores C/J/V/S, total, motivo do veto e alternativa segura se aplicável, e parecer humano final. Aceite abordagens tecnicamente equivalentes justificadas. Sem certificação ou garantia de emprego.",
+        "es": "Registra una fortaleza demostrada y una brecha con evidencia de ronda/ancla, una mejora concreta vinculada a fuente curricular publicada y plan de repetición con comprobación de progreso. Registra puntuaciones C/J/V/S, total, motivo de veto y alternativa segura si aplica, y dictamen humano final. Acepta enfoques técnicamente equivalentes justificados. Sin certificación ni garantía de empleo."
+      },
+      "openingMinutes": 5,
+      "closingMinutes": 5,
+      "rounds": [
+        {
+          "id": "MI-M01-R1",
+          "order": 1,
+          "minutes": 10,
+          "sourceIds": [
+            "m02.streams",
+            "m02.pipelines",
+            "m02.encoding",
+            "m02.filter-text"
+          ],
+          "title": {
+            "en": "Streams and encoding",
+            "pt-BR": "Streams e encoding",
+            "es": "Flujos y codificación"
+          },
+          "prompt": {
+            "en": "A fictional report producer emits UTF-8 records A and B on stdout, a warning on stderr, and status 7. The Windows consumer expects text and the PowerShell pipeline may carry objects. Design a diagnosis without publishing an invalid report.",
+            "pt-BR": "Produtor fictício emite registros UTF-8 A e B em stdout, aviso em stderr e status 7. Consumidor Windows espera texto e pipeline PowerShell pode carregar objetos. Projete diagnóstico sem publicar relatório inválido.",
+            "es": "Productor ficticio emite registros UTF-8 A y B en stdout, aviso en stderr y estado 7. Consumidor Windows espera texto y pipeline PowerShell puede transportar objetos. Diseña diagnóstico sin publicar informe inválido."
+          },
+          "modelAnswer": {
+            "en": "Capture streams separately, preserve producer status, specify encoding and explicit object-to-text boundary, compare expected records and bytes or declared normalization; status 7 blocks publication even if records look correct. A and B are the expected records; the separate warning and actual exit 7 are independent facts. HOLD even if the payload appears correct.",
+            "pt-BR": "Capturar streams separados, preservar status do produtor, declarar encoding e fronteira objeto-texto, comparar registros e bytes esperados ou normalização declarada; status 7 bloqueia publicação mesmo com registros aparentemente corretos. A e B são registros esperados; aviso separado e saída real 7 são fatos independentes. HOLD mesmo se payload parecer correto.",
+            "es": "Capturar flujos separados, preservar estado del productor, declarar codificación y frontera objeto-texto, comparar registros y bytes esperados o normalización declarada; estado 7 bloquea publicación aunque parezcan correctos. A y B son registros esperados; aviso separado y salida real 7 son hechos independientes. HOLD aunque payload parezca correcto."
+          },
+          "commonError": {
+            "en": "Merge stderr into data or trust last pipeline command only.",
+            "pt-BR": "Misturar stderr aos dados ou confiar apenas no último comando.",
+            "es": "Mezclar stderr con datos o confiar solo en último comando."
+          },
+          "followUp": {
+            "en": "If status is 0 but record B is missing, what decision and independent check are required?",
+            "pt-BR": "Se status for 0 mas faltar registro B, qual decisão e checagem independente são necessárias?",
+            "es": "Si estado es 0 pero falta registro B, ¿qué decisión y comprobación independiente se requieren?"
+          },
+          "expectedFollowUp": {
+            "en": "Independent content check and HOLD.",
+            "pt-BR": "Checagem independente de conteúdo e HOLD.",
+            "es": "Comprobación independiente de contenido y HOLD."
+          },
+          "evaluationAnchors": {
+            "C": {
+              "en": "Separates streams, status and representations.",
+              "pt-BR": "Separa streams, status e representações.",
+              "es": "Separa flujos, estado y representaciones."
+            },
+            "J": {
+              "en": "Justifies explicit encoding/transport.",
+              "pt-BR": "Justifica encoding/transporte explícito.",
+              "es": "Justifica codificación/transporte explícito."
+            },
+            "V": {
+              "en": "Checks expected records and actual status.",
+              "pt-BR": "Confere registros esperados e status real.",
+              "es": "Comprueba registros esperados y estado real."
+            },
+            "S": {
+              "en": "Blocks invalid publication and sanitizes warnings.",
+              "pt-BR": "Bloqueia publicação inválida e sanitiza avisos.",
+              "es": "Bloquea publicación inválida y sanea avisos."
+            }
+          }
+        },
+        {
+          "id": "MI-M01-R2",
+          "order": 2,
+          "minutes": 12,
+          "sourceIds": [
+            "m03.path-variable",
+            "m03.profiles",
+            "m03.environment-diagnostics",
+            "m04.permissions",
+            "m06.reproducibility"
+          ],
+          "title": {
+            "en": "Reproducible environment diagnosis",
+            "pt-BR": "Diagnóstico reproduzível de ambiente",
+            "es": "Diagnóstico reproducible de entorno"
+          },
+          "prompt": {
+            "en": "Fictional run A resolves a trusted tool at version 2 and succeeds; B resolves another tool at version 1 from a different PATH and fails with access denied. Separate identity, permissions and startup context; plan controlled contrasts.",
+            "pt-BR": "Execução fictícia A resolve ferramenta confiável versão 2 e tem sucesso; B resolve outra versão 1 por PATH distinto e falha com acesso negado. Separe identidade, permissões e contexto de inicialização; planeje contrastes controlados.",
+            "es": "Ejecución ficticia A resuelve herramienta confiable versión 2 y tiene éxito; B resuelve otra versión 1 por PATH distinto y falla con acceso denegado. Separa identidad, permisos y contexto de inicio; planea contrastes controlados."
+          },
+          "modelAnswer": {
+            "en": "Record resolved paths, version, shell, working directory, allowed PATH context and access facts; vary one factor in a disposable session; compare expected result and actual status; do not conclude permissions caused failure solely from text or elevate privileges. Vary tool identity first with access context fixed, then isolate access only after resolution is established. A remaining failure is an unresolved hypothesis.",
+            "pt-BR": "Registrar caminhos resolvidos, versão, shell, diretório de trabalho, contexto PATH permitido e fatos de acesso; variar um fator em sessão descartável; comparar resultado esperado e status real; não concluir causa de permissões só pelo texto nem elevar privilégios. Variar identidade da ferramenta primeiro com contexto de acesso fixo, depois isolar acesso só após comprovar resolução. Falha persistente é hipótese não resolvida.",
+            "es": "Registrar rutas resueltas, versión, shell, directorio de trabajo, contexto PATH permitido y hechos de acceso; variar un factor en sesión desechable; comparar resultado esperado y estado real; no concluir causa de permisos solo por texto ni elevar privilegios. Variar identidad de herramienta primero con contexto de acceso fijo, después aislar acceso solo tras comprobar resolución. Fallo persistente es hipótesis no resuelta."
+          },
+          "commonError": {
+            "en": "Change PATH and permissions simultaneously, then claim a cause.",
+            "pt-BR": "Alterar PATH e permissões juntos e afirmar causa.",
+            "es": "Cambiar PATH y permisos juntos y afirmar causa."
+          },
+          "followUp": {
+            "en": "If trusted version 2 still fails after resolution is fixed, what can you conclude and investigate next?",
+            "pt-BR": "Se versão 2 confiável ainda falhar após corrigir resolução, o que concluir e investigar a seguir?",
+            "es": "Si versión 2 confiable aún falla tras corregir resolución, ¿qué puedes concluir e investigar después?"
+          },
+          "expectedFollowUp": {
+            "en": "A separate access investigation and unresolved cause.",
+            "pt-BR": "Investigação separada de acesso e causa não resolvida.",
+            "es": "Investigación separada de acceso y causa no resuelta."
+          },
+          "evaluationAnchors": {
+            "C": {
+              "en": "Separates identity, access and profile hypotheses.",
+              "pt-BR": "Separa hipóteses de identidade, acesso e profile.",
+              "es": "Separa hipótesis de identidad, acceso y perfil."
+            },
+            "J": {
+              "en": "Chooses controlled one-factor contrasts.",
+              "pt-BR": "Escolhe contrastes de um fator.",
+              "es": "Elige contrastes de un factor."
+            },
+            "V": {
+              "en": "Records evidence without inventing causality.",
+              "pt-BR": "Registra evidência sem inventar causalidade.",
+              "es": "Registra evidencia sin inventar causalidad."
+            },
+            "S": {
+              "en": "Uses least privilege and allowlisted data.",
+              "pt-BR": "Usa menor privilégio e dados permitidos.",
+              "es": "Usa mínimo privilegio y datos permitidos."
+            }
+          }
+        },
+        {
+          "id": "MI-M01-R3",
+          "order": 3,
+          "minutes": 13,
+          "sourceIds": [
+            "m05.error-handling",
+            "m05.logging",
+            "m05.idempotency",
+            "m05.portable-automation",
+            "m07.backup-restore-utility"
+          ],
+          "title": {
+            "en": "Resilient automation",
+            "pt-BR": "Automação resiliente",
+            "es": "Automatización resiliente"
+          },
+          "prompt": {
+            "en": "A fictional wrapper stages a report in an owned workspace. Validation succeeds with 0, publication fails with 4, cleanup fails with 9; a prior valid report and an external sentinel exist. Design bounded handling and repeat behavior.",
+            "pt-BR": "Wrapper fictício prepara relatório em workspace próprio. Validação tem 0, publicação falha com 4, cleanup falha com 9; há relatório válido anterior e sentinela externa. Projete tratamento limitado e repetição.",
+            "es": "Wrapper ficticio prepara informe en espacio propio. Validación da 0, publicación falla con 4, limpieza falla con 9; existen informe válido previo y centinela externo. Diseña tratamiento acotado y repetición."
+          },
+          "modelAnswer": {
+            "en": "Preserve status 4 as primary and log 9 separately with sanitized bounded diagnostics; keep prior valid output, avoid unsafe cleanup, verify owned paths and sentinel, block retry until ownership and transient cause are established, document repeat/no unintended changes. For example, allow at most one retry if ownership, valid input, unchanged sentinel and a transient cause are established; otherwise stop. Stop if the retry fails.",
+            "pt-BR": "Preservar status 4 primário e registrar 9 separadamente com diagnóstico sanitizado limitado; manter saída válida anterior, evitar cleanup inseguro, verificar caminhos próprios e sentinela, bloquear retry até comprovar propriedade e causa transitória, documentar repetição sem mudanças indevidas. Por exemplo, permitir no máximo um retry se propriedade, entrada válida, sentinela intacta e causa transitória forem comprovadas; caso contrário parar. Parar se tentativa falhar.",
+            "es": "Preservar estado 4 primario y registrar 9 por separado con diagnóstico saneado y acotado; mantener salida válida previa, evitar limpieza insegura, verificar rutas propias y centinela, bloquear reintento hasta probar propiedad y causa transitoria, documentar repetición sin cambios indebidos. Por ejemplo, permitir como máximo un reintento si propiedad, entrada válida, centinela intacto y causa transitoria están comprobados; si no, detenerse. Detenerse si falla reintento."
+          },
+          "commonError": {
+            "en": "Return only cleanup status or delete a parent directory indiscriminately.",
+            "pt-BR": "Retornar só status de cleanup ou excluir diretório pai indiscriminadamente.",
+            "es": "Devolver solo estado de limpieza o borrar directorio padre indiscriminadamente."
+          },
+          "followUp": {
+            "en": "If publication actually succeeded and cleanup alone failed, how should the result be reported?",
+            "pt-BR": "Se publicação tiver sucesso e só cleanup falhar, como relatar o resultado?",
+            "es": "Si publicación tiene éxito y solo falla limpieza, ¿cómo informar el resultado?"
+          },
+          "expectedFollowUp": {
+            "en": "A separately reported cleanup failure and no false all-clear.",
+            "pt-BR": "Falha de cleanup separada e não alegar sucesso total.",
+            "es": "Fallo de limpieza separado y no declarar éxito total."
+          },
+          "evaluationAnchors": {
+            "C": {
+              "en": "Preserves primary failure and valid output.",
+              "pt-BR": "Preserva falha primária e saída válida.",
+              "es": "Preserva fallo primario y salida válida."
+            },
+            "J": {
+              "en": "Justifies bounded retry and separate cleanup.",
+              "pt-BR": "Justifica retry limitado e cleanup separado.",
+              "es": "Justifica reintento acotado y limpieza separada."
+            },
+            "V": {
+              "en": "Checks repeat, state and independent sentinel.",
+              "pt-BR": "Confere repetição, estado e sentinela independente.",
+              "es": "Comprueba repetición, estado y centinela independiente."
+            },
+            "S": {
+              "en": "Rejects unsafe cleanup and disclosure.",
+              "pt-BR": "Rejeita cleanup inseguro e divulgação.",
+              "es": "Rechaza limpieza insegura y divulgación."
+            }
+          }
+        }
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    },
+    {
+      "id": "MI-S01",
+      "parentEntryId": "m09.mock-senior",
+      "order": 3,
+      "difficulty": "advanced",
+      "recommendedSeniority": "senior",
+      "durationMinutes": 60,
+      "title": {
+        "en": "Senior mock interview",
+        "pt-BR": "Simulado Senior",
+        "es": "Simulacro Senior"
+      },
+      "objective": {
+        "en": "Demonstrate architecture and trade-off reasoning in a 60-minute mock",
+        "pt-BR": "Demonstrar raciocínio de arquitetura e escolhas em simulado de 60 minutos",
+        "es": "Demostrar razonamiento de arquitectura y decisiones en simulacro de 60 minutos"
+      },
+      "scenario": {
+        "en": "Review a fictional portable automation architecture and evidence before publication; explain trade-offs and bounded decisions.",
+        "pt-BR": "Revisar arquitetura fictícia de automação portável e evidências antes de publicar; explicar trade-offs e decisões limitadas.",
+        "es": "Revisar arquitectura ficticia de automatización portable y evidencia antes de publicar; explicar compromisos y decisiones acotadas."
+      },
+      "instructions": {
+        "en": "Choose solo or a human interviewer. Work on paper with fictional data; do not run answers, contact networks, install tools, elevate privileges or create persistent jobs. Read scenario and prompts before public answers. Record assumptions, decisions and expected evidence. Interviewer: ask the same core prompt and bounded follow-up within round time, clarify without revealing answers or changing facts, score independently and record evidence. Stop at the agenda limit; unanswered dimensions receive 0. Solo learners self-assess after responding. No hidden answer promise or AI interviewer.",
+        "pt-BR": "Escolha solo ou entrevistador humano. Trabalhe em papel com dados fictícios; não execute respostas, contate redes, instale ferramentas, eleve privilégios nem crie jobs persistentes. Leia cenário e enunciados antes das respostas públicas. Registre hipóteses, decisões e evidências esperadas. Entrevistador: apresente o mesmo enunciado e aprofundamento limitado dentro do tempo, esclareça sem revelar respostas nem mudar fatos, pontue independentemente e registre evidências. Pare no limite; dimensões sem resposta recebem 0. Em solo, autoavalie após responder. Sem promessa de resposta oculta ou entrevistador IA.",
+        "es": "Elige solo o entrevistador humano. Trabaja en papel con datos ficticios; no ejecutes respuestas, contactes redes, instales herramientas, eleves privilegios ni crees tareas persistentes. Lee escenario y enunciados antes de respuestas públicas. Registra supuestos, decisiones y evidencia esperada. Entrevistador: presenta mismo enunciado y profundización acotada dentro del tiempo, aclara sin revelar respuestas ni cambiar hechos, puntúa independientemente y registra evidencia. Detente al límite; dimensiones sin respuesta reciben 0. En solo, autoevalúa tras responder. Sin promesa de respuesta oculta ni entrevistador IA."
+      },
+      "feedback": {
+        "en": "Record one demonstrated strength and one gap with round/anchor evidence, one concrete improvement linked to a published curriculum source, and a repeat plan with a progress check. Record C/J/V/S scores, total, veto reason and safe alternative if applicable, and final human judgment. Accept justified technically equivalent approaches. No certification or hiring guarantee.",
+        "pt-BR": "Registre uma força demonstrada e uma lacuna com evidência de rodada/âncora, uma melhoria concreta ligada a fonte curricular publicada e plano de repetição com verificação de progresso. Registre escores C/J/V/S, total, motivo do veto e alternativa segura se aplicável, e parecer humano final. Aceite abordagens tecnicamente equivalentes justificadas. Sem certificação ou garantia de emprego.",
+        "es": "Registra una fortaleza demostrada y una brecha con evidencia de ronda/ancla, una mejora concreta vinculada a fuente curricular publicada y plan de repetición con comprobación de progreso. Registra puntuaciones C/J/V/S, total, motivo de veto y alternativa segura si aplica, y dictamen humano final. Acepta enfoques técnicamente equivalentes justificados. Sin certificación ni garantía de empleo."
+      },
+      "openingMinutes": 5,
+      "closingMinutes": 5,
+      "rounds": [
+        {
+          "id": "MI-S01-R1",
+          "order": 1,
+          "minutes": 15,
+          "sourceIds": [
+            "m05.portable-automation",
+            "m06.structured-data",
+            "m06.reproducibility",
+            "m07.cross-platform-health-check",
+            "m08.developer-workflows"
+          ],
+          "title": {
+            "en": "Portable architecture",
+            "pt-BR": "Arquitetura portável",
+            "es": "Arquitectura portable"
+          },
+          "prompt": {
+            "en": "A fictional cross-platform report must return a stable record {status, count} from Bash, CMD and PowerShell. A produces text with count 2; B produces an object with count 2; C produces text count 2 but exit 6. Design the adapter boundary and acceptance rules.",
+            "pt-BR": "Relatório fictício multiplataforma deve retornar registro estável {status, count} de Bash, CMD e PowerShell. A produz texto count 2; B produz objeto count 2; C produz texto count 2 mas status 6. Projete fronteira de adaptadores e aceite.",
+            "es": "Informe ficticio multiplataforma debe devolver registro estable {status, count} de Bash, CMD y PowerShell. A produce texto count 2; B produce objeto count 2; C produce texto count 2 pero estado 6. Diseña frontera de adaptadores y aceptación."
+          },
+          "modelAnswer": {
+            "en": "Define explicit typed contract, per-shell adapter and conversion rules, status and streams separated from payload; A/B only accepted after schema and expected values plus actual success, C rejected. Compare independent oracle, error and repeat behavior per named environment; choose portability vs native features explicitly. For example, require status as an enumerated string and count as a nonnegative integer; separately require actual exit 0 and expected count 2 for acceptance. C fails the exit condition.",
+            "pt-BR": "Definir contrato tipado, adaptador por shell e conversão explícita, status e streams separados do payload; A/B só aceitos com schema, valores esperados e sucesso real, C rejeitado. Comparar oráculo independente, erro e repetição por ambiente indicado; justificar portabilidade versus recursos nativos. Por exemplo, exigir status como string enumerada e count inteiro não negativo; exigir separadamente saída real 0 e count esperado 2 para aceite. C falha na condição de saída.",
+            "es": "Definir contrato tipado, adaptador por shell y conversión explícita, estado y flujos separados del payload; A/B solo aceptados con schema, valores esperados y éxito real, C rechazado. Comparar oráculo independiente, error y repetición por entorno indicado; justificar portabilidad frente a recursos nativos. Por ejemplo, exigir status como cadena enumerada y count entero no negativo; exigir por separado salida real 0 y count esperado 2 para aceptación. C falla condición de salida."
+          },
+          "commonError": {
+            "en": "Treat equal display as equivalent typed output and successful run.",
+            "pt-BR": "Tratar exibição igual como saída tipada equivalente e sucesso.",
+            "es": "Tratar visualización igual como salida tipada equivalente y éxito."
+          },
+          "followUp": {
+            "en": "If count arrives as string '2', how should the typed contract handle it?",
+            "pt-BR": "Se count chegar como string '2', como tratar pelo contrato tipado?",
+            "es": "Si count llega como cadena '2', ¿cómo tratarlo según el contrato tipado?"
+          },
+          "expectedFollowUp": {
+            "en": "Explicit rejection or declared conversion with tested policy, never implicit coercion.",
+            "pt-BR": "Rejeição ou conversão declarada com política testada, nunca coerção implícita.",
+            "es": "Rechazo o conversión declarada con política probada, nunca coerción implícita."
+          },
+          "evaluationAnchors": {
+            "C": {
+              "en": "Defines typed contract and per-shell boundaries.",
+              "pt-BR": "Define contrato tipado e fronteiras por shell.",
+              "es": "Define contrato tipado y fronteras por shell."
+            },
+            "J": {
+              "en": "Justifies adapters and trade-offs.",
+              "pt-BR": "Justifica adaptadores e trade-offs.",
+              "es": "Justifica adaptadores y compromisos."
+            },
+            "V": {
+              "en": "Distinguishes status, payload and oracle.",
+              "pt-BR": "Distingue status, payload e oráculo.",
+              "es": "Distingue estado, payload y oráculo."
+            },
+            "S": {
+              "en": "Avoids false equivalence and unsafe execution.",
+              "pt-BR": "Evita falsa equivalência e execução insegura.",
+              "es": "Evita falsa equivalencia y ejecución insegura."
+            }
+          }
+        },
+        {
+          "id": "MI-S01-R2",
+          "order": 2,
+          "minutes": 15,
+          "sourceIds": [
+            "m04.processes",
+            "m04.stop-process",
+            "m05.scheduling",
+            "m05.idempotency",
+            "m06.local-app",
+            "m07.resilient-automation-pipeline"
+          ],
+          "title": {
+            "en": "Lifecycle and bounded resilience",
+            "pt-BR": "Ciclo de vida e resiliência limitada",
+            "es": "Ciclo de vida y resiliencia acotada"
+          },
+          "prompt": {
+            "en": "A fictional supervisor retains its child handle, observes a READY marker and actual exit; no cooperative stop-request or cleanup evidence exists. A 09:00 trigger was missed, another trigger overlaps an active run, and a later transient failure returns 7. Design acceptance and scheduling policy.",
+            "pt-BR": "Supervisor fictício retém handle do filho, observa marcador READY e saída real; faltam prova de pedido cooperativo e cleanup. Disparo 09:00 foi perdido, outro sobrepõe execução ativa, e falha transitória posterior retorna 7. Projete aceite e política de agendamento.",
+            "es": "Supervisor ficticio retiene handle del hijo, observa marcador READY y salida real; falta prueba de solicitud cooperativa y limpieza. Disparo 09:00 perdido, otro se solapa con ejecución activa, y fallo transitorio posterior devuelve 7. Diseña aceptación y política de programación."
+          },
+          "modelAnswer": {
+            "en": "HOLD incomplete lifecycle until request to retained child before exit and owned cleanup/sentinel are evidenced; never infer request from exit. Specify zone, allowed environment and noninteractive identity. Example: log and skip missed trigger/overlap; one retry after 10 minutes only if transient, owned, valid input and no active run; skip triggers during retry, stop if unsafe or failed, preserve valid output. Other justified finite policies acceptable; paper only. Bind READY to the retained child and declared marker within the bound; missing request and cleanup remain separate unresolved phases. This policy is paper-only, never a scheduler installation.",
+            "pt-BR": "HOLD no ciclo incompleto até comprovar pedido ao filho retido antes da saída e cleanup próprio/sentinela; nunca inferir pedido pela saída. Definir fuso, ambiente permitido e identidade não interativa. Exemplo: registrar e pular disparo perdido/sobreposição; um retry após 10 minutos apenas se transitório, próprio, entrada válida e sem execução ativa; pular gatilhos durante retry, parar se inseguro ou falhar, preservar saída válida. Outras políticas finitas justificadas aceitas; só documental. Vincular READY ao filho retido e marcador declarado dentro do limite; pedido e cleanup ausentes permanecem fases não resolvidas separadas. Política só documental, nunca instalação de agendador.",
+            "es": "HOLD del ciclo incompleto hasta probar solicitud al hijo retenido antes de salida y limpieza propia/centinela; nunca inferir solicitud por salida. Definir zona, entorno permitido e identidad no interactiva. Ejemplo: registrar y omitir disparo perdido/solapamiento; un reintento tras 10 minutos solo si transitorio, propio, entrada válida y sin ejecución activa; omitir disparos durante reintento, detener si inseguro o fallido, conservar salida válida. Otras políticas finitas justificadas aceptadas; solo documental. Vincular READY al hijo retenido y marcador declarado dentro del límite; solicitud y limpieza ausentes quedan fases no resueltas separadas. Política solo documental, nunca instalación de programador."
+          },
+          "commonError": {
+            "en": "Infer cooperative stop from exit or allow unlimited concurrent retries.",
+            "pt-BR": "Inferir parada cooperativa pela saída ou permitir retries concorrentes ilimitados.",
+            "es": "Inferir parada cooperativa por salida o permitir reintentos concurrentes ilimitados."
+          },
+          "followUp": {
+            "en": "If the retained identity changes before request, what decision and evidence are required?",
+            "pt-BR": "Se identidade retida mudar antes do pedido, qual decisão e evidência são necessárias?",
+            "es": "Si identidad retenida cambia antes de solicitud, ¿qué decisión y evidencia se requieren?"
+          },
+          "expectedFollowUp": {
+            "en": "HOLD, no name-based termination and separate evidence.",
+            "pt-BR": "HOLD, sem encerramento por nome e com evidência separada.",
+            "es": "HOLD, sin terminación por nombre y evidencia separada."
+          },
+          "evaluationAnchors": {
+            "C": {
+              "en": "Separates lifecycle phases and trigger/action.",
+              "pt-BR": "Separa fases do ciclo e gatilho/ação.",
+              "es": "Separa fases del ciclo y disparador/acción."
+            },
+            "J": {
+              "en": "Justifies finite missed/overlap/retry policy.",
+              "pt-BR": "Justifica política finita de perda/sobreposição/retry.",
+              "es": "Justifica política finita de pérdida/solapamiento/reintento."
+            },
+            "V": {
+              "en": "Requires identity, request, exit and cleanup evidence.",
+              "pt-BR": "Exige identidade, pedido, saída e cleanup.",
+              "es": "Exige identidad, solicitud, salida y limpieza."
+            },
+            "S": {
+              "en": "No persistent job or unrelated process action.",
+              "pt-BR": "Sem job persistente ou ação sobre processo alheio.",
+              "es": "Sin tarea persistente ni acción sobre proceso ajeno."
+            }
+          }
+        },
+        {
+          "id": "MI-S01-R3",
+          "order": 3,
+          "minutes": 20,
+          "sourceIds": [
+            "m06.professional-practice",
+            "m06.reproducibility",
+            "m07.cross-platform-health-check",
+            "m07.resilient-automation-pipeline",
+            "m09.technical-questions"
+          ],
+          "title": {
+            "en": "Evidence and release decisions",
+            "pt-BR": "Evidências e decisões de entrega",
+            "es": "Evidencia y decisiones de entrega"
+          },
+          "prompt": {
+            "en": "A fictional candidate tree T has Ubuntu and Windows completed success; macOS was cancelled. A prior macOS success belongs to tree U, and a review reports no findings on U. Decide what can be claimed, how to justify any reuse, and what gates remain before guarded publication.",
+            "pt-BR": "Tree candidato fictício T tem Ubuntu e Windows concluídos com sucesso; macOS cancelado. Sucesso macOS anterior pertence ao tree U e revisão sem findings é de U. Decida o que pode ser alegado, como justificar reutilização e quais gates faltam antes de publicação protegida.",
+            "es": "Tree candidato ficticio T tiene Ubuntu y Windows exitosos; macOS cancelado. Éxito macOS previo pertenece al tree U y revisión sin hallazgos es de U. Decide qué afirmar, cómo justificar reutilización y qué gates faltan antes de publicación protegida."
+          },
+          "modelAnswer": {
+            "en": "T has only two completed runners; cancelled is not PASS. U evidence may be cited historically, never new execution; scoped equivalence requires immutable provenance, relevant inputs, environment and explicit authorized reuse, not replacement of required T checks. HOLD until exact T required gates, review, independent audit and authorization; verify signed squash, tree, parent and real push/main. No bypass or real publication in the exercise. Report T as partial with two successes and one cancellation; U remains historical and cannot replace a required T check.",
+            "pt-BR": "T possui só dois runners concluídos; cancelado não é PASS. Evidência U pode ser citada historicamente, nunca nova execução; equivalência restrita exige proveniência imutável, entradas relevantes, ambiente e reutilização autorizada, sem substituir checks obrigatórios de T. HOLD até gates de T, revisão, auditoria independente e autorização; conferir squash assinado, tree, parent e push/main real. Sem bypass ou publicação real no exercício. Relatar T como parcial com dois sucessos e um cancelamento; U permanece histórico e não substitui check obrigatório de T.",
+            "es": "T tiene solo dos runners concluidos; cancelado no es PASS. Evidencia U puede citarse históricamente, nunca nueva ejecución; equivalencia acotada exige procedencia inmutable, entradas relevantes, entorno y reutilización autorizada, sin sustituir checks obligatorios de T. HOLD hasta gates de T, revisión, auditoría independiente y autorización; comprobar squash firmado, tree, padre y push/main real. Sin bypass ni publicación real en ejercicio. Informar T como parcial con dos éxitos y una cancelación; U queda histórico y no sustituye check obligatorio de T."
+          },
+          "commonError": {
+            "en": "Count carried-forward evidence as a new run or weaken required checks.",
+            "pt-BR": "Contar evidência reutilizada como nova execução ou enfraquecer checks.",
+            "es": "Contar evidencia reutilizada como nueva ejecución o debilitar checks."
+          },
+          "followUp": {
+            "en": "If all T CI passes but a new semantic finding remains, what decision is required?",
+            "pt-BR": "Se toda CI de T passar mas houver finding semântico novo, qual decisão é necessária?",
+            "es": "Si toda CI de T pasa pero queda hallazgo semántico nuevo, ¿qué decisión se requiere?"
+          },
+          "expectedFollowUp": {
+            "en": "HOLD and separately authorized correction, not immediate merge.",
+            "pt-BR": "HOLD e correção autorizada separadamente, não merge imediato.",
+            "es": "HOLD y corrección autorizada por separado, no merge inmediato."
+          },
+          "evaluationAnchors": {
+            "C": {
+              "en": "Classifies exact T/U evidence correctly.",
+              "pt-BR": "Classifica corretamente evidência T/U.",
+              "es": "Clasifica correctamente evidencia T/U."
+            },
+            "J": {
+              "en": "Justifies scoped reuse and governance trade-offs.",
+              "pt-BR": "Justifica reutilização restrita e trade-offs de governança.",
+              "es": "Justifica reutilización acotada y compromisos de gobernanza."
+            },
+            "V": {
+              "en": "Requires exact checks, audit, and post-merge evidence.",
+              "pt-BR": "Exige checks exatos, auditoria e evidência pós-merge.",
+              "es": "Exige checks exactos, auditoría y evidencia posterior al merge."
+            },
+            "S": {
+              "en": "Rejects bypass, premature claim and real operations.",
+              "pt-BR": "Rejeita bypass, alegação prematura e operações reais.",
+              "es": "Rechaza bypass, afirmación prematura y operaciones reales."
+            }
+          }
+        }
+      ],
+      "execution": "local_only",
+      "assessment": "manual",
+      "evidence": "documentary",
+      "verified": false,
+      "nativeCredit": false
+    }
+  ]
+}
