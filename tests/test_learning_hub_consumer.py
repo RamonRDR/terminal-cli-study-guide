@@ -369,8 +369,13 @@ class RealPinTests(unittest.TestCase):
         alternate_type = git(cls.repo, "cat-file", "-t", REFERENCE["revision"]).strip()
         if source_type != b"commit" or alternate_type != b"commit":
             raise ValueError("fixture pinned commit unavailable")
-        cls.reader = consumer.Git(cls.repo, deadline())
-        cls.original = consumer.snapshot(cls.reader, REFERENCE)
+        # Share only snapshot data, never a reader with an absolute deadline.
+        cls.original = cls.read_snapshot(REFERENCE)
+
+    @classmethod
+    def read_snapshot(cls, lock):
+        # Each independent operation owns its reader and deadline.
+        return consumer.snapshot(consumer.Git(cls.repo, deadline()), lock)
 
     def lock_file(self, lock, name="lock.json"):
         path = self.work / name
@@ -453,6 +458,26 @@ class RealPinTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "schema bytes"):
             consumer.consume(self.repo, self.lock_file(lock, "schema.json"))
 
+    def test_independent_snapshot_reader_lifecycle(self):
+        self.assertNotIn("reader", vars(type(self)))
+        expired = consumer.Git(self.repo, deadline())
+        # Inject elapsed time into a disposable reader; never renew it.
+        past = time.monotonic() - 1
+        with patch.object(expired, "deadline", past):
+            with self.assertRaisesRegex(ValueError, "^total deadline exceeded$"):
+                consumer.snapshot(expired, REFERENCE)
+            # Even if an expired reader is present, the shared helper must
+            # create a distinct reader rather than reusing or resetting it.
+            with patch.object(type(self), "reader", expired, create=True):
+                with patch.object(consumer, "Git", wraps=consumer.Git) as factory:
+                    self.assertEqual(self.read_snapshot(REFERENCE), self.original)
+                    factory.assert_called_once()
+                    self.assertEqual(factory.call_args.args[0], self.repo)
+                self.assertEqual(expired.deadline, past)
+                with self.assertRaisesRegex(ValueError, "^total deadline exceeded$"):
+                    consumer.snapshot(expired, REFERENCE)
+        self.assertNotIn("reader", vars(type(self)))
+
     def test_projection_drift(self):
         manifest = json.loads(self.original[2][self.original[0][consumer.PAIRS["manifest"][0]]])
         path = manifest["modules"][8]["entries"][0]["localizedPaths"]["en"]
@@ -464,7 +489,7 @@ class RealPinTests(unittest.TestCase):
         self.assertNotEqual(changed, raw)
         self.assertEqual(changed.replace(b"\r\n", b"\n"), raw)
         lock = self.synthetic(path, changed)
-        files, _, objects = consumer.snapshot(self.reader, lock)
+        files, _, objects = self.read_snapshot(lock)
         contents = {p: objects[oid].decode("utf-8")
                     for p, oid in files.items() if p.endswith(".md")}
         def read_json(p):
