@@ -245,3 +245,61 @@ The two documentary PowerShell variants explicitly read native LASTEXITCODE as I
 `command-reference/scripting-control/README.md:169–181` · `73f565ec590d92ad804ec184d497a4a4da42bad8` · `curriculum/command-catalog.json /records/106/variants/4,5` · `/outcomeDescriptions/ps`.
 
 63 unread files/21 triads (M08 42, M09 21). Two canonical intents/12 variants initially read, second targeted three projection blocks; three assessment fields inspected, no complete additional assessment acceptance. Eight projects text/phase review done, final semantic approval pending; no complete per-claim evidence or exhaustive all-locale scan. Four OBS and CI-06.03 retained. All 264 curriculum SHA/modes match baseline. Gate B HOLD, no 15C.
+
+## Checkpoint 6 · canonical Command Reference confrontation
+
+HEAD `2e10cd0367c44085e6ac91b526e568e4176688e6` · Tree `0bf570e36972dcc2dd01b21aee80cd8cc2ce55db` · Prior matrix `ddefa95e28958816c67813a0e2e60a70a664bfbf` · 2026-12-12 · Gate B HOLD.
+
+All 42 M08 projection files compared: reconstructed and matched entire generated Operations sections from canonical localized fields and variant fields, ignoring final whitespace; four headings, objectives, scope, local link targets and expected neighbor links checked. No operation mismatch, 453 local link occurrences resolved. Canonical 120 intents, 720 unique variants, Evidence Map 720/720 identity/environment/syntax/status/credit matches; 720 example=syntax and effect matches; all source IDs exist. Status: 643 documentary, 51 unverified, 2 unavailable, 24 native-verified. Native historical adjudication command/run/job/commit/oracle/decision fields match 24/24, 20 from run 48083642831 and four from 48214033410. No log reread or execution, no new credit.
+
+| Category | Intents | Variants | Projections | Local links |
+| --- | ---: | ---: | ---: | ---: |
+| m08.command-discovery | 8 | 48 | 3/3 | 27 |
+| m08.filesystem-navigation | 12 | 72 | 3/3 | 33 |
+| m08.file-management | 10 | 60 | 3/3 | 33 |
+| m08.file-search | 8 | 48 | 3/3 | 30 |
+| m08.text-processing | 10 | 60 | 3/3 | 36 |
+| m08.streams-pipelines | 8 | 48 | 3/3 | 33 |
+| m08.environment-config | 8 | 48 | 3/3 | 36 |
+| m08.process-job-control | 8 | 48 | 3/3 | 33 |
+| m08.permissions-identity | 8 | 48 | 3/3 | 30 |
+| m08.system-resources | 8 | 48 | 3/3 | 27 |
+| m08.network | 8 | 48 | 3/3 | 27 |
+| m08.archive-integrity | 8 | 48 | 3/3 | 27 |
+| m08.scripting-control | 8 | 48 | 3/3 | 42 |
+| m08.developer-workflows | 8 | 48 | 3/3 | 39 |
+| Total | 120 | 720 | 42/42 | 453 |
+
+QA15-008: 93 shared CMD outcome consumers, explicit variant record 106/3 already identified. QA15-009: 206 shared PS outcome consumers, explicit variants 106/4 and 106/5 confirmed; neither count is a defect count. Preserve correctly scoped descriptions. QA15-010 and QA15-011 are MINOR conditional/documentary precision findings.
+
+### QA15-010 · MINOR · R1/R2
+
+CMD set CLI_DEMO and set CLI_ are prefix queries, not exact-name allowlist checks. The isolated fictional fixture identifies two variables but does not explicitly exclude other matching names; read-env also asks to distinguish missing from empty without stating the CMD exercise limitation. Conditional scope gap, not evidence of actual secret disclosure.
+
+Require preverified exclusive fictional prefix set (or exact-name guarded access), preserve no-real-data rule, and distinguish the CMD missing/empty limitation.
+
+Clarify two CMD variants and fixture preconditions in the canonical record; retain documentary/none; regenerate three projections only after separate approval. No real environment inspection.
+
+Oracle: Microsoft Learn set command, https://learn.microsoft.com/windows-server/administration/windows-commands/set_1 (prefix listing and set NAME= removal); M03 environment child inheritance; P03 explicit allowlist, fixed fictional fixture and CMD missing/empty distinction.
+
+`command-reference/environment-config/README.md:52–58` · `0a0e8df7afd91abf5223fcafff411798193b0bb5`
+
+`command-reference/environment-config/README.md:217–223`
+
+`curriculum/command-catalog.json` · `a76c60380bf19cf6bf9ee4f518081494d71366b5` · `/records/56/variants/3`, `/records/59/variants/3`.
+
+### QA15-011 · MINOR · R2/R3
+
+All six optional git status --short variants are labelled read only, but git status can refresh and write cached index stat metadata by default. Isolated disposable repository and no-network restriction remain; no observed mutation in this audit.
+
+Distinguish working-tree/staged-content inspection from optional index metadata refresh; do not promise byte-level no-write behavior.
+
+Clarify canonical effect and caution for this intent only; evaluate an explicit no-optional-locks invocation separately if required, without claiming absolute no-write; preserve optional/documentary/none and regenerate projections only when authorized.
+
+Oracle: Git official documentation https://git-scm.com/docs/git-status (BACKGROUND REFRESH) and https://git-scm.com/docs/git (--no-optional-locks); source canonical effectCode read/sideEffects read, fixed isolated repo. No execution.
+
+`command-reference/developer-workflows/README.md:184–237` · `65df524fc2c5a661107d43c653cadec9aafca2dd`
+
+`curriculum/command-catalog.json` · `a76c60380bf19cf6bf9ee4f518081494d71366b5` · `/records/115/effectCode`, `/records/115/effect`, `/records/115/caution`, `/records/115/variants`.
+
+Coverage is deliberately separated: 201/264 FULL_TEXT_READ (67 triads, M00–M07 plus prior M09 quiz); 42/264 FULL_PROJECTION_COMPARED (14 M08 triads); 243/264 read or compared (81/88); 21/264 (seven M09 triads) still neither fully read nor compared. Legacy unreadFiles=63 means not FULL_TEXT_READ. Exact generated projection equivalence is not independent semantic parity. Canonical summaries reviewed, no final semantic acceptance. 75 assessment records, eight project final dispositions, individual evidence/semantic acceptance and full localized semantic review remain pending. Gate B HOLD; no 15C. Four OBS and CI-06.03 preserved.

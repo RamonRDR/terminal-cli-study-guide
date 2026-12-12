@@ -245,3 +245,61 @@ As duas variantes documentais PowerShell leem LASTEXITCODE nativo Int32, mas tex
 `command-reference/scripting-control/README.pt-BR.md:169–181` · `a27f1c8396ded1c60337ef7e6ae19149e77f9d7f` · `curriculum/command-catalog.json /records/106/variants/4,5` · `/outcomeDescriptions/ps`.
 
 63 arquivos/21 trios não lidos (M08 42, M09 21). Duas intenções canônicas/12 variantes lidas inicialmente, segundo bloco de três projeções direcionado; três campos de avaliações inspecionados, sem aceite integral adicional. Oito projetos com leitura/associação de fases, aceite semântico final pendente; sem associação completa por alegação nem triagem exaustiva de todos locales. Quatro OBS e CI-06.03 preservadas. Todos 264 SHA/modos curriculares coincidem com baseline. Gate B HOLD, sem 15C.
+
+## Checkpoint 6 · confronto canônico do Command Reference
+
+HEAD `2e10cd0367c44085e6ac91b526e568e4176688e6` · Tree `0bf570e36972dcc2dd01b21aee80cd8cc2ce55db` · Prior matrix `ddefa95e28958816c67813a0e2e60a70a664bfbf` · 2026-12-12 · Gate B HOLD.
+
+42 projeções M08 comparadas: reconstrução e confronto integral das seções geradas Operações a partir dos campos canônicos localizados e campos de variantes, ignorando whitespace final; quatro cabeçalhos, objetivos, escopo, destinos de links locais e links vizinhos esperados conferidos. Sem divergência de operação, 453 ocorrências de links locais resolvidas. Catálogo 120 intenções, 720 variantes únicas, Evidence Map 720/720 correspondências de identidade/ambiente/sintaxe/status/crédito; 720 exemplo=sintaxe e efeito correspondentes; todas as fontes existem. Status: 643 documentary, 51 unverified, 2 unavailable, 24 native-verified. Campos históricos de comando/run/job/commit/oráculo/decisão correspondem em 24/24, 20 do run 48083642831 e quatro do 48214033410. Sem releitura de logs ou execução, sem novo crédito.
+
+| Category | Intents | Variants | Projections | Local links |
+| --- | ---: | ---: | ---: | ---: |
+| m08.command-discovery | 8 | 48 | 3/3 | 27 |
+| m08.filesystem-navigation | 12 | 72 | 3/3 | 33 |
+| m08.file-management | 10 | 60 | 3/3 | 33 |
+| m08.file-search | 8 | 48 | 3/3 | 30 |
+| m08.text-processing | 10 | 60 | 3/3 | 36 |
+| m08.streams-pipelines | 8 | 48 | 3/3 | 33 |
+| m08.environment-config | 8 | 48 | 3/3 | 36 |
+| m08.process-job-control | 8 | 48 | 3/3 | 33 |
+| m08.permissions-identity | 8 | 48 | 3/3 | 30 |
+| m08.system-resources | 8 | 48 | 3/3 | 27 |
+| m08.network | 8 | 48 | 3/3 | 27 |
+| m08.archive-integrity | 8 | 48 | 3/3 | 27 |
+| m08.scripting-control | 8 | 48 | 3/3 | 42 |
+| m08.developer-workflows | 8 | 48 | 3/3 | 39 |
+| Total | 120 | 720 | 42/42 | 453 |
+
+QA15-008: 93 consumidores de resultado CMD compartilhado, variante explícita registro 106/3 já identificada. QA15-009: 206 consumidores de resultado PS compartilhado, variantes explícitas 106/4 e 106/5 confirmadas; nenhum total representa quantidade de defeitos. Preservar descrições corretamente delimitadas. QA15-010 e QA15-011 são MINOR de precisão condicional/documental.
+
+### QA15-010 · MINOR · R1/R2
+
+CMD set CLI_DEMO e set CLI_ consultam prefixos, não uma allowlist de nomes exatos. Fixture fictícia isolada identifica duas variáveis, mas não exclui explicitamente outros nomes correspondentes; read-env pede distinguir ausente de vazio sem explicitar a limitação do exercício CMD. Lacuna condicional, sem evidência de vazamento real.
+
+Exigir conjunto fictício exclusivo de prefixos previamente verificado (ou leitura exata protegida), manter proibição de dados reais e distinguir limitação CMD ausente/vazio.
+
+Esclarecer duas variantes CMD e precondições da fixture na fonte canônica; manter documentary/none; regenerar três projeções somente após autorização separada. Sem inspeção de ambiente real.
+
+Oracle: Microsoft Learn set command, https://learn.microsoft.com/windows-server/administration/windows-commands/set_1 (prefix listing and set NAME= removal); M03 environment child inheritance; P03 explicit allowlist, fixed fictional fixture and CMD missing/empty distinction.
+
+`command-reference/environment-config/README.pt-BR.md:52–58` · `0e8dfc8f0d2747155b251537dd8e922479ce5154`
+
+`command-reference/environment-config/README.pt-BR.md:217–223`
+
+`curriculum/command-catalog.json` · `a76c60380bf19cf6bf9ee4f518081494d71366b5` · `/records/56/variants/3`, `/records/59/variants/3`.
+
+### QA15-011 · MINOR · R2/R3
+
+As seis variantes opcionais git status --short são rotuladas somente leitura, mas git status pode atualizar e gravar metadados cache do índice por padrão. Repositório descartável isolado e restrição sem rede permanecem; nenhuma mutação observada nesta auditoria.
+
+Distinguir inspeção de working tree/conteúdo staged de refresh opcional de metadados do índice; não prometer ausência de escrita byte a byte.
+
+Esclarecer efeito e cautela canônicos apenas desta intenção; avaliar invocação no-optional-locks separadamente se necessária, sem alegação absoluta de não escrita; preservar optional/documentary/none e regenerar projeções só com autorização.
+
+Oracle: Git official documentation https://git-scm.com/docs/git-status (BACKGROUND REFRESH) and https://git-scm.com/docs/git (--no-optional-locks); source canonical effectCode read/sideEffects read, fixed isolated repo. No execution.
+
+`command-reference/developer-workflows/README.pt-BR.md:184–237` · `e9b6c81716bb7f138bf3eb864cce20b3e1152abe`
+
+`curriculum/command-catalog.json` · `a76c60380bf19cf6bf9ee4f518081494d71366b5` · `/records/115/effectCode`, `/records/115/effect`, `/records/115/caution`, `/records/115/variants`.
+
+Cobertura deliberadamente separada: 201/264 FULL_TEXT_READ (67 trios, M00–M07 e quiz M09 anterior); 42/264 FULL_PROJECTION_COMPARED (14 trios M08); 243/264 lidos ou comparados (81/88); 21/264 (sete trios M09) ainda sem leitura ou comparação integral. unreadFiles legado=63 significa não FULL_TEXT_READ. Equivalência exata das projeções geradas não é paridade semântica independente. Resumos canônicos revisados, sem aceite semântico final. 75 registros de avaliação, disposição final de oito projetos, aceite semântico/evidência individual e revisão semântica localizada completa pendentes. Gate B HOLD; sem 15C. Quatro OBS e CI-06.03 preservadas.
