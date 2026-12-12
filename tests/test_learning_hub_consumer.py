@@ -665,6 +665,70 @@ class RealPinTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "^" + reason + "$"):
                     consumer.consume(self.repo, self.lock_file(lock, f"titles-negative-{index}.json"))
 
+    def test_nested_title_token_extraction(self):
+        # Compare exact destinations, not just successful parsing: an omitted
+        # existing destination would otherwise make a positive fixture pass.
+        for title in ("plain", "[", "[[", "]", "]]", "[]", "][", "[[]]"):
+            for outer in ("\x60", "<!--"):
+                ending = "\x60" if outer == "\x60" else "-->"
+                body = (f'[![i](LICENSE "{title}")](README.md "{outer}") '
+                        f'[bad](absent.md "{ending}")')
+                with self.subTest(title=title, outer=outer):
+                    targets, anchors = consumer.document_references(
+                        body, consumer.ReferenceBudget(deadline()))
+                    self.assertCountEqual(targets, ["LICENSE", "README.md", "absent.md"])
+                    self.assertEqual(anchors, set())
+        body = '# [Topic ![i](LICENSE "]]")](README.md "\x60")'
+        targets, anchors = consumer.document_references(
+            body, consumer.ReferenceBudget(deadline()))
+        self.assertCountEqual(targets, ["LICENSE", "README.md"])
+        self.assertEqual(anchors, {"topic-i"})
+        # Unsupported nested links cannot silently lose an owned suffix.
+        with self.assertRaisesRegex(ValueError, "^unsupported active Markdown reference$"):
+            consumer.document_references(
+                "[outer [inner](LICENSE)](README.md)",
+                consumer.ReferenceBudget(deadline()))
+
+    def test_nested_title_tokens_positives_end_to_end(self):
+        lines = ['# [Topic ![i](LICENSE "]]")](README.md "\x60")',
+                 '[jump](#topic-i)']
+        for title in ("plain", "[", "[[", "]", "]]", "[]", "][", "[[]]"):
+            lines.append(f'[![i](LICENSE "{title}")](README.md "\x60") '
+                         '[ok](LICENSE "\x60")')
+            lines.append(f'[![i](LICENSE "{title}")](README.md "<!--") '
+                         '[ok](LICENSE "-->")')
+        lines.extend((
+            '[![i](<LICENSE> "\x60]]<!--")](README.md "\x60") [ok](LICENSE "\x60")',
+            '<img alt="]]" src="LICENSE" title="\x60">',
+            '\x60[![i](absent.png "]]")](absent.md)\x60',
+            '<!-- [![i](absent.png "]]")](absent.md) -->',
+        ))
+        raw = ("\n".join(lines) + "\n").encode()
+        lock = self.synthetic("fixture-only.md", raw)
+        self.assertEqual(consumer.consume(self.repo, self.lock_file(lock, "nested-positive.json"))[0],
+                         EXPECTED[0] + 1)
+
+    def test_nested_title_tokens_negatives_end_to_end(self):
+        cases = []
+        for title in ("plain", "[", "[[", "]", "]]", "[]", "][", "[[]]"):
+            cases.append((f'[![i](LICENSE "{title}")](README.md "\x60") '
+                          '[bad](absent.md "\x60")', "invalid local reference"))
+        cases.extend((
+            ('[![i](LICENSE "]]")](README.md "<!--") [bad](absent.md "-->")',
+             "invalid local reference"),
+            ('[![i](absent.png "]]")](README.md "\x60") [ok](LICENSE "\x60")',
+             "invalid local reference"),
+            ('[![i](LICENSE "]]")](absent.md "\x60") [ok](LICENSE "\x60")',
+             "invalid local reference"),
+            ('# [Topic ![i](LICENSE "]]")](README.md "\x60")\n\n[jump](#topic-i-license)',
+             "invalid local reference anchor"),
+        ))
+        for index, (body, reason) in enumerate(cases):
+            with self.subTest(index=index):
+                lock = self.synthetic("fixture-only.md", ("# Fixture\n\n" + body + "\n").encode())
+                with self.assertRaisesRegex(ValueError, "^" + reason + "$"):
+                    consumer.consume(self.repo, self.lock_file(lock, f"nested-negative-{index}.json"))
+
     def test_supported_references_end_to_end(self):
         # Every local target exists in the pinned inventory; code examples are inert.
         raw = (

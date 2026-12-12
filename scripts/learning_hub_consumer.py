@@ -413,7 +413,7 @@ def contextual_line(line, comment, budget):
     if not comment and DEFINITION_START.match(line):
         require(DEFINITION.fullmatch(line) is not None,
                 "unsupported Markdown reference definition")
-        return line, line, {}, {}, False
+        return line, line, {}, {}, {}, False
     runs = list(BACKTICKS.finditer(line))
     following = {}
     next_run = {}
@@ -421,14 +421,14 @@ def contextual_line(line, comment, budget):
         length = run.end() - run.start()
         following[run.start()] = next_run.get(length)
         next_run[length] = run.start()
-    masked, visible, literals, html = [], [], {}, {}
+    masked, visible, literals, html, suffixes = [], [], {}, {}, {}
     i = 0
     while i < len(line):
         remaining(budget.deadline)
         if comment:
             close = line.find("-->", i)
             if close < 0:
-                return "".join(masked), "".join(visible), literals, html, True
+                return "".join(masked), "".join(visible), literals, html, suffixes, True
             i = close + 3
             comment = False
             masked.append(" ")
@@ -440,8 +440,15 @@ def contextual_line(line, comment, budget):
         if line.startswith("](", i) and closed_link_label("".join(masked)):
             suffix = INLINE_SUFFIX.match(line, i)
             require(suffix is not None, "unsupported active Markdown reference")
-            masked.append(suffix[0])
-            visible.append(suffix[0])
+            # Keep the recognized closing bracket as structure, but make
+            # the destination AND title opaque to enclosing label scans and
+            # subsequent extraction. Only this line's token table owns the
+            # original destination; raw source cannot contain NUL tokens.
+            token = "\0S" + str(len(suffixes)) + "\0"
+            suffixes[token] = destination(suffix[1])
+            representation = "](" + token + ")"
+            masked.append(representation)
+            visible.append(representation)
             i = suffix.end()
             continue
         if line.startswith("<!--", i):
@@ -478,7 +485,7 @@ def contextual_line(line, comment, budget):
         masked.append(line[i])
         visible.append(line[i])
         i += 1
-    return "".join(masked), "".join(visible), literals, html, comment
+    return "".join(masked), "".join(visible), literals, html, suffixes, comment
 
 
 def reference_lines(text, budget):
@@ -502,22 +509,22 @@ def reference_lines(text, budget):
         if fence:
             if match and match[1][0] == fence[0] and len(match[1]) >= len(fence) and not match[2].strip():
                 fence = None
-            yield "", "", {}, {}
+            yield "", "", {}, {}, {}
         elif match:
             fence = match[1]
-            yield "", "", {}, {}
+            yield "", "", {}, {}, {}
         else:
             if not comment and line.startswith(("    ", "\t")):
                 if not list_context:
-                    yield "", "", {}, {}
+                    yield "", "", {}, {}, {}
                     blank = not line.strip()
                     continue
                 require(not FENCE.match(line.lstrip()), "unsupported nested code fence")
                 line = line.lstrip()
             elif list_item and not comment:
                 line = line[list_item.end():]
-            masked, visible, literals, html, comment = contextual_line(line, comment, budget)
-            yield masked, visible, literals, html
+            masked, visible, literals, html, suffixes, comment = contextual_line(line, comment, budget)
+            yield masked, visible, literals, html, suffixes
         blank = not line.strip()
     require(fence is None, "unclosed code fence")
     require(not comment, "unclosed HTML comment")
@@ -573,7 +580,8 @@ class ReferenceHTML(HTMLParser):
 
 def heading_slug(value, definitions, literals):
     # Only visible labels contribute to the bounded heading-ID grammar.
-    value = INLINE_LINK.sub(lambda m: m[1], value)
+    for _ in range(2):
+        value = INLINE_LINK.sub(lambda m: m[1], value)
     value = HTML_TOKEN.sub("", value)
 
     def visible_reference(match):
@@ -600,19 +608,22 @@ def document_references(text, budget):
 
     # Definitions can occur after the heading or link that uses them.
     active = []
-    for masked, visible, literals, html in lines:
+    for masked, visible, literals, html, suffixes in lines:
         remaining(budget.deadline)
         definition = DEFINITION.fullmatch(masked)
         if definition:
+            # A definition recognized only after masking must not discard
+            # any already-recognized inline destination tokens.
+            require(not suffixes, "unsupported active Markdown reference")
             key = reference_key(definition[1])
             require(key and key not in definitions, "ambiguous Markdown reference definition")
             definitions[key] = destination(HTML_TOKEN.sub(lambda m: html[m[0]], definition[2]))
             targets.append(definitions[key])
-            active.append(("", "", {}, {}))
+            active.append(("", "", {}, {}, {}))
         else:
             require(not DEFINITION_START.match(masked),
                     "unsupported Markdown reference definition")
-            active.append((masked, visible, literals, html))
+            active.append((masked, visible, literals, html, suffixes))
 
     def add_heading(value, literals):
         slug = heading_slug(value, definitions, literals)
@@ -628,7 +639,7 @@ def document_references(text, budget):
         heading_ids.add(candidate)
 
     previous, previous_literals = "", {}
-    for masked, visible, literals, _ in active:
+    for masked, visible, literals, _, _ in active:
         remaining(budget.deadline)
         heading = heading_text(visible)
         if heading is not None:
@@ -640,7 +651,10 @@ def document_references(text, budget):
     parser = ReferenceHTML()
 
     def collect_inline(match):
-        targets.append(destination(HTML_TOKEN.sub(lambda m: html[m[0]], match[2])))
+        require(match[2] in suffixes, "unsupported active Markdown reference")
+        require(match[2] not in consumed_suffixes, "ambiguous Markdown reference")
+        consumed_suffixes.add(match[2])
+        targets.append(suffixes[match[2]])
         # Preserve live HTML within a visible label and nested image syntax;
         # tokens in the consumed destination/title are not active HTML tags.
         return match[1] if "![" in match[1] else "".join(HTML_TOKEN.findall(match[1]))
@@ -651,10 +665,16 @@ def document_references(text, budget):
         targets.append(definitions[key])
         return "".join(HTML_TOKEN.findall(match[1]))
 
-    for masked, _, _, html in active:
+    for masked, _, _, html, suffixes in active:
         remaining(budget.deadline)
+        consumed_suffixes = set()
         for _ in range(2):
             masked = INLINE_LINK.sub(collect_inline, masked)
+        # Every recognized destination must be consumed exactly once, even
+        # if a later substitution would otherwise erase its owner.
+        require(consumed_suffixes == suffixes.keys()
+                and not re.search(r"\0S[0-9]+\0", masked),
+                "unsupported active Markdown reference")
         masked = REFERENCE_LINK.sub(collect_reference, masked)
         # Remaining complete HTML tokens are active; their attributes
         # never pass through the Markdown regexes.
