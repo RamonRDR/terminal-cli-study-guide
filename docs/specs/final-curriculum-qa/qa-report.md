@@ -206,3 +206,42 @@ CMD examples expand %ERRORLEVEL% immediately but neither require its environment
 Oracle / Oráculo: Microsoft Learn if documentation, https://learn.microsoft.com/windows-server/administration/windows-commands/if (command extensions and ERRORLEVEL shadowing); m03.environment Examples line 19 (child inherits environment); m05.error-handling Examples lines 40–42 (clears ERRORLEVEL before call). Source inspection only, no native reproduction.
 
 Historical observations reconciled, retained open for separately approved consolidation: OBS-07.01 (7416346426), five confirmed M05 triads with future wording; OBS-08.01 (7427145409), six M06 triads, QA15-002 is local-app subset; OBS-12.01 (7637830586), TM07 Portuguese gender agreement, canonical record 14, projection line 351; OBS-13.01 (7643751257), MI-S01-R3 two successful runners versus completed, canonical record 2 round 2, three projections line 63. Exact paths/blobs/locators and minimal scope in ledger. Targeted M09 reads do not count as full reads. No reopening historical findings. CI-06.03 retained. Remaining 120/720 commands, 75 assessments, eight projects and pending semantic dimensions unchanged; Gate B HOLD, no 15C.
+
+## Checkpoint 5 · cumulative continuation
+
+HEAD `afce7bb5f269a8acc6f958ad667943d1efc80ae3` · Tree `e488d5ca876cb315d6434056c06e97240003cf31` · Prior matrix `9fd5a015415d4f6398b5f4f1ff62203a15fde188` · 2026-12-12 · Gate B HOLD.
+
+21 previously unread files (seven triads) inspected; 201/264 files, 67/88 triads (76.14%), M00–M07 full textual coverage. All eight projects read; 240 sections, 189 local link occurrences resolve, 24 localized prerequisite checks, 216 rubric anchors and 24 sums of 100. P01–P08 representative phase assertions identified in m07_smoke.py; closure 7485729636/run 47843765700: 40/40 slots, 170 calls, six probes, eight documentary combinations, separate P06 three Python groups/nine calls/three probes. No new run or learner certification.
+
+| Module | IDs read | Files read | Pending files |
+| --- | ---: | ---: | ---: |
+| M00 | 8/8 | 24/24 | 0 |
+| M01 | 8/8 | 24/24 | 0 |
+| M02 | 7/7 | 21/21 | 0 |
+| M03 | 7/7 | 21/21 | 0 |
+| M04 | 9/9 | 27/27 | 0 |
+| M05 | 10/10 | 30/30 | 0 |
+| M06 | 9/9 | 27/27 | 0 |
+| M07 | 8/8 | 24/24 | 0 |
+| M08 | 0/14 | 0/42 | 42 |
+| M09 | 1/8 | 3/24 | 21 |
+| Total | 67/88 | 201/264 | 63 |
+
+QA15-003 consolidated across all eight projects (lines 23–25 in each locale), plus P06 line 46; same MINOR, not seven new findings. Preserve manual and documentary limits.
+
+QA15-008 MAJOR expanded: direct percent-expansion examples in M00 exit-status, M02 filter-text, M04 jobs/stop-process/error-diagnostics and explicit M08 CMD variant, in addition to previous three M06 triads (nine triads/27 files). Targeted screening of all 88 English paths, relevant localized lines and canonical records. P06 and CJ01/CM01/TJ05 advice separately identified; shared CMD outcome in 93 variants is a common wording review, not 93 defects. M05 error-handling clears marker; no native reproduction.
+
+- `modules/m00/exit-status/README.md:19–19`
+- `modules/m02/filter-text/README.md:51–51`
+- `modules/m04/jobs/README.md:23–23`
+- `modules/m04/stop-process/README.md:23–23`
+- `modules/m04/error-diagnostics/README.md:23–23`
+- `command-reference/scripting-control/README.md:162–168`
+
+### New QA15-009 MINOR
+
+The two documentary PowerShell variants explicitly read native LASTEXITCODE as Int32, but inherited ps outcome text describes cmdlet success/error records, ErrorAction Stop and False Boolean rather than interpreting native status. Intent/explanation correctly distinguish them. Outcome specific to immediately preceding fixed native command and program-defined exit code; distinguish cmdlet $? separately. Clarify canonical outcome for these two variants without weakening general cmdlet guidance or modifying documentary status. Assess schema/rendering impact before separately authorized change.
+
+`command-reference/scripting-control/README.md:169–181` · `73f565ec590d92ad804ec184d497a4a4da42bad8` · `curriculum/command-catalog.json /records/106/variants/4,5` · `/outcomeDescriptions/ps`.
+
+63 unread files/21 triads (M08 42, M09 21). Two canonical intents/12 variants initially read, second targeted three projection blocks; three assessment fields inspected, no complete additional assessment acceptance. Eight projects text/phase review done, final semantic approval pending; no complete per-claim evidence or exhaustive all-locale scan. Four OBS and CI-06.03 retained. All 264 curriculum SHA/modes match baseline. Gate B HOLD, no 15C.

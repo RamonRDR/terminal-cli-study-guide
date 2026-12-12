@@ -206,3 +206,42 @@ Exemplos CMD expandem %ERRORLEVEL% imediatamente, mas não exigem ausência da v
 Oracle / Oráculo: Microsoft Learn if documentation, https://learn.microsoft.com/windows-server/administration/windows-commands/if (command extensions and ERRORLEVEL shadowing); m03.environment Examples line 19 (child inherits environment); m05.error-handling Examples lines 40–42 (clears ERRORLEVEL before call). Source inspection only, no native reproduction.
 
 OBS históricas reconciliadas, permanecem abertas para consolidação separadamente autorizada: OBS-07.01 (7416346426), cinco trios M05 confirmados com linguagem futura; OBS-08.01 (7427145409), seis trios M06, QA15-002 é subconjunto local-app; OBS-12.01 (7637830586), concordância de gênero TM07 PT-BR, registro canônico 14, projeção linha 351; OBS-13.01 (7643751257), MI-S01-R3 dois runners bem-sucedidos versus concluídos, registro canônico 2 rodada 2, três projeções linha 63. Caminhos/blobs/localizadores e escopo mínimo na matriz. Leituras direcionadas M09 não contam como integrais. Nenhum finding histórico reaberto. CI-06.03 mantida. Restam 120/720 comandos, 75 avaliações, oito projetos e dimensões semânticas pendentes; Gate B HOLD, sem 15C.
+
+## Checkpoint 5 · continuação cumulativa
+
+HEAD `afce7bb5f269a8acc6f958ad667943d1efc80ae3` · Tree `e488d5ca876cb315d6434056c06e97240003cf31` · Prior matrix `9fd5a015415d4f6398b5f4f1ff62203a15fde188` · 2026-12-12 · Gate B HOLD.
+
+21 arquivos antes não lidos (sete trios) inspecionados; 201/264 arquivos, 67/88 trios (76,14%), M00–M07 cobertura textual integral. Oito projetos lidos; 240 seções, 189 ocorrências de links locais resolvidas, 24 verificações de pré-requisitos localizados, 216 itens de rubrica e 24 somas 100. Asserções representativas P01–P08 localizadas em m07_smoke.py; encerramento 7485729636/run 47843765700: 40/40 slots, 170 chamadas, seis sondas, oito combinações documentais, P06 três grupos Python/nove chamadas/três sondas separados. Sem nova execução ou certificação do aluno.
+
+| Module | IDs read | Files read | Pending files |
+| --- | ---: | ---: | ---: |
+| M00 | 8/8 | 24/24 | 0 |
+| M01 | 8/8 | 24/24 | 0 |
+| M02 | 7/7 | 21/21 | 0 |
+| M03 | 7/7 | 21/21 | 0 |
+| M04 | 9/9 | 27/27 | 0 |
+| M05 | 10/10 | 30/30 | 0 |
+| M06 | 9/9 | 27/27 | 0 |
+| M07 | 8/8 | 24/24 | 0 |
+| M08 | 0/14 | 0/42 | 42 |
+| M09 | 1/8 | 3/24 | 21 |
+| Total | 67/88 | 201/264 | 63 |
+
+QA15-003 consolidado nos oito projetos (linhas 23–25 de cada locale), mais P06 linha 46; mesmo MINOR, não sete novos findings. Preservar limites manuais/documentais.
+
+QA15-008 MAJOR ampliado: exemplos de expansão percentual em M00 exit-status, M02 filter-text, M04 jobs/stop-process/error-diagnostics e variante CMD explícita M08, além dos três trios M06 anteriores (nove trios/27 arquivos). Triagem direcionada de 88 caminhos EN, linhas localizadas relevantes e registros canônicos. Orientações P06 e CJ01/CM01/TJ05 identificadas separadamente; resultado CMD compartilhado em 93 variantes é revisão de texto comum, não 93 defeitos. M05 error-handling limpa marcador; sem reprodução nativa.
+
+- `modules/m00/exit-status/README.pt-BR.md:19–19`
+- `modules/m02/filter-text/README.pt-BR.md:51–51`
+- `modules/m04/jobs/README.pt-BR.md:23–23`
+- `modules/m04/stop-process/README.pt-BR.md:23–23`
+- `modules/m04/error-diagnostics/README.pt-BR.md:23–23`
+- `command-reference/scripting-control/README.pt-BR.md:162–168`
+
+### Novo QA15-009 MINOR
+
+As duas variantes documentais PowerShell leem LASTEXITCODE nativo Int32, mas texto de resultado ps herdado descreve sucesso/erros de cmdlet, ErrorAction Stop e Booleano falso, não interpretação de status nativo. Intenção/explicação distinguem corretamente. Resultado específico do comando nativo fixo imediatamente anterior e código definido pelo programa; distinguir $? de cmdlet separadamente. Esclarecer resultado canônico destas duas variantes sem enfraquecer orientação geral de cmdlets nem alterar status documental. Avaliar impacto de schema/renderização antes de alteração autorizada separadamente.
+
+`command-reference/scripting-control/README.pt-BR.md:169–181` · `a27f1c8396ded1c60337ef7e6ae19149e77f9d7f` · `curriculum/command-catalog.json /records/106/variants/4,5` · `/outcomeDescriptions/ps`.
+
+63 arquivos/21 trios não lidos (M08 42, M09 21). Duas intenções canônicas/12 variantes lidas inicialmente, segundo bloco de três projeções direcionado; três campos de avaliações inspecionados, sem aceite integral adicional. Oito projetos com leitura/associação de fases, aceite semântico final pendente; sem associação completa por alegação nem triagem exaustiva de todos locales. Quatro OBS e CI-06.03 preservadas. Todos 264 SHA/modos curriculares coincidem com baseline. Gate B HOLD, sem 15C.

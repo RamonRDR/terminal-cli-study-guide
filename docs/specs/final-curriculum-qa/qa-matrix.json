@@ -67,17 +67,17 @@
   "coverage": {
     "entryRows": 88,
     "localeRows": 264,
-    "fullTextEntries": 60,
-    "fullTextFiles": 180,
-    "unreadFiles": 84,
+    "fullTextEntries": 67,
+    "fullTextFiles": 201,
+    "unreadFiles": 63,
     "finalSemanticAccepted": 0,
     "commandIntents": 120,
     "variants": 720,
     "assessmentRecords": 75,
     "quizPromptAnswerRead": 12,
     "projectEntries": 8,
-    "commandCatalogInitialIntentRead": 1,
-    "commandCatalogInitialVariantRead": 6,
+    "commandCatalogInitialIntentRead": 2,
+    "commandCatalogInitialVariantRead": 12,
     "allOtherRecordReviewPending": true
   },
   "moduleEdges": [
@@ -1269,7 +1269,9 @@
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
       "readStatus": "FULL_TEXT_READ",
-      "findingIds": [],
+      "findingIds": [
+        "QA15-008"
+      ],
       "locales": {
         "en": {
           "path": "modules/m00/exit-status/README.md",
@@ -3055,7 +3057,9 @@
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
       "readStatus": "FULL_TEXT_READ",
-      "findingIds": [],
+      "findingIds": [
+        "QA15-008"
+      ],
       "locales": {
         "en": {
           "path": "modules/m02/filter-text/README.md",
@@ -5117,7 +5121,8 @@
       "readStatus": "FULL_TEXT_READ",
       "findingIds": [
         "QA15-005",
-        "QA15-004"
+        "QA15-004",
+        "QA15-008"
       ],
       "locales": {
         "en": {
@@ -5258,7 +5263,8 @@
       "semanticStatus": "PENDING",
       "readStatus": "FULL_TEXT_READ",
       "findingIds": [
-        "QA15-001"
+        "QA15-001",
+        "QA15-008"
       ],
       "locales": {
         "en": {
@@ -5924,7 +5930,8 @@
       "semanticStatus": "PENDING",
       "readStatus": "FULL_TEXT_READ",
       "findingIds": [
-        "QA15-005"
+        "QA15-005",
+        "QA15-008"
       ],
       "locales": {
         "en": {
@@ -10649,60 +10656,234 @@
       "recommendedSeniority": "junior",
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
-      "readStatus": "NOT_READ",
-      "findingIds": [],
+      "readStatus": "FULL_TEXT_READ",
+      "findingIds": [
+        "QA15-003"
+      ],
       "locales": {
         "en": {
           "path": "projects/workspace-builder/README.md",
           "blob": "93ba22ef8cdefc56b9c61a71f472e81ea897cc6b",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objective",
+            "Prerequisites",
+            "Project context",
+            "Requirements",
+            "Safe workspace and fixtures",
+            "Implementation steps",
+            "Deliverables",
+            "Validation and failure handling",
+            "Rubric and cleanup",
+            "Navigation"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "OBSERVED_MINOR",
+          "note": "Exact three directories/READY five bytes; conflict KEEP and no-write repeat; CMD set /p not status oracle.",
           "expectedWithinModuleNavigation": {
             "previous": null,
             "next": "projects/file-inventory-reporter/README.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint5": {
+            "sourceRevision": "afce7bb5f269a8acc6f958ad667943d1efc80ae3",
+            "fullText": "NEW",
+            "sectionCount": 10,
+            "baselineBlobModeMatched": true,
+            "localLinkOccurrences": 7,
+            "allLocalLinkTargetsExist": true,
+            "localizedPrerequisitesMatched": true,
+            "withinModuleNavigation": "INITIAL_REVIEW",
+            "rubricAnchors": 9,
+            "rubricPoints": 100,
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-003"
+            ]
+          }
         },
         "pt-BR": {
           "path": "projects/workspace-builder/README.pt-BR.md",
           "blob": "bb223c4d240b248de9b942d64afcdf825b1a9d8f",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Pré-requisitos",
+            "Contexto do projeto",
+            "Requisitos",
+            "Ambiente seguro e dados fictícios",
+            "Etapas de implementação",
+            "Entregáveis",
+            "Validação e tratamento de falhas",
+            "Rubrica e limpeza",
+            "Navegação"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "OBSERVED_MINOR",
+          "note": "Três diretórios/READY cinco bytes exatos; conflito KEEP e repetição sem escrita; CMD set /p não é oráculo de status.",
           "expectedWithinModuleNavigation": {
             "previous": null,
             "next": "projects/file-inventory-reporter/README.pt-BR.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint5": {
+            "sourceRevision": "afce7bb5f269a8acc6f958ad667943d1efc80ae3",
+            "fullText": "NEW",
+            "sectionCount": 10,
+            "baselineBlobModeMatched": true,
+            "localLinkOccurrences": 7,
+            "allLocalLinkTargetsExist": true,
+            "localizedPrerequisitesMatched": true,
+            "withinModuleNavigation": "INITIAL_REVIEW",
+            "rubricAnchors": 9,
+            "rubricPoints": 100,
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-003"
+            ]
+          }
         },
         "es": {
           "path": "projects/workspace-builder/README.es.md",
           "blob": "5c0a041574163b6acd829592e40b54302c7e826b",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Prerrequisitos",
+            "Contexto del proyecto",
+            "Requisitos",
+            "Espacio seguro y datos ficticios",
+            "Pasos de implementación",
+            "Entregables",
+            "Validación y gestión de fallos",
+            "Rúbrica y limpieza",
+            "Navegación"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "OBSERVED_MINOR",
+          "note": "Tres directorios/READY cinco bytes exactos; conflicto KEEP y repetición sin escritura; CMD set /p no es oráculo de estado.",
           "expectedWithinModuleNavigation": {
             "previous": null,
             "next": "projects/file-inventory-reporter/README.es.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint5": {
+            "sourceRevision": "afce7bb5f269a8acc6f958ad667943d1efc80ae3",
+            "fullText": "NEW",
+            "sectionCount": 10,
+            "baselineBlobModeMatched": true,
+            "localLinkOccurrences": 7,
+            "allLocalLinkTargetsExist": true,
+            "localizedPrerequisitesMatched": true,
+            "withinModuleNavigation": "INITIAL_REVIEW",
+            "rubricAnchors": 9,
+            "rubricPoints": 100,
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-003"
+            ]
+          }
         }
+      },
+      "checkpoint5Evidence": {
+        "status": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING",
+        "project": "P01",
+        "phases": [
+          "create",
+          "repeat",
+          "conflict"
+        ],
+        "nativeEnvironments": [
+          "ubuntu-bash",
+          "macos-bash",
+          "macos-zsh",
+          "windows-cmd",
+          "windows-powershell-5.1",
+          "windows-powershell-7"
+        ],
+        "documentaryEnvironments": [],
+        "historical": {
+          "spec": {
+            "path": "docs/specs/practical-projects/README.md",
+            "blob": "f3c56f69e5e5dd35420834564a27dba22b0b918d",
+            "lines": [
+              17,
+              26,
+              35,
+              44,
+              53,
+              62,
+              71,
+              80,
+              112,
+              121,
+              188,
+              196
+            ]
+          },
+          "script": {
+            "path": "scripts/m07_smoke.py",
+            "blob": "68b8a80253583e371a627e6f113f26955fe4b150",
+            "assertionLines": [
+              752,
+              771,
+              793,
+              852,
+              868
+            ]
+          },
+          "closure": 7485729636,
+          "run": 47843765700,
+          "attempt": 1,
+          "nativeSlots": 40,
+          "nativeInvocations": 170,
+          "shellProbes": 6,
+          "documentaryCombinations": 8,
+          "pythonGroups": 3,
+          "pythonCalls": 9,
+          "pythonProbes": 3
+        },
+        "scriptStarts": [
+          211,
+          328,
+          507
+        ],
+        "rubric": {
+          "anchors": 9,
+          "points": 100,
+          "criticalSafetyVeto": true
+        },
+        "scope": "Historical fixed representative project only; learner submissions and documentary combinations not certified; no new execution. Source phase assertions inspected, not new log audit."
       }
     },
     {
@@ -10729,60 +10910,237 @@
       "recommendedSeniority": "junior",
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
-      "readStatus": "NOT_READ",
-      "findingIds": [],
+      "readStatus": "FULL_TEXT_READ",
+      "findingIds": [
+        "QA15-003"
+      ],
       "locales": {
         "en": {
           "path": "projects/file-inventory-reporter/README.md",
           "blob": "b8a5ae2c9d0703e704e487aab9c8ed2b6008e8b4",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objective",
+            "Prerequisites",
+            "Project context",
+            "Requirements",
+            "Safe workspace and fixtures",
+            "Implementation steps",
+            "Deliverables",
+            "Validation and failure handling",
+            "Rubric and cleanup",
+            "Navigation"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "OBSERVED_MINOR",
+          "note": "Actual ordered path/size/count, extra/missing/size rejection; fixed ASCII only, not hidden-file/general parser guarantee.",
           "expectedWithinModuleNavigation": {
             "previous": "projects/workspace-builder/README.md",
             "next": "projects/environment-inspector/README.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint5": {
+            "sourceRevision": "afce7bb5f269a8acc6f958ad667943d1efc80ae3",
+            "fullText": "NEW",
+            "sectionCount": 10,
+            "baselineBlobModeMatched": true,
+            "localLinkOccurrences": 8,
+            "allLocalLinkTargetsExist": true,
+            "localizedPrerequisitesMatched": true,
+            "withinModuleNavigation": "INITIAL_REVIEW",
+            "rubricAnchors": 9,
+            "rubricPoints": 100,
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-003"
+            ]
+          }
         },
         "pt-BR": {
           "path": "projects/file-inventory-reporter/README.pt-BR.md",
           "blob": "64727be9d5e454849d65c8a7e02989eaf5c95340",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Pré-requisitos",
+            "Contexto do projeto",
+            "Requisitos",
+            "Ambiente seguro e dados fictícios",
+            "Etapas de implementação",
+            "Entregáveis",
+            "Validação e tratamento de falhas",
+            "Rubrica e limpeza",
+            "Navegação"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "OBSERVED_MINOR",
+          "note": "Caminho/tamanho/contagem observados e ordenados, extra/ausente/tamanho rejeitados; ASCII fixo, sem garantia geral.",
           "expectedWithinModuleNavigation": {
             "previous": "projects/workspace-builder/README.pt-BR.md",
             "next": "projects/environment-inspector/README.pt-BR.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint5": {
+            "sourceRevision": "afce7bb5f269a8acc6f958ad667943d1efc80ae3",
+            "fullText": "NEW",
+            "sectionCount": 10,
+            "baselineBlobModeMatched": true,
+            "localLinkOccurrences": 8,
+            "allLocalLinkTargetsExist": true,
+            "localizedPrerequisitesMatched": true,
+            "withinModuleNavigation": "INITIAL_REVIEW",
+            "rubricAnchors": 9,
+            "rubricPoints": 100,
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-003"
+            ]
+          }
         },
         "es": {
           "path": "projects/file-inventory-reporter/README.es.md",
           "blob": "5343681f2f68f26a30574f679727703689fcf64d",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Prerrequisitos",
+            "Contexto del proyecto",
+            "Requisitos",
+            "Espacio seguro y datos ficticios",
+            "Pasos de implementación",
+            "Entregables",
+            "Validación y gestión de fallos",
+            "Rúbrica y limpieza",
+            "Navegación"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "OBSERVED_MINOR",
+          "note": "Ruta/tamaño/recuento observados y ordenados, extra/ausente/tamaño rechazados; ASCII fijo, sin garantía general.",
           "expectedWithinModuleNavigation": {
             "previous": "projects/workspace-builder/README.es.md",
             "next": "projects/environment-inspector/README.es.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint5": {
+            "sourceRevision": "afce7bb5f269a8acc6f958ad667943d1efc80ae3",
+            "fullText": "NEW",
+            "sectionCount": 10,
+            "baselineBlobModeMatched": true,
+            "localLinkOccurrences": 8,
+            "allLocalLinkTargetsExist": true,
+            "localizedPrerequisitesMatched": true,
+            "withinModuleNavigation": "INITIAL_REVIEW",
+            "rubricAnchors": 9,
+            "rubricPoints": 100,
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-003"
+            ]
+          }
         }
+      },
+      "checkpoint5Evidence": {
+        "status": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING",
+        "project": "P02",
+        "phases": [
+          "good",
+          "repeat",
+          "missing",
+          "extra",
+          "size"
+        ],
+        "nativeEnvironments": [
+          "ubuntu-bash",
+          "macos-zsh",
+          "windows-cmd",
+          "windows-powershell-7"
+        ],
+        "documentaryEnvironments": [
+          "macos-bash",
+          "windows-powershell-5.1"
+        ],
+        "historical": {
+          "spec": {
+            "path": "docs/specs/practical-projects/README.md",
+            "blob": "f3c56f69e5e5dd35420834564a27dba22b0b918d",
+            "lines": [
+              17,
+              26,
+              35,
+              44,
+              53,
+              62,
+              71,
+              80,
+              112,
+              121,
+              188,
+              196
+            ]
+          },
+          "script": {
+            "path": "scripts/m07_smoke.py",
+            "blob": "68b8a80253583e371a627e6f113f26955fe4b150",
+            "assertionLines": [
+              752,
+              771,
+              793,
+              852,
+              868
+            ]
+          },
+          "closure": 7485729636,
+          "run": 47843765700,
+          "attempt": 1,
+          "nativeSlots": 40,
+          "nativeInvocations": 170,
+          "shellProbes": 6,
+          "documentaryCombinations": 8,
+          "pythonGroups": 3,
+          "pythonCalls": 9,
+          "pythonProbes": 3
+        },
+        "scriptStarts": [
+          223,
+          347,
+          521
+        ],
+        "rubric": {
+          "anchors": 9,
+          "points": 100,
+          "criticalSafetyVeto": true
+        },
+        "scope": "Historical fixed representative project only; learner submissions and documentary combinations not certified; no new execution. Source phase assertions inspected, not new log audit."
       }
     },
     {
@@ -10809,60 +11167,234 @@
       "recommendedSeniority": "junior",
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
-      "readStatus": "NOT_READ",
-      "findingIds": [],
+      "readStatus": "FULL_TEXT_READ",
+      "findingIds": [
+        "QA15-003"
+      ],
       "locales": {
         "en": {
           "path": "projects/environment-inspector/README.md",
           "blob": "c23632eb6d949fb8932483403fe507d436e1588e",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objective",
+            "Prerequisites",
+            "Project context",
+            "Requirements",
+            "Safe workspace and fixtures",
+            "Implementation steps",
+            "Deliverables",
+            "Validation and failure handling",
+            "Rubric and cleanup",
+            "Navigation"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "OBSERVED_MINOR",
+          "note": "Two allowlisted child records, sentinel excluded and parent preserved; missing required mode rejects.",
           "expectedWithinModuleNavigation": {
             "previous": "projects/file-inventory-reporter/README.md",
             "next": "projects/log-analyzer/README.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint5": {
+            "sourceRevision": "afce7bb5f269a8acc6f958ad667943d1efc80ae3",
+            "fullText": "NEW",
+            "sectionCount": 10,
+            "baselineBlobModeMatched": true,
+            "localLinkOccurrences": 8,
+            "allLocalLinkTargetsExist": true,
+            "localizedPrerequisitesMatched": true,
+            "withinModuleNavigation": "INITIAL_REVIEW",
+            "rubricAnchors": 9,
+            "rubricPoints": 100,
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-003"
+            ]
+          }
         },
         "pt-BR": {
           "path": "projects/environment-inspector/README.pt-BR.md",
           "blob": "ede735ff2f68eea60b4671234c195068cc707d02",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Pré-requisitos",
+            "Contexto do projeto",
+            "Requisitos",
+            "Ambiente seguro e dados fictícios",
+            "Etapas de implementação",
+            "Entregáveis",
+            "Validação e tratamento de falhas",
+            "Rubrica e limpeza",
+            "Navegação"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "OBSERVED_MINOR",
+          "note": "Dois registros permitidos do filho, sentinela excluída e pai preservado; modo obrigatório ausente rejeita.",
           "expectedWithinModuleNavigation": {
             "previous": "projects/file-inventory-reporter/README.pt-BR.md",
             "next": "projects/log-analyzer/README.pt-BR.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint5": {
+            "sourceRevision": "afce7bb5f269a8acc6f958ad667943d1efc80ae3",
+            "fullText": "NEW",
+            "sectionCount": 10,
+            "baselineBlobModeMatched": true,
+            "localLinkOccurrences": 8,
+            "allLocalLinkTargetsExist": true,
+            "localizedPrerequisitesMatched": true,
+            "withinModuleNavigation": "INITIAL_REVIEW",
+            "rubricAnchors": 9,
+            "rubricPoints": 100,
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-003"
+            ]
+          }
         },
         "es": {
           "path": "projects/environment-inspector/README.es.md",
           "blob": "67044a9707e30dde9133c9657b52cb07117bab19",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Prerrequisitos",
+            "Contexto del proyecto",
+            "Requisitos",
+            "Espacio seguro y datos ficticios",
+            "Pasos de implementación",
+            "Entregables",
+            "Validación y gestión de fallos",
+            "Rúbrica y limpieza",
+            "Navegación"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "OBSERVED_MINOR",
+          "note": "Dos registros permitidos del hijo, centinela excluida y padre conservado; modo obligatorio ausente rechaza.",
           "expectedWithinModuleNavigation": {
             "previous": "projects/file-inventory-reporter/README.es.md",
             "next": "projects/log-analyzer/README.es.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint5": {
+            "sourceRevision": "afce7bb5f269a8acc6f958ad667943d1efc80ae3",
+            "fullText": "NEW",
+            "sectionCount": 10,
+            "baselineBlobModeMatched": true,
+            "localLinkOccurrences": 8,
+            "allLocalLinkTargetsExist": true,
+            "localizedPrerequisitesMatched": true,
+            "withinModuleNavigation": "INITIAL_REVIEW",
+            "rubricAnchors": 9,
+            "rubricPoints": 100,
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-003"
+            ]
+          }
         }
+      },
+      "checkpoint5Evidence": {
+        "status": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING",
+        "project": "P03",
+        "phases": [
+          "good",
+          "repeat",
+          "missing"
+        ],
+        "nativeEnvironments": [
+          "ubuntu-bash",
+          "macos-bash",
+          "macos-zsh",
+          "windows-cmd",
+          "windows-powershell-5.1",
+          "windows-powershell-7"
+        ],
+        "documentaryEnvironments": [],
+        "historical": {
+          "spec": {
+            "path": "docs/specs/practical-projects/README.md",
+            "blob": "f3c56f69e5e5dd35420834564a27dba22b0b918d",
+            "lines": [
+              17,
+              26,
+              35,
+              44,
+              53,
+              62,
+              71,
+              80,
+              112,
+              121,
+              188,
+              196
+            ]
+          },
+          "script": {
+            "path": "scripts/m07_smoke.py",
+            "blob": "68b8a80253583e371a627e6f113f26955fe4b150",
+            "assertionLines": [
+              752,
+              771,
+              793,
+              852,
+              868
+            ]
+          },
+          "closure": 7485729636,
+          "run": 47843765700,
+          "attempt": 1,
+          "nativeSlots": 40,
+          "nativeInvocations": 170,
+          "shellProbes": 6,
+          "documentaryCombinations": 8,
+          "pythonGroups": 3,
+          "pythonCalls": 9,
+          "pythonProbes": 3
+        },
+        "scriptStarts": [
+          242,
+          365,
+          533
+        ],
+        "rubric": {
+          "anchors": 9,
+          "points": 100,
+          "criticalSafetyVeto": true
+        },
+        "scope": "Historical fixed representative project only; learner submissions and documentary combinations not certified; no new execution. Source phase assertions inspected, not new log audit."
       }
     },
     {
@@ -10890,60 +11422,237 @@
       "recommendedSeniority": "mid-level",
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
-      "readStatus": "NOT_READ",
-      "findingIds": [],
+      "readStatus": "FULL_TEXT_READ",
+      "findingIds": [
+        "QA15-003"
+      ],
       "locales": {
         "en": {
           "path": "projects/log-analyzer/README.md",
           "blob": "2f9616bfb80d873c4511559264f69e8af3a79b6b",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objective",
+            "Prerequisites",
+            "Project context",
+            "Requirements",
+            "Safe workspace and fixtures",
+            "Implementation steps",
+            "Deliverables",
+            "Validation and failure handling",
+            "Rubric and cleanup",
+            "Navigation"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "OBSERVED_MINOR",
+          "note": "Strict LEVEL|event grammar and 2/1/1; blank/syntax/semantic rejection; no arbitrary log parser claim.",
           "expectedWithinModuleNavigation": {
             "previous": "projects/environment-inspector/README.md",
             "next": "projects/backup-restore-utility/README.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint5": {
+            "sourceRevision": "afce7bb5f269a8acc6f958ad667943d1efc80ae3",
+            "fullText": "NEW",
+            "sectionCount": 10,
+            "baselineBlobModeMatched": true,
+            "localLinkOccurrences": 9,
+            "allLocalLinkTargetsExist": true,
+            "localizedPrerequisitesMatched": true,
+            "withinModuleNavigation": "INITIAL_REVIEW",
+            "rubricAnchors": 9,
+            "rubricPoints": 100,
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-003"
+            ]
+          }
         },
         "pt-BR": {
           "path": "projects/log-analyzer/README.pt-BR.md",
           "blob": "26c2a307a85e29853a4bf706ed2291e755804730",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Pré-requisitos",
+            "Contexto do projeto",
+            "Requisitos",
+            "Ambiente seguro e dados fictícios",
+            "Etapas de implementação",
+            "Entregáveis",
+            "Validação e tratamento de falhas",
+            "Rubrica e limpeza",
+            "Navegação"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "OBSERVED_MINOR",
+          "note": "Gramática LEVEL|event estrita e 2/1/1; vazio/sintaxe/semântica rejeitados; sem alegar parser arbitrário.",
           "expectedWithinModuleNavigation": {
             "previous": "projects/environment-inspector/README.pt-BR.md",
             "next": "projects/backup-restore-utility/README.pt-BR.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint5": {
+            "sourceRevision": "afce7bb5f269a8acc6f958ad667943d1efc80ae3",
+            "fullText": "NEW",
+            "sectionCount": 10,
+            "baselineBlobModeMatched": true,
+            "localLinkOccurrences": 9,
+            "allLocalLinkTargetsExist": true,
+            "localizedPrerequisitesMatched": true,
+            "withinModuleNavigation": "INITIAL_REVIEW",
+            "rubricAnchors": 9,
+            "rubricPoints": 100,
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-003"
+            ]
+          }
         },
         "es": {
           "path": "projects/log-analyzer/README.es.md",
           "blob": "2927ea87a032c2ccc0291d5f5178ba85ebdf5c6f",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Prerrequisitos",
+            "Contexto del proyecto",
+            "Requisitos",
+            "Espacio seguro y datos ficticios",
+            "Pasos de implementación",
+            "Entregables",
+            "Validación y gestión de fallos",
+            "Rúbrica y limpieza",
+            "Navegación"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "OBSERVED_MINOR",
+          "note": "Gramática LEVEL|event estricta y 2/1/1; vacío/sintaxis/semántica rechazados; sin afirmar parser arbitrario.",
           "expectedWithinModuleNavigation": {
             "previous": "projects/environment-inspector/README.es.md",
             "next": "projects/backup-restore-utility/README.es.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint5": {
+            "sourceRevision": "afce7bb5f269a8acc6f958ad667943d1efc80ae3",
+            "fullText": "NEW",
+            "sectionCount": 10,
+            "baselineBlobModeMatched": true,
+            "localLinkOccurrences": 9,
+            "allLocalLinkTargetsExist": true,
+            "localizedPrerequisitesMatched": true,
+            "withinModuleNavigation": "INITIAL_REVIEW",
+            "rubricAnchors": 9,
+            "rubricPoints": 100,
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-003"
+            ]
+          }
         }
+      },
+      "checkpoint5Evidence": {
+        "status": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING",
+        "project": "P04",
+        "phases": [
+          "good",
+          "repeat",
+          "syntax",
+          "blank",
+          "semantic"
+        ],
+        "nativeEnvironments": [
+          "ubuntu-bash",
+          "macos-zsh",
+          "windows-cmd",
+          "windows-powershell-7"
+        ],
+        "documentaryEnvironments": [
+          "macos-bash",
+          "windows-powershell-5.1"
+        ],
+        "historical": {
+          "spec": {
+            "path": "docs/specs/practical-projects/README.md",
+            "blob": "f3c56f69e5e5dd35420834564a27dba22b0b918d",
+            "lines": [
+              17,
+              26,
+              35,
+              44,
+              53,
+              62,
+              71,
+              80,
+              112,
+              121,
+              188,
+              196
+            ]
+          },
+          "script": {
+            "path": "scripts/m07_smoke.py",
+            "blob": "68b8a80253583e371a627e6f113f26955fe4b150",
+            "assertionLines": [
+              752,
+              771,
+              793,
+              852,
+              868
+            ]
+          },
+          "closure": 7485729636,
+          "run": 47843765700,
+          "attempt": 1,
+          "nativeSlots": 40,
+          "nativeInvocations": 170,
+          "shellProbes": 6,
+          "documentaryCombinations": 8,
+          "pythonGroups": 3,
+          "pythonCalls": 9,
+          "pythonProbes": 3
+        },
+        "scriptStarts": [
+          249,
+          376,
+          540
+        ],
+        "rubric": {
+          "anchors": 9,
+          "points": 100,
+          "criticalSafetyVeto": true
+        },
+        "scope": "Historical fixed representative project only; learner submissions and documentary combinations not certified; no new execution. Source phase assertions inspected, not new log audit."
       }
     },
     {
@@ -11001,7 +11710,30 @@
             "next": "projects/local-application-runner/README.md"
           },
           "navigationStatus": "INITIAL_REVIEW",
-          "compatibilityClaimMapping": "PENDING"
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint5": {
+            "sourceRevision": "afce7bb5f269a8acc6f958ad667943d1efc80ae3",
+            "fullText": "REUSED_CHECKPOINT1",
+            "sectionCount": 10,
+            "baselineBlobModeMatched": true,
+            "localLinkOccurrences": 8,
+            "allLocalLinkTargetsExist": true,
+            "localizedPrerequisitesMatched": true,
+            "withinModuleNavigation": "INITIAL_REVIEW",
+            "rubricAnchors": 9,
+            "rubricPoints": 100,
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-003"
+            ]
+          }
         },
         "pt-BR": {
           "path": "projects/backup-restore-utility/README.pt-BR.md",
@@ -11029,7 +11761,30 @@
             "next": "projects/local-application-runner/README.pt-BR.md"
           },
           "navigationStatus": "INITIAL_REVIEW",
-          "compatibilityClaimMapping": "PENDING"
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint5": {
+            "sourceRevision": "afce7bb5f269a8acc6f958ad667943d1efc80ae3",
+            "fullText": "REUSED_CHECKPOINT1",
+            "sectionCount": 10,
+            "baselineBlobModeMatched": true,
+            "localLinkOccurrences": 8,
+            "allLocalLinkTargetsExist": true,
+            "localizedPrerequisitesMatched": true,
+            "withinModuleNavigation": "INITIAL_REVIEW",
+            "rubricAnchors": 9,
+            "rubricPoints": 100,
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-003"
+            ]
+          }
         },
         "es": {
           "path": "projects/backup-restore-utility/README.es.md",
@@ -11057,8 +11812,103 @@
             "next": "projects/local-application-runner/README.es.md"
           },
           "navigationStatus": "INITIAL_REVIEW",
-          "compatibilityClaimMapping": "PENDING"
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint5": {
+            "sourceRevision": "afce7bb5f269a8acc6f958ad667943d1efc80ae3",
+            "fullText": "REUSED_CHECKPOINT1",
+            "sectionCount": 10,
+            "baselineBlobModeMatched": true,
+            "localLinkOccurrences": 8,
+            "allLocalLinkTargetsExist": true,
+            "localizedPrerequisitesMatched": true,
+            "withinModuleNavigation": "INITIAL_REVIEW",
+            "rubricAnchors": 9,
+            "rubricPoints": 100,
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-003"
+            ]
+          }
         }
+      },
+      "checkpoint5Evidence": {
+        "status": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING",
+        "project": "P05",
+        "phases": [
+          "copy",
+          "repeat",
+          "corrupt",
+          "occupied"
+        ],
+        "nativeEnvironments": [
+          "ubuntu-bash",
+          "macos-zsh",
+          "windows-cmd",
+          "windows-powershell-7"
+        ],
+        "documentaryEnvironments": [
+          "macos-bash",
+          "windows-powershell-5.1"
+        ],
+        "historical": {
+          "spec": {
+            "path": "docs/specs/practical-projects/README.md",
+            "blob": "f3c56f69e5e5dd35420834564a27dba22b0b918d",
+            "lines": [
+              17,
+              26,
+              35,
+              44,
+              53,
+              62,
+              71,
+              80,
+              112,
+              121,
+              188,
+              196
+            ]
+          },
+          "script": {
+            "path": "scripts/m07_smoke.py",
+            "blob": "68b8a80253583e371a627e6f113f26955fe4b150",
+            "assertionLines": [
+              752,
+              771,
+              793,
+              852,
+              868
+            ]
+          },
+          "closure": 7485729636,
+          "run": 47843765700,
+          "attempt": 1,
+          "nativeSlots": 40,
+          "nativeInvocations": 170,
+          "shellProbes": 6,
+          "documentaryCombinations": 8,
+          "pythonGroups": 3,
+          "pythonCalls": 9,
+          "pythonProbes": 3
+        },
+        "scriptStarts": [
+          260,
+          405,
+          552
+        ],
+        "rubric": {
+          "anchors": 9,
+          "points": 100,
+          "criticalSafetyVeto": true
+        },
+        "scope": "Historical fixed representative project only; learner submissions and documentary combinations not certified; no new execution. Source phase assertions inspected, not new log audit."
       }
     },
     {
@@ -11085,61 +11935,236 @@
       "recommendedSeniority": "mid-level",
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
-      "readStatus": "NOT_READ",
-      "findingIds": [],
+      "readStatus": "FULL_TEXT_READ",
+      "findingIds": [
+        "QA15-003"
+      ],
       "locales": {
         "en": {
           "path": "projects/local-application-runner/README.md",
           "blob": "52b2000bcac224e305b8dfced731eee656af3d26",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objective",
+            "Prerequisites",
+            "Project context",
+            "Requirements",
+            "Safe workspace and fixtures",
+            "Implementation steps",
+            "Deliverables",
+            "Validation and failure handling",
+            "Rubric and cleanup",
+            "Navigation"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "OBSERVED_MINOR",
+          "note": "Finite shell-only 0/7, exact separated streams, repeat and child exit; optional Python separate; clarify CMD status method.",
           "expectedWithinModuleNavigation": {
             "previous": "projects/backup-restore-utility/README.md",
             "next": "projects/cross-platform-health-check/README.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint5": {
+            "sourceRevision": "afce7bb5f269a8acc6f958ad667943d1efc80ae3",
+            "fullText": "NEW",
+            "sectionCount": 10,
+            "baselineBlobModeMatched": true,
+            "localLinkOccurrences": 8,
+            "allLocalLinkTargetsExist": true,
+            "localizedPrerequisitesMatched": true,
+            "withinModuleNavigation": "INITIAL_REVIEW",
+            "rubricAnchors": 9,
+            "rubricPoints": 100,
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-003"
+            ]
+          }
         },
         "pt-BR": {
           "path": "projects/local-application-runner/README.pt-BR.md",
           "blob": "d79a21ba43232f2cc3339c843d55e0e488bfba90",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Pré-requisitos",
+            "Contexto do projeto",
+            "Requisitos",
+            "Ambiente seguro e dados fictícios",
+            "Etapas de implementação",
+            "Entregáveis",
+            "Validação e tratamento de falhas",
+            "Rubrica e limpeza",
+            "Navegação"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "OBSERVED_MINOR",
+          "note": "Somente shell finito 0/7, streams separados exatos, repetição e saída do filho; Python opcional separado; esclarecer status CMD.",
           "expectedWithinModuleNavigation": {
             "previous": "projects/backup-restore-utility/README.pt-BR.md",
             "next": "projects/cross-platform-health-check/README.pt-BR.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint5": {
+            "sourceRevision": "afce7bb5f269a8acc6f958ad667943d1efc80ae3",
+            "fullText": "NEW",
+            "sectionCount": 10,
+            "baselineBlobModeMatched": true,
+            "localLinkOccurrences": 8,
+            "allLocalLinkTargetsExist": true,
+            "localizedPrerequisitesMatched": true,
+            "withinModuleNavigation": "INITIAL_REVIEW",
+            "rubricAnchors": 9,
+            "rubricPoints": 100,
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-003"
+            ]
+          }
         },
         "es": {
           "path": "projects/local-application-runner/README.es.md",
           "blob": "d61943f1610d6e9f9115ffe622666851b21fe72c",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Prerrequisitos",
+            "Contexto del proyecto",
+            "Requisitos",
+            "Espacio seguro y datos ficticios",
+            "Pasos de implementación",
+            "Entregables",
+            "Validación y gestión de fallos",
+            "Rúbrica y limpieza",
+            "Navegación"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "OBSERVED_MINOR",
+          "note": "Solo shell finito 0/7, flujos separados exactos, repetición y salida del hijo; Python opcional separado; aclarar estado CMD.",
           "expectedWithinModuleNavigation": {
             "previous": "projects/backup-restore-utility/README.es.md",
             "next": "projects/cross-platform-health-check/README.es.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint5": {
+            "sourceRevision": "afce7bb5f269a8acc6f958ad667943d1efc80ae3",
+            "fullText": "NEW",
+            "sectionCount": 10,
+            "baselineBlobModeMatched": true,
+            "localLinkOccurrences": 8,
+            "allLocalLinkTargetsExist": true,
+            "localizedPrerequisitesMatched": true,
+            "withinModuleNavigation": "INITIAL_REVIEW",
+            "rubricAnchors": 9,
+            "rubricPoints": 100,
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-003"
+            ]
+          }
         }
-      }
+      },
+      "checkpoint5Evidence": {
+        "status": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING",
+        "project": "P06",
+        "phases": [
+          "good",
+          "repeat",
+          "bad"
+        ],
+        "nativeEnvironments": [
+          "ubuntu-bash",
+          "macos-bash",
+          "macos-zsh",
+          "windows-cmd",
+          "windows-powershell-5.1",
+          "windows-powershell-7"
+        ],
+        "documentaryEnvironments": [],
+        "historical": {
+          "spec": {
+            "path": "docs/specs/practical-projects/README.md",
+            "blob": "f3c56f69e5e5dd35420834564a27dba22b0b918d",
+            "lines": [
+              17,
+              26,
+              35,
+              44,
+              53,
+              62,
+              71,
+              80,
+              112,
+              121,
+              188,
+              196
+            ]
+          },
+          "script": {
+            "path": "scripts/m07_smoke.py",
+            "blob": "68b8a80253583e371a627e6f113f26955fe4b150",
+            "assertionLines": [
+              752,
+              771,
+              793,
+              852,
+              868
+            ]
+          },
+          "closure": 7485729636,
+          "run": 47843765700,
+          "attempt": 1,
+          "nativeSlots": 40,
+          "nativeInvocations": 170,
+          "shellProbes": 6,
+          "documentaryCombinations": 8,
+          "pythonGroups": 3,
+          "pythonCalls": 9,
+          "pythonProbes": 3
+        },
+        "scriptStarts": [
+          283,
+          437,
+          567
+        ],
+        "rubric": {
+          "anchors": 9,
+          "points": 100,
+          "criticalSafetyVeto": true
+        },
+        "scope": "Historical fixed representative project only; learner submissions and documentary combinations not certified; no new execution. Source phase assertions inspected, not new log audit."
+      },
+      "checkpoint5StatusAdvisory": "QA15-008"
     },
     {
       "moduleId": "M07",
@@ -11165,60 +12190,235 @@
       "recommendedSeniority": "senior",
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
-      "readStatus": "NOT_READ",
-      "findingIds": [],
+      "readStatus": "FULL_TEXT_READ",
+      "findingIds": [
+        "QA15-003"
+      ],
       "locales": {
         "en": {
           "path": "projects/cross-platform-health-check/README.md",
           "blob": "a3e7cfc97a5376966b19c7b6aa7fc6a05f2385f0",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objective",
+            "Prerequisites",
+            "Project context",
+            "Requirements",
+            "Safe workspace and fixtures",
+            "Implementation steps",
+            "Deliverables",
+            "Validation and failure handling",
+            "Rubric and cleanup",
+            "Navigation"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "OBSERVED_MINOR",
+          "note": "Read-only OS/version/cwd/tool/READY observations, missing contrast; CMD ver is Windows build, not standalone executable provenance.",
           "expectedWithinModuleNavigation": {
             "previous": "projects/local-application-runner/README.md",
             "next": "projects/resilient-automation-pipeline/README.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint5": {
+            "sourceRevision": "afce7bb5f269a8acc6f958ad667943d1efc80ae3",
+            "fullText": "NEW",
+            "sectionCount": 10,
+            "baselineBlobModeMatched": true,
+            "localLinkOccurrences": 8,
+            "allLocalLinkTargetsExist": true,
+            "localizedPrerequisitesMatched": true,
+            "withinModuleNavigation": "INITIAL_REVIEW",
+            "rubricAnchors": 9,
+            "rubricPoints": 100,
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-003"
+            ]
+          }
         },
         "pt-BR": {
           "path": "projects/cross-platform-health-check/README.pt-BR.md",
           "blob": "162297a354263275cddd379aaa4b97a3acb8b635",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Pré-requisitos",
+            "Contexto do projeto",
+            "Requisitos",
+            "Ambiente seguro e dados fictícios",
+            "Etapas de implementação",
+            "Entregáveis",
+            "Validação e tratamento de falhas",
+            "Rubrica e limpeza",
+            "Navegação"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "OBSERVED_MINOR",
+          "note": "Observações somente leitura SO/versão/cwd/ferramenta/READY, contraste ausente; CMD ver é build Windows, não procedência independente do executável.",
           "expectedWithinModuleNavigation": {
             "previous": "projects/local-application-runner/README.pt-BR.md",
             "next": "projects/resilient-automation-pipeline/README.pt-BR.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint5": {
+            "sourceRevision": "afce7bb5f269a8acc6f958ad667943d1efc80ae3",
+            "fullText": "NEW",
+            "sectionCount": 10,
+            "baselineBlobModeMatched": true,
+            "localLinkOccurrences": 8,
+            "allLocalLinkTargetsExist": true,
+            "localizedPrerequisitesMatched": true,
+            "withinModuleNavigation": "INITIAL_REVIEW",
+            "rubricAnchors": 9,
+            "rubricPoints": 100,
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-003"
+            ]
+          }
         },
         "es": {
           "path": "projects/cross-platform-health-check/README.es.md",
           "blob": "744415521d1d16f368effd60ea625425c900292a",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Prerrequisitos",
+            "Contexto del proyecto",
+            "Requisitos",
+            "Espacio seguro y datos ficticios",
+            "Pasos de implementación",
+            "Entregables",
+            "Validación y gestión de fallos",
+            "Rúbrica y limpieza",
+            "Navegación"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "OBSERVED_MINOR",
+          "note": "Observaciones solo lectura SO/versión/cwd/herramienta/READY, contraste ausente; CMD ver es build Windows, no procedencia independiente del ejecutable.",
           "expectedWithinModuleNavigation": {
             "previous": "projects/local-application-runner/README.es.md",
             "next": "projects/resilient-automation-pipeline/README.es.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint5": {
+            "sourceRevision": "afce7bb5f269a8acc6f958ad667943d1efc80ae3",
+            "fullText": "NEW",
+            "sectionCount": 10,
+            "baselineBlobModeMatched": true,
+            "localLinkOccurrences": 8,
+            "allLocalLinkTargetsExist": true,
+            "localizedPrerequisitesMatched": true,
+            "withinModuleNavigation": "INITIAL_REVIEW",
+            "rubricAnchors": 9,
+            "rubricPoints": 100,
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-003"
+            ]
+          }
         }
+      },
+      "checkpoint5Evidence": {
+        "status": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING",
+        "project": "P07",
+        "phases": [
+          "good",
+          "repeat",
+          "missing"
+        ],
+        "nativeEnvironments": [
+          "ubuntu-bash",
+          "macos-zsh",
+          "windows-cmd",
+          "windows-powershell-7"
+        ],
+        "documentaryEnvironments": [
+          "macos-bash",
+          "windows-powershell-5.1"
+        ],
+        "historical": {
+          "spec": {
+            "path": "docs/specs/practical-projects/README.md",
+            "blob": "f3c56f69e5e5dd35420834564a27dba22b0b918d",
+            "lines": [
+              17,
+              26,
+              35,
+              44,
+              53,
+              62,
+              71,
+              80,
+              112,
+              121,
+              188,
+              196
+            ]
+          },
+          "script": {
+            "path": "scripts/m07_smoke.py",
+            "blob": "68b8a80253583e371a627e6f113f26955fe4b150",
+            "assertionLines": [
+              752,
+              771,
+              793,
+              852,
+              868
+            ]
+          },
+          "closure": 7485729636,
+          "run": 47843765700,
+          "attempt": 1,
+          "nativeSlots": 40,
+          "nativeInvocations": 170,
+          "shellProbes": 6,
+          "documentaryCombinations": 8,
+          "pythonGroups": 3,
+          "pythonCalls": 9,
+          "pythonProbes": 3
+        },
+        "scriptStarts": [
+          290,
+          444,
+          575
+        ],
+        "rubric": {
+          "anchors": 9,
+          "points": 100,
+          "criticalSafetyVeto": true
+        },
+        "scope": "Historical fixed representative project only; learner submissions and documentary combinations not certified; no new execution. Source phase assertions inspected, not new log audit."
       }
     },
     {
@@ -11245,60 +12445,239 @@
       "recommendedSeniority": "senior",
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
-      "readStatus": "NOT_READ",
-      "findingIds": [],
+      "readStatus": "FULL_TEXT_READ",
+      "findingIds": [
+        "QA15-003"
+      ],
       "locales": {
         "en": {
           "path": "projects/resilient-automation-pipeline/README.md",
           "blob": "de1b8eec5441886f159fa77a9554ce952aec87f7",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objective",
+            "Prerequisites",
+            "Project context",
+            "Requirements",
+            "Safe workspace and fixtures",
+            "Implementation steps",
+            "Deliverables",
+            "Validation and failure handling",
+            "Rubric and cleanup",
+            "Navigation"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "OBSERVED_MINOR",
+          "note": "Actual sum, staged read, publish/repeat, reject syntax/duplicate/wrong total/conflict, failure 7 preserves prior result and removes stage; no hostile-concurrency atomicity.",
           "expectedWithinModuleNavigation": {
             "previous": "projects/cross-platform-health-check/README.md",
             "next": null
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint5": {
+            "sourceRevision": "afce7bb5f269a8acc6f958ad667943d1efc80ae3",
+            "fullText": "NEW",
+            "sectionCount": 10,
+            "baselineBlobModeMatched": true,
+            "localLinkOccurrences": 7,
+            "allLocalLinkTargetsExist": true,
+            "localizedPrerequisitesMatched": true,
+            "withinModuleNavigation": "INITIAL_REVIEW",
+            "rubricAnchors": 9,
+            "rubricPoints": 100,
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-003"
+            ]
+          }
         },
         "pt-BR": {
           "path": "projects/resilient-automation-pipeline/README.pt-BR.md",
           "blob": "4351572d4b3dabde57b7a24cbe5f5d5cb6cfa1ef",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Pré-requisitos",
+            "Contexto do projeto",
+            "Requisitos",
+            "Ambiente seguro e dados fictícios",
+            "Etapas de implementação",
+            "Entregáveis",
+            "Validação e tratamento de falhas",
+            "Rubrica e limpeza",
+            "Navegação"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "OBSERVED_MINOR",
+          "note": "Soma real, leitura stage, publicação/repetição, rejeição sintaxe/duplicata/total/conflito, falha 7 preserva resultado anterior e limpa stage; sem atomicidade hostil.",
           "expectedWithinModuleNavigation": {
             "previous": "projects/cross-platform-health-check/README.pt-BR.md",
             "next": null
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint5": {
+            "sourceRevision": "afce7bb5f269a8acc6f958ad667943d1efc80ae3",
+            "fullText": "NEW",
+            "sectionCount": 10,
+            "baselineBlobModeMatched": true,
+            "localLinkOccurrences": 7,
+            "allLocalLinkTargetsExist": true,
+            "localizedPrerequisitesMatched": true,
+            "withinModuleNavigation": "INITIAL_REVIEW",
+            "rubricAnchors": 9,
+            "rubricPoints": 100,
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-003"
+            ]
+          }
         },
         "es": {
           "path": "projects/resilient-automation-pipeline/README.es.md",
           "blob": "38a3bd0f5a490d56d70a760dcdf3d960d36f560c",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Prerrequisitos",
+            "Contexto del proyecto",
+            "Requisitos",
+            "Espacio seguro y datos ficticios",
+            "Pasos de implementación",
+            "Entregables",
+            "Validación y gestión de fallos",
+            "Rúbrica y limpieza",
+            "Navegación"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "OBSERVED_MINOR",
+          "note": "Suma real, lectura stage, publicación/repetición, rechazo sintaxis/duplicado/total/conflicto, fallo 7 conserva resultado previo y limpia stage; sin atomicidad hostil.",
           "expectedWithinModuleNavigation": {
             "previous": "projects/cross-platform-health-check/README.es.md",
             "next": null
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint5": {
+            "sourceRevision": "afce7bb5f269a8acc6f958ad667943d1efc80ae3",
+            "fullText": "NEW",
+            "sectionCount": 10,
+            "baselineBlobModeMatched": true,
+            "localLinkOccurrences": 7,
+            "allLocalLinkTargetsExist": true,
+            "localizedPrerequisitesMatched": true,
+            "withinModuleNavigation": "INITIAL_REVIEW",
+            "rubricAnchors": 9,
+            "rubricPoints": 100,
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-003"
+            ]
+          }
         }
+      },
+      "checkpoint5Evidence": {
+        "status": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING",
+        "project": "P08",
+        "phases": [
+          "publish",
+          "repeat",
+          "syntax",
+          "duplicate",
+          "semantic",
+          "fail-absent",
+          "fail-prior",
+          "conflict"
+        ],
+        "nativeEnvironments": [
+          "ubuntu-bash",
+          "macos-bash",
+          "macos-zsh",
+          "windows-cmd",
+          "windows-powershell-5.1",
+          "windows-powershell-7"
+        ],
+        "documentaryEnvironments": [],
+        "historical": {
+          "spec": {
+            "path": "docs/specs/practical-projects/README.md",
+            "blob": "f3c56f69e5e5dd35420834564a27dba22b0b918d",
+            "lines": [
+              17,
+              26,
+              35,
+              44,
+              53,
+              62,
+              71,
+              80,
+              112,
+              121,
+              188,
+              196
+            ]
+          },
+          "script": {
+            "path": "scripts/m07_smoke.py",
+            "blob": "68b8a80253583e371a627e6f113f26955fe4b150",
+            "assertionLines": [
+              752,
+              771,
+              793,
+              852,
+              868
+            ]
+          },
+          "closure": 7485729636,
+          "run": 47843765700,
+          "attempt": 1,
+          "nativeSlots": 40,
+          "nativeInvocations": 170,
+          "shellProbes": 6,
+          "documentaryCombinations": 8,
+          "pythonGroups": 3,
+          "pythonCalls": 9,
+          "pythonProbes": 3
+        },
+        "scriptStarts": [
+          299,
+          456,
+          587
+        ],
+        "rubric": {
+          "anchors": 9,
+          "points": 100,
+          "criticalSafetyVeto": true
+        },
+        "scope": "Historical fixed representative project only; learner submissions and documentary combinations not certified; no new execution. Source phase assertions inspected, not new log audit."
       }
     },
     {
@@ -12247,7 +13626,10 @@
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
       "readStatus": "NOT_READ",
-      "findingIds": [],
+      "findingIds": [
+        "QA15-008",
+        "QA15-009"
+      ],
       "locales": {
         "en": {
           "path": "command-reference/scripting-control/README.md",
@@ -22856,7 +24238,11 @@
             "scope": "lookup-only"
           },
           "reviewStatus": "PENDING",
-          "initialReview": "PENDING"
+          "initialReview": "PENDING",
+          "checkpoint5": {
+            "status": "CANONICAL_AND_TARGETED_PROJECTION_READ",
+            "findingIds": []
+          }
         },
         {
           "variantId": "m08.scripting-control.inspect-exit-status.macos-bash",
@@ -22868,7 +24254,11 @@
             "scope": "lookup-only"
           },
           "reviewStatus": "PENDING",
-          "initialReview": "PENDING"
+          "initialReview": "PENDING",
+          "checkpoint5": {
+            "status": "CANONICAL_AND_TARGETED_PROJECTION_READ",
+            "findingIds": []
+          }
         },
         {
           "variantId": "m08.scripting-control.inspect-exit-status.macos-zsh",
@@ -22880,7 +24270,11 @@
             "scope": "lookup-only"
           },
           "reviewStatus": "PENDING",
-          "initialReview": "PENDING"
+          "initialReview": "PENDING",
+          "checkpoint5": {
+            "status": "CANONICAL_AND_TARGETED_PROJECTION_READ",
+            "findingIds": []
+          }
         },
         {
           "variantId": "m08.scripting-control.inspect-exit-status.windows-cmd",
@@ -22892,7 +24286,13 @@
             "scope": "lookup-only"
           },
           "reviewStatus": "PENDING",
-          "initialReview": "PENDING"
+          "initialReview": "PENDING",
+          "checkpoint5": {
+            "status": "CANONICAL_AND_TARGETED_PROJECTION_READ",
+            "findingIds": [
+              "QA15-008"
+            ]
+          }
         },
         {
           "variantId": "m08.scripting-control.inspect-exit-status.windows-powershell-5.1",
@@ -22904,7 +24304,13 @@
             "scope": "lookup-only"
           },
           "reviewStatus": "PENDING",
-          "initialReview": "PENDING"
+          "initialReview": "PENDING",
+          "checkpoint5": {
+            "status": "CANONICAL_AND_TARGETED_PROJECTION_READ",
+            "findingIds": [
+              "QA15-009"
+            ]
+          }
         },
         {
           "variantId": "m08.scripting-control.inspect-exit-status.windows-powershell-7",
@@ -22916,9 +24322,32 @@
             "scope": "lookup-only"
           },
           "reviewStatus": "PENDING",
-          "initialReview": "PENDING"
+          "initialReview": "PENDING",
+          "checkpoint5": {
+            "status": "CANONICAL_AND_TARGETED_PROJECTION_READ",
+            "findingIds": [
+              "QA15-009"
+            ]
+          }
         }
-      ]
+      ],
+      "checkpoint5": {
+        "status": "CANONICAL_INTENT_SIX_VARIANTS_AND_TARGETED_THREE_PROJECTION_BLOCKS_READ_FINAL_RECONCILIATION_PENDING",
+        "catalog": {
+          "path": "curriculum/command-catalog.json",
+          "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+          "intentId": "m08.scripting-control.inspect-exit-status",
+          "index": 106
+        },
+        "lines": [
+          129,
+          182
+        ],
+        "findingIds": [
+          "QA15-008",
+          "QA15-009"
+        ]
+      }
     },
     {
       "intentId": "m08.scripting-control.conditional-branch",
@@ -25133,7 +26562,17 @@
         "criticalSafetyDisqualifies": true
       },
       "reviewStatus": "PENDING",
-      "initialReview": "CATALOG_RECORD_READ_PROJECTION_PENDING"
+      "initialReview": "CATALOG_RECORD_READ_PROJECTION_PENDING",
+      "checkpoint5": {
+        "status": "TARGETED_STATUS_FIELD_AND_THREE_PROJECTION_EXCERPTS_READ_ONLY",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/36/solution"
+        },
+        "advisory": "QA15-008",
+        "fullRecordReview": "PENDING"
+      }
     },
     {
       "id": "CJ02",
@@ -25424,7 +26863,17 @@
         "criticalSafetyDisqualifies": true
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint5": {
+        "status": "TARGETED_STATUS_FIELD_AND_THREE_PROJECTION_EXCERPTS_READ_ONLY",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/40/solution"
+        },
+        "advisory": "QA15-008",
+        "fullRecordReview": "PENDING"
+      }
     },
     {
       "id": "CM02",
@@ -26045,7 +27494,17 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint5": {
+        "status": "TARGETED_STATUS_FIELD_AND_THREE_PROJECTION_EXCERPTS_READ_ONLY",
+        "canonical": {
+          "path": "curriculum/interview-catalog.json",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "jsonPointer": "/records/4/modelAnswer"
+        },
+        "advisory": "QA15-008",
+        "fullRecordReview": "PENDING"
+      }
     },
     {
       "id": "TJ06",
@@ -26646,8 +28105,92 @@
         "es": "projects/workspace-builder/README.es.md"
       },
       "reviewStatus": "PENDING",
-      "readStatus": "NOT_READ",
-      "findingIds": []
+      "readStatus": "FULL_TEXT_READ",
+      "findingIds": [
+        "QA15-003"
+      ],
+      "checkpoint5": {
+        "project": "P01",
+        "sectionCount": 30,
+        "localLinkOccurrences": 21,
+        "rubricAnchors": 27,
+        "rubricPointsPerLocale": 100,
+        "prerequisites": [
+          "m00.safe-workspace",
+          "m01.create-files"
+        ],
+        "evidence": {
+          "status": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING",
+          "project": "P01",
+          "phases": [
+            "create",
+            "repeat",
+            "conflict"
+          ],
+          "nativeEnvironments": [
+            "ubuntu-bash",
+            "macos-bash",
+            "macos-zsh",
+            "windows-cmd",
+            "windows-powershell-5.1",
+            "windows-powershell-7"
+          ],
+          "documentaryEnvironments": [],
+          "historical": {
+            "spec": {
+              "path": "docs/specs/practical-projects/README.md",
+              "blob": "f3c56f69e5e5dd35420834564a27dba22b0b918d",
+              "lines": [
+                17,
+                26,
+                35,
+                44,
+                53,
+                62,
+                71,
+                80,
+                112,
+                121,
+                188,
+                196
+              ]
+            },
+            "script": {
+              "path": "scripts/m07_smoke.py",
+              "blob": "68b8a80253583e371a627e6f113f26955fe4b150",
+              "assertionLines": [
+                752,
+                771,
+                793,
+                852,
+                868
+              ]
+            },
+            "closure": 7485729636,
+            "run": 47843765700,
+            "attempt": 1,
+            "nativeSlots": 40,
+            "nativeInvocations": 170,
+            "shellProbes": 6,
+            "documentaryCombinations": 8,
+            "pythonGroups": 3,
+            "pythonCalls": 9,
+            "pythonProbes": 3
+          },
+          "scriptStarts": [
+            211,
+            328,
+            507
+          ],
+          "rubric": {
+            "anchors": 9,
+            "points": 100,
+            "criticalSafetyVeto": true
+          },
+          "scope": "Historical fixed representative project only; learner submissions and documentary combinations not certified; no new execution. Source phase assertions inspected, not new log audit."
+        },
+        "reviewStatus": "PENDING_FINAL_SEMANTIC_DISPOSITION"
+      }
     },
     {
       "entryId": "m07.file-inventory-reporter",
@@ -26657,8 +28200,95 @@
         "es": "projects/file-inventory-reporter/README.es.md"
       },
       "reviewStatus": "PENDING",
-      "readStatus": "NOT_READ",
-      "findingIds": []
+      "readStatus": "FULL_TEXT_READ",
+      "findingIds": [
+        "QA15-003"
+      ],
+      "checkpoint5": {
+        "project": "P02",
+        "sectionCount": 30,
+        "localLinkOccurrences": 24,
+        "rubricAnchors": 27,
+        "rubricPointsPerLocale": 100,
+        "prerequisites": [
+          "m01.listing",
+          "m01.search-files"
+        ],
+        "evidence": {
+          "status": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING",
+          "project": "P02",
+          "phases": [
+            "good",
+            "repeat",
+            "missing",
+            "extra",
+            "size"
+          ],
+          "nativeEnvironments": [
+            "ubuntu-bash",
+            "macos-zsh",
+            "windows-cmd",
+            "windows-powershell-7"
+          ],
+          "documentaryEnvironments": [
+            "macos-bash",
+            "windows-powershell-5.1"
+          ],
+          "historical": {
+            "spec": {
+              "path": "docs/specs/practical-projects/README.md",
+              "blob": "f3c56f69e5e5dd35420834564a27dba22b0b918d",
+              "lines": [
+                17,
+                26,
+                35,
+                44,
+                53,
+                62,
+                71,
+                80,
+                112,
+                121,
+                188,
+                196
+              ]
+            },
+            "script": {
+              "path": "scripts/m07_smoke.py",
+              "blob": "68b8a80253583e371a627e6f113f26955fe4b150",
+              "assertionLines": [
+                752,
+                771,
+                793,
+                852,
+                868
+              ]
+            },
+            "closure": 7485729636,
+            "run": 47843765700,
+            "attempt": 1,
+            "nativeSlots": 40,
+            "nativeInvocations": 170,
+            "shellProbes": 6,
+            "documentaryCombinations": 8,
+            "pythonGroups": 3,
+            "pythonCalls": 9,
+            "pythonProbes": 3
+          },
+          "scriptStarts": [
+            223,
+            347,
+            521
+          ],
+          "rubric": {
+            "anchors": 9,
+            "points": 100,
+            "criticalSafetyVeto": true
+          },
+          "scope": "Historical fixed representative project only; learner submissions and documentary combinations not certified; no new execution. Source phase assertions inspected, not new log audit."
+        },
+        "reviewStatus": "PENDING_FINAL_SEMANTIC_DISPOSITION"
+      }
     },
     {
       "entryId": "m07.environment-inspector",
@@ -26668,8 +28298,92 @@
         "es": "projects/environment-inspector/README.es.md"
       },
       "reviewStatus": "PENDING",
-      "readStatus": "NOT_READ",
-      "findingIds": []
+      "readStatus": "FULL_TEXT_READ",
+      "findingIds": [
+        "QA15-003"
+      ],
+      "checkpoint5": {
+        "project": "P03",
+        "sectionCount": 30,
+        "localLinkOccurrences": 24,
+        "rubricAnchors": 27,
+        "rubricPointsPerLocale": 100,
+        "prerequisites": [
+          "m03.environment",
+          "m03.environment-diagnostics"
+        ],
+        "evidence": {
+          "status": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING",
+          "project": "P03",
+          "phases": [
+            "good",
+            "repeat",
+            "missing"
+          ],
+          "nativeEnvironments": [
+            "ubuntu-bash",
+            "macos-bash",
+            "macos-zsh",
+            "windows-cmd",
+            "windows-powershell-5.1",
+            "windows-powershell-7"
+          ],
+          "documentaryEnvironments": [],
+          "historical": {
+            "spec": {
+              "path": "docs/specs/practical-projects/README.md",
+              "blob": "f3c56f69e5e5dd35420834564a27dba22b0b918d",
+              "lines": [
+                17,
+                26,
+                35,
+                44,
+                53,
+                62,
+                71,
+                80,
+                112,
+                121,
+                188,
+                196
+              ]
+            },
+            "script": {
+              "path": "scripts/m07_smoke.py",
+              "blob": "68b8a80253583e371a627e6f113f26955fe4b150",
+              "assertionLines": [
+                752,
+                771,
+                793,
+                852,
+                868
+              ]
+            },
+            "closure": 7485729636,
+            "run": 47843765700,
+            "attempt": 1,
+            "nativeSlots": 40,
+            "nativeInvocations": 170,
+            "shellProbes": 6,
+            "documentaryCombinations": 8,
+            "pythonGroups": 3,
+            "pythonCalls": 9,
+            "pythonProbes": 3
+          },
+          "scriptStarts": [
+            242,
+            365,
+            533
+          ],
+          "rubric": {
+            "anchors": 9,
+            "points": 100,
+            "criticalSafetyVeto": true
+          },
+          "scope": "Historical fixed representative project only; learner submissions and documentary combinations not certified; no new execution. Source phase assertions inspected, not new log audit."
+        },
+        "reviewStatus": "PENDING_FINAL_SEMANTIC_DISPOSITION"
+      }
     },
     {
       "entryId": "m07.log-analyzer",
@@ -26679,8 +28393,96 @@
         "es": "projects/log-analyzer/README.es.md"
       },
       "reviewStatus": "PENDING",
-      "readStatus": "NOT_READ",
-      "findingIds": []
+      "readStatus": "FULL_TEXT_READ",
+      "findingIds": [
+        "QA15-003"
+      ],
+      "checkpoint5": {
+        "project": "P04",
+        "sectionCount": 30,
+        "localLinkOccurrences": 27,
+        "rubricAnchors": 27,
+        "rubricPointsPerLocale": 100,
+        "prerequisites": [
+          "m02.filter-text",
+          "m02.transform-text",
+          "m05.logging"
+        ],
+        "evidence": {
+          "status": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING",
+          "project": "P04",
+          "phases": [
+            "good",
+            "repeat",
+            "syntax",
+            "blank",
+            "semantic"
+          ],
+          "nativeEnvironments": [
+            "ubuntu-bash",
+            "macos-zsh",
+            "windows-cmd",
+            "windows-powershell-7"
+          ],
+          "documentaryEnvironments": [
+            "macos-bash",
+            "windows-powershell-5.1"
+          ],
+          "historical": {
+            "spec": {
+              "path": "docs/specs/practical-projects/README.md",
+              "blob": "f3c56f69e5e5dd35420834564a27dba22b0b918d",
+              "lines": [
+                17,
+                26,
+                35,
+                44,
+                53,
+                62,
+                71,
+                80,
+                112,
+                121,
+                188,
+                196
+              ]
+            },
+            "script": {
+              "path": "scripts/m07_smoke.py",
+              "blob": "68b8a80253583e371a627e6f113f26955fe4b150",
+              "assertionLines": [
+                752,
+                771,
+                793,
+                852,
+                868
+              ]
+            },
+            "closure": 7485729636,
+            "run": 47843765700,
+            "attempt": 1,
+            "nativeSlots": 40,
+            "nativeInvocations": 170,
+            "shellProbes": 6,
+            "documentaryCombinations": 8,
+            "pythonGroups": 3,
+            "pythonCalls": 9,
+            "pythonProbes": 3
+          },
+          "scriptStarts": [
+            249,
+            376,
+            540
+          ],
+          "rubric": {
+            "anchors": 9,
+            "points": 100,
+            "criticalSafetyVeto": true
+          },
+          "scope": "Historical fixed representative project only; learner submissions and documentary combinations not certified; no new execution. Source phase assertions inspected, not new log audit."
+        },
+        "reviewStatus": "PENDING_FINAL_SEMANTIC_DISPOSITION"
+      }
     },
     {
       "entryId": "m07.backup-restore-utility",
@@ -26693,7 +28495,91 @@
       "readStatus": "FULL_TEXT_READ",
       "findingIds": [
         "QA15-003"
-      ]
+      ],
+      "checkpoint5": {
+        "project": "P05",
+        "sectionCount": 30,
+        "localLinkOccurrences": 24,
+        "rubricAnchors": 27,
+        "rubricPointsPerLocale": 100,
+        "prerequisites": [
+          "m01.copy-move",
+          "m05.idempotency"
+        ],
+        "evidence": {
+          "status": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING",
+          "project": "P05",
+          "phases": [
+            "copy",
+            "repeat",
+            "corrupt",
+            "occupied"
+          ],
+          "nativeEnvironments": [
+            "ubuntu-bash",
+            "macos-zsh",
+            "windows-cmd",
+            "windows-powershell-7"
+          ],
+          "documentaryEnvironments": [
+            "macos-bash",
+            "windows-powershell-5.1"
+          ],
+          "historical": {
+            "spec": {
+              "path": "docs/specs/practical-projects/README.md",
+              "blob": "f3c56f69e5e5dd35420834564a27dba22b0b918d",
+              "lines": [
+                17,
+                26,
+                35,
+                44,
+                53,
+                62,
+                71,
+                80,
+                112,
+                121,
+                188,
+                196
+              ]
+            },
+            "script": {
+              "path": "scripts/m07_smoke.py",
+              "blob": "68b8a80253583e371a627e6f113f26955fe4b150",
+              "assertionLines": [
+                752,
+                771,
+                793,
+                852,
+                868
+              ]
+            },
+            "closure": 7485729636,
+            "run": 47843765700,
+            "attempt": 1,
+            "nativeSlots": 40,
+            "nativeInvocations": 170,
+            "shellProbes": 6,
+            "documentaryCombinations": 8,
+            "pythonGroups": 3,
+            "pythonCalls": 9,
+            "pythonProbes": 3
+          },
+          "scriptStarts": [
+            260,
+            405,
+            552
+          ],
+          "rubric": {
+            "anchors": 9,
+            "points": 100,
+            "criticalSafetyVeto": true
+          },
+          "scope": "Historical fixed representative project only; learner submissions and documentary combinations not certified; no new execution. Source phase assertions inspected, not new log audit."
+        },
+        "reviewStatus": "PENDING_FINAL_SEMANTIC_DISPOSITION"
+      }
     },
     {
       "entryId": "m07.local-application-runner",
@@ -26703,8 +28589,92 @@
         "es": "projects/local-application-runner/README.es.md"
       },
       "reviewStatus": "PENDING",
-      "readStatus": "NOT_READ",
-      "findingIds": []
+      "readStatus": "FULL_TEXT_READ",
+      "findingIds": [
+        "QA15-003"
+      ],
+      "checkpoint5": {
+        "project": "P06",
+        "sectionCount": 30,
+        "localLinkOccurrences": 24,
+        "rubricAnchors": 27,
+        "rubricPointsPerLocale": 100,
+        "prerequisites": [
+          "m06.local-app",
+          "m05.error-handling"
+        ],
+        "evidence": {
+          "status": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING",
+          "project": "P06",
+          "phases": [
+            "good",
+            "repeat",
+            "bad"
+          ],
+          "nativeEnvironments": [
+            "ubuntu-bash",
+            "macos-bash",
+            "macos-zsh",
+            "windows-cmd",
+            "windows-powershell-5.1",
+            "windows-powershell-7"
+          ],
+          "documentaryEnvironments": [],
+          "historical": {
+            "spec": {
+              "path": "docs/specs/practical-projects/README.md",
+              "blob": "f3c56f69e5e5dd35420834564a27dba22b0b918d",
+              "lines": [
+                17,
+                26,
+                35,
+                44,
+                53,
+                62,
+                71,
+                80,
+                112,
+                121,
+                188,
+                196
+              ]
+            },
+            "script": {
+              "path": "scripts/m07_smoke.py",
+              "blob": "68b8a80253583e371a627e6f113f26955fe4b150",
+              "assertionLines": [
+                752,
+                771,
+                793,
+                852,
+                868
+              ]
+            },
+            "closure": 7485729636,
+            "run": 47843765700,
+            "attempt": 1,
+            "nativeSlots": 40,
+            "nativeInvocations": 170,
+            "shellProbes": 6,
+            "documentaryCombinations": 8,
+            "pythonGroups": 3,
+            "pythonCalls": 9,
+            "pythonProbes": 3
+          },
+          "scriptStarts": [
+            283,
+            437,
+            567
+          ],
+          "rubric": {
+            "anchors": 9,
+            "points": 100,
+            "criticalSafetyVeto": true
+          },
+          "scope": "Historical fixed representative project only; learner submissions and documentary combinations not certified; no new execution. Source phase assertions inspected, not new log audit."
+        },
+        "reviewStatus": "PENDING_FINAL_SEMANTIC_DISPOSITION"
+      }
     },
     {
       "entryId": "m07.cross-platform-health-check",
@@ -26714,8 +28684,93 @@
         "es": "projects/cross-platform-health-check/README.es.md"
       },
       "reviewStatus": "PENDING",
-      "readStatus": "NOT_READ",
-      "findingIds": []
+      "readStatus": "FULL_TEXT_READ",
+      "findingIds": [
+        "QA15-003"
+      ],
+      "checkpoint5": {
+        "project": "P07",
+        "sectionCount": 30,
+        "localLinkOccurrences": 24,
+        "rubricAnchors": 27,
+        "rubricPointsPerLocale": 100,
+        "prerequisites": [
+          "m04.system-info",
+          "m05.portable-automation"
+        ],
+        "evidence": {
+          "status": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING",
+          "project": "P07",
+          "phases": [
+            "good",
+            "repeat",
+            "missing"
+          ],
+          "nativeEnvironments": [
+            "ubuntu-bash",
+            "macos-zsh",
+            "windows-cmd",
+            "windows-powershell-7"
+          ],
+          "documentaryEnvironments": [
+            "macos-bash",
+            "windows-powershell-5.1"
+          ],
+          "historical": {
+            "spec": {
+              "path": "docs/specs/practical-projects/README.md",
+              "blob": "f3c56f69e5e5dd35420834564a27dba22b0b918d",
+              "lines": [
+                17,
+                26,
+                35,
+                44,
+                53,
+                62,
+                71,
+                80,
+                112,
+                121,
+                188,
+                196
+              ]
+            },
+            "script": {
+              "path": "scripts/m07_smoke.py",
+              "blob": "68b8a80253583e371a627e6f113f26955fe4b150",
+              "assertionLines": [
+                752,
+                771,
+                793,
+                852,
+                868
+              ]
+            },
+            "closure": 7485729636,
+            "run": 47843765700,
+            "attempt": 1,
+            "nativeSlots": 40,
+            "nativeInvocations": 170,
+            "shellProbes": 6,
+            "documentaryCombinations": 8,
+            "pythonGroups": 3,
+            "pythonCalls": 9,
+            "pythonProbes": 3
+          },
+          "scriptStarts": [
+            290,
+            444,
+            575
+          ],
+          "rubric": {
+            "anchors": 9,
+            "points": 100,
+            "criticalSafetyVeto": true
+          },
+          "scope": "Historical fixed representative project only; learner submissions and documentary combinations not certified; no new execution. Source phase assertions inspected, not new log audit."
+        },
+        "reviewStatus": "PENDING_FINAL_SEMANTIC_DISPOSITION"
+      }
     },
     {
       "entryId": "m07.resilient-automation-pipeline",
@@ -26725,8 +28780,97 @@
         "es": "projects/resilient-automation-pipeline/README.es.md"
       },
       "reviewStatus": "PENDING",
-      "readStatus": "NOT_READ",
-      "findingIds": []
+      "readStatus": "FULL_TEXT_READ",
+      "findingIds": [
+        "QA15-003"
+      ],
+      "checkpoint5": {
+        "project": "P08",
+        "sectionCount": 30,
+        "localLinkOccurrences": 21,
+        "rubricAnchors": 27,
+        "rubricPointsPerLocale": 100,
+        "prerequisites": [
+          "m05.portable-automation",
+          "m06.professional-practice"
+        ],
+        "evidence": {
+          "status": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING",
+          "project": "P08",
+          "phases": [
+            "publish",
+            "repeat",
+            "syntax",
+            "duplicate",
+            "semantic",
+            "fail-absent",
+            "fail-prior",
+            "conflict"
+          ],
+          "nativeEnvironments": [
+            "ubuntu-bash",
+            "macos-bash",
+            "macos-zsh",
+            "windows-cmd",
+            "windows-powershell-5.1",
+            "windows-powershell-7"
+          ],
+          "documentaryEnvironments": [],
+          "historical": {
+            "spec": {
+              "path": "docs/specs/practical-projects/README.md",
+              "blob": "f3c56f69e5e5dd35420834564a27dba22b0b918d",
+              "lines": [
+                17,
+                26,
+                35,
+                44,
+                53,
+                62,
+                71,
+                80,
+                112,
+                121,
+                188,
+                196
+              ]
+            },
+            "script": {
+              "path": "scripts/m07_smoke.py",
+              "blob": "68b8a80253583e371a627e6f113f26955fe4b150",
+              "assertionLines": [
+                752,
+                771,
+                793,
+                852,
+                868
+              ]
+            },
+            "closure": 7485729636,
+            "run": 47843765700,
+            "attempt": 1,
+            "nativeSlots": 40,
+            "nativeInvocations": 170,
+            "shellProbes": 6,
+            "documentaryCombinations": 8,
+            "pythonGroups": 3,
+            "pythonCalls": 9,
+            "pythonProbes": 3
+          },
+          "scriptStarts": [
+            299,
+            456,
+            587
+          ],
+          "rubric": {
+            "anchors": 9,
+            "points": 100,
+            "criticalSafetyVeto": true
+          },
+          "scope": "Historical fixed representative project only; learner submissions and documentary combinations not certified; no new execution. Source phase assertions inspected, not new log audit."
+        },
+        "reviewStatus": "PENDING_FINAL_SEMANTIC_DISPOSITION"
+      }
     }
   ],
   "findings": [
@@ -27070,7 +29214,259 @@
           "compatibilityClaimMapping": "PENDING"
         }
       },
-      "status": "OPEN_PENDING_DISPOSITION"
+      "status": "OPEN_PENDING_DISPOSITION",
+      "checkpoint5Expansion": {
+        "affectedEntryIds": [
+          "m07.workspace-builder",
+          "m07.file-inventory-reporter",
+          "m07.environment-inspector",
+          "m07.log-analyzer",
+          "m07.backup-restore-utility",
+          "m07.local-application-runner",
+          "m07.cross-platform-health-check",
+          "m07.resilient-automation-pipeline"
+        ],
+        "affectedPaths": [
+          {
+            "entryId": "m07.workspace-builder",
+            "locales": {
+              "en": {
+                "path": "projects/workspace-builder/README.md",
+                "blob": "93ba22ef8cdefc56b9c61a71f472e81ea897cc6b",
+                "mode": "100644",
+                "lineStart": 23,
+                "lineEnd": 25
+              },
+              "pt-BR": {
+                "path": "projects/workspace-builder/README.pt-BR.md",
+                "blob": "bb223c4d240b248de9b942d64afcdf825b1a9d8f",
+                "mode": "100644",
+                "lineStart": 23,
+                "lineEnd": 25
+              },
+              "es": {
+                "path": "projects/workspace-builder/README.es.md",
+                "blob": "5c0a041574163b6acd829592e40b54302c7e826b",
+                "mode": "100644",
+                "lineStart": 23,
+                "lineEnd": 25
+              }
+            }
+          },
+          {
+            "entryId": "m07.file-inventory-reporter",
+            "locales": {
+              "en": {
+                "path": "projects/file-inventory-reporter/README.md",
+                "blob": "b8a5ae2c9d0703e704e487aab9c8ed2b6008e8b4",
+                "mode": "100644",
+                "lineStart": 23,
+                "lineEnd": 25
+              },
+              "pt-BR": {
+                "path": "projects/file-inventory-reporter/README.pt-BR.md",
+                "blob": "64727be9d5e454849d65c8a7e02989eaf5c95340",
+                "mode": "100644",
+                "lineStart": 23,
+                "lineEnd": 25
+              },
+              "es": {
+                "path": "projects/file-inventory-reporter/README.es.md",
+                "blob": "5343681f2f68f26a30574f679727703689fcf64d",
+                "mode": "100644",
+                "lineStart": 23,
+                "lineEnd": 25
+              }
+            }
+          },
+          {
+            "entryId": "m07.environment-inspector",
+            "locales": {
+              "en": {
+                "path": "projects/environment-inspector/README.md",
+                "blob": "c23632eb6d949fb8932483403fe507d436e1588e",
+                "mode": "100644",
+                "lineStart": 23,
+                "lineEnd": 25
+              },
+              "pt-BR": {
+                "path": "projects/environment-inspector/README.pt-BR.md",
+                "blob": "ede735ff2f68eea60b4671234c195068cc707d02",
+                "mode": "100644",
+                "lineStart": 23,
+                "lineEnd": 25
+              },
+              "es": {
+                "path": "projects/environment-inspector/README.es.md",
+                "blob": "67044a9707e30dde9133c9657b52cb07117bab19",
+                "mode": "100644",
+                "lineStart": 23,
+                "lineEnd": 25
+              }
+            }
+          },
+          {
+            "entryId": "m07.log-analyzer",
+            "locales": {
+              "en": {
+                "path": "projects/log-analyzer/README.md",
+                "blob": "2f9616bfb80d873c4511559264f69e8af3a79b6b",
+                "mode": "100644",
+                "lineStart": 23,
+                "lineEnd": 25
+              },
+              "pt-BR": {
+                "path": "projects/log-analyzer/README.pt-BR.md",
+                "blob": "26c2a307a85e29853a4bf706ed2291e755804730",
+                "mode": "100644",
+                "lineStart": 23,
+                "lineEnd": 25
+              },
+              "es": {
+                "path": "projects/log-analyzer/README.es.md",
+                "blob": "2927ea87a032c2ccc0291d5f5178ba85ebdf5c6f",
+                "mode": "100644",
+                "lineStart": 23,
+                "lineEnd": 25
+              }
+            }
+          },
+          {
+            "entryId": "m07.backup-restore-utility",
+            "locales": {
+              "en": {
+                "path": "projects/backup-restore-utility/README.md",
+                "blob": "090b4589a3b10cc7ae9643f110c0ff0149a88b9d",
+                "mode": "100644",
+                "lineStart": 23,
+                "lineEnd": 25
+              },
+              "pt-BR": {
+                "path": "projects/backup-restore-utility/README.pt-BR.md",
+                "blob": "e44205f8b68b01643e5d779c4da67f76217b1104",
+                "mode": "100644",
+                "lineStart": 23,
+                "lineEnd": 25
+              },
+              "es": {
+                "path": "projects/backup-restore-utility/README.es.md",
+                "blob": "0cda4a0a072aec8ddd1c9ffac0072bd393320131",
+                "mode": "100644",
+                "lineStart": 23,
+                "lineEnd": 25
+              }
+            }
+          },
+          {
+            "entryId": "m07.local-application-runner",
+            "locales": {
+              "en": {
+                "path": "projects/local-application-runner/README.md",
+                "blob": "52b2000bcac224e305b8dfced731eee656af3d26",
+                "mode": "100644",
+                "lineStart": 23,
+                "lineEnd": 25
+              },
+              "pt-BR": {
+                "path": "projects/local-application-runner/README.pt-BR.md",
+                "blob": "d79a21ba43232f2cc3339c843d55e0e488bfba90",
+                "mode": "100644",
+                "lineStart": 23,
+                "lineEnd": 25
+              },
+              "es": {
+                "path": "projects/local-application-runner/README.es.md",
+                "blob": "d61943f1610d6e9f9115ffe622666851b21fe72c",
+                "mode": "100644",
+                "lineStart": 23,
+                "lineEnd": 25
+              }
+            }
+          },
+          {
+            "entryId": "m07.cross-platform-health-check",
+            "locales": {
+              "en": {
+                "path": "projects/cross-platform-health-check/README.md",
+                "blob": "a3e7cfc97a5376966b19c7b6aa7fc6a05f2385f0",
+                "mode": "100644",
+                "lineStart": 23,
+                "lineEnd": 25
+              },
+              "pt-BR": {
+                "path": "projects/cross-platform-health-check/README.pt-BR.md",
+                "blob": "162297a354263275cddd379aaa4b97a3acb8b635",
+                "mode": "100644",
+                "lineStart": 23,
+                "lineEnd": 25
+              },
+              "es": {
+                "path": "projects/cross-platform-health-check/README.es.md",
+                "blob": "744415521d1d16f368effd60ea625425c900292a",
+                "mode": "100644",
+                "lineStart": 23,
+                "lineEnd": 25
+              }
+            }
+          },
+          {
+            "entryId": "m07.resilient-automation-pipeline",
+            "locales": {
+              "en": {
+                "path": "projects/resilient-automation-pipeline/README.md",
+                "blob": "de1b8eec5441886f159fa77a9554ce952aec87f7",
+                "mode": "100644",
+                "lineStart": 23,
+                "lineEnd": 25
+              },
+              "pt-BR": {
+                "path": "projects/resilient-automation-pipeline/README.pt-BR.md",
+                "blob": "4351572d4b3dabde57b7a24cbe5f5d5cb6cfa1ef",
+                "mode": "100644",
+                "lineStart": 23,
+                "lineEnd": 25
+              },
+              "es": {
+                "path": "projects/resilient-automation-pipeline/README.es.md",
+                "blob": "38a3bd0f5a490d56d70a760dcdf3d960d36f560c",
+                "mode": "100644",
+                "lineStart": 23,
+                "lineEnd": 25
+              }
+            }
+          }
+        ],
+        "additionalP06": {
+          "en": {
+            "path": "projects/local-application-runner/README.md",
+            "blob": "52b2000bcac224e305b8dfced731eee656af3d26",
+            "mode": "100644",
+            "lineStart": 46,
+            "lineEnd": 46
+          },
+          "pt-BR": {
+            "path": "projects/local-application-runner/README.pt-BR.md",
+            "blob": "d79a21ba43232f2cc3339c843d55e0e488bfba90",
+            "mode": "100644",
+            "lineStart": 46,
+            "lineEnd": 46
+          },
+          "es": {
+            "path": "projects/local-application-runner/README.es.md",
+            "blob": "d61943f1610d6e9f9115ffe622666851b21fe72c",
+            "mode": "100644",
+            "lineStart": 46,
+            "lineEnd": 46
+          }
+        },
+        "oracle": "Sprint09 closure 7485729636; run 47843765700 attempt 1; P01–P08 6/4/6/4/4/6/4/6, 40 slots, 170 calls, 6 probes; 8 documentary; P06 three Python groups/nine calls/three probes separate.",
+        "proposal": [
+          "Consolidate all eight project chronology statements, plus P06 supplemental chronology; preserve individual environments and learner manual boundaries.",
+          "Consolidar cronologia dos oito projetos, mais cronologia suplementar P06; preservar ambientes individuais e limites da prática manual.",
+          "Consolidar cronología de ocho proyectos y cronología suplementaria P06; conservar entornos y límites manuales."
+        ],
+        "status": "OPEN_SCOPE_EXPANDED_NO_DUPLICATE"
+      }
     },
     {
       "id": "QA15-004",
@@ -27506,7 +29902,13 @@
       "affectedEntryIds": [
         "m06.tool-discovery",
         "m06.workspace-layout",
-        "m06.reproducibility"
+        "m06.reproducibility",
+        "m00.exit-status",
+        "m02.filter-text",
+        "m04.jobs",
+        "m04.stop-process",
+        "m04.error-diagnostics",
+        "m08.scripting-control"
       ],
       "section": [
         "Examples",
@@ -27630,10 +30032,387 @@
               "lineEnd": 30
             }
           }
+        },
+        {
+          "entryId": "m00.exit-status",
+          "locales": {
+            "en": {
+              "path": "modules/m00/exit-status/README.md",
+              "blob": "27e44156f3df3c6db127e4a4d5b38770b6afda57",
+              "mode": "100644",
+              "lineStart": 19,
+              "lineEnd": 19
+            },
+            "pt-BR": {
+              "path": "modules/m00/exit-status/README.pt-BR.md",
+              "blob": "08dcae27d0fa1f495f4ac905c0663f5f167f7b39",
+              "mode": "100644",
+              "lineStart": 19,
+              "lineEnd": 19
+            },
+            "es": {
+              "path": "modules/m00/exit-status/README.es.md",
+              "blob": "5b4de3df8eb2246e964a0abd762625250776381d",
+              "mode": "100644",
+              "lineStart": 19,
+              "lineEnd": 19
+            }
+          }
+        },
+        {
+          "entryId": "m02.filter-text",
+          "locales": {
+            "en": {
+              "path": "modules/m02/filter-text/README.md",
+              "blob": "a7dbcfe87ca51eaab90da1143f36be29b16b210b",
+              "mode": "100644",
+              "lineStart": 51,
+              "lineEnd": 51
+            },
+            "pt-BR": {
+              "path": "modules/m02/filter-text/README.pt-BR.md",
+              "blob": "4e4b54c5bb4b610510d66a186727d7a628feda51",
+              "mode": "100644",
+              "lineStart": 51,
+              "lineEnd": 51
+            },
+            "es": {
+              "path": "modules/m02/filter-text/README.es.md",
+              "blob": "6b7c431590d19bbb686cdfbdc907f1e375fb5880",
+              "mode": "100644",
+              "lineStart": 51,
+              "lineEnd": 51
+            }
+          }
+        },
+        {
+          "entryId": "m04.jobs",
+          "locales": {
+            "en": {
+              "path": "modules/m04/jobs/README.md",
+              "blob": "88bf7eaff4d1d2656d544aa41474f2b37cb269a9",
+              "mode": "100644",
+              "lineStart": 23,
+              "lineEnd": 23
+            },
+            "pt-BR": {
+              "path": "modules/m04/jobs/README.pt-BR.md",
+              "blob": "cd0c5ec415c2166fa46ae357268559531134d46f",
+              "mode": "100644",
+              "lineStart": 23,
+              "lineEnd": 23
+            },
+            "es": {
+              "path": "modules/m04/jobs/README.es.md",
+              "blob": "feaa3e4b6b0ed93896660bf5563b42cf842e6d32",
+              "mode": "100644",
+              "lineStart": 23,
+              "lineEnd": 23
+            }
+          }
+        },
+        {
+          "entryId": "m04.stop-process",
+          "locales": {
+            "en": {
+              "path": "modules/m04/stop-process/README.md",
+              "blob": "e832e60c45eca8fc99c4680cdd8706afb7e09408",
+              "mode": "100644",
+              "lineStart": 23,
+              "lineEnd": 23
+            },
+            "pt-BR": {
+              "path": "modules/m04/stop-process/README.pt-BR.md",
+              "blob": "743b9dbbf9c82ad983f49bce4c8c041e1b10ed2f",
+              "mode": "100644",
+              "lineStart": 23,
+              "lineEnd": 23
+            },
+            "es": {
+              "path": "modules/m04/stop-process/README.es.md",
+              "blob": "5418df10c7924c4f9d9eb504e8fac17b48300b66",
+              "mode": "100644",
+              "lineStart": 23,
+              "lineEnd": 23
+            }
+          }
+        },
+        {
+          "entryId": "m04.error-diagnostics",
+          "locales": {
+            "en": {
+              "path": "modules/m04/error-diagnostics/README.md",
+              "blob": "e8490897acd2a91be502cf88c97e7cc1e8f77550",
+              "mode": "100644",
+              "lineStart": 23,
+              "lineEnd": 23
+            },
+            "pt-BR": {
+              "path": "modules/m04/error-diagnostics/README.pt-BR.md",
+              "blob": "ea44682fed89e5baf2b0d3ea52f316c777ea5cc2",
+              "mode": "100644",
+              "lineStart": 23,
+              "lineEnd": 23
+            },
+            "es": {
+              "path": "modules/m04/error-diagnostics/README.es.md",
+              "blob": "ed49e6da553ed42855c927668a6e5ce672c9a846",
+              "mode": "100644",
+              "lineStart": 23,
+              "lineEnd": 23
+            }
+          }
+        },
+        {
+          "entryId": "m08.scripting-control",
+          "locales": {
+            "en": {
+              "path": "command-reference/scripting-control/README.md",
+              "blob": "73f565ec590d92ad804ec184d497a4a4da42bad8",
+              "mode": "100644",
+              "lineStart": 162,
+              "lineEnd": 168
+            },
+            "pt-BR": {
+              "path": "command-reference/scripting-control/README.pt-BR.md",
+              "blob": "a27f1c8396ded1c60337ef7e6ae19149e77f9d7f",
+              "mode": "100644",
+              "lineStart": 162,
+              "lineEnd": 168
+            },
+            "es": {
+              "path": "command-reference/scripting-control/README.es.md",
+              "blob": "704af66e5944f53d501a488d350e1f9c3021f2d6",
+              "mode": "100644",
+              "lineStart": 162,
+              "lineEnd": 168
+            }
+          }
         }
       ],
       "status": "OPEN_PENDING_DISPOSITION",
-      "limitations": "Conditional reproducible mechanism documented by platform oracle; no execution; candidate severity reflects evidence correctness, not unsafe mutation; full cross-curriculum scope pending."
+      "limitations": "Conditional reproducible mechanism documented by platform oracle; no execution; candidate severity reflects evidence correctness, not unsafe mutation; full cross-curriculum scope pending.",
+      "checkpoint5Expansion": {
+        "screenedEnglishPaths": 88,
+        "screening": "Targeted ERRORLEVEL and /e:on text scan, pinned English blob identity; relevant localized excerpts inspected. Not full review of M08/M09 or all locale-only occurrences.",
+        "directAffectedTriads": 9,
+        "directAffectedFiles": 27,
+        "canonicalExplicit": {
+          "path": "curriculum/command-catalog.json",
+          "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+          "intentId": "m08.scripting-control.inspect-exit-status",
+          "index": 106,
+          "jsonPointer": "/records/106/variants/3",
+          "variantId": "m08.scripting-control.inspect-exit-status.windows-cmd",
+          "status": "documentary",
+          "evidence": "none"
+        },
+        "advisoryScope": {
+          "P06": {
+            "paths": {
+              "en": {
+                "path": "projects/local-application-runner/README.md",
+                "blob": "52b2000bcac224e305b8dfced731eee656af3d26",
+                "mode": "100644",
+                "lineStart": 44,
+                "lineEnd": 44
+              },
+              "pt-BR": {
+                "path": "projects/local-application-runner/README.pt-BR.md",
+                "blob": "d79a21ba43232f2cc3339c843d55e0e488bfba90",
+                "mode": "100644",
+                "lineStart": 44,
+                "lineEnd": 44
+              },
+              "es": {
+                "path": "projects/local-application-runner/README.es.md",
+                "blob": "d61943f1610d6e9f9115ffe622666851b21fe72c",
+                "mode": "100644",
+                "lineStart": 44,
+                "lineEnd": 44
+              }
+            },
+            "note": "Immediate ERRORLEVEL reference; method unspecified, clarify not equivalent to proven direct expansion failure."
+          },
+          "CJ01": {
+            "path": "curriculum/assessment-catalog.json",
+            "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+            "jsonPointer": "/records/36/solution",
+            "paths": {
+              "en": {
+                "path": "challenges/README.md",
+                "blob": "5d351d773d4e390b36868b4609bddaa6bb1bbb7c",
+                "mode": "100644",
+                "lineStart": 33,
+                "lineEnd": 33
+              },
+              "pt-BR": {
+                "path": "challenges/README.pt-BR.md",
+                "blob": "fae4b99fe2f4d66afccd2cc2fa6e1cac39402a44",
+                "mode": "100644",
+                "lineStart": 33,
+                "lineEnd": 33
+              },
+              "es": {
+                "path": "challenges/README.es.md",
+                "blob": "9b8f471b3ff5bf073e364780b201fb57a6b640d4",
+                "mode": "100644",
+                "lineStart": 33,
+                "lineEnd": 33
+              }
+            }
+          },
+          "CM01": {
+            "path": "curriculum/assessment-catalog.json",
+            "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+            "jsonPointer": "/records/40/solution",
+            "paths": {
+              "en": {
+                "path": "challenges/README.md",
+                "blob": "5d351d773d4e390b36868b4609bddaa6bb1bbb7c",
+                "mode": "100644",
+                "lineStart": 185,
+                "lineEnd": 185
+              },
+              "pt-BR": {
+                "path": "challenges/README.pt-BR.md",
+                "blob": "fae4b99fe2f4d66afccd2cc2fa6e1cac39402a44",
+                "mode": "100644",
+                "lineStart": 185,
+                "lineEnd": 185
+              },
+              "es": {
+                "path": "challenges/README.es.md",
+                "blob": "9b8f471b3ff5bf073e364780b201fb57a6b640d4",
+                "mode": "100644",
+                "lineStart": 185,
+                "lineEnd": 185
+              }
+            }
+          },
+          "TJ05": {
+            "path": "curriculum/interview-catalog.json",
+            "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+            "jsonPointer": "/records/4/modelAnswer",
+            "paths": {
+              "en": {
+                "path": "interviews/questions/README.md",
+                "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+                "mode": "100644",
+                "lineStart": 119,
+                "lineEnd": 119
+              },
+              "pt-BR": {
+                "path": "interviews/questions/README.pt-BR.md",
+                "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+                "mode": "100644",
+                "lineStart": 119,
+                "lineEnd": 119
+              },
+              "es": {
+                "path": "interviews/questions/README.es.md",
+                "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+                "mode": "100644",
+                "lineStart": 119,
+                "lineEnd": 119
+              }
+            },
+            "note": "Already requires correct expansion context; precision/reference review only."
+          },
+          "M08Generic": {
+            "path": "curriculum/command-catalog.json",
+            "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+            "intentId": "m08.scripting-control.inspect-exit-status",
+            "index": 106,
+            "jsonPointer": "/outcomeDescriptions/cmd",
+            "variantCount": 93,
+            "categoryCounts": [
+              7,
+              12,
+              10,
+              5,
+              4,
+              7,
+              7,
+              3,
+              8,
+              6,
+              5,
+              5,
+              7,
+              7
+            ],
+            "note": "Shared outcome wording across 14 categories; not 93 separate defects; inspect appropriate canonical clarification and projection scope."
+          }
+        },
+        "protectedContrast": "M05 error-handling explicitly clears ERRORLEVEL at lines 40–42 before reading; retain; IF ERRORLEVEL tests are not percent-expansion shadowing. Command extensions are a prerequisite, not new historical failure.",
+        "status": "DIRECT_SCOPE_EXPANDED_ADVISORY_SCOPE_PENDING_FINAL",
+        "noNativeReproduction": true
+      }
+    },
+    {
+      "id": "QA15-009",
+      "severity": "MINOR",
+      "risk": "R2/R3",
+      "entryId": "m08.scripting-control",
+      "section": [
+        "Inspect exit status",
+        "Consultar código de saída",
+        "Consultar estado de salida"
+      ],
+      "observed": [
+        "The two documentary PowerShell variants explicitly read native LASTEXITCODE as Int32, but inherited ps outcome text describes cmdlet success/error records, ErrorAction Stop and False Boolean rather than interpreting native status. Intent/explanation correctly distinguish them.",
+        "As duas variantes documentais PowerShell leem LASTEXITCODE nativo Int32, mas texto de resultado ps herdado descreve sucesso/erros de cmdlet, ErrorAction Stop e Booleano falso, não interpretação de status nativo. Intenção/explicação distinguem corretamente.",
+        "Las dos variantes documentales PowerShell leen LASTEXITCODE nativo Int32, pero texto de resultado ps heredado describe éxito/errores de cmdlet, ErrorAction Stop y Booleano falso, no interpretación de estado nativo. Intención/explicación los distinguen correctamente."
+      ],
+      "expected": [
+        "Outcome specific to immediately preceding fixed native command and program-defined exit code; distinguish cmdlet $? separately.",
+        "Resultado específico do comando nativo fixo imediatamente anterior e código definido pelo programa; distinguir $? de cmdlet separadamente.",
+        "Resultado específico del comando nativo fijo inmediatamente anterior y código definido por programa; distinguir $? de cmdlet por separado."
+      ],
+      "oracle": "Same canonical intent/explanation and fixed invocation/outputType; m05.error-handling Concepts line 15; m00.exit-status Concepts line 15; no new native credit.",
+      "proposal": [
+        "Clarify canonical outcome for these two variants without weakening general cmdlet guidance or modifying documentary status. Assess schema/rendering impact before separately authorized change.",
+        "Esclarecer resultado canônico destas duas variantes sem enfraquecer orientação geral de cmdlets nem alterar status documental. Avaliar impacto de schema/renderização antes de alteração autorizada separadamente.",
+        "Aclarar resultado canónico de estas dos variantes sin debilitar orientación general de cmdlets ni cambiar estado documental. Evaluar impacto de esquema/renderizado antes de cambio autorizado por separado."
+      ],
+      "paths": {
+        "en": {
+          "path": "command-reference/scripting-control/README.md",
+          "blob": "73f565ec590d92ad804ec184d497a4a4da42bad8",
+          "mode": "100644",
+          "lineStart": 169,
+          "lineEnd": 181
+        },
+        "pt-BR": {
+          "path": "command-reference/scripting-control/README.pt-BR.md",
+          "blob": "a27f1c8396ded1c60337ef7e6ae19149e77f9d7f",
+          "mode": "100644",
+          "lineStart": 169,
+          "lineEnd": 181
+        },
+        "es": {
+          "path": "command-reference/scripting-control/README.es.md",
+          "blob": "704af66e5944f53d501a488d350e1f9c3021f2d6",
+          "mode": "100644",
+          "lineStart": 169,
+          "lineEnd": 181
+        }
+      },
+      "canonical": {
+        "path": "curriculum/command-catalog.json",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "intentId": "m08.scripting-control.inspect-exit-status",
+        "index": 106,
+        "jsonPointers": [
+          "/records/106/variants/4",
+          "/records/106/variants/5",
+          "/outcomeDescriptions/ps"
+        ],
+        "status": "documentary",
+        "evidence": "none"
+      },
+      "status": "OPEN_PENDING_DISPOSITION"
     }
   ],
   "checkpoint2": {
@@ -28312,5 +31091,126 @@
       }
     },
     "limitations": "Partial semantic review; OBS source text and original dispositions reconciled, remain open editorial for separate authorization. Targeted M09 observation reads do not change full-text checkpoint. No final semantic PASS, full per-claim evidence, command/assessment/project audit or CI execution."
+  },
+  "checkpoint5": {
+    "date": "2026-12-12",
+    "sourceRevision": "afce7bb5f269a8acc6f958ad667943d1efc80ae3",
+    "sourceTree": "e488d5ca876cb315d6434056c06e97240003cf31",
+    "priorMatrixBlob": "9fd5a015415d4f6398b5f4f1ff62203a15fde188",
+    "priorCoverage": {
+      "entryRows": 88,
+      "localeRows": 264,
+      "fullTextEntries": 60,
+      "fullTextFiles": 180,
+      "unreadFiles": 84,
+      "finalSemanticAccepted": 0,
+      "commandIntents": 120,
+      "variants": 720,
+      "assessmentRecords": 75,
+      "quizPromptAnswerRead": 12,
+      "projectEntries": 8,
+      "commandCatalogInitialIntentRead": 1,
+      "commandCatalogInitialVariantRead": 6,
+      "allOtherRecordReviewPending": true
+    },
+    "newFullTextEntries": 7,
+    "newFullTextFiles": 21,
+    "reviewedEntryIds": [
+      "m07.workspace-builder",
+      "m07.file-inventory-reporter",
+      "m07.environment-inspector",
+      "m07.log-analyzer",
+      "m07.local-application-runner",
+      "m07.cross-platform-health-check",
+      "m07.resilient-automation-pipeline"
+    ],
+    "pendingEntryIds": [
+      "m08.command-discovery",
+      "m08.filesystem-navigation",
+      "m08.file-management",
+      "m08.file-search",
+      "m08.text-processing",
+      "m08.streams-pipelines",
+      "m08.environment-config",
+      "m08.process-job-control",
+      "m08.permissions-identity",
+      "m08.system-resources",
+      "m08.network",
+      "m08.archive-integrity",
+      "m08.scripting-control",
+      "m08.developer-workflows",
+      "m09.quiz-mid",
+      "m09.quiz-senior",
+      "m09.challenges",
+      "m09.technical-questions",
+      "m09.mock-junior",
+      "m09.mock-mid",
+      "m09.mock-senior"
+    ],
+    "projectReview": {
+      "read": 8,
+      "finalSemanticAccepted": 0,
+      "sectionCount": 240,
+      "localLinkOccurrences": 189,
+      "rubricAnchors": 216,
+      "rubrics100Points": 24,
+      "localizedPrerequisiteChecks": 24,
+      "evidence": {
+        "spec": {
+          "path": "docs/specs/practical-projects/README.md",
+          "blob": "f3c56f69e5e5dd35420834564a27dba22b0b918d",
+          "lines": [
+            17,
+            26,
+            35,
+            44,
+            53,
+            62,
+            71,
+            80,
+            112,
+            121,
+            188,
+            196
+          ]
+        },
+        "script": {
+          "path": "scripts/m07_smoke.py",
+          "blob": "68b8a80253583e371a627e6f113f26955fe4b150",
+          "assertionLines": [
+            752,
+            771,
+            793,
+            852,
+            868
+          ]
+        },
+        "closure": 7485729636,
+        "run": 47843765700,
+        "attempt": 1,
+        "nativeSlots": 40,
+        "nativeInvocations": 170,
+        "shellProbes": 6,
+        "documentaryCombinations": 8,
+        "pythonGroups": 3,
+        "pythonCalls": 9,
+        "pythonProbes": 3
+      }
+    },
+    "statusScreen": {
+      "englishPaths": 88,
+      "directTriads": 9,
+      "directFiles": 27,
+      "sharedCmdOutcomeVariants": 93,
+      "canonicalIntentIndex": 106,
+      "assessmentFieldReads": [
+        "CJ01",
+        "CM01",
+        "TJ05"
+      ],
+      "limitations": "Targeted scan only; no exhaustive translated-only scan or all 720 variants/75 records adjudication."
+    },
+    "historicalReconciliation": "Retain checkpoint4 four OBS reconciled/open and CI-06.03 confirmed limitation; QA15-002 subset OBS-08.01, no duplicate; no historic findings reopened.",
+    "limitations": "Full text M00–M07 only; 42 M08 and 21 M09 files remain, 21 triads. Per-claim final dispositions, full 120/720 catalog and 75 assessments pending; project phase association not full individual acceptance. No execution; Gate B HOLD."
   }
 }
