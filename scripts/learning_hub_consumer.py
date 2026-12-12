@@ -1,0 +1,434 @@
+"""Offline reference consumer. Run only from independently approved tooling.
+
+The repository object database and Git installation are trusted local inputs;
+the pinned content is data, never a Python import root or checkout.
+"""
+import argparse
+from collections import Counter
+import hashlib
+import os
+from pathlib import Path
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+
+from scripts import validate as bootstrap
+from scripts import validate_curriculum as curriculum
+from scripts import validate_catalog as commands
+from scripts import validate_assessments as assessments
+from scripts import validate_interviews as interviews
+from scripts import validate_mocks as mocks
+
+ROOT = Path(__file__).resolve().parents[1]
+LOCK_SCHEMA = "schemas/revision-lock.schema.json"
+REFERENCE = "tests/fixtures/learning-hub/reference-lock.json"
+PAIRS = {
+    "manifest": ("curriculum/manifest.json", "schemas/curriculum-manifest.schema.json"),
+    "commands": ("curriculum/command-catalog.json", "schemas/command-catalog.schema.json"),
+    "assessments": ("curriculum/assessment-catalog.json", "schemas/assessment-catalog.schema.json"),
+    "interviews": ("curriculum/interview-catalog.json", "schemas/interview-catalog.schema.json"),
+    "mocks": ("curriculum/mock-catalog.json", "schemas/mock-catalog.schema.json"),
+}
+VERSIONS = dict.fromkeys(PAIRS, "1.0.0")
+VERSIONS["manifest"] = "0.2.0"
+EVIDENCE = "docs/specs/command-reference/evidence-map.json"
+PIN_PATHS = {p for pair in PAIRS.values() for p in pair} | {EVIDENCE}
+OID = re.compile(r"[0-9a-f]{40}")
+COMPONENT = re.compile(r"[A-Za-z0-9_.-]{1,120}")
+RESERVED = re.compile(r"(?:con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\..*)?", re.I)
+MAX_FILES = 1024
+MAX_DIRS = 1024
+MAX_BLOB = 2 * 1024 * 1024
+MAX_TOTAL = 16 * 1024 * 1024
+MAX_LOCK = 32 * 1024
+MAX_GIT_SECONDS = 60
+TOTAL_SECONDS = 240
+MAX_DEPTH = 32
+IMAGE = re.compile(r"!\[[^\]\n]*\]\(([^)\s]+)\)")
+
+
+def require(condition, reason):
+    if not condition:
+        raise ValueError(reason)
+
+
+def remaining(deadline):
+    seconds = deadline - time.monotonic()
+    require(seconds > 0, "total deadline exceeded")
+    return seconds
+
+
+def object_hash(kind, data):
+    return hashlib.sha1(kind.encode("ascii") + b" " + str(len(data)).encode("ascii")
+                        + b"\0" + data).hexdigest()
+
+
+def oid(value):
+    return type(value) is str and OID.fullmatch(value) is not None
+
+
+def plain(info, directory=False):
+    kind = stat.S_ISDIR if directory else stat.S_ISREG
+    return (kind(info.st_mode) and not getattr(info, "st_file_attributes", 0) & 0x400
+            and (directory or info.st_nlink == 1))
+
+
+def bounded_file(path, ceiling):
+    info = path.lstat()
+    require(plain(info) and info.st_size <= ceiling, "unsafe file type or size")
+    with path.open("rb") as stream:
+        data = stream.read(ceiling + 1)
+    require(len(data) == info.st_size and len(data) <= ceiling, "file changed or oversized")
+    return data
+
+
+def strict_lock(path):
+    lock = assessments.strict_json(bounded_file(path, MAX_LOCK))
+    schema = assessments.strict_json(bounded_file(ROOT / LOCK_SCHEMA, MAX_LOCK))
+    assessments.check_node(lock, schema, {})
+    require(set(lock) == {"lockVersion", "guideId", "revision", "tree", "versions", "blobs"}
+            and lock["lockVersion"] == "1.0.0"
+            and lock["guideId"] == "terminal-cli-study-guide"
+            and lock["versions"] == VERSIONS and set(lock["blobs"]) == PIN_PATHS
+            and all(oid(x) for x in [lock["revision"], lock["tree"], *lock["blobs"].values()]),
+            "invalid lock contract")
+    reference = assessments.strict_json(bounded_file(ROOT / REFERENCE, MAX_LOCK))
+    if lock["revision"] == reference["revision"]:
+        require(lock == reference, "mixed reference lock")
+    return lock
+
+
+class Git:
+    """Bound both input and output; kill and reap on timeout or overflow."""
+
+    def __init__(self, repository, deadline):
+        self.repository = repository
+        self.deadline = deadline
+        binary = shutil.which("git")
+        require(binary is not None, "trusted Git unavailable")
+        self.binary = str(Path(binary).resolve(strict=True))
+        self.env = {k: os.environ[k] for k in ("SYSTEMROOT", "WINDIR", "PATH", "TEMP", "TMP")
+                    if k in os.environ}
+        self.env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
+                        GIT_CONFIG_SYSTEM=os.devnull, GIT_NO_REPLACE_OBJECTS="1",
+                        GIT_NO_LAZY_FETCH="1", GIT_ALLOW_PROTOCOL="",
+                        GIT_PROTOCOL_FROM_USER="0", GIT_TERMINAL_PROMPT="0",
+                        GIT_OPTIONAL_LOCKS="0", LC_ALL="C")
+        config = self.run(["config", "--local", "--no-includes", "--null", "--list"],
+                          cap=MAX_LOCK)
+        for item in config.split(b"\0"):
+            key = item.split(b"\n", 1)[0].lower()
+            require(not (key.startswith((b"include.", b"includeif."))
+                         or key in (b"extensions.partialclone", b"extensions.worktreeconfig")
+                         or key.endswith((b".promisor", b".partialclonefilter"))),
+                    "partial/promisor or indirect Git configuration")
+        common = self.run(["rev-parse", "--path-format=absolute", "--git-common-dir"],
+                          cap=8192).decode("utf-8").strip()
+        require(Path(common).is_absolute(), "invalid Git common directory")
+        self.common = Path(common).resolve(strict=True)
+        git_dir = self.run(["rev-parse", "--absolute-git-dir"], cap=8192).decode("utf-8").strip()
+        require(Path(git_dir).is_absolute(), "invalid Git directory")
+        self.git_dir = Path(git_dir).resolve(strict=True)
+        pack = self.common / "objects" / "pack"
+        if pack.exists():
+            require(not any(pack.glob("*.promisor")), "promisor pack")
+        require(self.run(["rev-parse", "--show-object-format"], cap=128).strip() == b"sha1",
+                "unsupported object format")
+
+    def run(self, args, data=b"", cap=MAX_TOTAL):
+        timeout = min(MAX_GIT_SECONDS, remaining(self.deadline))
+        end = time.monotonic() + timeout
+        require(len(data) <= 128 * 1024, "Git input bound")
+        proc = subprocess.Popen([self.binary, "--no-replace-objects", "--no-optional-locks",
+                                 "-C", str(self.repository), *args],
+                                env=self.env, shell=False, stdin=subprocess.PIPE,
+                                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        result = bytearray()
+        failures = []
+
+        def writer():
+            try:
+                with proc.stdin:
+                    proc.stdin.write(data)
+            except (OSError, ValueError):
+                failures.append("Git input failed")
+
+        def reader():
+            try:
+                with proc.stdout:
+                    while True:
+                        block = proc.stdout.read(min(65536, cap + 1 - len(result)))
+                        if not block:
+                            return
+                        result.extend(block)
+                        if len(result) > cap:
+                            failures.append("Git output bound exceeded")
+                            proc.kill()
+                            return
+            except (OSError, ValueError):
+                failures.append("Git output failed")
+
+        threads = [threading.Thread(target=writer, daemon=True),
+                   threading.Thread(target=reader, daemon=True)]
+        try:
+            for worker in threads:
+                worker.start()
+            proc.wait(timeout=max(0, end - time.monotonic()))
+            for worker in threads:
+                worker.join(max(0, end - time.monotonic()))
+            require(not any(worker.is_alive() for worker in threads), "Git pipe deadline")
+            require(not failures and proc.returncode == 0, "Git operation failed or exceeded bound")
+            return bytes(result)
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+            proc.wait(timeout=5)
+            for worker in threads:
+                if worker.ident is not None:
+                    worker.join(5)
+
+    def objects(self, ids, kind, budget, limit=MAX_BLOB):
+        multiplicity = Counter(ids)
+        ids = sorted(multiplicity)
+        require(len(ids) <= MAX_FILES + MAX_DIRS and all(map(oid, ids)), "object request bound")
+        if not ids:
+            return {}
+        request = ("\n".join(ids) + "\n").encode("ascii")
+        headers = self.run(["cat-file", "--batch-check"], request, cap=len(ids) * 128)
+        rows = headers.splitlines()
+        require(len(rows) == len(ids), "missing object metadata")
+        sizes = {}
+        for expected, row in zip(ids, rows):
+            fields = row.decode("ascii").split()
+            require(len(fields) == 3 and fields[:2] == [expected, kind]
+                    and re.fullmatch(r"[0-9]{1,9}", fields[2]), "object type or ID mismatch")
+            size = int(fields[2])
+            require(size <= limit, "object size bound")
+            sizes[expected] = size
+        total = sum(sizes.values())
+        require(total <= budget and sum(sizes[k] * multiplicity[k] for k in ids) <= budget,
+                "expanded object batch budget")
+        raw = self.run(["cat-file", "--batch"], request, cap=total + len(ids) * 128)
+        offset = 0
+        objects = {}
+        for expected in ids:
+            size = sizes[expected]
+            header = f"{expected} {kind} {size}\n".encode("ascii")
+            require(raw.startswith(header, offset), "object batch header mismatch")
+            offset += len(header)
+            value = raw[offset:offset + size]
+            offset += size
+            require(raw[offset:offset + 1] == b"\n" and len(value) == size
+                    and object_hash(kind, value) == expected, "object hash or length mismatch")
+            offset += 1
+            objects[expected] = value
+        require(offset == len(raw), "extra object bytes")
+        return objects
+
+
+def component(raw):
+    name = raw.decode("ascii", errors="strict")
+    require(COMPONENT.fullmatch(name) and name not in (".", "..")
+            and not name.endswith(".") and name.casefold() != ".git"
+            and not RESERVED.fullmatch(name), "unsafe tree component")
+    return name
+
+
+def tree_entries(data):
+    offset = 0
+    while offset < len(data):
+        space = data.find(b" ", offset)
+        zero = data.find(b"\0", space + 1)
+        require(offset < space < zero and zero + 21 <= len(data), "malformed tree object")
+        mode = data[offset:space]
+        require(mode in (b"40000", b"100644"), "unsupported tree mode")
+        name = component(data[space + 1:zero])
+        yield mode, name, data[zero + 1:zero + 21].hex()
+        offset = zero + 21
+
+
+def snapshot(git, lock):
+    commit = git.objects([lock["revision"]], "commit", MAX_BLOB)[lock["revision"]]
+    header = commit.split(b"\n\n", 1)[0].splitlines()
+    expected = b"tree " + lock["tree"].encode("ascii")
+    require(header and header[0] == expected
+            and sum(line.startswith(b"tree ") for line in header) == 1, "commit/tree mismatch")
+    pending = [("", lock["tree"])]
+    dirs = set()
+    files = {}
+    folded = set()
+    tree_budget = MAX_TOTAL
+    for _ in range(MAX_DEPTH + 1):
+        if not pending:
+            break
+        remaining(git.deadline)
+        batch = git.objects([x[1] for x in pending], "tree", tree_budget)
+        tree_budget -= sum(map(len, batch.values()))
+        next_level = []
+        for parent, tree in pending:
+            for mode, name, child in tree_entries(batch[tree]):
+                path = parent + "/" + name if parent else name
+                require(len(path) <= 240 and path.casefold() not in folded,
+                        "tree path or case/prefix collision")
+                folded.add(path.casefold())
+                if mode == b"40000":
+                    dirs.add(path)
+                    require(len(dirs) <= MAX_DIRS, "directory count bound")
+                    next_level.append((path, child))
+                else:
+                    files[path] = child
+                    require(len(files) <= MAX_FILES, "file count bound")
+        pending = next_level
+    require(not pending, "tree depth bound")
+    require(all(files.get(p) == v for p, v in lock["blobs"].items()), "lock blob mismatch")
+    data = git.objects(list(files.values()), "blob", MAX_TOTAL)
+    total = sum(len(data[v]) for v in files.values())
+    require(total <= MAX_TOTAL, "expanded file budget")
+    reference = assessments.strict_json(bounded_file(ROOT / REFERENCE, MAX_LOCK))
+    if lock["revision"] == reference["revision"]:
+        require((len(files), len(dirs), total) == (432, 128, 6083711), "reference inventory drift")
+    return files, dirs, data
+
+
+def stage(root, files, dirs, data, deadline):
+    for relative in sorted(dirs, key=lambda p: (p.count("/"), p)):
+        remaining(deadline)
+        (root / relative).mkdir()
+    for relative, digest in files.items():
+        remaining(deadline)
+        with (root / relative).open("xb") as stream:
+            stream.write(data[digest])
+
+
+def verify_stage(root, files, dirs, deadline):
+    require(plain(root.lstat(), directory=True), "unsafe stage root")
+    found_files, found_dirs = set(), set()
+    pending = [root]
+    total = 0
+    while pending:
+        remaining(deadline)
+        directory = pending.pop()
+        with os.scandir(directory) as listing:
+            for item in listing:
+                remaining(deadline)
+                path = Path(item.path)
+                relative = path.relative_to(root).as_posix()
+                info = path.lstat()
+                if relative in dirs:
+                    require(plain(info, directory=True), "unsafe staged directory")
+                    found_dirs.add(relative)
+                    pending.append(path)
+                else:
+                    require(relative in files and plain(info), "unexpected or unsafe staged file")
+                    raw = bounded_file(path, min(MAX_BLOB, MAX_TOTAL - total))
+                    total += len(raw)
+                    require(object_hash("blob", raw) == files[relative], "staged blob mismatch")
+                    found_files.add(relative)
+    require(found_files == set(files) and found_dirs == dirs, "incomplete staged inventory")
+
+
+def validate_content(root, files, data, deadline):
+    def read(path):
+        remaining(deadline)
+        require(path in files, "missing required content path")
+        return data[files[path]]
+
+    parsed = {}
+    for key, (catalog_path, schema_path) in PAIRS.items():
+        require(read(schema_path) == bounded_file(ROOT / schema_path, MAX_BLOB),
+                "unsupported schema bytes")
+        catalog = assessments.strict_json(read(catalog_path))
+        require(catalog["schemaVersion"] == VERSIONS[key], "unsupported catalog version")
+        parsed[key] = (catalog, assessments.strict_json(read(schema_path)))
+    manifest, manifest_schema = parsed["manifest"]
+    entries = [e for m in manifest["modules"] for e in m["entries"]]
+    require(manifest["guideId"] == "terminal-cli-study-guide" and manifest["profile"] == "Standard"
+            and manifest["status"] == "published" and len(entries) == 88
+            and all(e["status"] == "published" for e in entries)
+            and Counter(e["type"] for e in entries) ==
+            {"lesson": 58, "project": 8, "reference-category": 14, "assessment": 8},
+            "published Standard inventory")
+    contents = {p: read(p).decode("utf-8") for p in files if p.endswith(".md")}
+    require(not curriculum.validate_manifest(manifest, manifest_schema, files, contents),
+            "manifest validation failed")
+    catalog, schema = parsed["commands"]
+    require(not commands.validate_catalog(catalog, schema, manifest, files, contents,
+                                          curriculum.schema_errors, curriculum.meaningful_prose),
+            "command catalog validation failed")
+    require(not commands.validate_gap_adjudication(catalog, assessments.strict_json(read(EVIDENCE)),
+                                                   read(PAIRS["commands"][0])),
+            "evidence map validation failed")
+    for entry in manifest["modules"][8]["entries"]:
+        for locale, path in entry["localizedPaths"].items():
+            require(read(path) == commands.render_reference(catalog, manifest, entry, locale).encode("utf-8"),
+                    "command projection bytes mismatch")
+    catalog, schema = parsed["assessments"]
+    specs = {locale: read("docs/specs/quizzes-challenges/README" + suffix + ".md").decode("utf-8")
+             for locale, suffix in zip(("en", "pt-BR", "es"), ("", ".pt-BR", ".es"))}
+    assessments.check_catalog(catalog, schema, manifest, specs)
+    assessments.check_projection(catalog, manifest, read)
+    interviews.check_repository(manifest, files, read)
+    mocks.check_repository(manifest, files, read)
+    require(sum(len(parsed[k][0]["records"]) for k in ("assessments", "interviews", "mocks")) == 75,
+            "assessment record inventory")
+    for group in bootstrap.required_groups():
+        for path in group:
+            require(path in contents and contents[path].startswith("# "), "missing required localized document")
+    for path, text in contents.items():
+        for target in bootstrap.LINK.findall(text) + IMAGE.findall(text):
+            require(bootstrap.safe_target(root, root / path, target), "invalid local reference")
+    remaining(deadline)
+
+
+def consume(repository, lock_path):
+    """Caller must independently approve the full external lock and tooling revision."""
+    deadline = time.monotonic() + TOTAL_SECONDS
+    repository = Path(repository).resolve(strict=True)
+    lock_path = Path(lock_path).absolute()
+    require(repository.is_dir(), "repository must be a local directory")
+    lock = strict_lock(lock_path)
+    git = Git(repository, deadline)
+    original = snapshot(git, lock)
+    files, dirs, data = original
+    parent = Path(tempfile.gettempdir()).resolve(strict=True)
+    protected_paths = (repository, git.common, git.git_dir, ROOT, lock_path.resolve(strict=True))
+    for protected in protected_paths:
+        require(not parent.is_relative_to(protected), "temporary parent overlaps protected input")
+    with tempfile.TemporaryDirectory(prefix="terminal-learning-hub-", dir=parent) as temporary:
+        root = Path(temporary)
+        require(all(not protected.is_relative_to(root) and not root.is_relative_to(protected)
+                    for protected in protected_paths),
+                "stage overlaps protected input")
+        stage(root, files, dirs, data, deadline)
+        verify_stage(root, files, dirs, deadline)
+        validate_content(root, files, data, deadline)
+        verify_stage(root, files, dirs, deadline)
+        require(snapshot(git, lock) == original and strict_lock(lock_path) == lock,
+                "source inventory or lock changed")
+    remaining(deadline)
+    return len(files), len(dirs), sum(len(data[v]) for v in files.values())
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repository", required=True)
+    parser.add_argument("--lock", required=True)
+    args = parser.parse_args(argv)
+    try:
+        counts = consume(args.repository, args.lock)
+    except (ValueError, OSError, RuntimeError, KeyError, TypeError, IndexError,
+            AttributeError, subprocess.SubprocessError) as exc:
+        reason = re.sub(r"[^ -~]", "?", str(exc))[:160]
+        print("Learning Hub consumer: HOLD: " + reason, file=sys.stderr)
+        return 1
+    print("Learning Hub consumer: PASS; %d files; %d directories; %d bytes; offline only" % counts)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

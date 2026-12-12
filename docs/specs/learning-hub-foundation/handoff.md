@@ -1,0 +1,22 @@
+# Handoff
+
+[English](handoff.md) · [Português](handoff.pt-BR.md) · [Español](handoff.es.md) · [Specification](README.md) · [Contract](integration-contract.md)
+
+Reference only; not active. The signed content pin is Sprint 13; the tooling revision, handoff revision and future release tag/commit are independently approved and recorded externally, never embedded as self-referential SHA. The fixture is not an active registry/site lock.
+
+- Content revision: `d1f8243e1acb9c6f2630a34e87d372445599c660`
+- Tree: `29a02edd279ab2e7206144dfac0aeb6f593953a3`
+- 432 regular files (100644), 128 directories, 6083711 bytes.
+- [Reference lock](../../../tests/fixtures/learning-hub/reference-lock.json) · [Lock schema](../../../schemas/revision-lock.schema.json) · [Consumer](../../../scripts/learning_hub_consumer.py)
+
+Run from separately approved tooling, with a pre-existing local repository and independently approved external lock. No acquisition by the consumer. Missing objects fail closed. Exit 0 only after exact checks and cleanup; nonzero is HOLD. The example is maintainer documentation, not a learner requirement.
+
+```text
+python -m scripts.learning_hub_consumer --repository PATH --lock PATH
+```
+
+14C must independently demonstrate the real pin, strict negative cases, repeatability and local/synthetic rollback (A retained on invalid B, valid explicitly approved B selected only after PASS, then A restored byte-identically). No production rollback or concurrent atomicity claim. History acquisition and workflow changes require separate authorization. Draft PR, actual three-OS logs and exact HEAD Codex Review follow in 14C; 14D independent audit, 14E protected squash and postmerge closure.
+
+## Historical evidence (not rerun)
+
+[Sprint 13 closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/14#issuecomment-7650246463) · [CI 48933483400](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/48933483400) · 669/669 unit executions (223/runner), 63/63 steps; 18 M09 slots, 48 calls, 18 guards, six shell/six hash probes, 800 PS contrasts, 38 Desktop, four processes/eight expressions; 9 mock projections, 27 rounds, 108 anchors, 189 links, 35 sources/105 paths. OBS-12.01, OBS-13.01, OBS-07.01, OBS-08.01, CI-06.03; two PS5.1 illustrative cases; CMD ver/file metadata instead of certutil invocation/localized banner reconstruction; scheduling documentary; no WSL/Git Bash/emulator credit; single-writer, not hostile concurrency; atime/runtime cache excluded.
