@@ -15,8 +15,8 @@
 - 10 · Command Reference: closed
 - 11 · Quizzes & Challenges: closed
 - 12 · Technical Interviews: closed
-- 13 · Mock Interviews: 13A specification candidate
-- 14 · Learning Hub Foundation: planned
+- 13 · Mock Interviews: closed
+- 14 · Learning Hub Foundation: 14A specification candidate
 - 15 · Curriculum Final QA: planned
 - 16 · Visual Identity: planned
 - 17 · README & Repository Presentation: planned
@@ -125,3 +125,13 @@ Main `156cc7ab53951dd9ab52b517f9e8fb07ae8beffa` · Tree `c92990170254745c7d8f5fe
 13A documentation only: three Standard mocks MI-J01/MI-M01/MI-S01, 30/45/60 min, three rounds per mock, nine reserved paths, 0–24 human C/J/V/S rubric, critical veto, documentary/manual, zero native slots/credit. 85/3 and 255 files remain current; 88/0, global published, 264 files, 75 assessments are 13B targets only. All 24 AC pending evidence; 13B–13E separate authorization. No implementation, PR, release or integration.
 
 [Sprint 13](specs/mock-interviews/README.md).
+
+## Sprint 13 closure / Sprint 14A
+
+Main `d1f8243e1acb9c6f2630a34e87d372445599c660` · Tree `29a02edd279ab2e7206144dfac0aeb6f593953a3` · Parent `156cc7ab53951dd9ab52b517f9e8fb07ae8beffa` · Ruleset 28407104 · PR #14 MERGED · AC-13.24 7650246463 · AC-13.23 7644872738 · FMA-13.01-R2 7644603669 · CI 48933483400 attempt 1 SUCCESS.
+
+Historical evidence reused, not newly executed: 669/669 unit executions (223 per runner), 63/63 steps, 18 M09 slots, 48 calls, 18 guards, six shell/six hash probes, 800 PS contrasts, 38 Desktop, four processes/eight expressions; nine Python projections, 27 rounds, 108 anchors, 189 links, 35 sources/105 paths. 24/24 Sprint 13; project 14/19 (73.68%). All AC below pending evidence, 14A scope is candidate only.
+
+14A documentation-only: propose guide-side immutable external lock, trusted offline reference consumer, localized contract/handoff and discriminating verification, with real Sprint 13 reference pin; no active registry/site lock or release. Preserve all 264 curricular files, 75 assessments plus eight projects, five existing catalogs/schemas, validators and harnesses. 14B–14E separate approvals.
+
+[Sprint 14A](specs/learning-hub-foundation/README.md).
