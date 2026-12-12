@@ -522,3 +522,11 @@ Campos canônicos EN/PT-BR/ES e 132 variantes lidos; trechos direcionados de 13 
 ### Dimensões residuais antes do Gate B
 
 88 disposições finais por entrada e oito projetos permanecem pendentes; quatro avaliações (2 HOLD, 2 PENDING); 20 HOLD e 58 PENDING intenções, 80 HOLD e 193 PENDING variantes. Todos 120/720 individualmente examinados, porém 63 páginas somente comparadas por projeção; paridade semântica, progressão de pré-requisitos, navegação/terminologia, reconciliação das fontes localizadas e evidências por alegação, e localizadores exatos e disposições propostas dos findings ainda exigem consolidação. Sem dispensa implícita de alegações materiais desconhecidas; Gate B HOLD. Revisão final independente pertence à etapa autorizada separadamente.
+
+## Checkpoint 13 · Projetos e avaliações residuais
+
+Disposições candidatas apenas. Ler a matriz imutável do checkpoint 12 junto ao [delta do checkpoint 13](qa-checkpoint-13.json); o delta substitui somente os estados de revisão selecionados. Confirmadas 24 correspondências caminho/blob/modo de projetos e 12 ocorrências de projeção de avaliações. Reutilizados trios lidos, projeções exatas e asserções históricas fixas; revisão pontual EN, não nova auditoria independente de idiomas.
+
+Oito projetos: HOLD (cronologia QA15-003, já expandida a 24 páginas; P06 também captura CMD condicional QA15-008; P07 relacionado a QA15-025, sem novo contraste nativo). Quatro avaliações residuais: QJ03 HOLD QA15-012; QS06 HOLD QA15-013; CJ01 e CM01 passam de PENDING a HOLD QA15-008. Totais efetivos: projetos 0 PASS / 8 HOLD / 0 PENDING; avaliações 71 PASS / 4 HOLD / 0 PENDING. Nenhum finding novo; 2 MAJOR, 23 MINOR, 0 BLOCKER.
+
+Gate B HOLD. Restam comandos 20 HOLD/58 PENDING, variantes 80 HOLD/193 PENDING, 88 disposições de entradas, 63 páginas somente projetadas e consolidação de findings. HOLDs dos projetos e avaliações não resolvidos. Sem execução nova, crédito nativo, alteração curricular ou 15C.

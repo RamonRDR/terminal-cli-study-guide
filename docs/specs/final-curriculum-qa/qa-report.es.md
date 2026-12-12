@@ -522,3 +522,11 @@ Campos canónicos EN/PT-BR/ES y 132 variantes leídos; fragmentos dirigidos de 1
 ### Dimensiones residuales antes de Gate B
 
 88 disposiciones finales por entrada y ocho proyectos siguen pendientes; cuatro evaluaciones (2 HOLD, 2 PENDING); 20 HOLD y 58 PENDING intenciones, 80 HOLD y 193 PENDING variantes. Todos 120/720 examinados individualmente, pero 63 páginas solo comparadas por proyección; paridad semántica, progresión de prerrequisitos, navegación/terminología, reconciliación de fuentes localizadas y evidencias por afirmación, y localizadores exactos y disposiciones propuestas de hallazgos aún requieren consolidación. Sin dispensa implícita de afirmaciones materiales desconocidas; Gate B HOLD. Revisión final independiente pertenece a etapa autorizada por separado.
+
+## Checkpoint 13 · Proyectos y evaluaciones residuales
+
+Solo disposiciones candidatas. Leer la matriz inmutable del checkpoint 12 junto al [delta del checkpoint 13](qa-checkpoint-13.json); el delta sustituye únicamente los estados de revisión seleccionados. Confirmadas 24 coincidencias ruta/blob/modo de proyectos y 12 ocurrencias de proyección de evaluaciones. Reutilizados tríos leídos, proyecciones exactas y aserciones históricas fijas; revisión puntual EN, no nueva auditoría independiente de idiomas.
+
+Ocho proyectos: HOLD (cronología QA15-003, ya ampliada a 24 páginas; P06 también captura CMD condicional QA15-008; P07 relacionado con QA15-025, sin nuevo contraste nativo). Cuatro evaluaciones residuales: QJ03 HOLD QA15-012; QS06 HOLD QA15-013; CJ01 y CM01 pasan de PENDING a HOLD QA15-008. Totales efectivos: proyectos 0 PASS / 8 HOLD / 0 PENDING; evaluaciones 71 PASS / 4 HOLD / 0 PENDING. Ningún hallazgo nuevo; 2 MAJOR, 23 MINOR, 0 BLOCKER.
+
+Gate B HOLD. Pendientes: comandos 20 HOLD/58 PENDING, variantes 80 HOLD/193 PENDING, 88 disposiciones de entradas, 63 páginas solo proyectadas y consolidación de hallazgos. HOLD de proyectos y evaluaciones no resueltos. Sin nueva ejecución, crédito nativo, cambio curricular ni 15C.

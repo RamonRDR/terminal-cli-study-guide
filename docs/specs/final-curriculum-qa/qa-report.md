@@ -522,3 +522,11 @@ Canonical EN/PT-BR/ES fields and 132 variants read; targeted excerpts of 13 pinn
 ### Residual dimensions before Gate B
 
 88 entry-level final dispositions and eight projects remain pending; four assessments (2 HOLD, 2 PENDING); 20 HOLD and 58 PENDING intents, 80 HOLD and 193 PENDING variants. All 120/720 individually examined, but 63 pages projection-only; semantic parity, prerequisite progression, navigation/terminology, source-locale/per-claim evidence reconciliation, and exact finding locators and proposed dispositions still require consolidation. No implicit waiver of unknown material claims; Gate B HOLD. Independent final review belongs to its separately authorized stage.
+
+## Checkpoint 13 · Projects and residual assessments
+
+Candidate dispositions only. Read the immutable checkpoint-12 matrix together with [checkpoint-13 delta](qa-checkpoint-13.json); the delta supersedes only the selected review statuses. All 24 project path/blob/mode matches and 12 assessment projection occurrences confirmed. Reused prior full-text trios, exact projections and fixed historical assertions; targeted English review, not new independent locale audit.
+
+All eight projects: HOLD (QA15-003 chronology, already expanded to 24 pages; P06 also QA15-008 conditional CMD capture; P07 related QA15-025, no new native contrast). Four residual assessments: QJ03 HOLD QA15-012; QS06 HOLD QA15-013; CJ01 and CM01 change PENDING to HOLD QA15-008. Effective totals: projects 0 PASS / 8 HOLD / 0 PENDING; assessments 71 PASS / 4 HOLD / 0 PENDING. No new finding; 2 MAJOR, 23 MINOR, 0 BLOCKER.
+
+Gate B HOLD. Remaining: command 20 HOLD/58 PENDING, variant 80 HOLD/193 PENDING, 88 entry dispositions, 63 projection-only source pages and consolidated findings. Project and assessment HOLD are not resolved. No new execution, native credit, curriculum change or 15C.
