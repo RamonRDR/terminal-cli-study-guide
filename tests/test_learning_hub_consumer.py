@@ -133,6 +133,42 @@ class LockTests(unittest.TestCase):
                 self.assertNotIn(secret, err.getvalue())
                 self.assertNotIn("Traceback", err.getvalue())
 
+    def test_cli_syntax_diagnostics_and_help(self):
+        secret = "FICTIONAL_PRIVATE_SENTINEL"
+        valid = ["--repository", "/private/" + secret, "--lock", secret]
+        cases = (
+            valid + [secret],
+            valid + ["--" + secret],
+            valid + ["--" + secret * 200],
+            ["--repository", secret],
+            ["--lock", secret],
+            ["--repository", secret, "--lock"],
+            ["--lock", secret, "--repository"],
+            [],
+        )
+        with patch.object(consumer, "consume") as consume:
+            for argv in cases:
+                with self.subTest(case=len(argv)):
+                    out, err = io.StringIO(), io.StringIO()
+                    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                        with self.assertRaises(SystemExit) as result:
+                            consumer.main(argv)
+                    self.assertEqual(result.exception.code, 2)
+                    self.assertEqual(out.getvalue(), "")
+                    self.assertEqual(err.getvalue(),
+                                     "Learning Hub consumer: HOLD: invalid command syntax\n")
+                    self.assertNotIn(secret, err.getvalue())
+                    self.assertNotIn("Traceback", err.getvalue())
+            out, err = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                with self.assertRaises(SystemExit) as result:
+                    consumer.main(["--help"])
+            self.assertEqual(result.exception.code, 0)
+            self.assertIn("--repository", out.getvalue())
+            self.assertIn("--lock", out.getvalue())
+            self.assertEqual(err.getvalue(), "")
+            consume.assert_not_called()
+
     def test_cli_rejects_missing_lock_without_traceback(self):
         error = io.StringIO()
         with contextlib.redirect_stderr(error):
@@ -525,6 +561,13 @@ class RealPinTests(unittest.TestCase):
                                          consumer.ReferenceBudget(deadline()))
         with self.assertRaisesRegex(ValueError, "reference line work bound"):
             consumer.document_references("[" * 2048, consumer.ReferenceBudget(deadline()))
+        # Closing-label scans are also charged before contextual parsing.
+        value = "[x](README.md)"
+        budget = consumer.ReferenceBudget(deadline())
+        self.assertEqual(consumer.document_references(value, budget)[0], ["README.md"])
+        self.assertEqual(budget.work, 3 * len(value))
+        with self.assertRaisesRegex(ValueError, "reference line work bound"):
+            consumer.document_references("](" * 2048, consumer.ReferenceBudget(deadline()))
         with patch.object(consumer, "MAX_REFERENCE_WORK", 16):
             budget = consumer.ReferenceBudget(deadline())
             consumer.document_references("12345678", budget)
@@ -582,6 +625,45 @@ class RealPinTests(unittest.TestCase):
                 lock = self.synthetic("fixture-only.md", ("# Fixture\n\n" + body + "\n").encode())
                 with self.assertRaisesRegex(ValueError, "^" + reason + "$"):
                     consumer.consume(self.repo, self.lock_file(lock, f"context-negative-{index}.json"))
+
+    def test_markdown_title_context_positives_end_to_end(self):
+        raw = (
+            '# Fixture\n\n'
+            '[ok](README.md "a \x60") [second](LICENSE "b \x60")\n'
+            '[ok](README.md "a <!--") [second](LICENSE "b -->")\n'
+            "[ok](README.md 'a \x60') ![second](LICENSE 'b \x60')\n"
+            '[ok](README.md (a <!--)) [second](LICENSE (b -->))\n'
+            '[angle](<README.md> "a \x60<!--") [second](LICENSE)\n'
+            '[\x60label\x60](README.md "a \x60") [second](LICENSE "b \x60")\n'
+            '[![image](LICENSE "a \x60")](README.md "b \x60")\n'
+            '[ok](README.md "<img src=absent.png>")\n'
+            '\x60[example](absent.md "a <!--")\x60\n'
+            '<!-- [example](absent.md "b \x60") -->\n'
+            '[first][a] [second][b]\n\n'
+            '[a]: README.md "a \x60<!--"\n'
+            '[b]: LICENSE "b \x60-->"\n'
+        ).encode()
+        lock = self.synthetic("fixture-only.md", raw)
+        self.assertEqual(consumer.consume(self.repo, self.lock_file(lock, "titles-positive.json"))[0],
+                         EXPECTED[0] + 1)
+
+    def test_markdown_title_context_negatives_end_to_end(self):
+        cases = (
+            ('[ok](README.md "a \x60") [bad](absent.md "b \x60")', "invalid local reference"),
+            ('[ok](README.md "a <!--") [bad](absent.md "b -->")', "invalid local reference"),
+            ("[ok](README.md 'a \x60') ![bad](absent.png 'b \x60')", "invalid local reference"),
+            ('[ok](README.md (a <!--)) [bad](absent.md (b -->))', "invalid local reference"),
+            ('[\x60label\x60](README.md "a \x60") [bad](absent.md "b \x60")', "invalid local reference"),
+            ('[![image](absent.png "a \x60")](README.md "b \x60")', "invalid local reference"),
+            ('[a]: README.md "a <!--"\n[b]: absent.md "b -->"\n\n[a] [b]', "invalid local reference"),
+            ('[a]: README.md "a \x60"\n[b]: absent.md "b \x60"\n\n[a] [b]', "invalid local reference"),
+            ('[ok](README.md "a <!--") [bad](absent.md)', "invalid local reference"),
+        )
+        for index, (body, reason) in enumerate(cases):
+            with self.subTest(index=index):
+                lock = self.synthetic("fixture-only.md", ("# Fixture\n\n" + body + "\n").encode())
+                with self.assertRaisesRegex(ValueError, "^" + reason + "$"):
+                    consumer.consume(self.repo, self.lock_file(lock, f"titles-negative-{index}.json"))
 
     def test_supported_references_end_to_end(self):
         # Every local target exists in the pinned inventory; code examples are inert.

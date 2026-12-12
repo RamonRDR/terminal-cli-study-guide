@@ -61,8 +61,12 @@ HTML_START = re.compile(r"</?[A-Za-z][A-Za-z0-9-]*(?=[\s/>]|$)")
 LABEL = r"(?:[^\[\]\n]|\[[^\[\]\n]*\])*"
 DEST = r"(?:<[^<>\n]+>|(?:[^\s()<>\n]|\([^()\n]*\))+)"
 TITLE = r"""(?:[ \t]+(?:"[^"\n]*"|'[^'\n]*'|\([^()\n]*\)))?"""
-INLINE_LINK = re.compile(r"!?\[(" + LABEL + r")\]\([ \t]*(" + DEST + r")" + TITLE + r"[ \t]*\)")
+LINK_TAIL = r"\]\([ \t]*(" + DEST + r")" + TITLE + r"[ \t]*\)"
+INLINE_LINK = re.compile(r"!?\[(" + LABEL + r")" + LINK_TAIL)
+INLINE_SUFFIX = re.compile(LINK_TAIL)
+LINK_LABEL = re.compile(LABEL)
 DEFINITION = re.compile(r"^[ ]{0,3}\[([^\]\n]+)\]:[ \t]*(" + DEST + r")" + TITLE + r"[ \t]*$")
+DEFINITION_START = re.compile(r"^[ ]{0,3}\[[^\]\n]+\]:")
 REFERENCE_LINK = re.compile(r"!?\[(" + LABEL + r")\]\[([^\]\n]*)\]")
 SHORT_REFERENCE = re.compile(r"!?\[(" + LABEL + r")\]")
 HTML_TAG = re.compile(r"""</?[A-Za-z][A-Za-z0-9-]*(?=[\s/>])(?:[^<>"']|"[^"]*"|'[^']*')*>""")
@@ -374,10 +378,27 @@ class ReferenceBudget:
         require(self.lines <= MAX_REFERENCE_TOTAL_LINES, "reference total line bound")
         # Each bounded regex pass can scan a line at each possible opener.
         # Count every opener, including malformed ones, before any such pass.
-        cost = max(1, len(line)) * (1 + sum(line.count(c) for c in "[<\x60"))
+        cost = max(1, len(line)) * (1 + sum(line.count(c) for c in "[<\x60")
+                                    + line.count("]("))
         require(cost <= MAX_REFERENCE_LINE_WORK, "reference line work bound")
         self.work += cost
         require(self.work <= MAX_REFERENCE_WORK, "reference total work bound")
+
+
+def closed_link_label(prefix):
+    """Recognize a closing label by a bounded backward scan of masked text."""
+    depth = 1
+    for i in range(len(prefix) - 1, -1, -1):
+        char = prefix[i]
+        if char == "]":
+            depth += 1
+            if depth > 2:
+                return False
+        elif char == "[":
+            depth -= 1
+            if depth == 0:
+                return LINK_LABEL.fullmatch(prefix[i + 1:]) is not None
+    return False
 
 
 def contextual_line(line, comment, budget):
@@ -387,6 +408,12 @@ def contextual_line(line, comment, budget):
     are opaque to Markdown backtick/comment recognition. Code spans are
     single-line in the supported guide grammar.
     """
+    # A supported definition has no active inline code, HTML or comments in
+    # its destination/title. Reject malformed definitions before masking.
+    if not comment and DEFINITION_START.match(line):
+        require(DEFINITION.fullmatch(line) is not None,
+                "unsupported Markdown reference definition")
+        return line, line, {}, {}, False
     runs = list(BACKTICKS.finditer(line))
     following = {}
     next_run = {}
@@ -406,6 +433,16 @@ def contextual_line(line, comment, budget):
             comment = False
             masked.append(" ")
             visible.append(" ")
+            continue
+        # The label has already been scanned contextually (including inline
+        # code and HTML). Its complete destination/title suffix is opaque.
+        # In particular, a delimiter in a title cannot consume the next link.
+        if line.startswith("](", i) and closed_link_label("".join(masked)):
+            suffix = INLINE_SUFFIX.match(line, i)
+            require(suffix is not None, "unsupported active Markdown reference")
+            masked.append(suffix[0])
+            visible.append(suffix[0])
+            i = suffix.end()
             continue
         if line.startswith("<!--", i):
             comment = True
@@ -573,7 +610,7 @@ def document_references(text, budget):
             targets.append(definitions[key])
             active.append(("", "", {}, {}))
         else:
-            require(not re.match(r"^[ ]{0,3}\[[^\]\n]+\]:", masked),
+            require(not DEFINITION_START.match(masked),
                     "unsupported Markdown reference definition")
             active.append((masked, visible, literals, html))
 
@@ -779,8 +816,15 @@ def consume(repository, lock_path):
     return len(files), len(dirs), sum(len(data[v]) for v in files.values())
 
 
+class ConsumerArgumentParser(argparse.ArgumentParser):
+    def error(self, message):
+        # argparse's default error includes raw argv and the invocation path.
+        # Do not print the supplied message or usage on invalid input.
+        self.exit(2, "Learning Hub consumer: HOLD: invalid command syntax\n")
+
+
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = ConsumerArgumentParser(description=__doc__)
     parser.add_argument("--repository", required=True)
     parser.add_argument("--lock", required=True)
     args = parser.parse_args(argv)
