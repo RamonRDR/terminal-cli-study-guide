@@ -61,3 +61,66 @@ Sprint14 closure 7658837715, FMA R4 7658487704, RC14-07 7657727106, push/main 49
 ## Pendientes y frontera de autorización
 
 Completar 62 tríos restantes en 15B, priorizando R1, mapear todas afirmaciones a evidencia exacta o estado documental; reconciliar 120/720 y 75 registros con proyecciones localizadas e IDs fuente, adjudicar OBS previas sin reabrir hallazgos cerrados. Actualizar matriz acumulativamente, conservar observaciones y asignar IDs estables a nuevos hallazgos. Sin 15C hasta cobertura completa y disposición consolidada aprobada. Sin ejecución arbitraria ni repetir CI. Sin cambios curriculares, lock, scripts, specs, roadmap ni externos en este checkpoint. Revisión parcial del asistente, no aceptación humana independiente.
+
+## Checkpoint 2 · continuación acumulativa
+
+HEAD `c6e9ebc24c1d23f1f90bb188ae9ed19f5bbb71c0` · Tree `ecac376857e3bcf82f671a7ffb22e3149c4fa1d6` · Previous matrix `9960b238537da27f8f0572f1ef599b83aebed6f0` · 2026-12-12 · Gate B HOLD.
+
+Leídos los 24 archivos M04 antes no leídos (ocho tríos), total 102/264 archivos y 34/88 tríos (38,64%); M00/M01/M04 con cobertura textual íntegra, no certificación semántica. Restan 162 archivos/54 tríos. Comprobados blob/mode baseline y anterior/índice/siguiente localizados en nuevas filas; prerrequisitos coinciden con manifiesto por inspección, y se comprobaron todos los destinos locales de identity, system-info, error-diagnostics y troubleshooting. Asociación nativa exacta por afirmación sigue PENDING. Ningún PASS semántico final; conteos de comandos, evaluaciones y proyectos sin cambios desde checkpoint 1.
+
+| Module | IDs read | Files read | Pending files |
+| --- | ---: | ---: | ---: |
+| M00 | 8/8 | 24/24 | 0 |
+| M01 | 8/8 | 24/24 | 0 |
+| M02 | 3/7 | 9/21 | 12 |
+| M03 | 2/7 | 6/21 | 15 |
+| M04 | 9/9 | 27/27 | 0 |
+| M05 | 1/10 | 3/30 | 27 |
+| M06 | 1/9 | 3/27 | 24 |
+| M07 | 1/8 | 3/24 | 21 |
+| M08 | 0/14 | 0/42 | 42 |
+| M09 | 1/8 | 3/24 | 21 |
+| Total | 34/88 | 102/264 | 162 |
+
+### Nuevos hallazgos (MINOR, abiertos)
+
+**QA15-004 · m04.jobs · R1/R3**
+
+Salvedad explícita de solo lectura PS5.1 en línea 25 seguida de etiqueta imperativa combinada PowerShell 5.1/7 en línea 27. Práctica solo PS7; PS5.1 ilustración heredada sin crédito nativo. Aclarar etiqueta combinada; preservar seguridad/propiedad/timeout y salvedades CI; sin código ni promoción de cobertura.
+
+- `modules/m04/jobs/README.md:25–27` · `88bf7eaff4d1d2656d544aa41474f2b37cb269a9`
+- `modules/m04/jobs/README.pt-BR.md:25–27` · `cd0c5ec415c2166fa46ae357268559531134d46f`
+- `modules/m04/jobs/README.es.md:25–27` · `feaa3e4b6b0ed93896660bf5563b42cf842e6d32`
+
+**QA15-005 · M04 · R3/R4**
+
+Ocho lecciones M04 recién leídas describen seis entornos como planificados por separado, pese a Sprint 06 cerrada; fragmentos exactos siguen correctamente didácticos. Distinguir planificación histórica de evidencia nativa obligatoria representativa completada, conservando dos excepciones PS5.1 y sin crédito de fragmentos exactos. Aclarar lenguaje temporal y enlazar cierre en ocho tríos confirmados; inspeccionar demás ocurrencias antes de aprobar alcance consolidado; sin cambiar ejemplos ni estado de evidencia.
+
+- `modules/m04/processes/README.md:19` · `857a241cec0476bd2a5585e82b84a3d8d4aca368`
+- `modules/m04/processes/README.pt-BR.md:19` · `877042409e8333b8edfacf08401ae5f125b6942e`
+- `modules/m04/processes/README.es.md:19` · `118ecccd8bd60b49b8e1ed91aca45fa8ac33e3b0`
+- `modules/m04/jobs/README.md:19` · `88bf7eaff4d1d2656d544aa41474f2b37cb269a9`
+- `modules/m04/jobs/README.pt-BR.md:19` · `cd0c5ec415c2166fa46ae357268559531134d46f`
+- `modules/m04/jobs/README.es.md:19` · `feaa3e4b6b0ed93896660bf5563b42cf842e6d32`
+- `modules/m04/permissions/README.md:19` · `0ec2a24c3c97708063e742c119166bef75828bcc`
+- `modules/m04/permissions/README.pt-BR.md:19` · `f777e6c30844bd9e12cd928edf3fa31645e99614`
+- `modules/m04/permissions/README.es.md:19` · `77ed80c5de131b42ea1bc26d95dceabd5923596b`
+- `modules/m04/identity/README.md:19` · `ce0676169a1490bd14c827d3cace4fabfab110a8`
+- `modules/m04/identity/README.pt-BR.md:19` · `d9e9d1d7538ad8af5a5ea5872adb9962ae565aba`
+- `modules/m04/identity/README.es.md:19` · `b5867cf62ef04ac9f8018c97ad9eda791f008c2c`
+- `modules/m04/system-info/README.md:19` · `80029a9badaffc851104ae8140fe92523d177514`
+- `modules/m04/system-info/README.pt-BR.md:19` · `ea2f5696cd04ad6b875f3083eea5eedb715450f8`
+- `modules/m04/system-info/README.es.md:19` · `05e50fee419c89f0f0c7bfea9dc74d5fa09ec4d5`
+- `modules/m04/network-diagnostics/README.md:19` · `d4e797f944b6beb146934e8aac36615ead1a32c2`
+- `modules/m04/network-diagnostics/README.pt-BR.md:19` · `683f2ea69a91eb0391b08eb94df84d6a07051f8c`
+- `modules/m04/network-diagnostics/README.es.md:19` · `cb0e26ebd4eb4856a86291023595d5a14a5e30c5`
+- `modules/m04/error-diagnostics/README.md:19` · `e8490897acd2a91be502cf88c97e7cc1e8f77550`
+- `modules/m04/error-diagnostics/README.pt-BR.md:19` · `ea44682fed89e5baf2b0d3ea52f316c777ea5cc2`
+- `modules/m04/error-diagnostics/README.es.md:19` · `ed49e6da553ed42855c927668a6e5ce672c9a846`
+- `modules/m04/troubleshooting/README.md:19` · `00d5c468ce59ad19352764b840bfd5a4ac03f403`
+- `modules/m04/troubleshooting/README.pt-BR.md:19` · `2ab06307ad2428f790efa8c25c7d769a576b567e`
+- `modules/m04/troubleshooting/README.es.md:19` · `464b00509e5a0f3670ce1efa088e993699eb2066`
+
+Oracle / Oráculo: docs/roadmap.md:47, Sprint 06 closure 7411108247, push/main 47329622119; CI-06.03; 106/106 mandatory of 108, Jobs B and Stop Process B PS5.1 illustration only; PS7 equivalents verified (roadmap:53).
+
+Restan filas NOT_READ de matriz y dimensiones semánticas pendientes, incluso 120/720 intenciones/variantes, 75 evaluaciones, ocho proyectos; reconciliar OBS-07.01/08.01/12.01/13.01. CI-06.03 confirmada por roadmap líneas 47/53 como excepción autorizada, no reabierta; sin reparación histórica ni nuevo crédito nativo. Sin cambios curriculares, PR, merge ni reejecución. Gate B HOLD; sin autorización 15C.
