@@ -14,8 +14,8 @@
 - 09 · Practical Projects: closed
 - 10 · Command Reference: closed
 - 11 · Quizzes & Challenges: closed
-- 12 · Technical Interviews: 12B content candidate
-- 13 · Mock Interviews: planned
+- 12 · Technical Interviews: closed
+- 13 · Mock Interviews: 13A specification candidate
 - 14 · Learning Hub Foundation: planned
 - 15 · Curriculum Final QA: planned
 - 16 · Visual Identity: planned
@@ -115,3 +115,13 @@ Sprint 11 closed, AC-11.01–24 PASS, 24/24. Signed main `6edbf85703e6a05c0c773e
 12B materializes 24 open technical interview records, 8/8/8, with complete localized stems, model answers, common errors, follow-ups and four item-specific human anchors C/J/V/S. Three exact reserved pages, nine level sections and 72 localized occurrences; 52 distinct published source IDs (canonical English concepts inspected, all 156 locale paths verified). 24 documentary/manual, zero new native slots/credit. Rubric 0/1/2 each, 0–8, 7–8 satisfactory/5–6 revise/0–4 insufficient and critical veto. Independent catalog/schema 1.0.0; projection renderer is read-only and reuses existing trusted path/strict JSON helpers. Manifest changes exactly one status; 85/3, 255 files, 72 materialized assessments. Existing 252 curriculum blobs and old assessment catalog/schema/projections unchanged. Prior validator changes only manifest pin and publication count 84→85; curriculum tests update expected entry/count and select remaining planned mock for collision test; method names preserved. Structural/schema-subset and localized code-span checks performed in memory, no full Python/CI execution or independent final semantic audit claimed; 12C–12E pending. No PR, merge, release or Sprint 13.
 
 Catalog `d1d5b1cf76328591801b3fe105acdc059729c21a` · Schema `dfbd93140eb8ec5905a2fe0ad3e252bd2e833d8a` · Renderer `ca7c372c58ef2b67e7f54c0aa268bd36376fecd9` · Manifest `e51a3c2ae548bd2e3ddbfe71d490dc73fa92b3d1`.
+
+## Sprint 12 closure / Sprint 13A
+
+Sprint 12 CLOSED, 24/24 PASS. Signed squash PR #13, identical tree, sole parent, feature deleted, Ruleset 28407104 active/zero bypass. Real push/main attempt 1 SUCCESS: 642/642 tests (214 per runner; 618 historical +24 interviews), 63/63 steps, 18 M09 slots, 48 calls, 18 guards, six shell/six hash probes, 800 PS contrasts, 38 Desktop, four processes/eight expressions. 252 prior files intact, 255 current, 85/3, 72 assessments, 24 interviews documentary/manual, zero native credit. OBS-12.01 nonblocking; all historical limitations retained. 13/19 closed.
+
+Main `156cc7ab53951dd9ab52b517f9e8fb07ae8beffa` · Tree `c92990170254745c7d8f5fe978f6655f90e2b5b1` · Parent `6edbf85703e6a05c0c773ef5c874984b39cec933` · Ruleset 28407104 · [Sprint 12 closure](https://github.com/RamonRDR/terminal-cli-study-guide/pull/13#issuecomment-7641303436) · [push/main 48912028957](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/48912028957) · attempt 1 SUCCESS · 24/24 · 13/19.
+
+13A documentation only: three Standard mocks MI-J01/MI-M01/MI-S01, 30/45/60 min, three rounds per mock, nine reserved paths, 0–24 human C/J/V/S rubric, critical veto, documentary/manual, zero native slots/credit. 85/3 and 255 files remain current; 88/0, global published, 264 files, 75 assessments are 13B targets only. All 24 AC pending evidence; 13B–13E separate authorization. No implementation, PR, release or integration.
+
+[Sprint 13](specs/mock-interviews/README.md).
