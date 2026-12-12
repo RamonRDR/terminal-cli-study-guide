@@ -124,3 +124,45 @@ Eight newly read M04 lessons describe six environments as planned separately, de
 Oracle / Oráculo: docs/roadmap.md:47, Sprint 06 closure 7411108247, push/main 47329622119; CI-06.03; 106/106 mandatory of 108, Jobs B and Stop Process B PS5.1 illustration only; PS7 equivalents verified (roadmap:53).
 
 Remaining: all NOT_READ rows listed in ledger, all pending semantic dimensions including 120/720 intents/variants, 75 assessments, eight projects; reconcile OBS-07.01/08.01/12.01/13.01. CI-06.03 confirmed against roadmap lines 47/53 as authorized exception, not reopened; no historical repair or new native credit. No curriculum changes, PR, merge or rerun. Gate B HOLD; no 15C authorization.
+
+## Checkpoint 3 · cumulative continuation
+
+HEAD `ce8efdf52c8f7be5025402f8c189019574bf7291` · Tree `db7c7dbedb82db5f8e333b5d075978485e5f64cb` · Prior matrix `2826e6248d4d7980ca5cec0c43ddfb5f24daf325` · 2026-12-12 · Gate B HOLD.
+
+27 previously unread files (nine triads) inspected, total 129/264 files, 43/88 triads (48.86%); M00–M04 full textual coverage, not final semantic approval. 135 files / 45 triads remain. All 264 curriculum path/blob/modes match the signed baseline. New rows contain section names, initial semantic notes, localized navigation/prerequisite inspection and representative script case locators. Full local-link and per-claim native evidence dispositions remain pending. M02 closure 7317290662, 42 groups/193 fixed commands; M03 closure 7380125111, 42 groups/84 commands/6 nested children and 12 FMA-15 lookup orders. No arbitrary snippets executed or new native credit.
+
+| Module | IDs read | Files read | Pending files |
+| --- | ---: | ---: | ---: |
+| M00 | 8/8 | 24/24 | 0 |
+| M01 | 8/8 | 24/24 | 0 |
+| M02 | 7/7 | 21/21 | 0 |
+| M03 | 7/7 | 21/21 | 0 |
+| M04 | 9/9 | 27/27 | 0 |
+| M05 | 1/10 | 3/30 | 27 |
+| M06 | 1/9 | 3/27 | 24 |
+| M07 | 1/8 | 3/24 | 21 |
+| M08 | 0/14 | 0/42 | 42 |
+| M09 | 1/8 | 3/24 | 21 |
+| Total | 43/88 | 129/264 | 135 |
+
+### New findings (MINOR, open)
+
+**QA15-006 · m03.path-variable · R2/R3**
+
+Spanish line 31 omits the explicit two native lookup orders per tested environment; EN/PT distinguish native fixed cases from manual editor and displayed paths. Equivalent scoped evidence description, without universal or manual snippet credit. Align ES evidence sentence with EN/PT only; preserve manual caveats and code.
+
+- `modules/m03/path-variable/README.es.md:31–31` · `cbb61aa3a32a18c2a978f671a1f85f89c4d3f455`
+
+Oracle / Oráculo: docs/specs/environment-configuration/README.md:9,52,54,78; 12 FMA-15 native lookup orders; closed Sprint05 7380125111; no reopened FMA.
+
+**QA15-007 · m03.aliases · R1/R4**
+
+Line 19 explicitly requires verified noninteractive CMD as in PATH lab; line 25 presents bare m03-probe.cmd without repeating that execution context. Keep the already mandated verified noninteractive transport explicit at the point of invocation; no interactive DOSKEY credit. Clarify line 25 with reference to the verified noninteractive invocation, keeping existing guard and example intent; all three locales.
+
+- `modules/m03/aliases/README.md:19–25` · `948da15aac2a922f00f815a863e964c90c85ff29`
+- `modules/m03/aliases/README.pt-BR.md:19–25` · `f31a24d8d909acd69d72e09fb3096946c5a9b5c6`
+- `modules/m03/aliases/README.es.md:19–25` · `31f80232df2a0372160e504f3604950f3ba82644`
+
+Oracle / Oráculo: m03.path-variable Examples lines 27/31; docs/specs/environment-configuration/README.md:9,52 (FMA-15); no historical defect reopened.
+
+OBS-07.01/08.01 and OBS-12.01 historical nonblocking status confirmed in roadmap, content disposition pending; OBS-13.01 pending. CI-06.03 retained as authorized limitation. No historical findings reopened. 120/720 command and 75 assessment records and eight project dimensions remain pending, with initial reads unchanged. Gate B HOLD; no 15C authorization.

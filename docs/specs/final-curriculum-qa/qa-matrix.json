@@ -67,9 +67,9 @@
   "coverage": {
     "entryRows": 88,
     "localeRows": 264,
-    "fullTextEntries": 34,
-    "fullTextFiles": 102,
-    "unreadFiles": 162,
+    "fullTextEntries": 43,
+    "fullTextFiles": 129,
+    "unreadFiles": 135,
     "finalSemanticAccepted": 0,
     "commandIntents": 120,
     "variants": 720,
@@ -2388,60 +2388,202 @@
       "recommendedSeniority": "junior",
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
-      "readStatus": "NOT_READ",
+      "readStatus": "FULL_TEXT_READ",
       "findingIds": [],
       "locales": {
         "en": {
           "path": "modules/m02/streams/README.md",
           "blob": "6029d5777bde1f266817269e2a9459164d0d7e58",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objective",
+            "Prerequisites",
+            "Concepts",
+            "Examples",
+            "Expected results",
+            "Common errors",
+            "Safety",
+            "Guided activity",
+            "Summary",
+            "Navigation"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "NO_ISSUE_IN_INITIAL_REVIEW",
+          "note": "Distinct native descriptors, PS object success versus Console.Error native stderr, fixed ASCII records; no ordering guarantee.",
           "expectedWithinModuleNavigation": {
             "previous": null,
             "next": "modules/m02/redirection/README.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objective",
+              "Prerequisites",
+              "Concepts",
+              "Examples",
+              "Expected results",
+              "Common errors",
+              "Safety",
+              "Guided activity",
+              "Summary",
+              "Navigation"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": []
+          }
         },
         "pt-BR": {
           "path": "modules/m02/streams/README.pt-BR.md",
           "blob": "d22815be1a4cb7600ed192e4929b1168d20adaa0",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Pré-requisitos",
+            "Conceitos",
+            "Exemplos",
+            "Resultados esperados",
+            "Erros comuns",
+            "Segurança",
+            "Atividade guiada",
+            "Resumo",
+            "Navegação"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "NO_ISSUE_IN_INITIAL_REVIEW",
+          "note": "Descritores nativos distintos, sucesso em objetos PS versus Console.Error stderr nativo, registros ASCII fixos; sem garantia de ordem.",
           "expectedWithinModuleNavigation": {
             "previous": null,
             "next": "modules/m02/redirection/README.pt-BR.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objetivo",
+              "Pré-requisitos",
+              "Conceitos",
+              "Exemplos",
+              "Resultados esperados",
+              "Erros comuns",
+              "Segurança",
+              "Atividade guiada",
+              "Resumo",
+              "Navegação"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": []
+          }
         },
         "es": {
           "path": "modules/m02/streams/README.es.md",
           "blob": "db2e767760dc2f9ae8573143143ce932259f8678",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Prerrequisitos",
+            "Conceptos",
+            "Ejemplos",
+            "Resultados esperados",
+            "Errores comunes",
+            "Seguridad",
+            "Actividad guiada",
+            "Resumen",
+            "Navegación"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "NO_ISSUE_IN_INITIAL_REVIEW",
+          "note": "Descriptores nativos distintos, éxito de objetos PS frente a Console.Error stderr nativo, registros ASCII fijos; sin garantía de orden.",
           "expectedWithinModuleNavigation": {
             "previous": null,
             "next": "modules/m02/redirection/README.es.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objetivo",
+              "Prerrequisitos",
+              "Conceptos",
+              "Ejemplos",
+              "Resultados esperados",
+              "Errores comunes",
+              "Seguridad",
+              "Actividad guiada",
+              "Resumen",
+              "Navegación"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": []
+          }
         }
+      },
+      "checkpoint3Evidence": {
+        "status": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING",
+        "spec": {
+          "path": "docs/specs/pipelines-redirection-text/README.md",
+          "blob": "d42d60125cbad00d73f80dc124fdf22da310cc2f",
+          "lines": [
+            7,
+            11,
+            42
+          ],
+          "closure": 7317290662,
+          "run": 46688455933
+        },
+        "script": {
+          "path": "scripts/m02_smoke.py",
+          "blob": "1d4741d0b02edcb2307a3fb5d91923e32ea725bc",
+          "caseKey": "streams",
+          "groupStartLines": [
+            67,
+            105,
+            142
+          ]
+        },
+        "scope": "Representative historical case group only; exact method assertions and per-shell claim disposition still pending; no rerun or arbitrary snippet credit."
       }
     },
     {
@@ -2691,60 +2833,202 @@
       "recommendedSeniority": "junior",
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
-      "readStatus": "NOT_READ",
+      "readStatus": "FULL_TEXT_READ",
       "findingIds": [],
       "locales": {
         "en": {
           "path": "modules/m02/read-text/README.md",
           "blob": "b9271aa6f8aac6ec32fb93e21e03ad9e61e0866c",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objective",
+            "Prerequisites",
+            "Concepts",
+            "Examples",
+            "Expected results",
+            "Common errors",
+            "Safety",
+            "Guided activity",
+            "Summary",
+            "Navigation"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "NO_ISSUE_IN_INITIAL_REVIEW",
+          "note": "Four records, first/last two; CMD skips first, interactive percent syntax distinguished; pagers manual.",
           "expectedWithinModuleNavigation": {
             "previous": "modules/m02/pipelines/README.md",
             "next": "modules/m02/filter-text/README.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objective",
+              "Prerequisites",
+              "Concepts",
+              "Examples",
+              "Expected results",
+              "Common errors",
+              "Safety",
+              "Guided activity",
+              "Summary",
+              "Navigation"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": []
+          }
         },
         "pt-BR": {
           "path": "modules/m02/read-text/README.pt-BR.md",
           "blob": "e38ab517175a746ce303910822535a7cbdf6017a",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Pré-requisitos",
+            "Conceitos",
+            "Exemplos",
+            "Resultados esperados",
+            "Erros comuns",
+            "Segurança",
+            "Atividade guiada",
+            "Resumo",
+            "Navegação"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "NO_ISSUE_IN_INITIAL_REVIEW",
+          "note": "Quatro registros, dois primeiros/últimos; CMD pula primeiro, sintaxe percentual interativa distinguida; paginadores manuais.",
           "expectedWithinModuleNavigation": {
             "previous": "modules/m02/pipelines/README.pt-BR.md",
             "next": "modules/m02/filter-text/README.pt-BR.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objetivo",
+              "Pré-requisitos",
+              "Conceitos",
+              "Exemplos",
+              "Resultados esperados",
+              "Erros comuns",
+              "Segurança",
+              "Atividade guiada",
+              "Resumo",
+              "Navegação"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": []
+          }
         },
         "es": {
           "path": "modules/m02/read-text/README.es.md",
           "blob": "0c0283a9fa4bd41c1cb4d8230090f3fa4fd04f52",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Prerrequisitos",
+            "Conceptos",
+            "Ejemplos",
+            "Resultados esperados",
+            "Errores comunes",
+            "Seguridad",
+            "Actividad guiada",
+            "Resumen",
+            "Navegación"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "NO_ISSUE_IN_INITIAL_REVIEW",
+          "note": "Cuatro registros, dos primeros/últimos; CMD omite primero, sintaxis porcentual interactiva distinguida; paginadores manuales.",
           "expectedWithinModuleNavigation": {
             "previous": "modules/m02/pipelines/README.es.md",
             "next": "modules/m02/filter-text/README.es.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objetivo",
+              "Prerrequisitos",
+              "Conceptos",
+              "Ejemplos",
+              "Resultados esperados",
+              "Errores comunes",
+              "Seguridad",
+              "Actividad guiada",
+              "Resumen",
+              "Navegación"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": []
+          }
         }
+      },
+      "checkpoint3Evidence": {
+        "status": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING",
+        "spec": {
+          "path": "docs/specs/pipelines-redirection-text/README.md",
+          "blob": "d42d60125cbad00d73f80dc124fdf22da310cc2f",
+          "lines": [
+            7,
+            11,
+            42
+          ],
+          "closure": 7317290662,
+          "run": 46688455933
+        },
+        "script": {
+          "path": "scripts/m02_smoke.py",
+          "blob": "1d4741d0b02edcb2307a3fb5d91923e32ea725bc",
+          "caseKey": "read-text",
+          "groupStartLines": [
+            78,
+            116,
+            154
+          ]
+        },
+        "scope": "Representative historical case group only; exact method assertions and per-shell claim disposition still pending; no rerun or arbitrary snippet credit."
       }
     },
     {
@@ -2770,60 +3054,205 @@
       "recommendedSeniority": "junior",
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
-      "readStatus": "NOT_READ",
+      "readStatus": "FULL_TEXT_READ",
       "findingIds": [],
       "locales": {
         "en": {
           "path": "modules/m02/filter-text/README.md",
           "blob": "a7dbcfe87ca51eaab90da1143f36be29b16b210b",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objective",
+            "Prerequisites",
+            "Concepts",
+            "Examples",
+            "Expected results",
+            "Common errors",
+            "Safety",
+            "Guided activity",
+            "Summary",
+            "Navigation"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "NO_ISSUE_IN_INITIAL_REVIEW",
+          "note": "13-record contrast: exact 2, substring 5, ignore case 3, literal 2, anchored regex 4, exact bet 0, unanchored 13, substring bet 5; native 0/1 versus successful empty PS pipeline.",
           "expectedWithinModuleNavigation": {
             "previous": "modules/m02/read-text/README.md",
             "next": "modules/m02/transform-text/README.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objective",
+              "Prerequisites",
+              "Concepts",
+              "Examples",
+              "Expected results",
+              "Common errors",
+              "Safety",
+              "Guided activity",
+              "Summary",
+              "Navigation"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": []
+          }
         },
         "pt-BR": {
           "path": "modules/m02/filter-text/README.pt-BR.md",
           "blob": "4e4b54c5bb4b610510d66a186727d7a628feda51",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Pré-requisitos",
+            "Conceitos",
+            "Exemplos",
+            "Resultados esperados",
+            "Erros comuns",
+            "Segurança",
+            "Atividade guiada",
+            "Resumo",
+            "Navegação"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "NO_ISSUE_IN_INITIAL_REVIEW",
+          "note": "Contraste 13 registros: exato 2, substring 5, caixa 3, literal 2, regex ancorada 4, bet exato 0, não ancorada 13, substring bet 5; nativo 0/1 versus pipeline PS vazio bem-sucedido.",
           "expectedWithinModuleNavigation": {
             "previous": "modules/m02/read-text/README.pt-BR.md",
             "next": "modules/m02/transform-text/README.pt-BR.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objetivo",
+              "Pré-requisitos",
+              "Conceitos",
+              "Exemplos",
+              "Resultados esperados",
+              "Erros comuns",
+              "Segurança",
+              "Atividade guiada",
+              "Resumo",
+              "Navegação"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": []
+          }
         },
         "es": {
           "path": "modules/m02/filter-text/README.es.md",
           "blob": "6b7c431590d19bbb686cdfbdc907f1e375fb5880",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Prerrequisitos",
+            "Conceptos",
+            "Ejemplos",
+            "Resultados esperados",
+            "Errores comunes",
+            "Seguridad",
+            "Actividad guiada",
+            "Resumen",
+            "Navegación"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "NO_ISSUE_IN_INITIAL_REVIEW",
+          "note": "Contraste 13 registros: exacto 2, subcadena 5, sin distinguir caja 3, literal 2, regex anclada 4, bet exacto 0, sin anclas 13, subcadena bet 5; nativo 0/1 frente a pipeline PS vacío exitoso.",
           "expectedWithinModuleNavigation": {
             "previous": "modules/m02/read-text/README.es.md",
             "next": "modules/m02/transform-text/README.es.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objetivo",
+              "Prerrequisitos",
+              "Conceptos",
+              "Ejemplos",
+              "Resultados esperados",
+              "Errores comunes",
+              "Seguridad",
+              "Actividad guiada",
+              "Resumen",
+              "Navegación"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": []
+          }
         }
+      },
+      "checkpoint3Evidence": {
+        "status": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING",
+        "spec": {
+          "path": "docs/specs/pipelines-redirection-text/README.md",
+          "blob": "d42d60125cbad00d73f80dc124fdf22da310cc2f",
+          "lines": [
+            7,
+            11,
+            42
+          ],
+          "closure": 7317290662,
+          "run": 46688455933
+        },
+        "script": {
+          "path": "scripts/m02_smoke.py",
+          "blob": "1d4741d0b02edcb2307a3fb5d91923e32ea725bc",
+          "caseKey": "filter-text",
+          "groupStartLines": [
+            83,
+            121,
+            159,
+            195,
+            210,
+            228
+          ]
+        },
+        "scope": "Representative historical case group only; exact method assertions and per-shell claim disposition still pending; no rerun or arbitrary snippet credit."
       }
     },
     {
@@ -2849,60 +3278,205 @@
       "recommendedSeniority": "junior",
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
-      "readStatus": "NOT_READ",
+      "readStatus": "FULL_TEXT_READ",
       "findingIds": [],
       "locales": {
         "en": {
           "path": "modules/m02/transform-text/README.md",
           "blob": "5093c727d414317dd78001f87a4f109986bd1c9d",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objective",
+            "Prerequisites",
+            "Concepts",
+            "Examples",
+            "Expected results",
+            "Common errors",
+            "Safety",
+            "Guided activity",
+            "Summary",
+            "Navigation"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "NO_ISSUE_IN_INITIAL_REVIEW",
+          "note": "Sort preserves multiplicity, uniq adjacent, CSV header versus simple delimiter; exact 2 versus CMD matching-line count 5.",
           "expectedWithinModuleNavigation": {
             "previous": "modules/m02/filter-text/README.md",
             "next": "modules/m02/encoding/README.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objective",
+              "Prerequisites",
+              "Concepts",
+              "Examples",
+              "Expected results",
+              "Common errors",
+              "Safety",
+              "Guided activity",
+              "Summary",
+              "Navigation"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": []
+          }
         },
         "pt-BR": {
           "path": "modules/m02/transform-text/README.pt-BR.md",
           "blob": "dc680320e68edab3771eb5a6ded533f9ea726a95",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Pré-requisitos",
+            "Conceitos",
+            "Exemplos",
+            "Resultados esperados",
+            "Erros comuns",
+            "Segurança",
+            "Atividade guiada",
+            "Resumo",
+            "Navegação"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "NO_ISSUE_IN_INITIAL_REVIEW",
+          "note": "Ordenação preserva multiplicidade, uniq adjacente, cabeçalho CSV versus delimitador simples; exato 2 versus contagem de linhas CMD 5.",
           "expectedWithinModuleNavigation": {
             "previous": "modules/m02/filter-text/README.pt-BR.md",
             "next": "modules/m02/encoding/README.pt-BR.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objetivo",
+              "Pré-requisitos",
+              "Conceitos",
+              "Exemplos",
+              "Resultados esperados",
+              "Erros comuns",
+              "Segurança",
+              "Atividade guiada",
+              "Resumo",
+              "Navegação"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": []
+          }
         },
         "es": {
           "path": "modules/m02/transform-text/README.es.md",
           "blob": "ed3ef0533eb9be977ba483ddf799d6f4cee638ba",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Prerrequisitos",
+            "Conceptos",
+            "Ejemplos",
+            "Resultados esperados",
+            "Errores comunes",
+            "Seguridad",
+            "Actividad guiada",
+            "Resumen",
+            "Navegación"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "NO_ISSUE_IN_INITIAL_REVIEW",
+          "note": "Ordenación conserva multiplicidad, uniq adyacente, cabecera CSV frente a delimitador simple; exacto 2 frente a recuento de líneas CMD 5.",
           "expectedWithinModuleNavigation": {
             "previous": "modules/m02/filter-text/README.es.md",
             "next": "modules/m02/encoding/README.es.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objetivo",
+              "Prerrequisitos",
+              "Conceptos",
+              "Ejemplos",
+              "Resultados esperados",
+              "Errores comunes",
+              "Seguridad",
+              "Actividad guiada",
+              "Resumen",
+              "Navegación"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": []
+          }
         }
+      },
+      "checkpoint3Evidence": {
+        "status": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING",
+        "spec": {
+          "path": "docs/specs/pipelines-redirection-text/README.md",
+          "blob": "d42d60125cbad00d73f80dc124fdf22da310cc2f",
+          "lines": [
+            7,
+            11,
+            42
+          ],
+          "closure": 7317290662,
+          "run": 46688455933
+        },
+        "script": {
+          "path": "scripts/m02_smoke.py",
+          "blob": "1d4741d0b02edcb2307a3fb5d91923e32ea725bc",
+          "caseKey": "transform-text",
+          "groupStartLines": [
+            88,
+            126,
+            164,
+            205,
+            220,
+            238
+          ]
+        },
+        "scope": "Representative historical case group only; exact method assertions and per-shell claim disposition still pending; no rerun or arbitrary snippet credit."
       }
     },
     {
@@ -3152,60 +3726,210 @@
       "recommendedSeniority": "junior",
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
-      "readStatus": "NOT_READ",
-      "findingIds": [],
+      "readStatus": "FULL_TEXT_READ",
+      "findingIds": [
+        "QA15-006"
+      ],
       "locales": {
         "en": {
           "path": "modules/m03/path-variable/README.md",
           "blob": "6d0a1ba57c4b0f9d7a6a50c9bfb9f64c7fb012e7",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objective",
+            "Prerequisites",
+            "Concepts",
+            "Examples",
+            "Expected results",
+            "Common errors",
+            "Safety",
+            "Guided activity",
+            "Summary",
+            "Navigation"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "NO_ISSUE_IN_INITIAL_REVIEW",
+          "note": "Owned fixture, restricted child PATH, exact resolution before execution and reverse order; Spanish evidence wording less explicit.",
           "expectedWithinModuleNavigation": {
             "previous": "modules/m03/environment/README.md",
             "next": "modules/m03/variable-scope/README.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objective",
+              "Prerequisites",
+              "Concepts",
+              "Examples",
+              "Expected results",
+              "Common errors",
+              "Safety",
+              "Guided activity",
+              "Summary",
+              "Navigation"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": []
+          }
         },
         "pt-BR": {
           "path": "modules/m03/path-variable/README.pt-BR.md",
           "blob": "c1d5107be9ed1d17c6ab72c28e833dfda477d30f",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Pré-requisitos",
+            "Conceitos",
+            "Exemplos",
+            "Resultados esperados",
+            "Erros comuns",
+            "Segurança",
+            "Atividade guiada",
+            "Resumo",
+            "Navegação"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "NO_ISSUE_IN_INITIAL_REVIEW",
+          "note": "Fixture própria, PATH restrito ao filho, resolução exata antes de executar e ordem inversa; texto ES menos explícito sobre evidência.",
           "expectedWithinModuleNavigation": {
             "previous": "modules/m03/environment/README.pt-BR.md",
             "next": "modules/m03/variable-scope/README.pt-BR.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objetivo",
+              "Pré-requisitos",
+              "Conceitos",
+              "Exemplos",
+              "Resultados esperados",
+              "Erros comuns",
+              "Segurança",
+              "Atividade guiada",
+              "Resumo",
+              "Navegação"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": []
+          }
         },
         "es": {
           "path": "modules/m03/path-variable/README.es.md",
           "blob": "cbb61aa3a32a18c2a978f671a1f85f89c4d3f455",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Prerrequisitos",
+            "Conceptos",
+            "Ejemplos",
+            "Resultados esperados",
+            "Errores comunes",
+            "Seguridad",
+            "Actividad guiada",
+            "Resumen",
+            "Navegación"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "OBSERVED_MINOR",
+          "note": "Fixture propio, PATH restringido al hijo, resolución exacta antes de ejecutar y orden inverso; texto ES menos explícito sobre evidencia.",
           "expectedWithinModuleNavigation": {
             "previous": "modules/m03/environment/README.es.md",
             "next": "modules/m03/variable-scope/README.es.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objetivo",
+              "Prerrequisitos",
+              "Conceptos",
+              "Ejemplos",
+              "Resultados esperados",
+              "Errores comunes",
+              "Seguridad",
+              "Actividad guiada",
+              "Resumen",
+              "Navegación"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-006"
+            ]
+          }
         }
+      },
+      "checkpoint3Evidence": {
+        "status": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING",
+        "spec": {
+          "path": "docs/specs/environment-configuration/README.md",
+          "blob": "25d978dfb06c1cb3a05b31dbd5442e85360c6b00",
+          "lines": [
+            9,
+            11,
+            52,
+            54,
+            74,
+            78
+          ],
+          "closure": 7380125111,
+          "run": 46967226174,
+          "attempt": 2
+        },
+        "script": {
+          "path": "scripts/m03_smoke.py",
+          "blob": "e1ac28ab1aeeeb5bbaa94e53978a53f05b7cdf6c",
+          "caseKey": "path-variable",
+          "groupStartLines": [
+            56,
+            79,
+            103
+          ]
+        },
+        "scope": "Representative historical case group only; exact method assertions and per-shell claim disposition still pending; no rerun or arbitrary snippet credit."
       }
     },
     {
@@ -3231,60 +3955,206 @@
       "recommendedSeniority": "junior",
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
-      "readStatus": "NOT_READ",
+      "readStatus": "FULL_TEXT_READ",
       "findingIds": [],
       "locales": {
         "en": {
           "path": "modules/m03/variable-scope/README.md",
           "blob": "6419d6056a724568dd890fc4e118930eae857232",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objective",
+            "Prerequisites",
+            "Concepts",
+            "Examples",
+            "Expected results",
+            "Common errors",
+            "Safety",
+            "Guided activity",
+            "Summary",
+            "Navigation"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "NO_ISSUE_IN_INITIAL_REVIEW",
+          "note": "Reset named markers without reading inherited values; nested inheritance versus independent child; no CMD unexported equivalent.",
           "expectedWithinModuleNavigation": {
             "previous": "modules/m03/path-variable/README.md",
             "next": "modules/m03/profiles/README.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objective",
+              "Prerequisites",
+              "Concepts",
+              "Examples",
+              "Expected results",
+              "Common errors",
+              "Safety",
+              "Guided activity",
+              "Summary",
+              "Navigation"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": []
+          }
         },
         "pt-BR": {
           "path": "modules/m03/variable-scope/README.pt-BR.md",
           "blob": "11a91462fa4b3dfa9f9d3ee2660a3d2724ed2ce7",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Pré-requisitos",
+            "Conceitos",
+            "Exemplos",
+            "Resultados esperados",
+            "Erros comuns",
+            "Segurança",
+            "Atividade guiada",
+            "Resumo",
+            "Navegação"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "NO_ISSUE_IN_INITIAL_REVIEW",
+          "note": "Limpeza de marcadores sem ler valores herdados; herança aninhada versus filho independente; sem equivalente CMD não exportado.",
           "expectedWithinModuleNavigation": {
             "previous": "modules/m03/path-variable/README.pt-BR.md",
             "next": "modules/m03/profiles/README.pt-BR.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objetivo",
+              "Pré-requisitos",
+              "Conceitos",
+              "Exemplos",
+              "Resultados esperados",
+              "Erros comuns",
+              "Segurança",
+              "Atividade guiada",
+              "Resumo",
+              "Navegação"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": []
+          }
         },
         "es": {
           "path": "modules/m03/variable-scope/README.es.md",
           "blob": "1025a5c255c08d5ee15e949ee4f43e3e8d7715f2",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Prerrequisitos",
+            "Conceptos",
+            "Ejemplos",
+            "Resultados esperados",
+            "Errores comunes",
+            "Seguridad",
+            "Actividad guiada",
+            "Resumen",
+            "Navegación"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "NO_ISSUE_IN_INITIAL_REVIEW",
+          "note": "Limpieza de marcadores sin leer valores heredados; herencia anidada frente a hijo independiente; sin equivalente CMD no exportado.",
           "expectedWithinModuleNavigation": {
             "previous": "modules/m03/path-variable/README.es.md",
             "next": "modules/m03/profiles/README.es.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objetivo",
+              "Prerrequisitos",
+              "Conceptos",
+              "Ejemplos",
+              "Resultados esperados",
+              "Errores comunes",
+              "Seguridad",
+              "Actividad guiada",
+              "Resumen",
+              "Navegación"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": []
+          }
         }
+      },
+      "checkpoint3Evidence": {
+        "status": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING",
+        "spec": {
+          "path": "docs/specs/environment-configuration/README.md",
+          "blob": "25d978dfb06c1cb3a05b31dbd5442e85360c6b00",
+          "lines": [
+            9,
+            11,
+            52,
+            54,
+            74,
+            78
+          ],
+          "closure": 7380125111,
+          "run": 46967226174,
+          "attempt": 2
+        },
+        "script": {
+          "path": "scripts/m03_smoke.py",
+          "blob": "e1ac28ab1aeeeb5bbaa94e53978a53f05b7cdf6c",
+          "caseKey": "variable-scope",
+          "groupStartLines": [
+            58,
+            81,
+            105
+          ]
+        },
+        "scope": "Representative historical case group only; exact method assertions and per-shell claim disposition still pending; no rerun or arbitrary snippet credit."
       }
     },
     {
@@ -3422,60 +4292,214 @@
       "recommendedSeniority": "junior",
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
-      "readStatus": "NOT_READ",
-      "findingIds": [],
+      "readStatus": "FULL_TEXT_READ",
+      "findingIds": [
+        "QA15-007"
+      ],
       "locales": {
         "en": {
           "path": "modules/m03/aliases/README.md",
           "blob": "948da15aac2a922f00f815a863e964c90c85ff29",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objective",
+            "Prerequisites",
+            "Concepts",
+            "Examples",
+            "Expected results",
+            "Common errors",
+            "Safety",
+            "Guided activity",
+            "Summary",
+            "Navigation"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "OBSERVED_MINOR",
+          "note": "Alias classification and function execution, DOSKEY documentary; later bare CMD fixture invocation needs explicit transport reminder.",
           "expectedWithinModuleNavigation": {
             "previous": "modules/m03/profiles/README.md",
             "next": "modules/m03/shell-history/README.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objective",
+              "Prerequisites",
+              "Concepts",
+              "Examples",
+              "Expected results",
+              "Common errors",
+              "Safety",
+              "Guided activity",
+              "Summary",
+              "Navigation"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-007"
+            ]
+          }
         },
         "pt-BR": {
           "path": "modules/m03/aliases/README.pt-BR.md",
           "blob": "f31a24d8d909acd69d72e09fb3096946c5a9b5c6",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Pré-requisitos",
+            "Conceitos",
+            "Exemplos",
+            "Resultados esperados",
+            "Erros comuns",
+            "Segurança",
+            "Atividade guiada",
+            "Resumo",
+            "Navegação"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "OBSERVED_MINOR",
+          "note": "Classificação alias e execução função, DOSKEY documental; invocação CMD posterior sem wrapper precisa lembrete explícito.",
           "expectedWithinModuleNavigation": {
             "previous": "modules/m03/profiles/README.pt-BR.md",
             "next": "modules/m03/shell-history/README.pt-BR.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objetivo",
+              "Pré-requisitos",
+              "Conceitos",
+              "Exemplos",
+              "Resultados esperados",
+              "Erros comuns",
+              "Segurança",
+              "Atividade guiada",
+              "Resumo",
+              "Navegação"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-007"
+            ]
+          }
         },
         "es": {
           "path": "modules/m03/aliases/README.es.md",
           "blob": "31f80232df2a0372160e504f3604950f3ba82644",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Prerrequisitos",
+            "Conceptos",
+            "Ejemplos",
+            "Resultados esperados",
+            "Errores comunes",
+            "Seguridad",
+            "Actividad guiada",
+            "Resumen",
+            "Navegación"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "OBSERVED_MINOR",
+          "note": "Clasificación alias y ejecución función, DOSKEY documental; invocación CMD posterior sin wrapper requiere recordatorio explícito.",
           "expectedWithinModuleNavigation": {
             "previous": "modules/m03/profiles/README.es.md",
             "next": "modules/m03/shell-history/README.es.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objetivo",
+              "Prerrequisitos",
+              "Conceptos",
+              "Ejemplos",
+              "Resultados esperados",
+              "Errores comunes",
+              "Seguridad",
+              "Actividad guiada",
+              "Resumen",
+              "Navegación"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": [
+              "QA15-007"
+            ]
+          }
         }
+      },
+      "checkpoint3Evidence": {
+        "status": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING",
+        "spec": {
+          "path": "docs/specs/environment-configuration/README.md",
+          "blob": "25d978dfb06c1cb3a05b31dbd5442e85360c6b00",
+          "lines": [
+            9,
+            11,
+            52,
+            54,
+            74,
+            78
+          ],
+          "closure": 7380125111,
+          "run": 46967226174,
+          "attempt": 2
+        },
+        "script": {
+          "path": "scripts/m03_smoke.py",
+          "blob": "e1ac28ab1aeeeb5bbaa94e53978a53f05b7cdf6c",
+          "caseKey": "aliases",
+          "groupStartLines": [
+            63,
+            86,
+            109
+          ]
+        },
+        "scope": "Representative historical case group only; exact method assertions and per-shell claim disposition still pending; no rerun or arbitrary snippet credit."
       }
     },
     {
@@ -3501,60 +4525,206 @@
       "recommendedSeniority": "junior",
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
-      "readStatus": "NOT_READ",
+      "readStatus": "FULL_TEXT_READ",
       "findingIds": [],
       "locales": {
         "en": {
           "path": "modules/m03/shell-history/README.md",
           "blob": "507ffbecef2fcf6026ac6e61d85a47901d72af07",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objective",
+            "Prerequisites",
+            "Concepts",
+            "Examples",
+            "Expected results",
+            "Common errors",
+            "Safety",
+            "Guided activity",
+            "Summary",
+            "Navigation"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "NO_ISSUE_IN_INITIAL_REVIEW",
+          "note": "Fictional two-line fixture only, full and last line; no real history/persistence evidence.",
           "expectedWithinModuleNavigation": {
             "previous": "modules/m03/aliases/README.md",
             "next": "modules/m03/environment-diagnostics/README.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objective",
+              "Prerequisites",
+              "Concepts",
+              "Examples",
+              "Expected results",
+              "Common errors",
+              "Safety",
+              "Guided activity",
+              "Summary",
+              "Navigation"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": []
+          }
         },
         "pt-BR": {
           "path": "modules/m03/shell-history/README.pt-BR.md",
           "blob": "14dea05f4b07eb941bc21132c0895100ea00de80",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Pré-requisitos",
+            "Conceitos",
+            "Exemplos",
+            "Resultados esperados",
+            "Erros comuns",
+            "Segurança",
+            "Atividade guiada",
+            "Resumo",
+            "Navegação"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "NO_ISSUE_IN_INITIAL_REVIEW",
+          "note": "Somente fixture fictícia duas linhas, leitura integral e última; sem evidência de histórico real/persistência.",
           "expectedWithinModuleNavigation": {
             "previous": "modules/m03/aliases/README.pt-BR.md",
             "next": "modules/m03/environment-diagnostics/README.pt-BR.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objetivo",
+              "Pré-requisitos",
+              "Conceitos",
+              "Exemplos",
+              "Resultados esperados",
+              "Erros comuns",
+              "Segurança",
+              "Atividade guiada",
+              "Resumo",
+              "Navegação"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": []
+          }
         },
         "es": {
           "path": "modules/m03/shell-history/README.es.md",
           "blob": "c2643a65a2d53e89951e8d528b5a656be10ff35f",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Prerrequisitos",
+            "Conceptos",
+            "Ejemplos",
+            "Resultados esperados",
+            "Errores comunes",
+            "Seguridad",
+            "Actividad guiada",
+            "Resumen",
+            "Navegación"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "NO_ISSUE_IN_INITIAL_REVIEW",
+          "note": "Solo fixture ficticio dos líneas, lectura completa y última; sin evidencia de historial real/persistencia.",
           "expectedWithinModuleNavigation": {
             "previous": "modules/m03/aliases/README.es.md",
             "next": "modules/m03/environment-diagnostics/README.es.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objetivo",
+              "Prerrequisitos",
+              "Conceptos",
+              "Ejemplos",
+              "Resultados esperados",
+              "Errores comunes",
+              "Seguridad",
+              "Actividad guiada",
+              "Resumen",
+              "Navegación"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": []
+          }
         }
+      },
+      "checkpoint3Evidence": {
+        "status": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING",
+        "spec": {
+          "path": "docs/specs/environment-configuration/README.md",
+          "blob": "25d978dfb06c1cb3a05b31dbd5442e85360c6b00",
+          "lines": [
+            9,
+            11,
+            52,
+            54,
+            74,
+            78
+          ],
+          "closure": 7380125111,
+          "run": 46967226174,
+          "attempt": 2
+        },
+        "script": {
+          "path": "scripts/m03_smoke.py",
+          "blob": "e1ac28ab1aeeeb5bbaa94e53978a53f05b7cdf6c",
+          "caseKey": "shell-history",
+          "groupStartLines": [
+            67,
+            88,
+            112
+          ]
+        },
+        "scope": "Representative historical case group only; exact method assertions and per-shell claim disposition still pending; no rerun or arbitrary snippet credit."
       }
     },
     {
@@ -3580,60 +4750,206 @@
       "recommendedSeniority": "junior",
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
-      "readStatus": "NOT_READ",
+      "readStatus": "FULL_TEXT_READ",
       "findingIds": [],
       "locales": {
         "en": {
           "path": "modules/m03/environment-diagnostics/README.md",
           "blob": "96ebccea1062e5009bbceb462281f12d295e7b68",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objective",
+            "Prerequisites",
+            "Concepts",
+            "Examples",
+            "Expected results",
+            "Common errors",
+            "Safety",
+            "Guided activity",
+            "Summary",
+            "Navigation"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "NO_ISSUE_IN_INITIAL_REVIEW",
+          "note": "Fixed alpha/beta markers, no inherited secret read or environment dump; candidate path is not provenance.",
           "expectedWithinModuleNavigation": {
             "previous": "modules/m03/shell-history/README.md",
             "next": null
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objective",
+              "Prerequisites",
+              "Concepts",
+              "Examples",
+              "Expected results",
+              "Common errors",
+              "Safety",
+              "Guided activity",
+              "Summary",
+              "Navigation"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": []
+          }
         },
         "pt-BR": {
           "path": "modules/m03/environment-diagnostics/README.pt-BR.md",
           "blob": "13c535730ff0214bc6aa76b7c6ec55638abd9b9d",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Pré-requisitos",
+            "Conceitos",
+            "Exemplos",
+            "Resultados esperados",
+            "Erros comuns",
+            "Segurança",
+            "Atividade guiada",
+            "Resumo",
+            "Navegação"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "NO_ISSUE_IN_INITIAL_REVIEW",
+          "note": "Marcadores alpha/beta fixos, sem ler segredo herdado ou dump; caminho candidato não é procedência.",
           "expectedWithinModuleNavigation": {
             "previous": "modules/m03/shell-history/README.pt-BR.md",
             "next": null
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objetivo",
+              "Pré-requisitos",
+              "Conceitos",
+              "Exemplos",
+              "Resultados esperados",
+              "Erros comuns",
+              "Segurança",
+              "Atividade guiada",
+              "Resumo",
+              "Navegação"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": []
+          }
         },
         "es": {
           "path": "modules/m03/environment-diagnostics/README.es.md",
           "blob": "4d715d48b5849f2dea97a842f9724aecd56be528",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Prerrequisitos",
+            "Conceptos",
+            "Ejemplos",
+            "Resultados esperados",
+            "Errores comunes",
+            "Seguridad",
+            "Actividad guiada",
+            "Resumen",
+            "Navegación"
+          ],
+          "readStatus": "FULL_TEXT_READ",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "NO_ISSUE_IN_INITIAL_REVIEW",
+          "note": "Marcadores alpha/beta fijos, sin leer secreto heredado ni volcado; ruta candidata no prueba procedencia.",
           "expectedWithinModuleNavigation": {
             "previous": "modules/m03/shell-history/README.es.md",
             "next": null
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "INITIAL_REVIEW",
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint3": {
+            "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+            "sectionLocators": [
+              "Objetivo",
+              "Prerrequisitos",
+              "Conceptos",
+              "Ejemplos",
+              "Resultados esperados",
+              "Errores comunes",
+              "Seguridad",
+              "Actividad guiada",
+              "Resumen",
+              "Navegación"
+            ],
+            "baselineBlobModeMatched": true,
+            "withinModuleNavigationMatchedByInspection": true,
+            "prerequisiteLinksMatchedByInspection": true,
+            "allLocalLinksExist": "PENDING_EXHAUSTIVE_CHECK",
+            "semanticDimensions": {
+              "parity": "INITIAL_REVIEW",
+              "technicalExamples": "INITIAL_REVIEW",
+              "safety": "INITIAL_REVIEW",
+              "terminology": "INITIAL_REVIEW",
+              "expectedResults": "INITIAL_REVIEW",
+              "evidenceAssociation": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING"
+            },
+            "findingIds": []
+          }
         }
+      },
+      "checkpoint3Evidence": {
+        "status": "GROUP_LOCATOR_IDENTIFIED_PER_CLAIM_PENDING",
+        "spec": {
+          "path": "docs/specs/environment-configuration/README.md",
+          "blob": "25d978dfb06c1cb3a05b31dbd5442e85360c6b00",
+          "lines": [
+            9,
+            11,
+            52,
+            54,
+            74,
+            78
+          ],
+          "closure": 7380125111,
+          "run": 46967226174,
+          "attempt": 2
+        },
+        "script": {
+          "path": "scripts/m03_smoke.py",
+          "blob": "e1ac28ab1aeeeb5bbaa94e53978a53f05b7cdf6c",
+          "caseKey": "environment-diagnostics",
+          "groupStartLines": [
+            71,
+            91,
+            115
+          ]
+        },
+        "scope": "Representative historical case group only; exact method assertions and per-shell claim disposition still pending; no rerun or arbitrary snippet credit."
       }
     },
     {
@@ -23198,6 +24514,110 @@
         }
       ],
       "status": "OPEN_PENDING_DISPOSITION"
+    },
+    {
+      "id": "QA15-006",
+      "severity": "MINOR",
+      "risk": "R2/R3",
+      "entryId": "m03.path-variable",
+      "section": [
+        "Examples",
+        "Exemplos",
+        "Ejemplos"
+      ],
+      "observed": [
+        "Spanish line 31 omits the explicit two native lookup orders per tested environment; EN/PT distinguish native fixed cases from manual editor and displayed paths.",
+        "Linha 31 ES omite as duas ordens nativas de consulta por ambiente testado; EN/PT distinguem casos fixos de editor manual e caminhos exibidos.",
+        "Línea 31 ES omite las dos órdenes nativas de búsqueda por entorno probado; EN/PT distinguen casos fijos de edición manual y rutas mostradas."
+      ],
+      "expected": [
+        "Equivalent scoped evidence description, without universal or manual snippet credit.",
+        "Descrição equivalente da evidência delimitada, sem crédito universal ou de trechos manuais.",
+        "Descripción equivalente de evidencia delimitada, sin crédito universal ni de fragmentos manuales."
+      ],
+      "oracle": "docs/specs/environment-configuration/README.md:9,52,54,78; 12 FMA-15 native lookup orders; closed Sprint05 7380125111; no reopened FMA.",
+      "proposal": [
+        "Align ES evidence sentence with EN/PT only; preserve manual caveats and code.",
+        "Alinhar somente frase ES sobre evidência com EN/PT; preservar ressalvas manuais e código.",
+        "Alinear solo frase ES de evidencia con EN/PT; conservar salvedades manuales y código."
+      ],
+      "paths": {
+        "es": {
+          "path": "modules/m03/path-variable/README.es.md",
+          "blob": "cbb61aa3a32a18c2a978f671a1f85f89c4d3f455",
+          "mode": "100644",
+          "lineStart": 31,
+          "lineEnd": 31
+        }
+      },
+      "comparisonPaths": {
+        "en": {
+          "path": "modules/m03/path-variable/README.md",
+          "blob": "6d0a1ba57c4b0f9d7a6a50c9bfb9f64c7fb012e7",
+          "mode": "100644",
+          "lineStart": 31,
+          "lineEnd": 31
+        },
+        "pt-BR": {
+          "path": "modules/m03/path-variable/README.pt-BR.md",
+          "blob": "c1d5107be9ed1d17c6ab72c28e833dfda477d30f",
+          "mode": "100644",
+          "lineStart": 31,
+          "lineEnd": 31
+        }
+      },
+      "status": "OPEN_PENDING_DISPOSITION"
+    },
+    {
+      "id": "QA15-007",
+      "severity": "MINOR",
+      "risk": "R1/R4",
+      "entryId": "m03.aliases",
+      "section": [
+        "Examples",
+        "Exemplos",
+        "Ejemplos"
+      ],
+      "observed": [
+        "Line 19 explicitly requires verified noninteractive CMD as in PATH lab; line 25 presents bare m03-probe.cmd without repeating that execution context.",
+        "Linha 19 exige CMD não interativo conferido como no laboratório PATH; linha 25 apresenta m03-probe.cmd isolado sem reiterar contexto de execução.",
+        "Línea 19 exige CMD no interactivo comprobado como laboratorio PATH; línea 25 presenta m03-probe.cmd aislado sin reiterar contexto de ejecución."
+      ],
+      "expected": [
+        "Keep the already mandated verified noninteractive transport explicit at the point of invocation; no interactive DOSKEY credit.",
+        "Manter explícito transporte não interativo conferido já exigido no ponto de execução; sem crédito DOSKEY interativo.",
+        "Mantener explícito transporte no interactivo comprobado ya exigido en punto de ejecución; sin crédito DOSKEY interactivo."
+      ],
+      "oracle": "m03.path-variable Examples lines 27/31; docs/specs/environment-configuration/README.md:9,52 (FMA-15); no historical defect reopened.",
+      "proposal": [
+        "Clarify line 25 with reference to the verified noninteractive invocation, keeping existing guard and example intent; all three locales.",
+        "Esclarecer linha 25 com referência à execução não interativa conferida, mantendo guarda e intenção; três idiomas.",
+        "Aclarar línea 25 con referencia a ejecución no interactiva comprobada, manteniendo guarda e intención; tres idiomas."
+      ],
+      "paths": {
+        "en": {
+          "path": "modules/m03/aliases/README.md",
+          "blob": "948da15aac2a922f00f815a863e964c90c85ff29",
+          "mode": "100644",
+          "lineStart": 19,
+          "lineEnd": 25
+        },
+        "pt-BR": {
+          "path": "modules/m03/aliases/README.pt-BR.md",
+          "blob": "f31a24d8d909acd69d72e09fb3096946c5a9b5c6",
+          "mode": "100644",
+          "lineStart": 19,
+          "lineEnd": 25
+        },
+        "es": {
+          "path": "modules/m03/aliases/README.es.md",
+          "blob": "31f80232df2a0372160e504f3604950f3ba82644",
+          "mode": "100644",
+          "lineStart": 19,
+          "lineEnd": 25
+        }
+      },
+      "status": "OPEN_PENDING_DISPOSITION"
     }
   ],
   "checkpoint2": {
@@ -23305,5 +24725,108 @@
       "OBS-13.01": "PENDING"
     },
     "limitations": "Partial assistant reading; no final semantic acceptance, per-claim evidence association, remaining OBS reconciliation, command/assessment/project record completion, or independent sign-off. No execution or rerun."
+  },
+  "checkpoint3": {
+    "date": "2026-12-12",
+    "sourceRevision": "ce8efdf52c8f7be5025402f8c189019574bf7291",
+    "sourceTree": "db7c7dbedb82db5f8e333b5d075978485e5f64cb",
+    "priorMatrixBlob": "2826e6248d4d7980ca5cec0c43ddfb5f24daf325",
+    "priorCoverage": {
+      "entryRows": 88,
+      "localeRows": 264,
+      "fullTextEntries": 34,
+      "fullTextFiles": 102,
+      "unreadFiles": 162,
+      "finalSemanticAccepted": 0,
+      "commandIntents": 120,
+      "variants": 720,
+      "assessmentRecords": 75,
+      "quizPromptAnswerRead": 12,
+      "projectEntries": 8,
+      "commandCatalogInitialIntentRead": 1,
+      "commandCatalogInitialVariantRead": 6,
+      "allOtherRecordReviewPending": true
+    },
+    "newFullTextEntries": 9,
+    "newFullTextFiles": 27,
+    "reviewedEntryIds": [
+      "m02.streams",
+      "m02.read-text",
+      "m02.filter-text",
+      "m02.transform-text",
+      "m03.path-variable",
+      "m03.variable-scope",
+      "m03.aliases",
+      "m03.shell-history",
+      "m03.environment-diagnostics"
+    ],
+    "pendingEntryIds": [
+      "m05.script-basics",
+      "m05.script-arguments",
+      "m05.conditions",
+      "m05.loops",
+      "m05.functions",
+      "m05.error-handling",
+      "m05.logging",
+      "m05.idempotency",
+      "m05.portable-automation",
+      "m06.tool-discovery",
+      "m06.workspace-layout",
+      "m06.editor-terminal",
+      "m06.git-cli-context",
+      "m06.runtime-cli",
+      "m06.structured-data",
+      "m06.reproducibility",
+      "m06.professional-practice",
+      "m07.workspace-builder",
+      "m07.file-inventory-reporter",
+      "m07.environment-inspector",
+      "m07.log-analyzer",
+      "m07.local-application-runner",
+      "m07.cross-platform-health-check",
+      "m07.resilient-automation-pipeline",
+      "m08.command-discovery",
+      "m08.filesystem-navigation",
+      "m08.file-management",
+      "m08.file-search",
+      "m08.text-processing",
+      "m08.streams-pipelines",
+      "m08.environment-config",
+      "m08.process-job-control",
+      "m08.permissions-identity",
+      "m08.system-resources",
+      "m08.network",
+      "m08.archive-integrity",
+      "m08.scripting-control",
+      "m08.developer-workflows",
+      "m09.quiz-mid",
+      "m09.quiz-senior",
+      "m09.challenges",
+      "m09.technical-questions",
+      "m09.mock-junior",
+      "m09.mock-mid",
+      "m09.mock-senior"
+    ],
+    "historicalReconciliation": {
+      "CI-06.03": "RETAIN_CHECKPOINT2_CONFIRMED_LIMITATION",
+      "OBS-07.01": {
+        "status": "PENDING_CONTENT_DISPOSITION",
+        "historicalStatus": "accepted nonblocking editorial",
+        "oracle": "docs/roadmap.md:53,65,77"
+      },
+      "OBS-08.01": {
+        "status": "PENDING_CONTENT_DISPOSITION",
+        "historicalStatus": "accepted nonblocking editorial",
+        "oracle": "docs/roadmap.md:65,77",
+        "relatedFinding": "QA15-002 (candidate, not disposition)"
+      },
+      "OBS-12.01": {
+        "status": "PENDING_CONTENT_DISPOSITION",
+        "historicalStatus": "nonblocking",
+        "oracle": "docs/roadmap.md:121; docs/specs/mock-interviews/README.md:222"
+      },
+      "OBS-13.01": "PENDING"
+    },
+    "limitations": "Partial semantic review, no final PASS. Named representative script case locators identified; complete assertion-level association and remaining OBS, command/assessment/project audit pending. No execution."
   }
 }
