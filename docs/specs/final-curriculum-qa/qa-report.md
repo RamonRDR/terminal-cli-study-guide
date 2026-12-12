@@ -368,3 +368,52 @@ Intents: 17 PASS / 6 HOLD / 9 PENDING. Variants: 153 PASS / 18 HOLD / 21 PENDING
 QA15-014 MINOR: doskey /macros lists all current console macros; new disposable shell alone does not establish fictional-only aliases; require isolated console or read-only documentary treatment. QA15-015 MINOR: record 96 PT-BR/ES compressed terminology contradicts four uncompressed TAR -cf variants; correct only localized title/intent/effect, no syntax/evidence change. QA15-010 expanded within record 56 to PowerShell 5.1/7 version-specific empty versus absent; no duplicate. QA15-008 HOLD 106/3; QA15-009 HOLD 106/4–5; QA15-011 HOLD 115 all six. Shared 93 CMD/206 PS outcomes remain advisory counts, not separate defects. Existing QA15-001–013, four OBS and CI-06.03 preserved; totals 2 MAJOR, 13 MINOR.
 
 24/24 inherited native variants scope inspected: 20 from 48083642831 and 4 from 48214033410. TAR translation HOLD does not invalidate exact historical A1 result. CMD compute/verify uses shared digest invocation and independent comparison, not mismatch exit; PS literal abc/abd scope no missing evaluation. Preserve 643 documentary, 51 unverified, 2 unavailable, 24 native-verified. Unverified placeholders and unresolved transitions/lookup remain PENDING. Remaining 88 intents/528 variants not individually reviewed; all prior assessment dispositions and project/entry pending states preserved. Gate B HOLD, no 15C.
+
+## Checkpoint 10 · Command semantic adjudication, block 2
+
+HEAD `cbd72d0dcac9ee3a33c822ea59919b20f8fd281f` · Tree `2250a0b7b5ab9db5ee4b63671bf97235a15fe172` · Parent `335ccbac3642ae78582293d24ebde6dae51f8747` · Prior matrix `f551f7078fe8a12a422ff65435ad06c922431cd5` · 2026-12-12 · Gate B HOLD.
+
+Main `5efb1615bc86330c8740594371e025d20c4ded6d` verified/valid · Tree `2fe58829b13568bf1771e3ca72e6ddbe78633203` · Ruleset 28407104 active · bypass 0.
+
+Reviewed: 36/120 · 216/720 (records 20–55). Intents: 16 PASS / 3 HOLD / 17 PENDING. Variants: 166 PASS / 9 HOLD / 41 PENDING.
+
+| Category | Reviewed | Intents PASS/HOLD/PENDING | Variants PASS/HOLD/PENDING |
+| --- | ---: | ---: | ---: |
+| m08.file-management | 10 | 7/2/1 | 49/7/4 |
+| m08.file-search | 8 | 2/1/5 | 29/2/17 |
+| m08.text-processing | 10 | 5/0/5 | 55/0/5 |
+| m08.streams-pipelines | 8 | 2/0/6 | 33/0/15 |
+
+Cumulative candidate: 68/120 · 408/720. Intents: 33 PASS / 9 HOLD / 26 PENDING. Variants: 319 PASS / 27 HOLD / 62 PENDING. Remaining: 52/120 · 312/720.
+
+### Findings and proposed disposition
+
+#### QA15-016 · MINOR · R2
+
+Prior fictional bytes lack explicit compatible encoding and final newline; append can join the prior record. Require compatible encoding and empty file or prior final native newline before claiming a new record.
+
+Oracle: m02.redirection:15,25,29; m02.encoding:15,25; https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_character_encoding
+
+`curriculum/command-catalog.json` · `a76c60380bf19cf6bf9ee4f518081494d71366b5` · `/records/23` · variants 0–5.
+
+#### QA15-017 · MINOR · R2
+
+XCOPY /E /I omits hidden/system files without /H; link-free tree does not exclude them. Bound fixture to ordinary visible non-system entries; compare membership, empty directories and bytes.
+
+Oracle: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/xcopy (/h)
+
+`curriculum/command-catalog.json` · `a76c60380bf19cf6bf9ee4f518081494d71366b5` · `/records/25` · variants 3.
+
+#### QA15-018 · MINOR · R2
+
+BSD find -mtime -1 rounds positive elapsed ages up to full 24-hour periods; recent files can be excluded. Specify BSD-specific elapsed-time predicate and controlled timestamp contrast; no GNU/BSD equivalence claim.
+
+Oracle: https://man.freebsd.org/cgi/man.cgi?apropos=0&arch=default&format=html&manpath=macOS+27.0&query=find&sektion=1 (-mtime)
+
+`curriculum/command-catalog.json` · `a76c60380bf19cf6bf9ee4f518081494d71366b5` · `/records/34` · variants 1–2.
+
+2 MAJOR · 16 MINOR · 0 BLOCKER.
+
+### Scope and limitations
+
+Canonical EN/PT-BR/ES fields, 216 fixed variants, 12 pinned projections and 12 targeted English source lessons; checkpoint6 exact comparison reused. Candidate PASS is not native verification or independent Gate B acceptance. All 205 documentary and 11 unverified statuses preserved; no execution, validators, tests, historical log reread or new credit. All previous 15 findings, four OBS, CI-06.03, assessment/project dispositions and historical evidence preserved. No curricular correction or 15C.

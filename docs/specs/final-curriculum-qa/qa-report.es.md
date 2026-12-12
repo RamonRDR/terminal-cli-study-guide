@@ -368,3 +368,52 @@ Intents: 17 PASS / 6 HOLD / 9 PENDING. Variants: 153 PASS / 18 HOLD / 21 PENDING
 QA15-014 MINOR: doskey /macros lista todas las macros de consola; shell nuevo solo no garantiza alias exclusivamente ficticios; exigir consola aislada o tratamiento documental sin listado. QA15-015 MINOR: término comprimido PT-BR/ES del registro 96 contradice cuatro variantes TAR -cf sin compresión; corregir solo título/intención/efecto localizados, sin cambiar sintaxis/evidencia. QA15-010 ampliado en registro 56 para distinción vacío/ausente por versión PowerShell 5.1/7, sin duplicado. QA15-008 HOLD 106/3; QA15-009 HOLD 106/4–5; QA15-011 HOLD 115 seis variantes. 93 resultados CMD/206 PS compartidos siguen recuentos de salvedades, no defectos separados. QA15-001–013, cuatro OBS y CI-06.03 conservados; totales 2 MAJOR, 13 MINOR.
 
 24/24 variantes nativas heredadas con alcance examinado: 20 de 48083642831 y 4 de 48214033410. HOLD de traducción TAR no invalida resultado A1 histórico exacto. CMD cálculo/verificación usa llamada digest compartida y comparación independiente, no salida de divergencia; PS abc/abd literal sin evaluación ausente. Conservados 643 documentary, 51 unverified, 2 unavailable, 24 native-verified. Placeholders no verificados y transiciones/resolución no resueltas PENDING. Quedan 88 intenciones/528 variantes sin revisión individual; dictámenes evaluaciones y pendientes proyectos/entradas conservados. Gate B HOLD, sin 15C.
+
+## Checkpoint 10 · Adjudicación semántica de comandos, bloque 2
+
+HEAD `cbd72d0dcac9ee3a33c822ea59919b20f8fd281f` · Tree `2250a0b7b5ab9db5ee4b63671bf97235a15fe172` · Parent `335ccbac3642ae78582293d24ebde6dae51f8747` · Prior matrix `f551f7078fe8a12a422ff65435ad06c922431cd5` · 2026-12-12 · Gate B HOLD.
+
+Main `5efb1615bc86330c8740594371e025d20c4ded6d` verified/valid · Tree `2fe58829b13568bf1771e3ca72e6ddbe78633203` · Ruleset 28407104 active · bypass 0.
+
+Examinadas: 36/120 · 216/720 (records 20–55). Intenciones: 16 PASS / 3 HOLD / 17 PENDING. Variantes: 166 PASS / 9 HOLD / 41 PENDING.
+
+| Categoría | Examinadas | Intenciones PASS/HOLD/PENDING | Variantes PASS/HOLD/PENDING |
+| --- | ---: | ---: | ---: |
+| m08.file-management | 10 | 7/2/1 | 49/7/4 |
+| m08.file-search | 8 | 2/1/5 | 29/2/17 |
+| m08.text-processing | 10 | 5/0/5 | 55/0/5 |
+| m08.streams-pipelines | 8 | 2/0/6 | 33/0/15 |
+
+Acumulado candidato: 68/120 · 408/720. Intenciones: 33 PASS / 9 HOLD / 26 PENDING. Variantes: 319 PASS / 27 HOLD / 62 PENDING. Restantes: 52/120 · 312/720.
+
+### Hallazgos y disposición propuesta
+
+#### QA15-016 · MINOR · R2
+
+Bytes ficticios previos sin codificación compatible ni salto final explícitos; anexado puede unir registro anterior. Exigir codificación compatible y archivo vacío o salto nativo final antes de afirmar un nuevo registro.
+
+Oracle: m02.redirection:15,25,29; m02.encoding:15,25; https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_character_encoding
+
+`curriculum/command-catalog.json` · `a76c60380bf19cf6bf9ee4f518081494d71366b5` · `/records/23` · variants 0–5.
+
+#### QA15-017 · MINOR · R2
+
+XCOPY /E /I omite ocultos/de sistema sin /H; árbol sin enlaces no los excluye. Delimitar fixture a elementos normales visibles no de sistema; comparar miembros, directorios vacíos y bytes.
+
+Oracle: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/xcopy (/h)
+
+`curriculum/command-catalog.json` · `a76c60380bf19cf6bf9ee4f518081494d71366b5` · `/records/25` · variants 3.
+
+#### QA15-018 · MINOR · R2
+
+BSD find -mtime -1 redondea edades positivas hacia arriba a períodos de 24 horas; archivos recientes pueden quedar fuera. Especificar predicado temporal BSD y contraste controlado; sin afirmar equivalencia GNU/BSD.
+
+Oracle: https://man.freebsd.org/cgi/man.cgi?apropos=0&arch=default&format=html&manpath=macOS+27.0&query=find&sektion=1 (-mtime)
+
+`curriculum/command-catalog.json` · `a76c60380bf19cf6bf9ee4f518081494d71366b5` · `/records/34` · variants 1–2.
+
+2 MAJOR · 16 MINOR · 0 BLOCKER.
+
+### Alcance y limitaciones
+
+Campos canónicos EN/PT-BR/ES, 216 variantes fijas, 12 proyecciones fijadas y fragmentos dirigidos de 12 lecciones fuente EN; comparación exacta checkpoint6 reutilizada. PASS candidato no es homologación nativa ni aceptación independiente Gate B. Se conservan 205 documentary y 11 unverified; sin ejecución, validadores, pruebas, relectura de logs históricos ni crédito nuevo. Se conservan los 15 findings anteriores, cuatro OBS, CI-06.03, disposiciones de evaluaciones/proyectos y evidencias históricas. Sin corrección curricular ni 15C.
