@@ -530,3 +530,11 @@ Candidate dispositions only. Read the immutable checkpoint-12 matrix together wi
 All eight projects: HOLD (QA15-003 chronology, already expanded to 24 pages; P06 also QA15-008 conditional CMD capture; P07 related QA15-025, no new native contrast). Four residual assessments: QJ03 HOLD QA15-012; QS06 HOLD QA15-013; CJ01 and CM01 change PENDING to HOLD QA15-008. Effective totals: projects 0 PASS / 8 HOLD / 0 PENDING; assessments 71 PASS / 4 HOLD / 0 PENDING. No new finding; 2 MAJOR, 23 MINOR, 0 BLOCKER.
 
 Gate B HOLD. Remaining: command 20 HOLD/58 PENDING, variant 80 HOLD/193 PENDING, 88 entry dispositions, 63 projection-only source pages and consolidated findings. Project and assessment HOLD are not resolved. No new execution, native credit, curriculum change or 15C.
+
+## Checkpoint 14 · M08 residual reconciliation
+
+Read the immutable base and checkpoint-13 delta with [checkpoint-14 delta](qa-checkpoint-14.json). All 78 residual intents and 273 residual variants received a candidate disposition. Pinned 42 reference projections and 42 linked source paths matched; catalog/evidence map unchanged. 121 PENDING variants changed to candidate PASS (53 explicit non-executable limitations and 68 documentary illustrations), 8 to HOLD; 64 remain PENDING. All 447 prior PASS variants and 42 prior PASS intents preserved.
+
+Effective totals: 74 PASS / 24 HOLD / 22 PENDING intents; 568 PASS / 88 HOLD / 64 PENDING variants. New QA15-026 MINOR covers records 0/113, 4 Windows lookup variants (candidate discovery versus trusted application resolution). Existing QA15-017 linked to two PowerShell tree-copy variants; QA15-001/004 linked to two PS5.1 job variants. 26 open findings: 2 MAJOR, 24 MINOR, 0 BLOCKER. No native credit change.
+
+Gate B HOLD. Remaining PENDING require targeted source/fixture/status oracles, especially visibility, CMD semantics, platform metadata, resolver/loopback boundaries, argument/loop predicates and layout. 88 entry dispositions, 63 projection-only pages, eight project HOLD, four assessment HOLD, consolidated findings and independent sign-off remain. No fixes or workflows.

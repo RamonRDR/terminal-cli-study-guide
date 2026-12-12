@@ -530,3 +530,11 @@ Solo disposiciones candidatas. Leer la matriz inmutable del checkpoint 12 junto 
 Ocho proyectos: HOLD (cronología QA15-003, ya ampliada a 24 páginas; P06 también captura CMD condicional QA15-008; P07 relacionado con QA15-025, sin nuevo contraste nativo). Cuatro evaluaciones residuales: QJ03 HOLD QA15-012; QS06 HOLD QA15-013; CJ01 y CM01 pasan de PENDING a HOLD QA15-008. Totales efectivos: proyectos 0 PASS / 8 HOLD / 0 PENDING; evaluaciones 71 PASS / 4 HOLD / 0 PENDING. Ningún hallazgo nuevo; 2 MAJOR, 23 MINOR, 0 BLOCKER.
 
 Gate B HOLD. Pendientes: comandos 20 HOLD/58 PENDING, variantes 80 HOLD/193 PENDING, 88 disposiciones de entradas, 63 páginas solo proyectadas y consolidación de hallazgos. HOLD de proyectos y evaluaciones no resueltos. Sin nueva ejecución, crédito nativo, cambio curricular ni 15C.
+
+## Checkpoint 14 · Reconciliación residual M08
+
+Leer base inmutable y delta 13 con [delta del checkpoint 14](qa-checkpoint-14.json). Las 78 intenciones y 273 variantes residuales recibieron disposición candidata. Confirmadas 42 rutas de proyección y 42 fuentes vinculadas; catálogo/mapa de evidencia intactos. 121 variantes PENDING pasan a PASS candidato (53 limitaciones no ejecutables explícitas y 68 ilustraciones documentales), 8 a HOLD; 64 permanecen PENDING. Conservados 447 PASS anteriores de variantes y 42 PASS de intenciones.
+
+Totales efectivos: 74 PASS / 24 HOLD / 22 PENDING intenciones; 568 PASS / 88 HOLD / 64 PENDING variantes. Nuevo QA15-026 MINOR cubre registros 0/113, 4 variantes Windows de búsqueda (candidatos frente a resolución confiable). QA15-017 vinculado a dos variantes PowerShell de copia de árbol; QA15-001/004 a dos variantes PS5.1 de jobs. 26 hallazgos abiertos: 2 MAJOR, 24 MINOR, 0 BLOCKER. Sin cambio de crédito nativo.
+
+Gate B HOLD. PENDING restantes exigen oráculos puntuales de fuentes/fixtures/estado, especialmente visibilidad, semántica CMD, metadatos de plataforma, límites resolver/loopback, argumentos/bucles/predicados y layout. Quedan 88 disposiciones de entradas, 63 páginas solo proyectadas, ocho proyectos HOLD, cuatro evaluaciones HOLD, consolidación y revisión independiente. Sin correcciones ni workflows.

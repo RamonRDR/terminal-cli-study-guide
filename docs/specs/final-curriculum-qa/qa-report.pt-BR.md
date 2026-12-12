@@ -530,3 +530,11 @@ Disposições candidatas apenas. Ler a matriz imutável do checkpoint 12 junto a
 Oito projetos: HOLD (cronologia QA15-003, já expandida a 24 páginas; P06 também captura CMD condicional QA15-008; P07 relacionado a QA15-025, sem novo contraste nativo). Quatro avaliações residuais: QJ03 HOLD QA15-012; QS06 HOLD QA15-013; CJ01 e CM01 passam de PENDING a HOLD QA15-008. Totais efetivos: projetos 0 PASS / 8 HOLD / 0 PENDING; avaliações 71 PASS / 4 HOLD / 0 PENDING. Nenhum finding novo; 2 MAJOR, 23 MINOR, 0 BLOCKER.
 
 Gate B HOLD. Restam comandos 20 HOLD/58 PENDING, variantes 80 HOLD/193 PENDING, 88 disposições de entradas, 63 páginas somente projetadas e consolidação de findings. HOLDs dos projetos e avaliações não resolvidos. Sem execução nova, crédito nativo, alteração curricular ou 15C.
+
+## Checkpoint 14 · Reconciliação residual M08
+
+Ler base imutável e delta 13 com [delta do checkpoint 14](qa-checkpoint-14.json). As 78 intenções e 273 variantes residuais receberam disposição candidata. Confirmados 42 caminhos de projeções e 42 fontes vinculadas; catálogo/mapa de evidência intactos. 121 variantes PENDING passam a PASS candidato (53 limitações não executáveis explícitas e 68 ilustrações documentais), 8 a HOLD; 64 permanecem PENDING. Preservados 447 PASS anteriores de variantes e 42 PASS de intenções.
+
+Totais efetivos: 74 PASS / 24 HOLD / 22 PENDING intenções; 568 PASS / 88 HOLD / 64 PENDING variantes. Novo QA15-026 MINOR cobre registros 0/113, 4 variantes Windows de busca (candidatos versus resolução confiável). QA15-017 vinculado a duas variantes PowerShell de cópia de árvore; QA15-001/004 a duas variantes PS5.1 de jobs. 26 findings abertos: 2 MAJOR, 24 MINOR, 0 BLOCKER. Sem mudança de crédito nativo.
+
+Gate B HOLD. PENDING restantes exigem oráculos pontuais de fontes/fixtures/status, especialmente visibilidade, semântica CMD, metadados de plataforma, limites resolver/loopback, argumentos/loops/predicados e layout. Restam 88 disposições de entradas, 63 páginas somente projetadas, oito projetos HOLD, quatro avaliações HOLD, consolidação e revisão independente. Sem correções ou workflows.
