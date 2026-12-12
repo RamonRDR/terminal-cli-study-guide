@@ -323,3 +323,25 @@ Reconstrução do texto integral das 24 páginas M09 em JavaScript somente leitu
 Catálogos: assessment `16735c1a0665f9983ebc54307837da562033df5a`, interview `e8ad6bd834473102b46eec2039fc425a5f8e9aae`, mock `617b883336ed645dfdbaaee1564a1962e23e6ebc`. Matriz registra ponteiros JSON canônicos e blob/âncora de registro por idioma. Revisados resumos EN de enunciados/respostas/soluções e contextos de risco selecionados: status versus streams, ressalvas CMD CJ01/CM01/TJ05, PS nativo versus cmdlet, JSON/CSV tipado, oráculos independentes de bytes/digest, ciclo de vida próprio, repetição sem escrita e limites de crédito histórico. Nenhum novo finding confirmado nesta passagem delimitada; QA15-001–011 permanecem abertos (um MAJOR QA15-008, dez MINOR); contagem conversacional anterior de 11 MINOR estava incorreta, sem mudança de severidade. Quatro OBS e CI-06.03 preservadas; nenhum novo defeito de expansão direta estabelecido em M09.
 
 Cobertura: 201/264 FULL_TEXT_READ (67 trios), 63/264 somente FULL_PROJECTION_COMPARED (21 trios), 264/264 lidos ou comparados (88/88); unreadFiles legado=63 significa não FULL_TEXT_READ. Igualdade exata de projeção gerada não equivale a paridade semântica independente. Aceite semântico final permanece zero; todos os 75 registros de avaliação, 120/720 registros de comandos, oito projetos e 88 pareceres de entradas requerem adjudicação semântica/evidência individual; sem releitura de logs históricos ou novo crédito nativo. Gate B HOLD; sem 15C.
+
+## Checkpoint 8 · Adjudicação semântica individual das avaliações
+
+HEAD `bd338bdf9a166df5053c6ccc8d12e7075130900a` · Tree `bba41b2731909f69a5aa43f1c4dc82beca0b334f` · Parent `4c21445b22972a85c5da9f4e1d7059d6d495df6c` · Prior matrix `e7869345a6dd5f1b283a70ee0be020779b655f01` · 2026-12-12 · Gate B HOLD.
+
+Main `5efb1615bc86330c8740594371e025d20c4ded6d` verified/valid · Tree `2fe58829b13568bf1771e3ca72e6ddbe78633203` · Ruleset 28407104 active · bypass 0 · current user never.
+
+75 registros canônicos individuais e nove rodadas examinados; enunciados, soluções/respostas, distratores ou rubricas/âncoras, erros e aprofundamentos EN/PT-BR/ES revisados conforme aplicável. Reutilizadas projeções exatas, propriedade e links do checkpoint7. Trechos pertinentes EN das fontes e âncora TS06, não releitura independente de todos os idiomas das fontes. Cada registro na matriz contém justificativa individual, ponteiro JSON canônico, blobs/âncoras localizados e caminhos/blobs/linhas de fontes. Pré-requisitos do proprietário e distinção dificuldade/senioridade preservados; parecer final por entrada pendente.
+
+| Categoria | Revisados | PASS | HOLD | PENDING |
+| --- | ---: | ---: | ---: | ---: |
+| Quiz | 36 | 34 | 2 | 0 |
+| Desafio | 12 | 10 | 0 | 2 |
+| Entrevista técnica | 24 | 24 | 0 | 0 |
+| Mock | 3 | 3 | 0 | 0 |
+| Total | 75 | 71 | 2 | 2 |
+
+QA15-012 MINOR: gabarito A de QJ03 está correto, mas explicação diz executável em vez de nome de comando; fonte command-anatomy:15 distingue aliases/built-ins. Canônico /records/2/explanation, quiz Junior linha 175 EN/PT-BR/ES. Manter A. QA15-013 MAJOR: QS06 alternativa C omite pedido cooperativo no ciclo supervisionado completo; enunciado ambíguo com conclusão natural finita e explicação afirma verificar fases. Fonte local-app:15,19,44,60 e contrastes TS01/MI-S01-R2. Canônico /records/29/prompt, /options/2/text, /explanation; quiz Senior linhas 90–95,185–187 EN/PT-BR/ES. Esclarecer escopo e pedido contemporâneo apenas quando exigido. Sem alegar falha em runtime. Preservados QA15-001–011, quatro OBS e CI-06.03. Totais dois MAJOR, onze MINOR.
+
+QA15-008: CJ01 e CM01 permanecem PENDING porque orientação de ERRORLEVEL imediato não especifica mecanismo de captura e precondições. TJ05 é PASS conceitual, exige contexto correto de expansão; ressalva preservada, sem novo defeito direto de expansão percentual. Fonte histórica smoke linhas 137–150 habilita extensões, desabilita expansão atrasada e limpa ERRORLEVEL antes das operações fixas; sem reabrir evidência histórica. QA15-009: $? de cmdlet em CJ01 versus LASTEXITCODE nativo em CM01 e distinção em TJ05 corretos; finding M08 preservado. Digests fixos cat/car CS01 coincidem com constantes e assertions independentes do smoke (22–23,233–240,324–336); PASS de conteúdo, planejado/não verificado/zero crédito permanece. Nove rodadas de mock com PASS individual candidato; zero novo crédito nativo.
+
+71 PASS candidatos de conteúdo individual da avaliação, não aceite final independente das entradas curriculares, projetos, alegações nativas ou Gate B. 2 HOLD e 2 PENDING; 88 pareceres de entradas, 120/720 registros de comandos, oito projetos e revisão independente dos idiomas das fontes/evidência por alegação continuam pendentes. 264/264 lidos ou comparados preservados, 201 FULL_TEXT_READ + 63 FULL_PROJECTION_COMPARED. Sem execução/reexecução de exemplo, validador do repositório, teste ou job histórico; sem releitura de logs históricos. Gate B HOLD; sem 15C.

@@ -323,3 +323,25 @@ Reconstructed entire text of all 24 M09 pages in read-only JavaScript from pinne
 Catalogs: assessment `16735c1a0665f9983ebc54307837da562033df5a`, interview `e8ad6bd834473102b46eec2039fc425a5f8e9aae`, mock `617b883336ed645dfdbaaee1564a1962e23e6ebc`. Matrix records retain canonical JSON pointers and localized blob/record anchors. English prompt/answer/solution summaries and selected risk contexts reviewed: exact status versus streams, CMD shadowing advisory CJ01/CM01/TJ05, PS native versus cmdlet, typed JSON/CSV, independent byte/digest oracles, owned lifecycle, no-write repeat and historical credit limits. No newly confirmed finding in this bounded pass; QA15-001–011 remain open (one MAJOR QA15-008, ten MINOR); earlier conversational count of 11 MINOR was incorrect, no severity changed. Four OBS and CI-06.03 preserved; no new direct expansion defect established in M09.
 
 Coverage: 201/264 FULL_TEXT_READ (67 triads), 63/264 FULL_PROJECTION_COMPARED only (21 triads), 264/264 read or compared (88/88); legacy unreadFiles=63 means not FULL_TEXT_READ. Exact generated projection equality is not independent semantic parity. Final semantic acceptance remains zero; all 75 assessments, 120/720 command records, eight projects and 88 entry dispositions require individual semantic/evidence adjudication; no historical log reread or new native credit. Gate B HOLD; no 15C.
+
+## Checkpoint 8 · Individual assessment semantic adjudication
+
+HEAD `bd338bdf9a166df5053c6ccc8d12e7075130900a` · Tree `bba41b2731909f69a5aa43f1c4dc82beca0b334f` · Parent `4c21445b22972a85c5da9f4e1d7059d6d495df6c` · Prior matrix `e7869345a6dd5f1b283a70ee0be020779b655f01` · 2026-12-12 · Gate B HOLD.
+
+Main `5efb1615bc86330c8740594371e025d20c4ded6d` verified/valid · Tree `2fe58829b13568bf1771e3ca72e6ddbe78633203` · Ruleset 28407104 active · bypass 0 · current user never.
+
+All 75 individual canonical records and nine mock rounds inspected; EN/PT-BR/ES prompts, solutions/answers, distractors or rubric/anchors, errors and follow-ups reviewed as applicable. Reused checkpoint7 exact projections, ownership and source links. Targeted English source excerpts and TS06 anchor, not an independent full reread of all source locales. Each matrix record has ID-specific rationale, canonical JSON pointer, localized projection blobs/anchors and relevant source paths/blobs/lines. Owner prerequisites and independent difficulty/seniority retained; entry-level final adjudication remains pending.
+
+| Kind | Reviewed | PASS | HOLD | PENDING |
+| --- | ---: | ---: | ---: | ---: |
+| Quiz | 36 | 34 | 2 | 0 |
+| Challenge | 12 | 10 | 0 | 2 |
+| Technical interview | 24 | 24 | 0 | 0 |
+| Mock | 3 | 3 | 0 | 0 |
+| Total | 75 | 71 | 2 | 2 |
+
+QA15-012 MINOR: QJ03 answer A is correct, but explanation says executable instead of command name; source command-anatomy:15 explicitly distinguishes aliases/built-ins. Canonical /records/2/explanation, Junior quiz line 175 EN/PT-BR/ES. Keep A. QA15-013 MAJOR: QS06 option C omits cooperative request in full supervised lifecycle, while prompt is ambiguous with natural finite completion and explanation claims phases checked. Source local-app:15,19,44,60 and contrasting TS01/MI-S01-R2. Canonical /records/29/prompt, /options/2/text, /explanation; Senior quiz lines 90–95,185–187 EN/PT-BR/ES. Clarify scope and contemporaneous request only when required. No runtime failure claimed. Preserve all QA15-001–011, four OBS and CI-06.03. Totals two MAJOR, eleven MINOR.
+
+QA15-008: CJ01 and CM01 remain PENDING because immediate ERRORLEVEL guidance does not specify the capture mechanism and prerequisites. TJ05 is conceptual PASS, expressly requiring correct expansion context; advisory retained, no new direct percent-expansion defect claimed. Historical smoke source lines 137–150 enables extensions, disables delayed expansion and clears ERRORLEVEL before fixed operations; no reopening of historical evidence. QA15-009: CJ01 cmdlet $? versus CM01 native LASTEXITCODE and TJ05 distinction correct; M08 finding remains. CS01 fixed cat/car digests match historical smoke constants and independent comparison assertions (22–23,233–240,324–336); content PASS, planned-native/unverified/zero credit remains. Nine mock rounds have individual candidate PASS; no new native credit.
+
+71 candidate individual assessment-content PASS, not independent final acceptance of the corresponding curriculum entries, projects, native claims or Gate B. 2 HOLD and 2 PENDING; 88 entry dispositions, 120/720 command records, eight projects and independent source-locale/per-claim evidence review remain pending. 264/264 read or compared remains 201 FULL_TEXT_READ + 63 FULL_PROJECTION_COMPARED. No example, repository validator, test or historic job executed/rerun; no historic log reread. Gate B HOLD; no 15C.
