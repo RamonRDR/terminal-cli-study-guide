@@ -13,7 +13,7 @@ CATALOG = "curriculum/assessment-catalog.json"
 MANIFEST = "curriculum/manifest.json"
 SCHEMA_BLOB = "de14afdbc3c5eb752d4b42e0f02eb13d9536dd7f"
 CATALOG_BLOB = "16735c1a0665f9983ebc54307837da562033df5a"
-MANIFEST_BLOB = "e02ff4d47c67959b5f71b87ce5db1e9d05aefe78"
+MANIFEST_BLOB = "e51a3c2ae548bd2e3ddbfe71d490dc73fa92b3d1"
 ENVIRONMENTS = ("ubuntu-bash", "macos-bash", "macos-zsh", "windows-cmd",
                 "windows-powershell-5.1", "windows-powershell-7")
 NATIVE = {"CJ01", "CM01", "CS01"}
@@ -171,7 +171,7 @@ def check_catalog(catalog, schema, manifest, specs):
             manifest["schemaVersion"] == "0.2.0" and manifest["profile"] == "Standard",
             "manifest contract")
     published = {k for k, e in entries.items() if e["status"] == "published"}
-    require(len(published) == 84 and set(PARENTS) <= published, "publication inventory")
+    require(len(published) == 85 and set(PARENTS) <= published, "publication inventory")
     paths = [p for e in entries.values() for p in e["localizedPaths"].values()]
     require(len(set(p.casefold() for p in paths)) == 264, "path collision")
     for parent, folder in zip(PARENTS, ("quizzes/junior", "quizzes/mid", "quizzes/senior", "challenges")):
@@ -253,6 +253,8 @@ def check_repository(root=ROOT):
         for path in entry["localizedPaths"].values():
             require((path in paths) == (entry["status"] == "published"), "publication path status")
     check_projection(catalog, manifest, read)
+    from scripts.validate_interviews import check_repository as check_interviews
+    check_interviews(manifest, paths, read)
     print("M09 contract: 48 records; 12 exact pages; 18 planned-native; 54 documentary; zero catalog credit",
           flush=True)
 
