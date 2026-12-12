@@ -255,6 +255,8 @@ def check_repository(root=ROOT):
     check_projection(catalog, manifest, read)
     from scripts.validate_interviews import check_repository as check_interviews
     check_interviews(manifest, paths, read)
+    from scripts.validate_mocks import check_repository as check_mocks
+    check_mocks(manifest, paths, read)
     print("M09 contract: 48 records; 12 exact pages; 18 planned-native; 54 documentary; zero catalog credit",
           flush=True)
 
