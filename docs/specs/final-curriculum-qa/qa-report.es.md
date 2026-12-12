@@ -345,3 +345,26 @@ QA15-012 MINOR: respuesta A de QJ03 correcta, pero explicación dice ejecutable 
 QA15-008: CJ01 y CM01 quedan PENDING porque guía de ERRORLEVEL inmediato no especifica mecanismo de captura y precondiciones. TJ05 es PASS conceptual, exige contexto correcto de expansión; salvedad conservada, sin nuevo defecto directo de expansión porcentual. Fuente histórica smoke líneas 137–150 habilita extensiones, deshabilita expansión retardada y limpia ERRORLEVEL antes de operaciones fijas; sin reabrir evidencia histórica. QA15-009: $? de cmdlet CJ01 frente a LASTEXITCODE nativo CM01 y distinción TJ05 correctos; hallazgo M08 conservado. Digests fijos cat/car CS01 coinciden con constantes y assertions independientes del smoke (22–23,233–240,324–336); PASS de contenido, previsto/no verificado/cero crédito permanece. Nueve rondas de mock con PASS candidato individual; cero crédito nativo nuevo.
 
 71 PASS candidatos de contenido individual de evaluación, no aceptación final independiente de entradas curriculares, proyectos, afirmaciones nativas o Gate B. 2 HOLD y 2 PENDING; 88 dictámenes de entradas, 120/720 registros de comandos, ocho proyectos y revisión independiente de idiomas de fuentes/evidencia por afirmación siguen pendientes. 264/264 leídos o comparados conservados, 201 FULL_TEXT_READ + 63 FULL_PROJECTION_COMPARED. Sin ejecución/repetición de ejemplos, validador del repositorio, pruebas o job histórico; sin releer logs históricos. Gate B HOLD; sin 15C.
+
+## Checkpoint 9 · Adjudicación semántica de comandos, bloque 1
+
+HEAD `335ccbac3642ae78582293d24ebde6dae51f8747` · Tree `791e103c6580a95d36ef04752faa323e4105a966` · Parent `bd338bdf9a166df5053c6ccc8d12e7075130900a` · Prior matrix `3caba8a3c6b0fc555e7413c93e1a9370b4553156` · 2026-12-12 · Gate B HOLD.
+
+Main `5efb1615bc86330c8740594371e025d20c4ded6d` verified/valid; tree `2fe58829b13568bf1771e3ca72e6ddbe78633203`; Ruleset 28407104 active, bypass 0, current user never.
+
+Revisadas individualmente 32/120 intenciones y 192/720 variantes, command-discovery (8), filesystem-navigation (12), archive-integrity (8) y registros 56,59,106,115. Campos intención, explicación, título, fixture, efecto y cautela EN/PT-BR/ES leídos; cada variante tiene justificación específica, puntero y ancla de proyección fijada. Extractos EN pertinentes y documentación oficial; otras fuentes nominales heredadas, no releídas independientemente. Sin reconstrucción estructural, ejemplos, validadores, ejecución nativa ni relectura de logs históricos.
+
+Intents: 17 PASS / 6 HOLD / 9 PENDING. Variants: 153 PASS / 18 HOLD / 21 PENDING.
+
+| Category | Reviewed intents | Intents PASS/HOLD/PENDING | Variants PASS/HOLD/PENDING |
+| --- | ---: | ---: | ---: |
+| m08.command-discovery | 8 | 4/1/3 | 43/1/4 |
+| m08.filesystem-navigation | 12 | 10/0/2 | 65/0/7 |
+| m08.environment-config | 2 | 0/2/0 | 8/4/0 |
+| m08.archive-integrity | 8 | 3/1/4 | 34/4/10 |
+| m08.scripting-control | 1 | 0/1/0 | 3/3/0 |
+| m08.developer-workflows | 1 | 0/1/0 | 0/6/0 |
+
+QA15-014 MINOR: doskey /macros lista todas las macros de consola; shell nuevo solo no garantiza alias exclusivamente ficticios; exigir consola aislada o tratamiento documental sin listado. QA15-015 MINOR: término comprimido PT-BR/ES del registro 96 contradice cuatro variantes TAR -cf sin compresión; corregir solo título/intención/efecto localizados, sin cambiar sintaxis/evidencia. QA15-010 ampliado en registro 56 para distinción vacío/ausente por versión PowerShell 5.1/7, sin duplicado. QA15-008 HOLD 106/3; QA15-009 HOLD 106/4–5; QA15-011 HOLD 115 seis variantes. 93 resultados CMD/206 PS compartidos siguen recuentos de salvedades, no defectos separados. QA15-001–013, cuatro OBS y CI-06.03 conservados; totales 2 MAJOR, 13 MINOR.
+
+24/24 variantes nativas heredadas con alcance examinado: 20 de 48083642831 y 4 de 48214033410. HOLD de traducción TAR no invalida resultado A1 histórico exacto. CMD cálculo/verificación usa llamada digest compartida y comparación independiente, no salida de divergencia; PS abc/abd literal sin evaluación ausente. Conservados 643 documentary, 51 unverified, 2 unavailable, 24 native-verified. Placeholders no verificados y transiciones/resolución no resueltas PENDING. Quedan 88 intenciones/528 variantes sin revisión individual; dictámenes evaluaciones y pendientes proyectos/entradas conservados. Gate B HOLD, sin 15C.

@@ -345,3 +345,26 @@ QA15-012 MINOR: QJ03 answer A is correct, but explanation says executable instea
 QA15-008: CJ01 and CM01 remain PENDING because immediate ERRORLEVEL guidance does not specify the capture mechanism and prerequisites. TJ05 is conceptual PASS, expressly requiring correct expansion context; advisory retained, no new direct percent-expansion defect claimed. Historical smoke source lines 137–150 enables extensions, disables delayed expansion and clears ERRORLEVEL before fixed operations; no reopening of historical evidence. QA15-009: CJ01 cmdlet $? versus CM01 native LASTEXITCODE and TJ05 distinction correct; M08 finding remains. CS01 fixed cat/car digests match historical smoke constants and independent comparison assertions (22–23,233–240,324–336); content PASS, planned-native/unverified/zero credit remains. Nine mock rounds have individual candidate PASS; no new native credit.
 
 71 candidate individual assessment-content PASS, not independent final acceptance of the corresponding curriculum entries, projects, native claims or Gate B. 2 HOLD and 2 PENDING; 88 entry dispositions, 120/720 command records, eight projects and independent source-locale/per-claim evidence review remain pending. 264/264 read or compared remains 201 FULL_TEXT_READ + 63 FULL_PROJECTION_COMPARED. No example, repository validator, test or historic job executed/rerun; no historic log reread. Gate B HOLD; no 15C.
+
+## Checkpoint 9 · Command semantic adjudication, block 1
+
+HEAD `335ccbac3642ae78582293d24ebde6dae51f8747` · Tree `791e103c6580a95d36ef04752faa323e4105a966` · Parent `bd338bdf9a166df5053c6ccc8d12e7075130900a` · Prior matrix `3caba8a3c6b0fc555e7413c93e1a9370b4553156` · 2026-12-12 · Gate B HOLD.
+
+Main `5efb1615bc86330c8740594371e025d20c4ded6d` verified/valid; tree `2fe58829b13568bf1771e3ca72e6ddbe78633203`; Ruleset 28407104 active, bypass 0, current user never.
+
+Reviewed 32/120 intents and 192/720 variants individually, command-discovery (8), filesystem-navigation (12), archive-integrity (8) and records 56,59,106,115. EN/PT-BR/ES intent, explanation, title, fixture, effect and caution read; each variant has specific rationale, pointer and pinned projection anchor. Targeted EN source excerpts and official documentation; other nominal source bindings inherited, not independently reread. No structural reconstruction, examples, validators, native execution or historical log reread.
+
+Intents: 17 PASS / 6 HOLD / 9 PENDING. Variants: 153 PASS / 18 HOLD / 21 PENDING.
+
+| Category | Reviewed intents | Intents PASS/HOLD/PENDING | Variants PASS/HOLD/PENDING |
+| --- | ---: | ---: | ---: |
+| m08.command-discovery | 8 | 4/1/3 | 43/1/4 |
+| m08.filesystem-navigation | 12 | 10/0/2 | 65/0/7 |
+| m08.environment-config | 2 | 0/2/0 | 8/4/0 |
+| m08.archive-integrity | 8 | 3/1/4 | 34/4/10 |
+| m08.scripting-control | 1 | 0/1/0 | 3/3/0 |
+| m08.developer-workflows | 1 | 0/1/0 | 0/6/0 |
+
+QA15-014 MINOR: doskey /macros lists all current console macros; new disposable shell alone does not establish fictional-only aliases; require isolated console or read-only documentary treatment. QA15-015 MINOR: record 96 PT-BR/ES compressed terminology contradicts four uncompressed TAR -cf variants; correct only localized title/intent/effect, no syntax/evidence change. QA15-010 expanded within record 56 to PowerShell 5.1/7 version-specific empty versus absent; no duplicate. QA15-008 HOLD 106/3; QA15-009 HOLD 106/4–5; QA15-011 HOLD 115 all six. Shared 93 CMD/206 PS outcomes remain advisory counts, not separate defects. Existing QA15-001–013, four OBS and CI-06.03 preserved; totals 2 MAJOR, 13 MINOR.
+
+24/24 inherited native variants scope inspected: 20 from 48083642831 and 4 from 48214033410. TAR translation HOLD does not invalidate exact historical A1 result. CMD compute/verify uses shared digest invocation and independent comparison, not mismatch exit; PS literal abc/abd scope no missing evaluation. Preserve 643 documentary, 51 unverified, 2 unavailable, 24 native-verified. Unverified placeholders and unresolved transitions/lookup remain PENDING. Remaining 88 intents/528 variants not individually reviewed; all prior assessment dispositions and project/entry pending states preserved. Gate B HOLD, no 15C.
