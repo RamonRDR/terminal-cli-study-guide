@@ -17,7 +17,7 @@ DIFFICULTIES = ("foundational", "intermediate", "advanced")
 FOLDERS = ("junior", "mid", "senior")
 ANCHORS = ("C", "J", "V", "S")
 PINS = {
-    CATALOG: "1d7217b43dc265c9ca5da3621e77d81977d47abe",
+    CATALOG: "617b883336ed645dfdbaaee1564a1962e23e6ebc",
     SCHEMA: "bbd6bf543e1a1cbc852a30aa3bac30c9434ea620",
     RENDERER: "493e77b18a5f9f1b26557945d9d846d2e9538ad5",
     SPEC + ".md": "f9cdfe2bb80c1d0332827d40322e84fb3d9b63f1",
