@@ -64,6 +64,30 @@ class LockTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     consumer.strict_lock(self.write(invalid))
 
+    def test_schema_only_sha1_fields(self):
+        # Exercise the published schema's supported keyword subset directly.
+        # No strict_lock, oid, reference-pin comparison or Git object oracle.
+        schema = json.loads((ROOT / consumer.LOCK_SCHEMA).read_bytes())
+        fields = [("revision",), ("tree",)]
+        fields += [("blobs", name) for name in schema["properties"]["blobs"]["properties"]]
+        self.assertEqual(len(fields), 13)
+        consumer.assessments.check_node(REFERENCE, schema, {})
+        for field in fields:
+            for value in ("a" * 39, "a" * 41, "a" * 40 + "\n",
+                          "a" * 40 + "\r\n", "a" * 40 + "x",
+                          "A" * 40, "g" * 40, "main", 42):
+                with self.subTest(field=field, value=value):
+                    candidate = copy.deepcopy(REFERENCE)
+                    parent = candidate if len(field) == 1 else candidate[field[0]]
+                    parent[field[-1]] = value
+                    with self.assertRaisesRegex(ValueError, "pattern|type"):
+                        consumer.assessments.check_node(candidate, schema, {})
+            with self.subTest(field=field, positive=True):
+                candidate = copy.deepcopy(REFERENCE)
+                parent = candidate if len(field) == 1 else candidate[field[0]]
+                parent[field[-1]] = "0123456789abcdef" * 2 + "01234567"
+                consumer.assessments.check_node(candidate, schema, {})
+
     def test_duplicate_nonfinite_fraction_invalid_utf8(self):
         for data in (b'{"x":1,"x":1}', b'{"x":NaN}', b'{"x":Infinity}',
                      b'{"x":1e999}', b'{"x":1.5}', b'\xff'):
@@ -307,8 +331,22 @@ class RealPinTests(unittest.TestCase):
         # Local, independent synthetic object store; no checkout or network.
         git(cls.repo, "init", "--bare", "--object-format=sha1")
         common = git(ROOT, "rev-parse", "--path-format=absolute", "--git-common-dir").decode().strip()
-        alternate = (Path(common) / "objects").resolve().as_posix()
-        (cls.repo / "objects/info/alternates").write_text(alternate + "\n", encoding="utf-8")
+        source_objects = (Path(common) / "objects").resolve(strict=True)
+        if not source_objects.is_dir():
+            raise ValueError("fixture source object directory unavailable")
+        alternate = source_objects.as_posix()
+        if "\r" in alternate or "\n" in alternate or not Path(alternate).is_absolute():
+            raise ValueError("unsafe fixture alternate path")
+        alternate_file = cls.repo / "objects/info/alternates"
+        payload = (alternate + "\n").encode("utf-8")
+        alternate_file.write_bytes(payload)
+        if alternate_file.read_bytes() != payload or b"\r" in payload:
+            raise ValueError("fixture alternate bytes mismatch")
+        # Check both stores independently; no fetch or symbolic-ref fallback.
+        source_type = git(ROOT, "cat-file", "-t", REFERENCE["revision"]).strip()
+        alternate_type = git(cls.repo, "cat-file", "-t", REFERENCE["revision"]).strip()
+        if source_type != b"commit" or alternate_type != b"commit":
+            raise ValueError("fixture pinned commit unavailable")
         cls.reader = consumer.Git(cls.repo, deadline())
         cls.original = consumer.snapshot(cls.reader, REFERENCE)
 
@@ -397,8 +435,27 @@ class RealPinTests(unittest.TestCase):
         manifest = json.loads(self.original[2][self.original[0][consumer.PAIRS["manifest"][0]]])
         path = manifest["modules"][8]["entries"][0]["localizedPaths"]["en"]
         raw = self.original[2][self.original[0][path]]
-        lock = self.synthetic(path, raw + b"\n")
-        with self.assertRaisesRegex(ValueError, "projection|catalog"):
+        # CRLF drift is invisible to normalized historical reference checks
+        # but must be rejected by the new byte-exact projection check.
+        self.assertNotIn(b"\r", raw)
+        changed = raw.replace(b"\n", b"\r\n")
+        self.assertNotEqual(changed, raw)
+        self.assertEqual(changed.replace(b"\r\n", b"\n"), raw)
+        lock = self.synthetic(path, changed)
+        files, _, objects = consumer.snapshot(self.reader, lock)
+        contents = {p: objects[oid].decode("utf-8")
+                    for p, oid in files.items() if p.endswith(".md")}
+        def read_json(p):
+            return json.loads(objects[files[p]])
+        manifest_schema = read_json(consumer.PAIRS["manifest"][1])
+        self.assertEqual(consumer.curriculum.validate_manifest(
+            manifest, manifest_schema, files, contents), [])
+        catalog = read_json(consumer.PAIRS["commands"][0])
+        schema = read_json(consumer.PAIRS["commands"][1])
+        self.assertEqual(consumer.commands.validate_catalog(
+            catalog, schema, manifest, files, contents,
+            consumer.curriculum.schema_errors, consumer.curriculum.meaningful_prose), [])
+        with self.assertRaisesRegex(ValueError, "^command projection bytes mismatch$"):
             consumer.consume(self.repo, self.lock_file(lock, "projection.json"))
 
     def test_local_reference_drift(self):
