@@ -6,6 +6,8 @@ the pinned content is data, never a Python import root or checkout.
 import argparse
 from collections import Counter
 import hashlib
+from html import unescape
+from html.parser import HTMLParser
 import os
 from pathlib import Path
 import re
@@ -16,6 +18,8 @@ import sys
 import tempfile
 import threading
 import time
+import unicodedata
+from urllib.parse import unquote, urlsplit
 
 from scripts import validate as bootstrap
 from scripts import validate_curriculum as curriculum
@@ -49,7 +53,22 @@ MAX_LOCK = 32 * 1024
 MAX_GIT_SECONDS = 60
 TOTAL_SECONDS = 240
 MAX_DEPTH = 32
-IMAGE = re.compile(r"!\[[^\]\n]*\]\(([^)\s]+)\)")
+# Bounded guide-side reference grammar; not a Markdown renderer.
+FENCE = re.compile(r"^[ ]{0,3}(\x60{3,}|~{3,})(.*)$")
+INLINE_CODE = re.compile(r"(?<!\x60)(\x60+)(?!\x60)(.*?)\1(?!\x60)")
+LABEL = r"(?:[^\[\]\n]|\[[^\[\]\n]*\])*"
+DEST = r"(?:<[^<>\n]+>|(?:[^\s()<>\n]|\([^()\n]*\))+)"
+TITLE = r"""(?:[ \t]+(?:"[^"\n]*"|'[^'\n]*'|\([^()\n]*\)))?"""
+INLINE_LINK = re.compile(r"!?\[(" + LABEL + r")\]\([ \t]*(" + DEST + r")" + TITLE + r"[ \t]*\)")
+DEFINITION = re.compile(r"^[ ]{0,3}\[([^\]\n]+)\]:[ \t]*(" + DEST + r")" + TITLE + r"[ \t]*$")
+REFERENCE_LINK = re.compile(r"!?\[(" + LABEL + r")\]\[([^\]\n]*)\]")
+SHORT_REFERENCE = re.compile(r"!?\[(" + LABEL + r")\]")
+HTML_TAG = re.compile(r"""</?[A-Za-z][A-Za-z0-9-]*(?=[\s/>])(?:[^<>"']|"[^"]*"|'[^']*')*>""")
+HEADING = re.compile(r"^[ ]{0,3}#{1,6}[ \t]+(.+?)[ \t]*#*[ \t]*$")
+SETEXT = re.compile(r"^[ ]{0,3}(?:=+|-+)[ \t]*$")
+ACTIVE_ATTRIBUTES = {"href", "src", "srcset", "poster", "action", "formaction",
+                     "data", "xlink:href", "background", "cite", "longdesc", "ping"}
+MAX_REFERENCES = 20000
 
 
 def require(condition, reason):
@@ -332,6 +351,244 @@ def verify_stage(root, files, dirs, deadline):
     require(found_files == set(files) and found_dirs == dirs, "incomplete staged inventory")
 
 
+def without_blocks(text):
+    """Remove fenced code and comments; preserve line boundaries."""
+    fence = None
+    result = []
+    list_context = False
+    blank = True
+    for line in text.splitlines():
+        # Quote containers can contain live references. Strip their markers,
+        # but do not treat indented list continuations as standalone code.
+        line = re.sub(r"^(?:[ ]{0,3}>[ \t]?)+", "", line)
+        list_item = re.match(r"^[ ]{0,3}(?:[-+*]|\d{1,9}[.)])[ \t]+", line)
+        if list_item and fence is None:
+            list_context = True
+        elif line.strip() and not line.startswith((" ", "\t")) and blank and fence is None:
+            list_context = False
+        match = FENCE.match(line)
+        if fence:
+            if match and match[1][0] == fence[0] and len(match[1]) >= len(fence) and not match[2].strip():
+                fence = None
+            result.append("")
+        elif match:
+            fence = match[1]
+            result.append("")
+        else:
+            if line.startswith(("    ", "\t")):
+                if list_context:
+                    require(not FENCE.match(line.lstrip()), "unsupported nested code fence")
+                    result.append(line.lstrip())
+                else:
+                    result.append("")
+            elif list_item:
+                result.append(line[list_item.end():])
+            else:
+                result.append(line)
+        blank = not line.strip()
+    require(fence is None, "unclosed code fence")
+    active = re.sub(r"<!--[\s\S]*?-->", lambda m: "\n" * m[0].count("\n"), "\n".join(result))
+    require("<!--" not in active, "unclosed HTML comment")
+    return active
+
+
+def mask_inline(text):
+    # Preserve brackets around code labels, but not reference syntax in code.
+    return INLINE_CODE.sub(lambda m: " " * len(m[0]), text)
+
+
+def reference_key(label):
+    return " ".join(label.split()).casefold()
+
+
+def destination(raw):
+    return raw[1:-1] if raw.startswith("<") and raw.endswith(">") else raw
+
+
+class ReferenceHTML(HTMLParser):
+    """Extract only supported static reference attributes and explicit anchors."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.targets = []
+        self.anchors = []
+
+    def handle_starttag(self, tag, attrs):
+        names = [name for name, _ in attrs]
+        require(len(names) == len(set(names)), "ambiguous HTML attributes")
+        for name, value in attrs:
+            if name == "id" or (tag == "a" and name == "name"):
+                require(bool(value) and not any(c.isspace() for c in value), "invalid HTML anchor")
+                self.anchors.append(value)
+            if name in ACTIVE_ATTRIBUTES:
+                require((tag, name) in {("a", "href"), ("img", "src")} and bool(value),
+                        "unsupported active HTML reference")
+                self.targets.append(value)
+            require(not name.startswith("on") and name != "style", "unsupported active HTML attribute")
+        require(tag not in {"script", "iframe", "object", "embed", "base", "link", "meta",
+                            "style", "form", "svg", "video", "audio", "source"},
+                "unsupported active HTML tag")
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+
+
+def heading_slug(value):
+    # GitHub-style heading IDs for the explicitly supported ATX/Setext subset.
+    value = HTML_TAG.sub("", value)
+    value = INLINE_LINK.sub(lambda m: m[1], value)
+    value = unescape(value).strip().lower()
+    return "".join("-" if c == " " else c for c in value
+                   if c in " -_" or unicodedata.category(c)[0] in "LMN")
+
+
+def document_references(text):
+    active = without_blocks(text)
+    masked = mask_inline(active)
+    definitions = {}
+    targets = []
+    anchors = set()
+    heading_ids = set()
+    heading_counts = Counter()
+
+    def add_heading(value):
+        slug = heading_slug(value)
+        if not slug:
+            return
+        index = heading_counts[slug]
+        candidate = slug if index == 0 else f"{slug}-{index}"
+        while candidate in heading_ids:
+            index += 1
+            candidate = f"{slug}-{index}"
+        heading_counts[slug] = index + 1
+        heading_ids.add(candidate)
+
+    previous = ""
+    for line in active.splitlines():
+        heading = HEADING.match(line)
+        if heading:
+            add_heading(heading[1])
+        elif SETEXT.fullmatch(line) and previous.strip() and not previous.lstrip().startswith(("#", "|", "-", "*", ">")):
+            add_heading(previous)
+        previous = line
+
+    def collect_definition(match):
+        key = reference_key(match[1])
+        require(key and key not in definitions, "ambiguous Markdown reference definition")
+        definitions[key] = destination(match[2])
+        targets.append(definitions[key])
+        return ""
+
+    parser = ReferenceHTML()
+    # Ignore angle-bracket destinations belonging to supported Markdown
+    # references; inspect actual HTML independently of link-label extraction.
+    html_input = INLINE_LINK.sub(lambda m: m[1], masked)
+    html_input = "\n".join(line for line in html_input.splitlines()
+                           if not DEFINITION.fullmatch(line))
+    for tag in HTML_TAG.findall(html_input):
+        parser.feed(tag)
+    parser.close()
+    targets.extend(parser.targets)
+    for anchor in parser.anchors:
+        require(anchor not in anchors and anchor not in heading_ids, "duplicate HTML anchor")
+        anchors.add(anchor)
+
+    lines = []
+    for line in masked.splitlines():
+        definition = DEFINITION.fullmatch(line)
+        if definition:
+            collect_definition(definition)
+        else:
+            require(not re.match(r"^[ ]{0,3}\[[^\]\n]+\]:", line),
+                    "unsupported Markdown reference definition")
+            lines.append(line)
+    masked = "\n".join(lines)
+
+    def collect_inline(match):
+        targets.append(destination(match[2]))
+        # Keep a nested image reference in a linked image label visible.
+        return match[1] if "![" in match[1] else ""
+
+    # A linked image can contain a nested inline link; repeat once after outer extraction.
+    for _ in range(2):
+        masked = INLINE_LINK.sub(collect_inline, masked)
+
+    def collect_reference(match):
+        key = reference_key(match[2] or match[1])
+        require(key in definitions, "undefined Markdown reference")
+        targets.append(definitions[key])
+        return ""
+
+    masked = REFERENCE_LINK.sub(collect_reference, masked)
+    for match in SHORT_REFERENCE.finditer(masked):
+        key = reference_key(match[1])
+        if key in definitions:
+            targets.append(definitions[key])
+        elif match[0].startswith("!["):
+            raise ValueError("undefined Markdown image reference")
+
+    require(not re.search(r"\]\(|!\[", SHORT_REFERENCE.sub(
+        lambda m: "" if reference_key(m[1]) in definitions else m[0], masked)),
+        "unsupported active Markdown reference")
+
+    require(len(targets) <= MAX_REFERENCES, "reference count bound")
+    return targets, anchors | heading_ids
+
+
+def validate_references(root, contents, files, deadline):
+    documents = {}
+    total = 0
+    for path, text in contents.items():
+        remaining(deadline)
+        targets, anchors = document_references(text)
+        total += len(targets)
+        require(total <= MAX_REFERENCES, "reference count bound")
+        documents[path] = targets, anchors
+    directories = {"/".join(parts[:i]) for path in files
+                   for parts in [path.split("/")] for i in range(1, len(parts))}
+    for source, (targets, _) in documents.items():
+        for target in targets:
+            remaining(deadline)
+            require(not any(ord(c) < 32 or ord(c) == 127 for c in target),
+                    "invalid local reference")
+            target = unescape(target)
+            require(target == target.strip() and not any(ord(c) < 32 or ord(c) == 127 for c in target),
+                    "invalid local reference")
+            parsed = urlsplit(target)
+            if parsed.scheme in ("https", "http", "mailto"):
+                continue
+            require(not parsed.scheme and not parsed.netloc and not parsed.query
+                    and not re.search(r"%(?![0-9A-Fa-f]{2})", parsed.path + parsed.fragment),
+                    "invalid local reference")
+            path = unquote(parsed.path, errors="strict")
+            require(not path.startswith("/") and "\\" not in path and ":" not in path
+                    and not any(ord(c) < 32 or ord(c) == 127 for c in path),
+                    "invalid local reference")
+            parts = source.split("/")[:-1]
+            if path:
+                require(not path.endswith(("/", "/.", "/..")), "invalid local reference")
+                for part in path.split("/"):
+                    if part in ("", "."):
+                        continue
+                    if part == "..":
+                        require(bool(parts) and "/".join(parts) in directories,
+                                "invalid local reference")
+                        parts.pop()
+                    else:
+                        require(not parts or "/".join(parts) in directories,
+                                "invalid local reference")
+                        parts.append(part)
+                resolved = "/".join(parts)
+            else:
+                resolved = source
+            require(resolved in files and bootstrap.safe_target(root, root / source, target),
+                    "invalid local reference")
+            if parsed.fragment:
+                fragment = unquote(parsed.fragment, errors="strict")
+                require(resolved in documents and fragment in documents[resolved][1],
+                        "invalid local reference anchor")
+
+
 def validate_content(root, files, data, deadline):
     def read(path):
         remaining(deadline)
@@ -379,9 +636,7 @@ def validate_content(root, files, data, deadline):
     for group in bootstrap.required_groups():
         for path in group:
             require(path in contents and contents[path].startswith("# "), "missing required localized document")
-    for path, text in contents.items():
-        for target in bootstrap.LINK.findall(text) + IMAGE.findall(text):
-            require(bootstrap.safe_target(root, root / path, target), "invalid local reference")
+    validate_references(root, contents, files, deadline)
     remaining(deadline)
 
 
@@ -423,8 +678,16 @@ def main(argv=None):
         counts = consume(args.repository, args.lock)
     except (ValueError, OSError, RuntimeError, KeyError, TypeError, IndexError,
             AttributeError, subprocess.SubprocessError) as exc:
-        reason = re.sub(r"[^ -~]", "?", str(exc))[:160]
-        print("Learning Hub consumer: HOLD: " + reason, file=sys.stderr)
+        # Never include arbitrary exception text, paths, argv or captured streams.
+        if isinstance(exc, subprocess.TimeoutExpired):
+            category = "operation deadline exceeded"
+        elif isinstance(exc, OSError):
+            category = "local input or cleanup unavailable"
+        elif isinstance(exc, subprocess.SubprocessError):
+            category = "Git operation unavailable"
+        else:
+            category = "invalid or incompatible input"
+        print("Learning Hub consumer: HOLD: " + category, file=sys.stderr)
         return 1
     print("Learning Hub consumer: PASS; %d files; %d directories; %d bytes; offline only" % counts)
     return 0

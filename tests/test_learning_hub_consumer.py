@@ -112,10 +112,32 @@ class LockTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "mixed"):
             consumer.strict_lock(self.write(invalid))
 
+    def test_cli_diagnostics_do_not_disclose_exception_payload(self):
+        secret = "FICTIONAL_PRIVATE_SENTINEL"
+        failures = (
+            (OSError(2, secret, "/private/" + secret), "local input or cleanup unavailable"),
+            (subprocess.TimeoutExpired(["git", secret], 1, output=secret, stderr=secret),
+             "operation deadline exceeded"),
+            (subprocess.CalledProcessError(1, ["git", secret], output=secret, stderr=secret),
+             "Git operation unavailable"),
+            (ValueError(secret + "\n" + "x" * 1000), "invalid or incompatible input"),
+        )
+        for failure, category in failures:
+            with self.subTest(category=category), patch.object(consumer, "consume", side_effect=failure):
+                out, err = io.StringIO(), io.StringIO()
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                    result = consumer.main(["--repository", secret, "--lock", secret])
+                self.assertEqual(result, 1)
+                self.assertEqual(out.getvalue(), "")
+                self.assertEqual(err.getvalue(), "Learning Hub consumer: HOLD: " + category + "\n")
+                self.assertNotIn(secret, err.getvalue())
+                self.assertNotIn("Traceback", err.getvalue())
+
     def test_cli_rejects_missing_lock_without_traceback(self):
         error = io.StringIO()
         with contextlib.redirect_stderr(error):
             result = consumer.main(["--repository", str(ROOT), "--lock", str(self.lock)])
+        self.assertNotIn(str(self.lock), error.getvalue())
         self.assertEqual(result, 1)
         self.assertIn("HOLD", error.getvalue())
         self.assertNotIn("Traceback", error.getvalue())
@@ -462,6 +484,51 @@ class RealPinTests(unittest.TestCase):
         lock = self.synthetic("fixture-only.md", b"# Fixture\n\n[missing](absent.txt)\n")
         with self.assertRaisesRegex(ValueError, "local reference"):
             consumer.consume(self.repo, self.lock_file(lock, "link.json"))
+
+    def test_supported_references_end_to_end(self):
+        # Every local target exists in the pinned inventory; code examples are inert.
+        raw = (
+            '# Fixture heading\n\n'
+            '[titled](README.md "title")\n'
+            '![titled](LICENSE "asset")\n'
+            '[full][ref] [ref][] [ref]\n\n'
+            '[ref]: README.md "title"\n\n'
+            '<a id="explicit"></a><a href="#explicit">jump</a>\n'
+            '<img src="LICENSE" alt="example">\n'
+            '[heading](#fixture-heading)\n'
+            '[remote](https://example.invalid/path)\n'
+            '\x60[example](missing.md)\x60\n\n'
+            '\x60\x60\x60text\n![example](missing.png)\n<a href="missing.md">example</a>\n\x60\x60\x60\n'
+        ).encode()
+        lock = self.synthetic("fixture-only.md", raw)
+        self.assertEqual(consumer.consume(self.repo, self.lock_file(lock, "refs-positive.json"))[0],
+                         EXPECTED[0] + 1)
+
+    def test_active_reference_negatives_end_to_end(self):
+        cases = (
+            ('[titled](absent.md "title")', "invalid local reference"),
+            ('![titled](absent.png "title")', "invalid local reference"),
+            ('[full][ref]\n\n[ref]: absent.md', "invalid local reference"),
+            ('[ref][]\n\n[ref]: absent.md', "invalid local reference"),
+            ('[ref]\n\n[ref]: absent.md', "invalid local reference"),
+            ('<img src="absent.png">', "invalid local reference"),
+            ('<a href="absent.md">jump</a>', "invalid local reference"),
+            ('[jump](#absent)', "invalid local reference anchor"),
+            ('[jump](readme.md)', "invalid local reference"),
+            ('[jump](README.md#absent)', "invalid local reference anchor"),
+            ('[jump][missing]', "undefined Markdown reference"),
+            ('<img srcset="README.md 1x">', "unsupported active HTML reference"),
+            ('[jump](README.md "unterminated)', "unsupported active Markdown reference"),
+            ('- item\n    [jump](absent.md)', "invalid local reference"),
+            ('> [jump](absent.md)', "invalid local reference"),
+            ('[jump](README.md/)', "invalid local reference"),
+            ('<a id="fixture"></a>', "duplicate HTML anchor"),
+        )
+        for index, (body, reason) in enumerate(cases):
+            with self.subTest(body=body):
+                lock = self.synthetic("fixture-only.md", ("# Fixture\n\n" + body + "\n").encode())
+                with self.assertRaisesRegex(ValueError, "^" + reason + "$"):
+                    consumer.consume(self.repo, self.lock_file(lock, f"refs-negative-{index}.json"))
 
     def test_evidence_drift(self):
         raw = self.original[2][self.original[0][consumer.EVIDENCE]]
