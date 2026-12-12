@@ -16,8 +16,8 @@
 - 11 · Cuestionarios y retos: cerrada
 - 12 · Entrevistas técnicas: cerrada
 - 13 · Simulacros: cerrada
-- 14 · Fundación Learning Hub: candidata de especificación 14A
-- 15 · QA curricular final: planificada
+- 14 · Fundación Learning Hub: cerrada
+- 15 · QA curricular final: candidata de especificación 15A
 - 16 · Identidad visual: planificada
 - 17 · README y presentación: planificada
 - 18 · Publicación final v1.0.0: planificada
@@ -135,3 +135,13 @@ Evidencia histórica reutilizada, no reejecutada: 669/669 ejecuciones unitarias 
 14A solo documental: proponer lock externo inmutable del guía, consumidor de referencia offline confiable, contrato/handoff localizados y validación discriminante, con pin real Sprint 13; sin lock activo registry/site ni release. Conservar 264 archivos, 75 evaluaciones más ocho proyectos, cinco catálogos/schemas existentes, validadores y harnesses. 14B–14E autorizaciones separadas.
 
 [Sprint 14A](specs/learning-hub-foundation/README.es.md).
+
+## Cierre Sprint 14 / Sprint 15A
+
+Main `5efb1615bc86330c8740594371e025d20c4ded6d` · Tree `2fe58829b13568bf1771e3ca72e6ddbe78633203` · Parent `d1f8243e1acb9c6f2630a34e87d372445599c660` · Ruleset 28407104 · PR #15 MERGED · [Closure 7658837715](https://github.com/RamonRDR/terminal-cli-study-guide/pull/15#issuecomment-7658837715) · [AC-14.23 7658542331](https://github.com/RamonRDR/terminal-cli-study-guide/pull/15#issuecomment-7658542331) · [FMA R4 7658487704](https://github.com/RamonRDR/terminal-cli-study-guide/pull/15#issuecomment-7658487704) · [RC14-07 7657727106](https://github.com/RamonRDR/terminal-cli-study-guide/pull/15#issuecomment-7657727106) · [push/main 49017621626](https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/49017621626) attempt 1 SUCCESS.
+
+Sprint 14 CERRADA 24/24; firma, tree exacta, padre único, eliminación automática y protección confirmados. Progreso 15/19 (78,95%). 840/840 (223 historical + 57 Sprint14 per runner, 669 + 171 aggregate), 63/63; Ubuntu 150771381315, macOS 150771381034, Windows 150771381374. 264/264 curricular SHA/mode, 11 pinned blobs, 5 catalog/schema pairs, 36 historical scripts/tests. Reference pin 432/128/6083711; 390 schema-only, 27 contextual, 51 prior, 27 title, 36 nested and 45 entity negatives; 48 nested extractions, 36 entity target entries/9 anchors, 12 literal/3 ordinary headings, 3 entity positives, 12 diagnostics/24 invalid syntax/3 help, exact projections, independent reader, synthetic A-B-A. M08 12/52; M09 18/48/18/6/6; 800 PS, 38 Desktop, 4 processes/8 expressions. Seven Sprint14 threads resolved.
+
+15A solo planificación: QA semántico trazable de 10 módulos/88 IDs/264 archivos, 75 evaluaciones/ocho proyectos, 120 intenciones/720 variantes, reutilización de evidencia y hallazgos controlados. 24 AC pendientes; 15B auditoría en lectura, 15C correcciones/PR autorizados por separado, 15D auditoría independiente, 15E squash protegido y cierre posmerge real. Sin edición curricular, repin, runtime/crédito nativo nuevo, activación registry ni release. OBS y salvedades conservadas.
+
+[Sprint 15A](specs/final-curriculum-qa/README.es.md).
