@@ -303,3 +303,23 @@ Oracle: Git official documentation https://git-scm.com/docs/git-status (BACKGROU
 `curriculum/command-catalog.json` · `a76c60380bf19cf6bf9ee4f518081494d71366b5` · `/records/115/effectCode`, `/records/115/effect`, `/records/115/caution`, `/records/115/variants`.
 
 Cobertura deliberadamente separada: 201/264 FULL_TEXT_READ (67 trios, M00–M07 e quiz M09 anterior); 42/264 FULL_PROJECTION_COMPARED (14 trios M08); 243/264 lidos ou comparados (81/88); 21/264 (sete trios M09) ainda sem leitura ou comparação integral. unreadFiles legado=63 significa não FULL_TEXT_READ. Equivalência exata das projeções geradas não é paridade semântica independente. Resumos canônicos revisados, sem aceite semântico final. 75 registros de avaliação, disposição final de oito projetos, aceite semântico/evidência individual e revisão semântica localizada completa pendentes. Gate B HOLD; sem 15C. Quatro OBS e CI-06.03 preservadas.
+
+## Checkpoint 7 · confronto canônico das avaliações
+
+HEAD `4c21445b22972a85c5da9f4e1d7059d6d495df6c` · Tree `245d7a6ebc43a9babd5d4159943f6159972034a4` · Parent `2e10cd0367c44085e6ac91b526e568e4176688e6` · Matriz anterior `fb799780d610509bc426b8af0b4ef5c79d1363dd` · 2026-12-12 · Gate B HOLD.
+
+Main `5efb1615bc86330c8740594371e025d20c4ded6d` verified/valid, tree `2fe58829b13568bf1771e3ca72e6ddbe78633203`; Ruleset 28407104 ativo, zero atores de bypass, usuário atual never, somente squash. Três especificações 15A consultadas; 264 SHA/modos curriculares continuam iguais à baseline.
+
+Reconstrução do texto integral das 24 páginas M09 em JavaScript somente leitura a partir de manifesto, catálogos e regras inspecionadas dos renderizadores fixados; 24/24 coincidências textuais exatas (21 novas, três páginas Junior previamente lidas). 681 ocorrências de links locais nas projeções coincidentes, 173 ocorrências de fontes canônicas (61 IDs distintos), 519 destinos de fontes localizados, nenhum ausente. Propriedade/fontes/caminhos na matriz correspondem 75/75. Sem execução de validador/teste do repositório, exemplo ou execução nativa.
+
+| Grupo | Registros | Páginas exatas | Conferências |
+| --- | ---: | ---: | --- |
+| Quiz | 36 | 9/9 | 12/12/12; 24 escolha, 6 Boolean, 6 texto exato; 36 respostas tipadas |
+| Desafio | 12 | 3/3 | 4/4/4; 12 rubricas totalizam 100 com veto crítico; 18 slots nativos planejados, 54 documentais, zero crédito nativo |
+| Técnica | 24 | 3/3 | 8/8/8; quatro âncoras C/J/V/S por item |
+| Mock | 3 | 9/9 | Agendas 30/45/60 min com somas exatas, nove rodadas com quatro âncoras cada |
+| Total | 75 | 24/24 | 27 técnica/mock local_only/manual/documental/não verificado/zero crédito |
+
+Catálogos: assessment `16735c1a0665f9983ebc54307837da562033df5a`, interview `e8ad6bd834473102b46eec2039fc425a5f8e9aae`, mock `617b883336ed645dfdbaaee1564a1962e23e6ebc`. Matriz registra ponteiros JSON canônicos e blob/âncora de registro por idioma. Revisados resumos EN de enunciados/respostas/soluções e contextos de risco selecionados: status versus streams, ressalvas CMD CJ01/CM01/TJ05, PS nativo versus cmdlet, JSON/CSV tipado, oráculos independentes de bytes/digest, ciclo de vida próprio, repetição sem escrita e limites de crédito histórico. Nenhum novo finding confirmado nesta passagem delimitada; QA15-001–011 permanecem abertos (um MAJOR QA15-008, dez MINOR); contagem conversacional anterior de 11 MINOR estava incorreta, sem mudança de severidade. Quatro OBS e CI-06.03 preservadas; nenhum novo defeito de expansão direta estabelecido em M09.
+
+Cobertura: 201/264 FULL_TEXT_READ (67 trios), 63/264 somente FULL_PROJECTION_COMPARED (21 trios), 264/264 lidos ou comparados (88/88); unreadFiles legado=63 significa não FULL_TEXT_READ. Igualdade exata de projeção gerada não equivale a paridade semântica independente. Aceite semântico final permanece zero; todos os 75 registros de avaliação, 120/720 registros de comandos, oito projetos e 88 pareceres de entradas requerem adjudicação semântica/evidência individual; sem releitura de logs históricos ou novo crédito nativo. Gate B HOLD; sem 15C.

@@ -303,3 +303,23 @@ Oracle: Git official documentation https://git-scm.com/docs/git-status (BACKGROU
 `curriculum/command-catalog.json` · `a76c60380bf19cf6bf9ee4f518081494d71366b5` · `/records/115/effectCode`, `/records/115/effect`, `/records/115/caution`, `/records/115/variants`.
 
 Coverage is deliberately separated: 201/264 FULL_TEXT_READ (67 triads, M00–M07 plus prior M09 quiz); 42/264 FULL_PROJECTION_COMPARED (14 M08 triads); 243/264 read or compared (81/88); 21/264 (seven M09 triads) still neither fully read nor compared. Legacy unreadFiles=63 means not FULL_TEXT_READ. Exact generated projection equivalence is not independent semantic parity. Canonical summaries reviewed, no final semantic acceptance. 75 assessment records, eight project final dispositions, individual evidence/semantic acceptance and full localized semantic review remain pending. Gate B HOLD; no 15C. Four OBS and CI-06.03 preserved.
+
+## Checkpoint 7 · canonical assessment projection comparison
+
+HEAD `4c21445b22972a85c5da9f4e1d7059d6d495df6c` · Tree `245d7a6ebc43a9babd5d4159943f6159972034a4` · Parent `2e10cd0367c44085e6ac91b526e568e4176688e6` · Prior matrix `fb799780d610509bc426b8af0b4ef5c79d1363dd` · 2026-12-12 · Gate B HOLD.
+
+Main `5efb1615bc86330c8740594371e025d20c4ded6d` verified/valid, tree `2fe58829b13568bf1771e3ca72e6ddbe78633203`; Ruleset 28407104 active, zero bypass actors, current user never, squash only. Three 15A specifications consulted; 264 curricular SHA/modes still match baseline.
+
+Reconstructed entire text of all 24 M09 pages in read-only JavaScript from pinned manifest, catalog and inspected renderer rules; 24/24 exact text matches (21 newly compared, three junior quiz pages previously read). 681 local link occurrences in matched projections, 173 canonical source occurrences (61 unique IDs), 519 localized source destinations, none missing. Ownership/source/path ledger matches 75/75. No repository validator/test, example or native execution.
+
+| Group | Records | Exact pages | Checks |
+| --- | ---: | ---: | --- |
+| Quiz | 36 | 9/9 | 12/12/12; 24 choice, 6 Boolean, 6 exact text; 36 typed answers |
+| Challenge | 12 | 3/3 | 4/4/4; 12 rubrics total 100 with critical veto; 18 planned-native, 54 documentary slots, zero native credit |
+| Technical | 24 | 3/3 | 8/8/8; four C/J/V/S anchors per item |
+| Mock | 3 | 9/9 | 30/45/60 min exact agenda totals, nine rounds with four anchors each |
+| Total | 75 | 24/24 | 27 technical/mock local_only/manual/documentary/unverified/zero credit |
+
+Catalogs: assessment `16735c1a0665f9983ebc54307837da562033df5a`, interview `e8ad6bd834473102b46eec2039fc425a5f8e9aae`, mock `617b883336ed645dfdbaaee1564a1962e23e6ebc`. Matrix records retain canonical JSON pointers and localized blob/record anchors. English prompt/answer/solution summaries and selected risk contexts reviewed: exact status versus streams, CMD shadowing advisory CJ01/CM01/TJ05, PS native versus cmdlet, typed JSON/CSV, independent byte/digest oracles, owned lifecycle, no-write repeat and historical credit limits. No newly confirmed finding in this bounded pass; QA15-001–011 remain open (one MAJOR QA15-008, ten MINOR); earlier conversational count of 11 MINOR was incorrect, no severity changed. Four OBS and CI-06.03 preserved; no new direct expansion defect established in M09.
+
+Coverage: 201/264 FULL_TEXT_READ (67 triads), 63/264 FULL_PROJECTION_COMPARED only (21 triads), 264/264 read or compared (88/88); legacy unreadFiles=63 means not FULL_TEXT_READ. Exact generated projection equality is not independent semantic parity. Final semantic acceptance remains zero; all 75 assessments, 120/720 command records, eight projects and 88 entry dispositions require individual semantic/evidence adjudication; no historical log reread or new native credit. Gate B HOLD; no 15C.

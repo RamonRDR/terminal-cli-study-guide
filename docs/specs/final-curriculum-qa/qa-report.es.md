@@ -303,3 +303,23 @@ Oracle: Git official documentation https://git-scm.com/docs/git-status (BACKGROU
 `curriculum/command-catalog.json` · `a76c60380bf19cf6bf9ee4f518081494d71366b5` · `/records/115/effectCode`, `/records/115/effect`, `/records/115/caution`, `/records/115/variants`.
 
 Cobertura deliberadamente separada: 201/264 FULL_TEXT_READ (67 tríos, M00–M07 y quiz M09 anterior); 42/264 FULL_PROJECTION_COMPARED (14 tríos M08); 243/264 leídos o comparados (81/88); 21/264 (siete tríos M09) aún sin lectura o comparación íntegra. unreadFiles legado=63 significa no FULL_TEXT_READ. Equivalencia exacta de proyecciones generadas no es paridad semántica independiente. Resúmenes canónicos revisados, sin aceptación semántica final. 75 registros de evaluación, disposición final de ocho proyectos, aceptación semántica/evidencia individual y revisión semántica localizada completa pendientes. Gate B HOLD; sin 15C. Cuatro OBS y CI-06.03 conservadas.
+
+## Checkpoint 7 · confrontación canónica de evaluaciones
+
+HEAD `4c21445b22972a85c5da9f4e1d7059d6d495df6c` · Tree `245d7a6ebc43a9babd5d4159943f6159972034a4` · Parent `2e10cd0367c44085e6ac91b526e568e4176688e6` · Matriz anterior `fb799780d610509bc426b8af0b4ef5c79d1363dd` · 2026-12-12 · Gate B HOLD.
+
+Main `5efb1615bc86330c8740594371e025d20c4ded6d` verified/valid, tree `2fe58829b13568bf1771e3ca72e6ddbe78633203`; Ruleset 28407104 activo, cero actores bypass, usuario actual never, solo squash. Tres especificaciones 15A consultadas; 264 SHA/modos curriculares siguen coincidiendo con baseline.
+
+Reconstrucción del texto íntegro de las 24 páginas M09 en JavaScript de solo lectura desde manifiesto, catálogos y reglas inspeccionadas de renderizadores fijados; 24/24 coincidencias textuales exactas (21 nuevas, tres páginas Junior previamente leídas). 681 ocurrencias de enlaces locales en proyecciones coincidentes, 173 ocurrencias de fuentes canónicas (61 IDs distintos), 519 destinos de fuentes localizados, ninguno ausente. Propiedad/fuentes/rutas de matriz coinciden 75/75. Sin ejecutar validador/prueba del repositorio, ejemplo o ejecución nativa.
+
+| Grupo | Registros | Páginas exactas | Comprobaciones |
+| --- | ---: | ---: | --- |
+| Quiz | 36 | 9/9 | 12/12/12; 24 elección, 6 Boolean, 6 texto exacto; 36 respuestas tipadas |
+| Reto | 12 | 3/3 | 4/4/4; 12 rúbricas suman 100 con veto crítico; 18 slots nativos previstos, 54 documentales, cero crédito nativo |
+| Técnica | 24 | 3/3 | 8/8/8; cuatro anclas C/J/V/S por ítem |
+| Mock | 3 | 9/9 | Agendas 30/45/60 min con sumas exactas, nueve rondas con cuatro anclas cada una |
+| Total | 75 | 24/24 | 27 técnica/mock local_only/manual/documental/no verificado/cero crédito |
+
+Catálogos: assessment `16735c1a0665f9983ebc54307837da562033df5a`, interview `e8ad6bd834473102b46eec2039fc425a5f8e9aae`, mock `617b883336ed645dfdbaaee1564a1962e23e6ebc`. Matriz registra punteros JSON canónicos y blob/ancla del registro por idioma. Revisados resúmenes EN de enunciados/respuestas/soluciones y contextos de riesgo seleccionados: estado frente a flujos, salvedades CMD CJ01/CM01/TJ05, PS nativo frente a cmdlet, JSON/CSV tipado, oráculos independientes bytes/digest, ciclo de vida propio, repetición sin escritura y límites de crédito histórico. Ningún nuevo hallazgo confirmado en esta revisión acotada; QA15-001–011 siguen abiertos (un MAJOR QA15-008, diez MINOR); recuento conversacional anterior de 11 MINOR incorrecto, sin cambio de severidad. Cuatro OBS y CI-06.03 conservadas; ningún nuevo defecto de expansión directa establecido en M09.
+
+Cobertura: 201/264 FULL_TEXT_READ (67 tríos), 63/264 solo FULL_PROJECTION_COMPARED (21 tríos), 264/264 leídos o comparados (88/88); unreadFiles legado=63 significa no FULL_TEXT_READ. Igualdad exacta de proyección generada no equivale a paridad semántica independiente. Aceptación semántica final sigue cero; los 75 registros de evaluación, 120/720 registros de comandos, ocho proyectos y 88 dictámenes de entradas requieren adjudicación semántica/evidencia individual; sin releer logs históricos o nuevo crédito nativo. Gate B HOLD; sin 15C.

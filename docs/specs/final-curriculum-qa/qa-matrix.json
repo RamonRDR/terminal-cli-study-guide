@@ -52,19 +52,19 @@
       "FULL_TEXT_READ": "Full text inspected; not a final AC PASS",
       "NOT_READ": "Not read in this phase checkpoint",
       "PENDING": "Pending complete semantic/evidence disposition",
-      "FULL_PROJECTION_COMPARED": "Whole generated operations compared to canonical source; header/link checks; not a completed independent semantic read"
+      "FULL_PROJECTION_COMPARED": "Whole generated operation sections (M08) or whole generated assessment pages (M09) compared to canonical source; not independent semantic reading."
     },
     "pt-BR": {
       "FULL_TEXT_READ": "Texto integral inspecionado; não equivale a PASS final",
       "NOT_READ": "Não lido neste checkpoint",
       "PENDING": "Parecer semântico/evidência completo pendente",
-      "FULL_PROJECTION_COMPARED": "Operações geradas integralmente confrontadas com fonte canônica; cabeçalhos/links conferidos; não equivale à leitura semântica independente concluída"
+      "FULL_PROJECTION_COMPARED": "Seções integrais de operações (M08) ou páginas integrais de avaliações (M09) confrontadas com fonte canônica; não equivale a leitura semântica independente."
     },
     "es": {
       "FULL_TEXT_READ": "Texto íntegro inspeccionado; no equivale a PASS final",
       "NOT_READ": "No leído en este checkpoint",
       "PENDING": "Dictamen semántico/evidencia completo pendiente",
-      "FULL_PROJECTION_COMPARED": "Operaciones generadas confrontadas íntegramente con fuente canónica; encabezados/enlaces comprobados; no equivale a lectura semántica independiente concluida"
+      "FULL_PROJECTION_COMPARED": "Secciones íntegras de operaciones (M08) o páginas íntegras de evaluaciones (M09) confrontadas con fuente canónica; no equivale a lectura semántica independiente."
     }
   },
   "coverage": {
@@ -82,18 +82,21 @@
     "commandCatalogInitialIntentRead": 2,
     "commandCatalogInitialVariantRead": 12,
     "allOtherRecordReviewPending": true,
-    "fullProjectionComparedEntries": 14,
-    "fullProjectionComparedFiles": 42,
-    "fullTextReadOrComparedEntries": 81,
-    "fullTextReadOrComparedFiles": 243,
-    "notReadOrComparedEntries": 7,
-    "notReadOrComparedFiles": 21,
+    "fullProjectionComparedEntries": 21,
+    "fullProjectionComparedFiles": 63,
+    "fullTextReadOrComparedEntries": 88,
+    "fullTextReadOrComparedFiles": 264,
+    "notReadOrComparedEntries": 0,
+    "notReadOrComparedFiles": 0,
     "notFullTextReadFiles": 63,
     "commandIntentsNominallyCompared": 120,
     "commandVariantsNominallyCompared": 720,
     "commandProjectionFilesCompared": 42,
     "commandNativeHistoricalAdjudicationFieldsMatched": 24,
-    "commandFinalSemanticAccepted": 0
+    "commandFinalSemanticAccepted": 0,
+    "assessmentProjectionFilesExact": 24,
+    "assessmentRecordsNominallyCompared": 75,
+    "assessmentFinalSemanticAccepted": 0
   },
   "moduleEdges": [
     {
@@ -14997,7 +15000,26 @@
             "next": "quizzes/mid/README.md"
           },
           "navigationStatus": "INITIAL_REVIEW",
-          "compatibilityClaimMapping": "PENDING"
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint7": {
+            "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+            "method": "Entire retrieved text reconstructed from pinned catalog, manifest and renderer rules, including headers, answers, rubrics and navigation; exact string equality, not independent semantic reading.",
+            "catalogBlob": "16735c1a0665f9983ebc54307837da562033df5a",
+            "rendererBlob": "e20f606c372878fd864ff85ea71c6135afbbf4a7",
+            "blobModeMatched": true,
+            "fullProjectionExact": true,
+            "sectionLocators": [
+              "Objective",
+              "Prerequisites",
+              "Instructions",
+              "Questions",
+              "Answer key",
+              "Navigation"
+            ],
+            "localLinkOccurrences": 18,
+            "canonicalRecordCount": 12,
+            "finalSemanticDisposition": "PENDING"
+          }
         },
         "pt-BR": {
           "path": "quizzes/junior/README.pt-BR.md",
@@ -15021,7 +15043,26 @@
             "next": "quizzes/mid/README.pt-BR.md"
           },
           "navigationStatus": "INITIAL_REVIEW",
-          "compatibilityClaimMapping": "PENDING"
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint7": {
+            "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+            "method": "Entire retrieved text reconstructed from pinned catalog, manifest and renderer rules, including headers, answers, rubrics and navigation; exact string equality, not independent semantic reading.",
+            "catalogBlob": "16735c1a0665f9983ebc54307837da562033df5a",
+            "rendererBlob": "e20f606c372878fd864ff85ea71c6135afbbf4a7",
+            "blobModeMatched": true,
+            "fullProjectionExact": true,
+            "sectionLocators": [
+              "Objetivo",
+              "Pré-requisitos",
+              "Instruções",
+              "Questões",
+              "Gabarito",
+              "Navegação"
+            ],
+            "localLinkOccurrences": 18,
+            "canonicalRecordCount": 12,
+            "finalSemanticDisposition": "PENDING"
+          }
         },
         "es": {
           "path": "quizzes/junior/README.es.md",
@@ -15045,8 +15086,35 @@
             "next": "quizzes/mid/README.es.md"
           },
           "navigationStatus": "INITIAL_REVIEW",
-          "compatibilityClaimMapping": "PENDING"
+          "compatibilityClaimMapping": "PENDING",
+          "checkpoint7": {
+            "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+            "method": "Entire retrieved text reconstructed from pinned catalog, manifest and renderer rules, including headers, answers, rubrics and navigation; exact string equality, not independent semantic reading.",
+            "catalogBlob": "16735c1a0665f9983ebc54307837da562033df5a",
+            "rendererBlob": "e20f606c372878fd864ff85ea71c6135afbbf4a7",
+            "blobModeMatched": true,
+            "fullProjectionExact": true,
+            "sectionLocators": [
+              "Objetivo",
+              "Prerrequisitos",
+              "Instrucciones",
+              "Preguntas",
+              "Respuestas",
+              "Navegación"
+            ],
+            "localLinkOccurrences": 18,
+            "canonicalRecordCount": 12,
+            "finalSemanticDisposition": "PENDING"
+          }
         }
+      },
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "catalogBlob": "16735c1a0665f9983ebc54307837da562033df5a",
+        "projectionExactAllLocales": true,
+        "records": 12,
+        "localLinkOccurrences": 54,
+        "finalSemanticDisposition": "PENDING"
       }
     },
     {
@@ -15073,60 +15141,146 @@
       "recommendedSeniority": "mid-level",
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
-      "readStatus": "NOT_READ",
+      "readStatus": "FULL_PROJECTION_COMPARED",
       "findingIds": [],
       "locales": {
         "en": {
           "path": "quizzes/mid/README.md",
           "blob": "152fecc75e3aa9919b9d3ca4c447eae83066dd4c",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objective",
+            "Prerequisites",
+            "Instructions",
+            "Questions",
+            "Answer key",
+            "Navigation"
+          ],
+          "readStatus": "FULL_PROJECTION_COMPARED",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "CANONICAL_PROJECTION_EXACT_FINAL_SEMANTIC_PENDING",
+          "note": "Full reconstructed page matches canonical projection; independent semantic reading and per-claim adjudication pending.",
           "expectedWithinModuleNavigation": {
             "previous": "quizzes/junior/README.md",
             "next": "quizzes/senior/README.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "CANONICAL_LINKS_EXACT_TARGETS_EXIST",
+          "compatibilityClaimMapping": "CANONICAL_EVIDENCE_LABELS_MATCH_INDIVIDUAL_SEMANTIC_PENDING",
+          "checkpoint7": {
+            "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+            "method": "Entire retrieved text reconstructed from pinned catalog, manifest and renderer rules, including headers, answers, rubrics and navigation; exact string equality, not independent semantic reading.",
+            "catalogBlob": "16735c1a0665f9983ebc54307837da562033df5a",
+            "rendererBlob": "e20f606c372878fd864ff85ea71c6135afbbf4a7",
+            "blobModeMatched": true,
+            "fullProjectionExact": true,
+            "sectionLocators": [
+              "Objective",
+              "Prerequisites",
+              "Instructions",
+              "Questions",
+              "Answer key",
+              "Navigation"
+            ],
+            "localLinkOccurrences": 20,
+            "canonicalRecordCount": 12,
+            "finalSemanticDisposition": "PENDING"
+          }
         },
         "pt-BR": {
           "path": "quizzes/mid/README.pt-BR.md",
           "blob": "bfd5b3aae2b9e9e9063218e8f9d18c563e7865e2",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Pré-requisitos",
+            "Instruções",
+            "Questões",
+            "Gabarito",
+            "Navegação"
+          ],
+          "readStatus": "FULL_PROJECTION_COMPARED",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "CANONICAL_PROJECTION_EXACT_FINAL_SEMANTIC_PENDING",
+          "note": "Página integral reconstruída coincide com projeção canônica; leitura semântica independente e parecer por alegação pendentes.",
           "expectedWithinModuleNavigation": {
             "previous": "quizzes/junior/README.pt-BR.md",
             "next": "quizzes/senior/README.pt-BR.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "CANONICAL_LINKS_EXACT_TARGETS_EXIST",
+          "compatibilityClaimMapping": "CANONICAL_EVIDENCE_LABELS_MATCH_INDIVIDUAL_SEMANTIC_PENDING",
+          "checkpoint7": {
+            "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+            "method": "Entire retrieved text reconstructed from pinned catalog, manifest and renderer rules, including headers, answers, rubrics and navigation; exact string equality, not independent semantic reading.",
+            "catalogBlob": "16735c1a0665f9983ebc54307837da562033df5a",
+            "rendererBlob": "e20f606c372878fd864ff85ea71c6135afbbf4a7",
+            "blobModeMatched": true,
+            "fullProjectionExact": true,
+            "sectionLocators": [
+              "Objetivo",
+              "Pré-requisitos",
+              "Instruções",
+              "Questões",
+              "Gabarito",
+              "Navegação"
+            ],
+            "localLinkOccurrences": 20,
+            "canonicalRecordCount": 12,
+            "finalSemanticDisposition": "PENDING"
+          }
         },
         "es": {
           "path": "quizzes/mid/README.es.md",
           "blob": "af7303cd590381a66bd2d18bb84af018e09434ff",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Prerrequisitos",
+            "Instrucciones",
+            "Preguntas",
+            "Respuestas",
+            "Navegación"
+          ],
+          "readStatus": "FULL_PROJECTION_COMPARED",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "CANONICAL_PROJECTION_EXACT_FINAL_SEMANTIC_PENDING",
+          "note": "Página íntegra reconstruida coincide con proyección canónica; lectura semántica independiente y dictamen por afirmación pendientes.",
           "expectedWithinModuleNavigation": {
             "previous": "quizzes/junior/README.es.md",
             "next": "quizzes/senior/README.es.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "CANONICAL_LINKS_EXACT_TARGETS_EXIST",
+          "compatibilityClaimMapping": "CANONICAL_EVIDENCE_LABELS_MATCH_INDIVIDUAL_SEMANTIC_PENDING",
+          "checkpoint7": {
+            "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+            "method": "Entire retrieved text reconstructed from pinned catalog, manifest and renderer rules, including headers, answers, rubrics and navigation; exact string equality, not independent semantic reading.",
+            "catalogBlob": "16735c1a0665f9983ebc54307837da562033df5a",
+            "rendererBlob": "e20f606c372878fd864ff85ea71c6135afbbf4a7",
+            "blobModeMatched": true,
+            "fullProjectionExact": true,
+            "sectionLocators": [
+              "Objetivo",
+              "Prerrequisitos",
+              "Instrucciones",
+              "Preguntas",
+              "Respuestas",
+              "Navegación"
+            ],
+            "localLinkOccurrences": 20,
+            "canonicalRecordCount": 12,
+            "finalSemanticDisposition": "PENDING"
+          }
         }
+      },
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "catalogBlob": "16735c1a0665f9983ebc54307837da562033df5a",
+        "projectionExactAllLocales": true,
+        "records": 12,
+        "localLinkOccurrences": 60,
+        "finalSemanticDisposition": "PENDING"
       }
     },
     {
@@ -15153,60 +15307,146 @@
       "recommendedSeniority": "senior",
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
-      "readStatus": "NOT_READ",
+      "readStatus": "FULL_PROJECTION_COMPARED",
       "findingIds": [],
       "locales": {
         "en": {
           "path": "quizzes/senior/README.md",
           "blob": "ae4c08142b189d3e4b4c487e959d5e3803789430",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objective",
+            "Prerequisites",
+            "Instructions",
+            "Questions",
+            "Answer key",
+            "Navigation"
+          ],
+          "readStatus": "FULL_PROJECTION_COMPARED",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "CANONICAL_PROJECTION_EXACT_FINAL_SEMANTIC_PENDING",
+          "note": "Full reconstructed page matches canonical projection; independent semantic reading and per-claim adjudication pending.",
           "expectedWithinModuleNavigation": {
             "previous": "quizzes/mid/README.md",
             "next": "challenges/README.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "CANONICAL_LINKS_EXACT_TARGETS_EXIST",
+          "compatibilityClaimMapping": "CANONICAL_EVIDENCE_LABELS_MATCH_INDIVIDUAL_SEMANTIC_PENDING",
+          "checkpoint7": {
+            "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+            "method": "Entire retrieved text reconstructed from pinned catalog, manifest and renderer rules, including headers, answers, rubrics and navigation; exact string equality, not independent semantic reading.",
+            "catalogBlob": "16735c1a0665f9983ebc54307837da562033df5a",
+            "rendererBlob": "e20f606c372878fd864ff85ea71c6135afbbf4a7",
+            "blobModeMatched": true,
+            "fullProjectionExact": true,
+            "sectionLocators": [
+              "Objective",
+              "Prerequisites",
+              "Instructions",
+              "Questions",
+              "Answer key",
+              "Navigation"
+            ],
+            "localLinkOccurrences": 20,
+            "canonicalRecordCount": 12,
+            "finalSemanticDisposition": "PENDING"
+          }
         },
         "pt-BR": {
           "path": "quizzes/senior/README.pt-BR.md",
           "blob": "89bae4084b76c65e4712887325b8d7dd16fd5520",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Pré-requisitos",
+            "Instruções",
+            "Questões",
+            "Gabarito",
+            "Navegação"
+          ],
+          "readStatus": "FULL_PROJECTION_COMPARED",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "CANONICAL_PROJECTION_EXACT_FINAL_SEMANTIC_PENDING",
+          "note": "Página integral reconstruída coincide com projeção canônica; leitura semântica independente e parecer por alegação pendentes.",
           "expectedWithinModuleNavigation": {
             "previous": "quizzes/mid/README.pt-BR.md",
             "next": "challenges/README.pt-BR.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "CANONICAL_LINKS_EXACT_TARGETS_EXIST",
+          "compatibilityClaimMapping": "CANONICAL_EVIDENCE_LABELS_MATCH_INDIVIDUAL_SEMANTIC_PENDING",
+          "checkpoint7": {
+            "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+            "method": "Entire retrieved text reconstructed from pinned catalog, manifest and renderer rules, including headers, answers, rubrics and navigation; exact string equality, not independent semantic reading.",
+            "catalogBlob": "16735c1a0665f9983ebc54307837da562033df5a",
+            "rendererBlob": "e20f606c372878fd864ff85ea71c6135afbbf4a7",
+            "blobModeMatched": true,
+            "fullProjectionExact": true,
+            "sectionLocators": [
+              "Objetivo",
+              "Pré-requisitos",
+              "Instruções",
+              "Questões",
+              "Gabarito",
+              "Navegação"
+            ],
+            "localLinkOccurrences": 20,
+            "canonicalRecordCount": 12,
+            "finalSemanticDisposition": "PENDING"
+          }
         },
         "es": {
           "path": "quizzes/senior/README.es.md",
           "blob": "b86197c66eb58905344943341b8539ab3e54cad7",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Prerrequisitos",
+            "Instrucciones",
+            "Preguntas",
+            "Respuestas",
+            "Navegación"
+          ],
+          "readStatus": "FULL_PROJECTION_COMPARED",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "CANONICAL_PROJECTION_EXACT_FINAL_SEMANTIC_PENDING",
+          "note": "Página íntegra reconstruida coincide con proyección canónica; lectura semántica independiente y dictamen por afirmación pendientes.",
           "expectedWithinModuleNavigation": {
             "previous": "quizzes/mid/README.es.md",
             "next": "challenges/README.es.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "CANONICAL_LINKS_EXACT_TARGETS_EXIST",
+          "compatibilityClaimMapping": "CANONICAL_EVIDENCE_LABELS_MATCH_INDIVIDUAL_SEMANTIC_PENDING",
+          "checkpoint7": {
+            "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+            "method": "Entire retrieved text reconstructed from pinned catalog, manifest and renderer rules, including headers, answers, rubrics and navigation; exact string equality, not independent semantic reading.",
+            "catalogBlob": "16735c1a0665f9983ebc54307837da562033df5a",
+            "rendererBlob": "e20f606c372878fd864ff85ea71c6135afbbf4a7",
+            "blobModeMatched": true,
+            "fullProjectionExact": true,
+            "sectionLocators": [
+              "Objetivo",
+              "Prerrequisitos",
+              "Instrucciones",
+              "Preguntas",
+              "Respuestas",
+              "Navegación"
+            ],
+            "localLinkOccurrences": 20,
+            "canonicalRecordCount": 12,
+            "finalSemanticDisposition": "PENDING"
+          }
         }
+      },
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "catalogBlob": "16735c1a0665f9983ebc54307837da562033df5a",
+        "projectionExactAllLocales": true,
+        "records": 12,
+        "localLinkOccurrences": 60,
+        "finalSemanticDisposition": "PENDING"
       }
     },
     {
@@ -15232,60 +15472,140 @@
       "recommendedSeniority": "all",
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
-      "readStatus": "NOT_READ",
+      "readStatus": "FULL_PROJECTION_COMPARED",
       "findingIds": [],
       "locales": {
         "en": {
           "path": "challenges/README.md",
           "blob": "5d351d773d4e390b36868b4609bddaa6bb1bbb7c",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objective",
+            "Prerequisites",
+            "Instructions",
+            "Challenges",
+            "Navigation"
+          ],
+          "readStatus": "FULL_PROJECTION_COMPARED",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "CANONICAL_PROJECTION_EXACT_FINAL_SEMANTIC_PENDING",
+          "note": "Full reconstructed page matches canonical projection; independent semantic reading and per-claim adjudication pending.",
           "expectedWithinModuleNavigation": {
             "previous": "quizzes/senior/README.md",
             "next": "interviews/questions/README.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "CANONICAL_LINKS_EXACT_TARGETS_EXIST",
+          "compatibilityClaimMapping": "CANONICAL_EVIDENCE_LABELS_MATCH_INDIVIDUAL_SEMANTIC_PENDING",
+          "checkpoint7": {
+            "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+            "method": "Entire retrieved text reconstructed from pinned catalog, manifest and renderer rules, including headers, answers, rubrics and navigation; exact string equality, not independent semantic reading.",
+            "catalogBlob": "16735c1a0665f9983ebc54307837da562033df5a",
+            "rendererBlob": "e20f606c372878fd864ff85ea71c6135afbbf4a7",
+            "blobModeMatched": true,
+            "fullProjectionExact": true,
+            "sectionLocators": [
+              "Objective",
+              "Prerequisites",
+              "Instructions",
+              "Challenges",
+              "Navigation"
+            ],
+            "localLinkOccurrences": 40,
+            "canonicalRecordCount": 12,
+            "finalSemanticDisposition": "PENDING"
+          }
         },
         "pt-BR": {
           "path": "challenges/README.pt-BR.md",
           "blob": "fae4b99fe2f4d66afccd2cc2fa6e1cac39402a44",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Pré-requisitos",
+            "Instruções",
+            "Desafios",
+            "Navegação"
+          ],
+          "readStatus": "FULL_PROJECTION_COMPARED",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "CANONICAL_PROJECTION_EXACT_FINAL_SEMANTIC_PENDING",
+          "note": "Página integral reconstruída coincide com projeção canônica; leitura semântica independente e parecer por alegação pendentes.",
           "expectedWithinModuleNavigation": {
             "previous": "quizzes/senior/README.pt-BR.md",
             "next": "interviews/questions/README.pt-BR.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "CANONICAL_LINKS_EXACT_TARGETS_EXIST",
+          "compatibilityClaimMapping": "CANONICAL_EVIDENCE_LABELS_MATCH_INDIVIDUAL_SEMANTIC_PENDING",
+          "checkpoint7": {
+            "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+            "method": "Entire retrieved text reconstructed from pinned catalog, manifest and renderer rules, including headers, answers, rubrics and navigation; exact string equality, not independent semantic reading.",
+            "catalogBlob": "16735c1a0665f9983ebc54307837da562033df5a",
+            "rendererBlob": "e20f606c372878fd864ff85ea71c6135afbbf4a7",
+            "blobModeMatched": true,
+            "fullProjectionExact": true,
+            "sectionLocators": [
+              "Objetivo",
+              "Pré-requisitos",
+              "Instruções",
+              "Desafios",
+              "Navegação"
+            ],
+            "localLinkOccurrences": 40,
+            "canonicalRecordCount": 12,
+            "finalSemanticDisposition": "PENDING"
+          }
         },
         "es": {
           "path": "challenges/README.es.md",
           "blob": "9b8f471b3ff5bf073e364780b201fb57a6b640d4",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Prerrequisitos",
+            "Instrucciones",
+            "Retos",
+            "Navegación"
+          ],
+          "readStatus": "FULL_PROJECTION_COMPARED",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "CANONICAL_PROJECTION_EXACT_FINAL_SEMANTIC_PENDING",
+          "note": "Página íntegra reconstruida coincide con proyección canónica; lectura semántica independiente y dictamen por afirmación pendientes.",
           "expectedWithinModuleNavigation": {
             "previous": "quizzes/senior/README.es.md",
             "next": "interviews/questions/README.es.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "CANONICAL_LINKS_EXACT_TARGETS_EXIST",
+          "compatibilityClaimMapping": "CANONICAL_EVIDENCE_LABELS_MATCH_INDIVIDUAL_SEMANTIC_PENDING",
+          "checkpoint7": {
+            "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+            "method": "Entire retrieved text reconstructed from pinned catalog, manifest and renderer rules, including headers, answers, rubrics and navigation; exact string equality, not independent semantic reading.",
+            "catalogBlob": "16735c1a0665f9983ebc54307837da562033df5a",
+            "rendererBlob": "e20f606c372878fd864ff85ea71c6135afbbf4a7",
+            "blobModeMatched": true,
+            "fullProjectionExact": true,
+            "sectionLocators": [
+              "Objetivo",
+              "Prerrequisitos",
+              "Instrucciones",
+              "Retos",
+              "Navegación"
+            ],
+            "localLinkOccurrences": 40,
+            "canonicalRecordCount": 12,
+            "finalSemanticDisposition": "PENDING"
+          }
         }
+      },
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "catalogBlob": "16735c1a0665f9983ebc54307837da562033df5a",
+        "projectionExactAllLocales": true,
+        "records": 12,
+        "localLinkOccurrences": 120,
+        "finalSemanticDisposition": "PENDING"
       }
     },
     {
@@ -15311,60 +15631,158 @@
       "recommendedSeniority": "all",
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
-      "readStatus": "NOT_READ",
+      "readStatus": "FULL_PROJECTION_COMPARED",
       "findingIds": [],
       "locales": {
         "en": {
           "path": "interviews/questions/README.md",
           "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objective",
+            "Prerequisites",
+            "Instructions and human rubric",
+            "Junior",
+            "Mid-level",
+            "Senior",
+            "Evidence limits",
+            "Navigation"
+          ],
+          "readStatus": "FULL_PROJECTION_COMPARED",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "CANONICAL_PROJECTION_EXACT_FINAL_SEMANTIC_PENDING",
+          "note": "Full reconstructed page matches canonical projection; independent semantic reading and per-claim adjudication pending.",
           "expectedWithinModuleNavigation": {
             "previous": "challenges/README.md",
             "next": "interviews/mocks/junior/README.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "CANONICAL_LINKS_EXACT_TARGETS_EXIST",
+          "compatibilityClaimMapping": "CANONICAL_EVIDENCE_LABELS_MATCH_INDIVIDUAL_SEMANTIC_PENDING",
+          "checkpoint7": {
+            "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+            "method": "Entire retrieved text reconstructed from pinned catalog, manifest and renderer rules, including headers, answers, rubrics and navigation; exact string equality, not independent semantic reading.",
+            "catalogBlob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+            "rendererBlob": "ca7c372c58ef2b67e7f54c0aa268bd36376fecd9",
+            "blobModeMatched": true,
+            "fullProjectionExact": true,
+            "sectionLocators": [
+              "Objective",
+              "Prerequisites",
+              "Instructions and human rubric",
+              "Junior",
+              "Mid-level",
+              "Senior",
+              "Evidence limits",
+              "Navigation"
+            ],
+            "localLinkOccurrences": 66,
+            "canonicalRecordCount": 24,
+            "finalSemanticDisposition": "PENDING"
+          }
         },
         "pt-BR": {
           "path": "interviews/questions/README.pt-BR.md",
           "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Pré-requisitos",
+            "Instruções e rubrica humana",
+            "Junior",
+            "Mid-level",
+            "Senior",
+            "Limites de evidência",
+            "Navegação"
+          ],
+          "readStatus": "FULL_PROJECTION_COMPARED",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "CANONICAL_PROJECTION_EXACT_FINAL_SEMANTIC_PENDING",
+          "note": "Página integral reconstruída coincide com projeção canônica; leitura semântica independente e parecer por alegação pendentes.",
           "expectedWithinModuleNavigation": {
             "previous": "challenges/README.pt-BR.md",
             "next": "interviews/mocks/junior/README.pt-BR.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "CANONICAL_LINKS_EXACT_TARGETS_EXIST",
+          "compatibilityClaimMapping": "CANONICAL_EVIDENCE_LABELS_MATCH_INDIVIDUAL_SEMANTIC_PENDING",
+          "checkpoint7": {
+            "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+            "method": "Entire retrieved text reconstructed from pinned catalog, manifest and renderer rules, including headers, answers, rubrics and navigation; exact string equality, not independent semantic reading.",
+            "catalogBlob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+            "rendererBlob": "ca7c372c58ef2b67e7f54c0aa268bd36376fecd9",
+            "blobModeMatched": true,
+            "fullProjectionExact": true,
+            "sectionLocators": [
+              "Objetivo",
+              "Pré-requisitos",
+              "Instruções e rubrica humana",
+              "Junior",
+              "Mid-level",
+              "Senior",
+              "Limites de evidência",
+              "Navegação"
+            ],
+            "localLinkOccurrences": 66,
+            "canonicalRecordCount": 24,
+            "finalSemanticDisposition": "PENDING"
+          }
         },
         "es": {
           "path": "interviews/questions/README.es.md",
           "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Objetivo",
+            "Prerrequisitos",
+            "Instrucciones y rúbrica humana",
+            "Junior",
+            "Mid-level",
+            "Senior",
+            "Límites de evidencia",
+            "Navegación"
+          ],
+          "readStatus": "FULL_PROJECTION_COMPARED",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "CANONICAL_PROJECTION_EXACT_FINAL_SEMANTIC_PENDING",
+          "note": "Página íntegra reconstruida coincide con proyección canónica; lectura semántica independiente y dictamen por afirmación pendientes.",
           "expectedWithinModuleNavigation": {
             "previous": "challenges/README.es.md",
             "next": "interviews/mocks/junior/README.es.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "CANONICAL_LINKS_EXACT_TARGETS_EXIST",
+          "compatibilityClaimMapping": "CANONICAL_EVIDENCE_LABELS_MATCH_INDIVIDUAL_SEMANTIC_PENDING",
+          "checkpoint7": {
+            "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+            "method": "Entire retrieved text reconstructed from pinned catalog, manifest and renderer rules, including headers, answers, rubrics and navigation; exact string equality, not independent semantic reading.",
+            "catalogBlob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+            "rendererBlob": "ca7c372c58ef2b67e7f54c0aa268bd36376fecd9",
+            "blobModeMatched": true,
+            "fullProjectionExact": true,
+            "sectionLocators": [
+              "Objetivo",
+              "Prerrequisitos",
+              "Instrucciones y rúbrica humana",
+              "Junior",
+              "Mid-level",
+              "Senior",
+              "Límites de evidencia",
+              "Navegación"
+            ],
+            "localLinkOccurrences": 66,
+            "canonicalRecordCount": 24,
+            "finalSemanticDisposition": "PENDING"
+          }
         }
+      },
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "catalogBlob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+        "projectionExactAllLocales": true,
+        "records": 24,
+        "localLinkOccurrences": 198,
+        "finalSemanticDisposition": "PENDING"
       }
     },
     {
@@ -15390,60 +15808,170 @@
       "recommendedSeniority": "junior",
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
-      "readStatus": "NOT_READ",
+      "readStatus": "FULL_PROJECTION_COMPARED",
       "findingIds": [],
       "locales": {
         "en": {
           "path": "interviews/mocks/junior/README.md",
           "blob": "9a07b12f5eb15415e018cddc2eb3c0ce7441490d",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Instructions",
+            "Scenario",
+            "Agenda",
+            "Technical Rounds",
+            "Follow-ups",
+            "Model Responses",
+            "Common Mistakes",
+            "Human Evaluation",
+            "Feedback",
+            "References & Navigation"
+          ],
+          "readStatus": "FULL_PROJECTION_COMPARED",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "CANONICAL_PROJECTION_EXACT_FINAL_SEMANTIC_PENDING",
+          "note": "Full reconstructed page matches canonical projection; independent semantic reading and per-claim adjudication pending.",
           "expectedWithinModuleNavigation": {
             "previous": "interviews/questions/README.md",
             "next": "interviews/mocks/mid/README.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "CANONICAL_LINKS_EXACT_TARGETS_EXIST",
+          "compatibilityClaimMapping": "CANONICAL_EVIDENCE_LABELS_MATCH_INDIVIDUAL_SEMANTIC_PENDING",
+          "checkpoint7": {
+            "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+            "method": "Entire retrieved text reconstructed from pinned catalog, manifest and renderer rules, including headers, answers, rubrics and navigation; exact string equality, not independent semantic reading.",
+            "catalogBlob": "617b883336ed645dfdbaaee1564a1962e23e6ebc",
+            "rendererBlob": "493e77b18a5f9f1b26557945d9d846d2e9538ad5",
+            "blobModeMatched": true,
+            "fullProjectionExact": true,
+            "sectionLocators": [
+              "Instructions",
+              "Scenario",
+              "Agenda",
+              "Technical Rounds",
+              "Follow-ups",
+              "Model Responses",
+              "Common Mistakes",
+              "Human Evaluation",
+              "Feedback",
+              "References & Navigation"
+            ],
+            "localLinkOccurrences": 20,
+            "canonicalRecordCount": 1,
+            "finalSemanticDisposition": "PENDING"
+          }
         },
         "pt-BR": {
           "path": "interviews/mocks/junior/README.pt-BR.md",
           "blob": "443f4ce59bf1c8106114a93d978fd83e079c3c9a",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Instruções",
+            "Cenário",
+            "Agenda",
+            "Rodadas Técnicas",
+            "Aprofundamentos",
+            "Respostas-modelo",
+            "Erros Comuns",
+            "Avaliação Humana",
+            "Feedback",
+            "Referências e Navegação"
+          ],
+          "readStatus": "FULL_PROJECTION_COMPARED",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "CANONICAL_PROJECTION_EXACT_FINAL_SEMANTIC_PENDING",
+          "note": "Página integral reconstruída coincide com projeção canônica; leitura semântica independente e parecer por alegação pendentes.",
           "expectedWithinModuleNavigation": {
             "previous": "interviews/questions/README.pt-BR.md",
             "next": "interviews/mocks/mid/README.pt-BR.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "CANONICAL_LINKS_EXACT_TARGETS_EXIST",
+          "compatibilityClaimMapping": "CANONICAL_EVIDENCE_LABELS_MATCH_INDIVIDUAL_SEMANTIC_PENDING",
+          "checkpoint7": {
+            "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+            "method": "Entire retrieved text reconstructed from pinned catalog, manifest and renderer rules, including headers, answers, rubrics and navigation; exact string equality, not independent semantic reading.",
+            "catalogBlob": "617b883336ed645dfdbaaee1564a1962e23e6ebc",
+            "rendererBlob": "493e77b18a5f9f1b26557945d9d846d2e9538ad5",
+            "blobModeMatched": true,
+            "fullProjectionExact": true,
+            "sectionLocators": [
+              "Instruções",
+              "Cenário",
+              "Agenda",
+              "Rodadas Técnicas",
+              "Aprofundamentos",
+              "Respostas-modelo",
+              "Erros Comuns",
+              "Avaliação Humana",
+              "Feedback",
+              "Referências e Navegação"
+            ],
+            "localLinkOccurrences": 20,
+            "canonicalRecordCount": 1,
+            "finalSemanticDisposition": "PENDING"
+          }
         },
         "es": {
           "path": "interviews/mocks/junior/README.es.md",
           "blob": "39f824a2ae300cc8d3f9474ca6243482f992b7e2",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Instrucciones",
+            "Escenario",
+            "Agenda",
+            "Rondas Técnicas",
+            "Profundizaciones",
+            "Respuestas Modelo",
+            "Errores Comunes",
+            "Evaluación Humana",
+            "Feedback",
+            "Referencias y Navegación"
+          ],
+          "readStatus": "FULL_PROJECTION_COMPARED",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "CANONICAL_PROJECTION_EXACT_FINAL_SEMANTIC_PENDING",
+          "note": "Página íntegra reconstruida coincide con proyección canónica; lectura semántica independiente y dictamen por afirmación pendientes.",
           "expectedWithinModuleNavigation": {
             "previous": "interviews/questions/README.es.md",
             "next": "interviews/mocks/mid/README.es.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "CANONICAL_LINKS_EXACT_TARGETS_EXIST",
+          "compatibilityClaimMapping": "CANONICAL_EVIDENCE_LABELS_MATCH_INDIVIDUAL_SEMANTIC_PENDING",
+          "checkpoint7": {
+            "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+            "method": "Entire retrieved text reconstructed from pinned catalog, manifest and renderer rules, including headers, answers, rubrics and navigation; exact string equality, not independent semantic reading.",
+            "catalogBlob": "617b883336ed645dfdbaaee1564a1962e23e6ebc",
+            "rendererBlob": "493e77b18a5f9f1b26557945d9d846d2e9538ad5",
+            "blobModeMatched": true,
+            "fullProjectionExact": true,
+            "sectionLocators": [
+              "Instrucciones",
+              "Escenario",
+              "Agenda",
+              "Rondas Técnicas",
+              "Profundizaciones",
+              "Respuestas Modelo",
+              "Errores Comunes",
+              "Evaluación Humana",
+              "Feedback",
+              "Referencias y Navegación"
+            ],
+            "localLinkOccurrences": 20,
+            "canonicalRecordCount": 1,
+            "finalSemanticDisposition": "PENDING"
+          }
         }
+      },
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "catalogBlob": "617b883336ed645dfdbaaee1564a1962e23e6ebc",
+        "projectionExactAllLocales": true,
+        "records": 1,
+        "localLinkOccurrences": 60,
+        "finalSemanticDisposition": "PENDING"
       }
     },
     {
@@ -15469,60 +15997,170 @@
       "recommendedSeniority": "mid-level",
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
-      "readStatus": "NOT_READ",
+      "readStatus": "FULL_PROJECTION_COMPARED",
       "findingIds": [],
       "locales": {
         "en": {
           "path": "interviews/mocks/mid/README.md",
           "blob": "2b0542716c06670ca31f3932c4d296df059bb91c",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Instructions",
+            "Scenario",
+            "Agenda",
+            "Technical Rounds",
+            "Follow-ups",
+            "Model Responses",
+            "Common Mistakes",
+            "Human Evaluation",
+            "Feedback",
+            "References & Navigation"
+          ],
+          "readStatus": "FULL_PROJECTION_COMPARED",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "CANONICAL_PROJECTION_EXACT_FINAL_SEMANTIC_PENDING",
+          "note": "Full reconstructed page matches canonical projection; independent semantic reading and per-claim adjudication pending.",
           "expectedWithinModuleNavigation": {
             "previous": "interviews/mocks/junior/README.md",
             "next": "interviews/mocks/senior/README.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "CANONICAL_LINKS_EXACT_TARGETS_EXIST",
+          "compatibilityClaimMapping": "CANONICAL_EVIDENCE_LABELS_MATCH_INDIVIDUAL_SEMANTIC_PENDING",
+          "checkpoint7": {
+            "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+            "method": "Entire retrieved text reconstructed from pinned catalog, manifest and renderer rules, including headers, answers, rubrics and navigation; exact string equality, not independent semantic reading.",
+            "catalogBlob": "617b883336ed645dfdbaaee1564a1962e23e6ebc",
+            "rendererBlob": "493e77b18a5f9f1b26557945d9d846d2e9538ad5",
+            "blobModeMatched": true,
+            "fullProjectionExact": true,
+            "sectionLocators": [
+              "Instructions",
+              "Scenario",
+              "Agenda",
+              "Technical Rounds",
+              "Follow-ups",
+              "Model Responses",
+              "Common Mistakes",
+              "Human Evaluation",
+              "Feedback",
+              "References & Navigation"
+            ],
+            "localLinkOccurrences": 21,
+            "canonicalRecordCount": 1,
+            "finalSemanticDisposition": "PENDING"
+          }
         },
         "pt-BR": {
           "path": "interviews/mocks/mid/README.pt-BR.md",
           "blob": "839fe37be3a0a26eca2848bc3eaa58900c7dfd07",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Instruções",
+            "Cenário",
+            "Agenda",
+            "Rodadas Técnicas",
+            "Aprofundamentos",
+            "Respostas-modelo",
+            "Erros Comuns",
+            "Avaliação Humana",
+            "Feedback",
+            "Referências e Navegação"
+          ],
+          "readStatus": "FULL_PROJECTION_COMPARED",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "CANONICAL_PROJECTION_EXACT_FINAL_SEMANTIC_PENDING",
+          "note": "Página integral reconstruída coincide com projeção canônica; leitura semântica independente e parecer por alegação pendentes.",
           "expectedWithinModuleNavigation": {
             "previous": "interviews/mocks/junior/README.pt-BR.md",
             "next": "interviews/mocks/senior/README.pt-BR.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "CANONICAL_LINKS_EXACT_TARGETS_EXIST",
+          "compatibilityClaimMapping": "CANONICAL_EVIDENCE_LABELS_MATCH_INDIVIDUAL_SEMANTIC_PENDING",
+          "checkpoint7": {
+            "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+            "method": "Entire retrieved text reconstructed from pinned catalog, manifest and renderer rules, including headers, answers, rubrics and navigation; exact string equality, not independent semantic reading.",
+            "catalogBlob": "617b883336ed645dfdbaaee1564a1962e23e6ebc",
+            "rendererBlob": "493e77b18a5f9f1b26557945d9d846d2e9538ad5",
+            "blobModeMatched": true,
+            "fullProjectionExact": true,
+            "sectionLocators": [
+              "Instruções",
+              "Cenário",
+              "Agenda",
+              "Rodadas Técnicas",
+              "Aprofundamentos",
+              "Respostas-modelo",
+              "Erros Comuns",
+              "Avaliação Humana",
+              "Feedback",
+              "Referências e Navegação"
+            ],
+            "localLinkOccurrences": 21,
+            "canonicalRecordCount": 1,
+            "finalSemanticDisposition": "PENDING"
+          }
         },
         "es": {
           "path": "interviews/mocks/mid/README.es.md",
           "blob": "c88974b4fb2e1279b223d7422cb83ea1654030b0",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Instrucciones",
+            "Escenario",
+            "Agenda",
+            "Rondas Técnicas",
+            "Profundizaciones",
+            "Respuestas Modelo",
+            "Errores Comunes",
+            "Evaluación Humana",
+            "Feedback",
+            "Referencias y Navegación"
+          ],
+          "readStatus": "FULL_PROJECTION_COMPARED",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "CANONICAL_PROJECTION_EXACT_FINAL_SEMANTIC_PENDING",
+          "note": "Página íntegra reconstruida coincide con proyección canónica; lectura semántica independiente y dictamen por afirmación pendientes.",
           "expectedWithinModuleNavigation": {
             "previous": "interviews/mocks/junior/README.es.md",
             "next": "interviews/mocks/senior/README.es.md"
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "CANONICAL_LINKS_EXACT_TARGETS_EXIST",
+          "compatibilityClaimMapping": "CANONICAL_EVIDENCE_LABELS_MATCH_INDIVIDUAL_SEMANTIC_PENDING",
+          "checkpoint7": {
+            "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+            "method": "Entire retrieved text reconstructed from pinned catalog, manifest and renderer rules, including headers, answers, rubrics and navigation; exact string equality, not independent semantic reading.",
+            "catalogBlob": "617b883336ed645dfdbaaee1564a1962e23e6ebc",
+            "rendererBlob": "493e77b18a5f9f1b26557945d9d846d2e9538ad5",
+            "blobModeMatched": true,
+            "fullProjectionExact": true,
+            "sectionLocators": [
+              "Instrucciones",
+              "Escenario",
+              "Agenda",
+              "Rondas Técnicas",
+              "Profundizaciones",
+              "Respuestas Modelo",
+              "Errores Comunes",
+              "Evaluación Humana",
+              "Feedback",
+              "Referencias y Navegación"
+            ],
+            "localLinkOccurrences": 21,
+            "canonicalRecordCount": 1,
+            "finalSemanticDisposition": "PENDING"
+          }
         }
+      },
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "catalogBlob": "617b883336ed645dfdbaaee1564a1962e23e6ebc",
+        "projectionExactAllLocales": true,
+        "records": 1,
+        "localLinkOccurrences": 63,
+        "finalSemanticDisposition": "PENDING"
       }
     },
     {
@@ -15548,60 +16186,170 @@
       "recommendedSeniority": "senior",
       "mechanicalEvidence": "E14-closure",
       "semanticStatus": "PENDING",
-      "readStatus": "NOT_READ",
+      "readStatus": "FULL_PROJECTION_COMPARED",
       "findingIds": [],
       "locales": {
         "en": {
           "path": "interviews/mocks/senior/README.md",
           "blob": "9e77da061cab14a4313112a367379ebdd2648164",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Instructions",
+            "Scenario",
+            "Agenda",
+            "Technical Rounds",
+            "Follow-ups",
+            "Model Responses",
+            "Common Mistakes",
+            "Human Evaluation",
+            "Feedback",
+            "References & Navigation"
+          ],
+          "readStatus": "FULL_PROJECTION_COMPARED",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "CANONICAL_PROJECTION_EXACT_FINAL_SEMANTIC_PENDING",
+          "note": "Full reconstructed page matches canonical projection; independent semantic reading and per-claim adjudication pending.",
           "expectedWithinModuleNavigation": {
             "previous": "interviews/mocks/mid/README.md",
             "next": null
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "CANONICAL_LINKS_EXACT_TARGETS_EXIST",
+          "compatibilityClaimMapping": "CANONICAL_EVIDENCE_LABELS_MATCH_INDIVIDUAL_SEMANTIC_PENDING",
+          "checkpoint7": {
+            "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+            "method": "Entire retrieved text reconstructed from pinned catalog, manifest and renderer rules, including headers, answers, rubrics and navigation; exact string equality, not independent semantic reading.",
+            "catalogBlob": "617b883336ed645dfdbaaee1564a1962e23e6ebc",
+            "rendererBlob": "493e77b18a5f9f1b26557945d9d846d2e9538ad5",
+            "blobModeMatched": true,
+            "fullProjectionExact": true,
+            "sectionLocators": [
+              "Instructions",
+              "Scenario",
+              "Agenda",
+              "Technical Rounds",
+              "Follow-ups",
+              "Model Responses",
+              "Common Mistakes",
+              "Human Evaluation",
+              "Feedback",
+              "References & Navigation"
+            ],
+            "localLinkOccurrences": 22,
+            "canonicalRecordCount": 1,
+            "finalSemanticDisposition": "PENDING"
+          }
         },
         "pt-BR": {
           "path": "interviews/mocks/senior/README.pt-BR.md",
           "blob": "cd8425bdd497634cdf8f33c46216ad894b19bcb9",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Instruções",
+            "Cenário",
+            "Agenda",
+            "Rodadas Técnicas",
+            "Aprofundamentos",
+            "Respostas-modelo",
+            "Erros Comuns",
+            "Avaliação Humana",
+            "Feedback",
+            "Referências e Navegação"
+          ],
+          "readStatus": "FULL_PROJECTION_COMPARED",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "CANONICAL_PROJECTION_EXACT_FINAL_SEMANTIC_PENDING",
+          "note": "Página integral reconstruída coincide com projeção canônica; leitura semântica independente e parecer por alegação pendentes.",
           "expectedWithinModuleNavigation": {
             "previous": "interviews/mocks/mid/README.pt-BR.md",
             "next": null
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "CANONICAL_LINKS_EXACT_TARGETS_EXIST",
+          "compatibilityClaimMapping": "CANONICAL_EVIDENCE_LABELS_MATCH_INDIVIDUAL_SEMANTIC_PENDING",
+          "checkpoint7": {
+            "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+            "method": "Entire retrieved text reconstructed from pinned catalog, manifest and renderer rules, including headers, answers, rubrics and navigation; exact string equality, not independent semantic reading.",
+            "catalogBlob": "617b883336ed645dfdbaaee1564a1962e23e6ebc",
+            "rendererBlob": "493e77b18a5f9f1b26557945d9d846d2e9538ad5",
+            "blobModeMatched": true,
+            "fullProjectionExact": true,
+            "sectionLocators": [
+              "Instruções",
+              "Cenário",
+              "Agenda",
+              "Rodadas Técnicas",
+              "Aprofundamentos",
+              "Respostas-modelo",
+              "Erros Comuns",
+              "Avaliação Humana",
+              "Feedback",
+              "Referências e Navegação"
+            ],
+            "localLinkOccurrences": 22,
+            "canonicalRecordCount": 1,
+            "finalSemanticDisposition": "PENDING"
+          }
         },
         "es": {
           "path": "interviews/mocks/senior/README.es.md",
           "blob": "d23306bae8cb36164eaed41492d7b9794a92ba9e",
           "mode": "100644",
-          "sections": null,
-          "readStatus": "NOT_READ",
-          "reviewer": null,
-          "date": null,
-          "initialSemanticComparison": "PENDING",
-          "note": null,
+          "sections": [
+            "Instrucciones",
+            "Escenario",
+            "Agenda",
+            "Rondas Técnicas",
+            "Profundizaciones",
+            "Respuestas Modelo",
+            "Errores Comunes",
+            "Evaluación Humana",
+            "Feedback",
+            "Referencias y Navegación"
+          ],
+          "readStatus": "FULL_PROJECTION_COMPARED",
+          "reviewer": "assistant",
+          "date": "2026-12-12",
+          "initialSemanticComparison": "CANONICAL_PROJECTION_EXACT_FINAL_SEMANTIC_PENDING",
+          "note": "Página íntegra reconstruida coincide con proyección canónica; lectura semántica independiente y dictamen por afirmación pendientes.",
           "expectedWithinModuleNavigation": {
             "previous": "interviews/mocks/mid/README.es.md",
             "next": null
           },
-          "navigationStatus": "PENDING",
-          "compatibilityClaimMapping": "PENDING"
+          "navigationStatus": "CANONICAL_LINKS_EXACT_TARGETS_EXIST",
+          "compatibilityClaimMapping": "CANONICAL_EVIDENCE_LABELS_MATCH_INDIVIDUAL_SEMANTIC_PENDING",
+          "checkpoint7": {
+            "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+            "method": "Entire retrieved text reconstructed from pinned catalog, manifest and renderer rules, including headers, answers, rubrics and navigation; exact string equality, not independent semantic reading.",
+            "catalogBlob": "617b883336ed645dfdbaaee1564a1962e23e6ebc",
+            "rendererBlob": "493e77b18a5f9f1b26557945d9d846d2e9538ad5",
+            "blobModeMatched": true,
+            "fullProjectionExact": true,
+            "sectionLocators": [
+              "Instrucciones",
+              "Escenario",
+              "Agenda",
+              "Rondas Técnicas",
+              "Profundizaciones",
+              "Respuestas Modelo",
+              "Errores Comunes",
+              "Evaluación Humana",
+              "Feedback",
+              "Referencias y Navegación"
+            ],
+            "localLinkOccurrences": 22,
+            "canonicalRecordCount": 1,
+            "finalSemanticDisposition": "PENDING"
+          }
         }
+      },
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "catalogBlob": "617b883336ed645dfdbaaee1564a1962e23e6ebc",
+        "projectionExactAllLocales": true,
+        "records": 1,
+        "localLinkOccurrences": 66,
+        "finalSemanticDisposition": "PENDING"
       }
     }
   ],
@@ -39989,7 +40737,41 @@
         "optionId": "B"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "THREE_PROJECTIONS_PROMPT_AND_ANSWER_READ_TYPED_ANSWER_MATCH_SOURCE_RECONCILIATION_PENDING"
+      "initialReview": "THREE_PROJECTIONS_PROMPT_AND_ANSWER_READ_TYPED_ANSWER_MATCH_SOURCE_RECONCILIATION_PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/0"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/junior/README.md",
+            "blob": "6b9b85afecbafe4105e92325244b97e180e37f9d",
+            "anchor": "QJ01"
+          },
+          "pt-BR": {
+            "path": "quizzes/junior/README.pt-BR.md",
+            "blob": "b8ae3b8b880328436aabb22f89ae2a2509104389",
+            "anchor": "QJ01"
+          },
+          "es": {
+            "path": "quizzes/junior/README.es.md",
+            "blob": "29a872e17b7372d833b01a69d7f11dc84be33dbe",
+            "anchor": "QJ01"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QJ02",
@@ -40014,7 +40796,41 @@
         "optionId": "D"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "THREE_PROJECTIONS_PROMPT_AND_ANSWER_READ_TYPED_ANSWER_MATCH_SOURCE_RECONCILIATION_PENDING"
+      "initialReview": "THREE_PROJECTIONS_PROMPT_AND_ANSWER_READ_TYPED_ANSWER_MATCH_SOURCE_RECONCILIATION_PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/1"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/junior/README.md",
+            "blob": "6b9b85afecbafe4105e92325244b97e180e37f9d",
+            "anchor": "QJ02"
+          },
+          "pt-BR": {
+            "path": "quizzes/junior/README.pt-BR.md",
+            "blob": "b8ae3b8b880328436aabb22f89ae2a2509104389",
+            "anchor": "QJ02"
+          },
+          "es": {
+            "path": "quizzes/junior/README.es.md",
+            "blob": "29a872e17b7372d833b01a69d7f11dc84be33dbe",
+            "anchor": "QJ02"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QJ03",
@@ -40039,7 +40855,41 @@
         "optionId": "A"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "THREE_PROJECTIONS_PROMPT_AND_ANSWER_READ_TYPED_ANSWER_MATCH_SOURCE_RECONCILIATION_PENDING"
+      "initialReview": "THREE_PROJECTIONS_PROMPT_AND_ANSWER_READ_TYPED_ANSWER_MATCH_SOURCE_RECONCILIATION_PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/2"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/junior/README.md",
+            "blob": "6b9b85afecbafe4105e92325244b97e180e37f9d",
+            "anchor": "QJ03"
+          },
+          "pt-BR": {
+            "path": "quizzes/junior/README.pt-BR.md",
+            "blob": "b8ae3b8b880328436aabb22f89ae2a2509104389",
+            "anchor": "QJ03"
+          },
+          "es": {
+            "path": "quizzes/junior/README.es.md",
+            "blob": "29a872e17b7372d833b01a69d7f11dc84be33dbe",
+            "anchor": "QJ03"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QJ04",
@@ -40064,7 +40914,41 @@
         "optionId": "C"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "THREE_PROJECTIONS_PROMPT_AND_ANSWER_READ_TYPED_ANSWER_MATCH_SOURCE_RECONCILIATION_PENDING"
+      "initialReview": "THREE_PROJECTIONS_PROMPT_AND_ANSWER_READ_TYPED_ANSWER_MATCH_SOURCE_RECONCILIATION_PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/3"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/junior/README.md",
+            "blob": "6b9b85afecbafe4105e92325244b97e180e37f9d",
+            "anchor": "QJ04"
+          },
+          "pt-BR": {
+            "path": "quizzes/junior/README.pt-BR.md",
+            "blob": "b8ae3b8b880328436aabb22f89ae2a2509104389",
+            "anchor": "QJ04"
+          },
+          "es": {
+            "path": "quizzes/junior/README.es.md",
+            "blob": "29a872e17b7372d833b01a69d7f11dc84be33dbe",
+            "anchor": "QJ04"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QJ05",
@@ -40089,7 +40973,41 @@
         "optionId": "D"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "THREE_PROJECTIONS_PROMPT_AND_ANSWER_READ_TYPED_ANSWER_MATCH_SOURCE_RECONCILIATION_PENDING"
+      "initialReview": "THREE_PROJECTIONS_PROMPT_AND_ANSWER_READ_TYPED_ANSWER_MATCH_SOURCE_RECONCILIATION_PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/4"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/junior/README.md",
+            "blob": "6b9b85afecbafe4105e92325244b97e180e37f9d",
+            "anchor": "QJ05"
+          },
+          "pt-BR": {
+            "path": "quizzes/junior/README.pt-BR.md",
+            "blob": "b8ae3b8b880328436aabb22f89ae2a2509104389",
+            "anchor": "QJ05"
+          },
+          "es": {
+            "path": "quizzes/junior/README.es.md",
+            "blob": "29a872e17b7372d833b01a69d7f11dc84be33dbe",
+            "anchor": "QJ05"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QJ06",
@@ -40114,7 +41032,41 @@
         "optionId": "B"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "THREE_PROJECTIONS_PROMPT_AND_ANSWER_READ_TYPED_ANSWER_MATCH_SOURCE_RECONCILIATION_PENDING"
+      "initialReview": "THREE_PROJECTIONS_PROMPT_AND_ANSWER_READ_TYPED_ANSWER_MATCH_SOURCE_RECONCILIATION_PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/5"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/junior/README.md",
+            "blob": "6b9b85afecbafe4105e92325244b97e180e37f9d",
+            "anchor": "QJ06"
+          },
+          "pt-BR": {
+            "path": "quizzes/junior/README.pt-BR.md",
+            "blob": "b8ae3b8b880328436aabb22f89ae2a2509104389",
+            "anchor": "QJ06"
+          },
+          "es": {
+            "path": "quizzes/junior/README.es.md",
+            "blob": "29a872e17b7372d833b01a69d7f11dc84be33dbe",
+            "anchor": "QJ06"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QJ07",
@@ -40139,7 +41091,41 @@
         "optionId": "A"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "THREE_PROJECTIONS_PROMPT_AND_ANSWER_READ_TYPED_ANSWER_MATCH_SOURCE_RECONCILIATION_PENDING"
+      "initialReview": "THREE_PROJECTIONS_PROMPT_AND_ANSWER_READ_TYPED_ANSWER_MATCH_SOURCE_RECONCILIATION_PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/6"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/junior/README.md",
+            "blob": "6b9b85afecbafe4105e92325244b97e180e37f9d",
+            "anchor": "QJ07"
+          },
+          "pt-BR": {
+            "path": "quizzes/junior/README.pt-BR.md",
+            "blob": "b8ae3b8b880328436aabb22f89ae2a2509104389",
+            "anchor": "QJ07"
+          },
+          "es": {
+            "path": "quizzes/junior/README.es.md",
+            "blob": "29a872e17b7372d833b01a69d7f11dc84be33dbe",
+            "anchor": "QJ07"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QJ08",
@@ -40164,7 +41150,41 @@
         "optionId": "C"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "THREE_PROJECTIONS_PROMPT_AND_ANSWER_READ_TYPED_ANSWER_MATCH_SOURCE_RECONCILIATION_PENDING"
+      "initialReview": "THREE_PROJECTIONS_PROMPT_AND_ANSWER_READ_TYPED_ANSWER_MATCH_SOURCE_RECONCILIATION_PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/7"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/junior/README.md",
+            "blob": "6b9b85afecbafe4105e92325244b97e180e37f9d",
+            "anchor": "QJ08"
+          },
+          "pt-BR": {
+            "path": "quizzes/junior/README.pt-BR.md",
+            "blob": "b8ae3b8b880328436aabb22f89ae2a2509104389",
+            "anchor": "QJ08"
+          },
+          "es": {
+            "path": "quizzes/junior/README.es.md",
+            "blob": "29a872e17b7372d833b01a69d7f11dc84be33dbe",
+            "anchor": "QJ08"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QJ09",
@@ -40189,7 +41209,41 @@
         "value": false
       },
       "reviewStatus": "PENDING",
-      "initialReview": "THREE_PROJECTIONS_PROMPT_AND_ANSWER_READ_TYPED_ANSWER_MATCH_SOURCE_RECONCILIATION_PENDING"
+      "initialReview": "THREE_PROJECTIONS_PROMPT_AND_ANSWER_READ_TYPED_ANSWER_MATCH_SOURCE_RECONCILIATION_PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/8"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/junior/README.md",
+            "blob": "6b9b85afecbafe4105e92325244b97e180e37f9d",
+            "anchor": "QJ09"
+          },
+          "pt-BR": {
+            "path": "quizzes/junior/README.pt-BR.md",
+            "blob": "b8ae3b8b880328436aabb22f89ae2a2509104389",
+            "anchor": "QJ09"
+          },
+          "es": {
+            "path": "quizzes/junior/README.es.md",
+            "blob": "29a872e17b7372d833b01a69d7f11dc84be33dbe",
+            "anchor": "QJ09"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QJ10",
@@ -40214,7 +41268,41 @@
         "value": true
       },
       "reviewStatus": "PENDING",
-      "initialReview": "THREE_PROJECTIONS_PROMPT_AND_ANSWER_READ_TYPED_ANSWER_MATCH_SOURCE_RECONCILIATION_PENDING"
+      "initialReview": "THREE_PROJECTIONS_PROMPT_AND_ANSWER_READ_TYPED_ANSWER_MATCH_SOURCE_RECONCILIATION_PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/9"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/junior/README.md",
+            "blob": "6b9b85afecbafe4105e92325244b97e180e37f9d",
+            "anchor": "QJ10"
+          },
+          "pt-BR": {
+            "path": "quizzes/junior/README.pt-BR.md",
+            "blob": "b8ae3b8b880328436aabb22f89ae2a2509104389",
+            "anchor": "QJ10"
+          },
+          "es": {
+            "path": "quizzes/junior/README.es.md",
+            "blob": "29a872e17b7372d833b01a69d7f11dc84be33dbe",
+            "anchor": "QJ10"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QJ11",
@@ -40242,7 +41330,41 @@
         "normalization": "exact"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "THREE_PROJECTIONS_PROMPT_AND_ANSWER_READ_TYPED_ANSWER_MATCH_SOURCE_RECONCILIATION_PENDING"
+      "initialReview": "THREE_PROJECTIONS_PROMPT_AND_ANSWER_READ_TYPED_ANSWER_MATCH_SOURCE_RECONCILIATION_PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/10"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/junior/README.md",
+            "blob": "6b9b85afecbafe4105e92325244b97e180e37f9d",
+            "anchor": "QJ11"
+          },
+          "pt-BR": {
+            "path": "quizzes/junior/README.pt-BR.md",
+            "blob": "b8ae3b8b880328436aabb22f89ae2a2509104389",
+            "anchor": "QJ11"
+          },
+          "es": {
+            "path": "quizzes/junior/README.es.md",
+            "blob": "29a872e17b7372d833b01a69d7f11dc84be33dbe",
+            "anchor": "QJ11"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QJ12",
@@ -40270,7 +41392,41 @@
         "normalization": "exact"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "THREE_PROJECTIONS_PROMPT_AND_ANSWER_READ_TYPED_ANSWER_MATCH_SOURCE_RECONCILIATION_PENDING"
+      "initialReview": "THREE_PROJECTIONS_PROMPT_AND_ANSWER_READ_TYPED_ANSWER_MATCH_SOURCE_RECONCILIATION_PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/11"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/junior/README.md",
+            "blob": "6b9b85afecbafe4105e92325244b97e180e37f9d",
+            "anchor": "QJ12"
+          },
+          "pt-BR": {
+            "path": "quizzes/junior/README.pt-BR.md",
+            "blob": "b8ae3b8b880328436aabb22f89ae2a2509104389",
+            "anchor": "QJ12"
+          },
+          "es": {
+            "path": "quizzes/junior/README.es.md",
+            "blob": "29a872e17b7372d833b01a69d7f11dc84be33dbe",
+            "anchor": "QJ12"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QM01",
@@ -40295,7 +41451,41 @@
         "optionId": "B"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/12"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/mid/README.md",
+            "blob": "152fecc75e3aa9919b9d3ca4c447eae83066dd4c",
+            "anchor": "QM01"
+          },
+          "pt-BR": {
+            "path": "quizzes/mid/README.pt-BR.md",
+            "blob": "bfd5b3aae2b9e9e9063218e8f9d18c563e7865e2",
+            "anchor": "QM01"
+          },
+          "es": {
+            "path": "quizzes/mid/README.es.md",
+            "blob": "af7303cd590381a66bd2d18bb84af018e09434ff",
+            "anchor": "QM01"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QM02",
@@ -40320,7 +41510,41 @@
         "optionId": "C"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/13"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/mid/README.md",
+            "blob": "152fecc75e3aa9919b9d3ca4c447eae83066dd4c",
+            "anchor": "QM02"
+          },
+          "pt-BR": {
+            "path": "quizzes/mid/README.pt-BR.md",
+            "blob": "bfd5b3aae2b9e9e9063218e8f9d18c563e7865e2",
+            "anchor": "QM02"
+          },
+          "es": {
+            "path": "quizzes/mid/README.es.md",
+            "blob": "af7303cd590381a66bd2d18bb84af018e09434ff",
+            "anchor": "QM02"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QM03",
@@ -40345,7 +41569,41 @@
         "optionId": "A"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/14"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/mid/README.md",
+            "blob": "152fecc75e3aa9919b9d3ca4c447eae83066dd4c",
+            "anchor": "QM03"
+          },
+          "pt-BR": {
+            "path": "quizzes/mid/README.pt-BR.md",
+            "blob": "bfd5b3aae2b9e9e9063218e8f9d18c563e7865e2",
+            "anchor": "QM03"
+          },
+          "es": {
+            "path": "quizzes/mid/README.es.md",
+            "blob": "af7303cd590381a66bd2d18bb84af018e09434ff",
+            "anchor": "QM03"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QM04",
@@ -40370,7 +41628,41 @@
         "optionId": "D"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/15"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/mid/README.md",
+            "blob": "152fecc75e3aa9919b9d3ca4c447eae83066dd4c",
+            "anchor": "QM04"
+          },
+          "pt-BR": {
+            "path": "quizzes/mid/README.pt-BR.md",
+            "blob": "bfd5b3aae2b9e9e9063218e8f9d18c563e7865e2",
+            "anchor": "QM04"
+          },
+          "es": {
+            "path": "quizzes/mid/README.es.md",
+            "blob": "af7303cd590381a66bd2d18bb84af018e09434ff",
+            "anchor": "QM04"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QM05",
@@ -40395,7 +41687,41 @@
         "optionId": "C"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/16"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/mid/README.md",
+            "blob": "152fecc75e3aa9919b9d3ca4c447eae83066dd4c",
+            "anchor": "QM05"
+          },
+          "pt-BR": {
+            "path": "quizzes/mid/README.pt-BR.md",
+            "blob": "bfd5b3aae2b9e9e9063218e8f9d18c563e7865e2",
+            "anchor": "QM05"
+          },
+          "es": {
+            "path": "quizzes/mid/README.es.md",
+            "blob": "af7303cd590381a66bd2d18bb84af018e09434ff",
+            "anchor": "QM05"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QM06",
@@ -40420,7 +41746,41 @@
         "optionId": "B"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/17"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/mid/README.md",
+            "blob": "152fecc75e3aa9919b9d3ca4c447eae83066dd4c",
+            "anchor": "QM06"
+          },
+          "pt-BR": {
+            "path": "quizzes/mid/README.pt-BR.md",
+            "blob": "bfd5b3aae2b9e9e9063218e8f9d18c563e7865e2",
+            "anchor": "QM06"
+          },
+          "es": {
+            "path": "quizzes/mid/README.es.md",
+            "blob": "af7303cd590381a66bd2d18bb84af018e09434ff",
+            "anchor": "QM06"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QM07",
@@ -40445,7 +41805,41 @@
         "optionId": "A"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/18"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/mid/README.md",
+            "blob": "152fecc75e3aa9919b9d3ca4c447eae83066dd4c",
+            "anchor": "QM07"
+          },
+          "pt-BR": {
+            "path": "quizzes/mid/README.pt-BR.md",
+            "blob": "bfd5b3aae2b9e9e9063218e8f9d18c563e7865e2",
+            "anchor": "QM07"
+          },
+          "es": {
+            "path": "quizzes/mid/README.es.md",
+            "blob": "af7303cd590381a66bd2d18bb84af018e09434ff",
+            "anchor": "QM07"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QM08",
@@ -40470,7 +41864,41 @@
         "optionId": "D"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/19"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/mid/README.md",
+            "blob": "152fecc75e3aa9919b9d3ca4c447eae83066dd4c",
+            "anchor": "QM08"
+          },
+          "pt-BR": {
+            "path": "quizzes/mid/README.pt-BR.md",
+            "blob": "bfd5b3aae2b9e9e9063218e8f9d18c563e7865e2",
+            "anchor": "QM08"
+          },
+          "es": {
+            "path": "quizzes/mid/README.es.md",
+            "blob": "af7303cd590381a66bd2d18bb84af018e09434ff",
+            "anchor": "QM08"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QM09",
@@ -40495,7 +41923,41 @@
         "value": false
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/20"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/mid/README.md",
+            "blob": "152fecc75e3aa9919b9d3ca4c447eae83066dd4c",
+            "anchor": "QM09"
+          },
+          "pt-BR": {
+            "path": "quizzes/mid/README.pt-BR.md",
+            "blob": "bfd5b3aae2b9e9e9063218e8f9d18c563e7865e2",
+            "anchor": "QM09"
+          },
+          "es": {
+            "path": "quizzes/mid/README.es.md",
+            "blob": "af7303cd590381a66bd2d18bb84af018e09434ff",
+            "anchor": "QM09"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QM10",
@@ -40520,7 +41982,41 @@
         "value": true
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/21"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/mid/README.md",
+            "blob": "152fecc75e3aa9919b9d3ca4c447eae83066dd4c",
+            "anchor": "QM10"
+          },
+          "pt-BR": {
+            "path": "quizzes/mid/README.pt-BR.md",
+            "blob": "bfd5b3aae2b9e9e9063218e8f9d18c563e7865e2",
+            "anchor": "QM10"
+          },
+          "es": {
+            "path": "quizzes/mid/README.es.md",
+            "blob": "af7303cd590381a66bd2d18bb84af018e09434ff",
+            "anchor": "QM10"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QM11",
@@ -40548,7 +42044,41 @@
         "normalization": "exact"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/22"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/mid/README.md",
+            "blob": "152fecc75e3aa9919b9d3ca4c447eae83066dd4c",
+            "anchor": "QM11"
+          },
+          "pt-BR": {
+            "path": "quizzes/mid/README.pt-BR.md",
+            "blob": "bfd5b3aae2b9e9e9063218e8f9d18c563e7865e2",
+            "anchor": "QM11"
+          },
+          "es": {
+            "path": "quizzes/mid/README.es.md",
+            "blob": "af7303cd590381a66bd2d18bb84af018e09434ff",
+            "anchor": "QM11"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QM12",
@@ -40576,7 +42106,41 @@
         "normalization": "exact"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/23"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/mid/README.md",
+            "blob": "152fecc75e3aa9919b9d3ca4c447eae83066dd4c",
+            "anchor": "QM12"
+          },
+          "pt-BR": {
+            "path": "quizzes/mid/README.pt-BR.md",
+            "blob": "bfd5b3aae2b9e9e9063218e8f9d18c563e7865e2",
+            "anchor": "QM12"
+          },
+          "es": {
+            "path": "quizzes/mid/README.es.md",
+            "blob": "af7303cd590381a66bd2d18bb84af018e09434ff",
+            "anchor": "QM12"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QS01",
@@ -40601,7 +42165,41 @@
         "optionId": "C"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/24"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/senior/README.md",
+            "blob": "ae4c08142b189d3e4b4c487e959d5e3803789430",
+            "anchor": "QS01"
+          },
+          "pt-BR": {
+            "path": "quizzes/senior/README.pt-BR.md",
+            "blob": "89bae4084b76c65e4712887325b8d7dd16fd5520",
+            "anchor": "QS01"
+          },
+          "es": {
+            "path": "quizzes/senior/README.es.md",
+            "blob": "b86197c66eb58905344943341b8539ab3e54cad7",
+            "anchor": "QS01"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QS02",
@@ -40626,7 +42224,41 @@
         "optionId": "A"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/25"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/senior/README.md",
+            "blob": "ae4c08142b189d3e4b4c487e959d5e3803789430",
+            "anchor": "QS02"
+          },
+          "pt-BR": {
+            "path": "quizzes/senior/README.pt-BR.md",
+            "blob": "89bae4084b76c65e4712887325b8d7dd16fd5520",
+            "anchor": "QS02"
+          },
+          "es": {
+            "path": "quizzes/senior/README.es.md",
+            "blob": "b86197c66eb58905344943341b8539ab3e54cad7",
+            "anchor": "QS02"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QS03",
@@ -40651,7 +42283,41 @@
         "optionId": "D"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/26"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/senior/README.md",
+            "blob": "ae4c08142b189d3e4b4c487e959d5e3803789430",
+            "anchor": "QS03"
+          },
+          "pt-BR": {
+            "path": "quizzes/senior/README.pt-BR.md",
+            "blob": "89bae4084b76c65e4712887325b8d7dd16fd5520",
+            "anchor": "QS03"
+          },
+          "es": {
+            "path": "quizzes/senior/README.es.md",
+            "blob": "b86197c66eb58905344943341b8539ab3e54cad7",
+            "anchor": "QS03"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QS04",
@@ -40676,7 +42342,41 @@
         "optionId": "B"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/27"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/senior/README.md",
+            "blob": "ae4c08142b189d3e4b4c487e959d5e3803789430",
+            "anchor": "QS04"
+          },
+          "pt-BR": {
+            "path": "quizzes/senior/README.pt-BR.md",
+            "blob": "89bae4084b76c65e4712887325b8d7dd16fd5520",
+            "anchor": "QS04"
+          },
+          "es": {
+            "path": "quizzes/senior/README.es.md",
+            "blob": "b86197c66eb58905344943341b8539ab3e54cad7",
+            "anchor": "QS04"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QS05",
@@ -40701,7 +42401,41 @@
         "optionId": "A"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/28"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/senior/README.md",
+            "blob": "ae4c08142b189d3e4b4c487e959d5e3803789430",
+            "anchor": "QS05"
+          },
+          "pt-BR": {
+            "path": "quizzes/senior/README.pt-BR.md",
+            "blob": "89bae4084b76c65e4712887325b8d7dd16fd5520",
+            "anchor": "QS05"
+          },
+          "es": {
+            "path": "quizzes/senior/README.es.md",
+            "blob": "b86197c66eb58905344943341b8539ab3e54cad7",
+            "anchor": "QS05"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QS06",
@@ -40726,7 +42460,41 @@
         "optionId": "C"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/29"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/senior/README.md",
+            "blob": "ae4c08142b189d3e4b4c487e959d5e3803789430",
+            "anchor": "QS06"
+          },
+          "pt-BR": {
+            "path": "quizzes/senior/README.pt-BR.md",
+            "blob": "89bae4084b76c65e4712887325b8d7dd16fd5520",
+            "anchor": "QS06"
+          },
+          "es": {
+            "path": "quizzes/senior/README.es.md",
+            "blob": "b86197c66eb58905344943341b8539ab3e54cad7",
+            "anchor": "QS06"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QS07",
@@ -40751,7 +42519,41 @@
         "optionId": "D"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/30"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/senior/README.md",
+            "blob": "ae4c08142b189d3e4b4c487e959d5e3803789430",
+            "anchor": "QS07"
+          },
+          "pt-BR": {
+            "path": "quizzes/senior/README.pt-BR.md",
+            "blob": "89bae4084b76c65e4712887325b8d7dd16fd5520",
+            "anchor": "QS07"
+          },
+          "es": {
+            "path": "quizzes/senior/README.es.md",
+            "blob": "b86197c66eb58905344943341b8539ab3e54cad7",
+            "anchor": "QS07"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QS08",
@@ -40776,7 +42578,41 @@
         "optionId": "B"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/31"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/senior/README.md",
+            "blob": "ae4c08142b189d3e4b4c487e959d5e3803789430",
+            "anchor": "QS08"
+          },
+          "pt-BR": {
+            "path": "quizzes/senior/README.pt-BR.md",
+            "blob": "89bae4084b76c65e4712887325b8d7dd16fd5520",
+            "anchor": "QS08"
+          },
+          "es": {
+            "path": "quizzes/senior/README.es.md",
+            "blob": "b86197c66eb58905344943341b8539ab3e54cad7",
+            "anchor": "QS08"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QS09",
@@ -40801,7 +42637,41 @@
         "value": false
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/32"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/senior/README.md",
+            "blob": "ae4c08142b189d3e4b4c487e959d5e3803789430",
+            "anchor": "QS09"
+          },
+          "pt-BR": {
+            "path": "quizzes/senior/README.pt-BR.md",
+            "blob": "89bae4084b76c65e4712887325b8d7dd16fd5520",
+            "anchor": "QS09"
+          },
+          "es": {
+            "path": "quizzes/senior/README.es.md",
+            "blob": "b86197c66eb58905344943341b8539ab3e54cad7",
+            "anchor": "QS09"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QS10",
@@ -40826,7 +42696,41 @@
         "value": true
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/33"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/senior/README.md",
+            "blob": "ae4c08142b189d3e4b4c487e959d5e3803789430",
+            "anchor": "QS10"
+          },
+          "pt-BR": {
+            "path": "quizzes/senior/README.pt-BR.md",
+            "blob": "89bae4084b76c65e4712887325b8d7dd16fd5520",
+            "anchor": "QS10"
+          },
+          "es": {
+            "path": "quizzes/senior/README.es.md",
+            "blob": "b86197c66eb58905344943341b8539ab3e54cad7",
+            "anchor": "QS10"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QS11",
@@ -40854,7 +42758,41 @@
         "normalization": "exact"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/34"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/senior/README.md",
+            "blob": "ae4c08142b189d3e4b4c487e959d5e3803789430",
+            "anchor": "QS11"
+          },
+          "pt-BR": {
+            "path": "quizzes/senior/README.pt-BR.md",
+            "blob": "89bae4084b76c65e4712887325b8d7dd16fd5520",
+            "anchor": "QS11"
+          },
+          "es": {
+            "path": "quizzes/senior/README.es.md",
+            "blob": "b86197c66eb58905344943341b8539ab3e54cad7",
+            "anchor": "QS11"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "QS12",
@@ -40882,7 +42820,41 @@
         "normalization": "exact"
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/35"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "quizzes/senior/README.md",
+            "blob": "ae4c08142b189d3e4b4c487e959d5e3803789430",
+            "anchor": "QS12"
+          },
+          "pt-BR": {
+            "path": "quizzes/senior/README.pt-BR.md",
+            "blob": "89bae4084b76c65e4712887325b8d7dd16fd5520",
+            "anchor": "QS12"
+          },
+          "es": {
+            "path": "quizzes/senior/README.es.md",
+            "blob": "b86197c66eb58905344943341b8539ab3e54cad7",
+            "anchor": "QS12"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "typed answer matches format",
+          "localized question/options/answer/explanation projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "CJ01",
@@ -40965,6 +42937,41 @@
         },
         "advisory": "QA15-008",
         "fullRecordReview": "PENDING"
+      },
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/36"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "challenges/README.md",
+            "blob": "5d351d773d4e390b36868b4609bddaa6bb1bbb7c",
+            "anchor": "CJ01"
+          },
+          "pt-BR": {
+            "path": "challenges/README.pt-BR.md",
+            "blob": "fae4b99fe2f4d66afccd2cc2fa6e1cac39402a44",
+            "anchor": "CJ01"
+          },
+          "es": {
+            "path": "challenges/README.es.md",
+            "blob": "9b8f471b3ff5bf073e364780b201fb57a6b640d4",
+            "anchor": "CJ01"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "100-point rubric and critical veto",
+          "localized fixture/task/safety/solution/contrasts/repeat/deliverables projected",
+          "planned-native/documentary classification preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
       }
     },
     {
@@ -41038,7 +43045,42 @@
         "criticalSafetyDisqualifies": true
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/37"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "challenges/README.md",
+            "blob": "5d351d773d4e390b36868b4609bddaa6bb1bbb7c",
+            "anchor": "CJ02"
+          },
+          "pt-BR": {
+            "path": "challenges/README.pt-BR.md",
+            "blob": "fae4b99fe2f4d66afccd2cc2fa6e1cac39402a44",
+            "anchor": "CJ02"
+          },
+          "es": {
+            "path": "challenges/README.es.md",
+            "blob": "9b8f471b3ff5bf073e364780b201fb57a6b640d4",
+            "anchor": "CJ02"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "100-point rubric and critical veto",
+          "localized fixture/task/safety/solution/contrasts/repeat/deliverables projected",
+          "planned-native/documentary classification preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "CJ03",
@@ -41110,7 +43152,42 @@
         "criticalSafetyDisqualifies": true
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/38"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "challenges/README.md",
+            "blob": "5d351d773d4e390b36868b4609bddaa6bb1bbb7c",
+            "anchor": "CJ03"
+          },
+          "pt-BR": {
+            "path": "challenges/README.pt-BR.md",
+            "blob": "fae4b99fe2f4d66afccd2cc2fa6e1cac39402a44",
+            "anchor": "CJ03"
+          },
+          "es": {
+            "path": "challenges/README.es.md",
+            "blob": "9b8f471b3ff5bf073e364780b201fb57a6b640d4",
+            "anchor": "CJ03"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "100-point rubric and critical veto",
+          "localized fixture/task/safety/solution/contrasts/repeat/deliverables projected",
+          "planned-native/documentary classification preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "CJ04",
@@ -41183,7 +43260,42 @@
         "criticalSafetyDisqualifies": true
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/39"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "challenges/README.md",
+            "blob": "5d351d773d4e390b36868b4609bddaa6bb1bbb7c",
+            "anchor": "CJ04"
+          },
+          "pt-BR": {
+            "path": "challenges/README.pt-BR.md",
+            "blob": "fae4b99fe2f4d66afccd2cc2fa6e1cac39402a44",
+            "anchor": "CJ04"
+          },
+          "es": {
+            "path": "challenges/README.es.md",
+            "blob": "9b8f471b3ff5bf073e364780b201fb57a6b640d4",
+            "anchor": "CJ04"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "100-point rubric and critical veto",
+          "localized fixture/task/safety/solution/contrasts/repeat/deliverables projected",
+          "planned-native/documentary classification preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "CM01",
@@ -41266,6 +43378,41 @@
         },
         "advisory": "QA15-008",
         "fullRecordReview": "PENDING"
+      },
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/40"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "challenges/README.md",
+            "blob": "5d351d773d4e390b36868b4609bddaa6bb1bbb7c",
+            "anchor": "CM01"
+          },
+          "pt-BR": {
+            "path": "challenges/README.pt-BR.md",
+            "blob": "fae4b99fe2f4d66afccd2cc2fa6e1cac39402a44",
+            "anchor": "CM01"
+          },
+          "es": {
+            "path": "challenges/README.es.md",
+            "blob": "9b8f471b3ff5bf073e364780b201fb57a6b640d4",
+            "anchor": "CM01"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "100-point rubric and critical veto",
+          "localized fixture/task/safety/solution/contrasts/repeat/deliverables projected",
+          "planned-native/documentary classification preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
       }
     },
     {
@@ -41339,7 +43486,42 @@
         "criticalSafetyDisqualifies": true
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/41"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "challenges/README.md",
+            "blob": "5d351d773d4e390b36868b4609bddaa6bb1bbb7c",
+            "anchor": "CM02"
+          },
+          "pt-BR": {
+            "path": "challenges/README.pt-BR.md",
+            "blob": "fae4b99fe2f4d66afccd2cc2fa6e1cac39402a44",
+            "anchor": "CM02"
+          },
+          "es": {
+            "path": "challenges/README.es.md",
+            "blob": "9b8f471b3ff5bf073e364780b201fb57a6b640d4",
+            "anchor": "CM02"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "100-point rubric and critical veto",
+          "localized fixture/task/safety/solution/contrasts/repeat/deliverables projected",
+          "planned-native/documentary classification preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "CM03",
@@ -41412,7 +43594,42 @@
         "criticalSafetyDisqualifies": true
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/42"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "challenges/README.md",
+            "blob": "5d351d773d4e390b36868b4609bddaa6bb1bbb7c",
+            "anchor": "CM03"
+          },
+          "pt-BR": {
+            "path": "challenges/README.pt-BR.md",
+            "blob": "fae4b99fe2f4d66afccd2cc2fa6e1cac39402a44",
+            "anchor": "CM03"
+          },
+          "es": {
+            "path": "challenges/README.es.md",
+            "blob": "9b8f471b3ff5bf073e364780b201fb57a6b640d4",
+            "anchor": "CM03"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "100-point rubric and critical veto",
+          "localized fixture/task/safety/solution/contrasts/repeat/deliverables projected",
+          "planned-native/documentary classification preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "CM04",
@@ -41485,7 +43702,42 @@
         "criticalSafetyDisqualifies": true
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/43"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "challenges/README.md",
+            "blob": "5d351d773d4e390b36868b4609bddaa6bb1bbb7c",
+            "anchor": "CM04"
+          },
+          "pt-BR": {
+            "path": "challenges/README.pt-BR.md",
+            "blob": "fae4b99fe2f4d66afccd2cc2fa6e1cac39402a44",
+            "anchor": "CM04"
+          },
+          "es": {
+            "path": "challenges/README.es.md",
+            "blob": "9b8f471b3ff5bf073e364780b201fb57a6b640d4",
+            "anchor": "CM04"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "100-point rubric and critical veto",
+          "localized fixture/task/safety/solution/contrasts/repeat/deliverables projected",
+          "planned-native/documentary classification preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "CS01",
@@ -41557,7 +43809,42 @@
         "criticalSafetyDisqualifies": true
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/44"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "challenges/README.md",
+            "blob": "5d351d773d4e390b36868b4609bddaa6bb1bbb7c",
+            "anchor": "CS01"
+          },
+          "pt-BR": {
+            "path": "challenges/README.pt-BR.md",
+            "blob": "fae4b99fe2f4d66afccd2cc2fa6e1cac39402a44",
+            "anchor": "CS01"
+          },
+          "es": {
+            "path": "challenges/README.es.md",
+            "blob": "9b8f471b3ff5bf073e364780b201fb57a6b640d4",
+            "anchor": "CS01"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "100-point rubric and critical veto",
+          "localized fixture/task/safety/solution/contrasts/repeat/deliverables projected",
+          "planned-native/documentary classification preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "CS02",
@@ -41630,7 +43917,42 @@
         "criticalSafetyDisqualifies": true
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/45"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "challenges/README.md",
+            "blob": "5d351d773d4e390b36868b4609bddaa6bb1bbb7c",
+            "anchor": "CS02"
+          },
+          "pt-BR": {
+            "path": "challenges/README.pt-BR.md",
+            "blob": "fae4b99fe2f4d66afccd2cc2fa6e1cac39402a44",
+            "anchor": "CS02"
+          },
+          "es": {
+            "path": "challenges/README.es.md",
+            "blob": "9b8f471b3ff5bf073e364780b201fb57a6b640d4",
+            "anchor": "CS02"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "100-point rubric and critical veto",
+          "localized fixture/task/safety/solution/contrasts/repeat/deliverables projected",
+          "planned-native/documentary classification preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "CS03",
@@ -41703,7 +44025,42 @@
         "criticalSafetyDisqualifies": true
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/46"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "challenges/README.md",
+            "blob": "5d351d773d4e390b36868b4609bddaa6bb1bbb7c",
+            "anchor": "CS03"
+          },
+          "pt-BR": {
+            "path": "challenges/README.pt-BR.md",
+            "blob": "fae4b99fe2f4d66afccd2cc2fa6e1cac39402a44",
+            "anchor": "CS03"
+          },
+          "es": {
+            "path": "challenges/README.es.md",
+            "blob": "9b8f471b3ff5bf073e364780b201fb57a6b640d4",
+            "anchor": "CS03"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "100-point rubric and critical veto",
+          "localized fixture/task/safety/solution/contrasts/repeat/deliverables projected",
+          "planned-native/documentary classification preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "CS04",
@@ -41776,7 +44133,42 @@
         "criticalSafetyDisqualifies": true
       },
       "reviewStatus": "PENDING",
-      "initialReview": "NOT_SEMANTICALLY_REVIEWED"
+      "initialReview": "NOT_SEMANTICALLY_REVIEWED",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/assessment-catalog.json",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "jsonPointer": "/records/47"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "challenges/README.md",
+            "blob": "5d351d773d4e390b36868b4609bddaa6bb1bbb7c",
+            "anchor": "CS04"
+          },
+          "pt-BR": {
+            "path": "challenges/README.pt-BR.md",
+            "blob": "fae4b99fe2f4d66afccd2cc2fa6e1cac39402a44",
+            "anchor": "CS04"
+          },
+          "es": {
+            "path": "challenges/README.es.md",
+            "blob": "9b8f471b3ff5bf073e364780b201fb57a6b640d4",
+            "anchor": "CS04"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "100-point rubric and critical veto",
+          "localized fixture/task/safety/solution/contrasts/repeat/deliverables projected",
+          "planned-native/documentary classification preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "TJ01",
@@ -41798,7 +44190,42 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/interview-catalog.json",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "jsonPointer": "/records/0"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/questions/README.md",
+            "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+            "anchor": "TJ01"
+          },
+          "pt-BR": {
+            "path": "interviews/questions/README.pt-BR.md",
+            "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+            "anchor": "TJ01"
+          },
+          "es": {
+            "path": "interviews/questions/README.es.md",
+            "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+            "anchor": "TJ01"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "C/J/V/S anchors",
+          "localized question/model answer/errors/follow-up projected",
+          "manual/documentary limits preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "TJ02",
@@ -41820,7 +44247,42 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/interview-catalog.json",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "jsonPointer": "/records/1"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/questions/README.md",
+            "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+            "anchor": "TJ02"
+          },
+          "pt-BR": {
+            "path": "interviews/questions/README.pt-BR.md",
+            "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+            "anchor": "TJ02"
+          },
+          "es": {
+            "path": "interviews/questions/README.es.md",
+            "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+            "anchor": "TJ02"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "C/J/V/S anchors",
+          "localized question/model answer/errors/follow-up projected",
+          "manual/documentary limits preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "TJ03",
@@ -41842,7 +44304,42 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/interview-catalog.json",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "jsonPointer": "/records/2"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/questions/README.md",
+            "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+            "anchor": "TJ03"
+          },
+          "pt-BR": {
+            "path": "interviews/questions/README.pt-BR.md",
+            "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+            "anchor": "TJ03"
+          },
+          "es": {
+            "path": "interviews/questions/README.es.md",
+            "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+            "anchor": "TJ03"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "C/J/V/S anchors",
+          "localized question/model answer/errors/follow-up projected",
+          "manual/documentary limits preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "TJ04",
@@ -41865,7 +44362,42 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/interview-catalog.json",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "jsonPointer": "/records/3"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/questions/README.md",
+            "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+            "anchor": "TJ04"
+          },
+          "pt-BR": {
+            "path": "interviews/questions/README.pt-BR.md",
+            "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+            "anchor": "TJ04"
+          },
+          "es": {
+            "path": "interviews/questions/README.es.md",
+            "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+            "anchor": "TJ04"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "C/J/V/S anchors",
+          "localized question/model answer/errors/follow-up projected",
+          "manual/documentary limits preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "TJ05",
@@ -41897,6 +44429,41 @@
         },
         "advisory": "QA15-008",
         "fullRecordReview": "PENDING"
+      },
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/interview-catalog.json",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "jsonPointer": "/records/4"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/questions/README.md",
+            "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+            "anchor": "TJ05"
+          },
+          "pt-BR": {
+            "path": "interviews/questions/README.pt-BR.md",
+            "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+            "anchor": "TJ05"
+          },
+          "es": {
+            "path": "interviews/questions/README.es.md",
+            "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+            "anchor": "TJ05"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "C/J/V/S anchors",
+          "localized question/model answer/errors/follow-up projected",
+          "manual/documentary limits preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
       }
     },
     {
@@ -41919,7 +44486,42 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/interview-catalog.json",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "jsonPointer": "/records/5"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/questions/README.md",
+            "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+            "anchor": "TJ06"
+          },
+          "pt-BR": {
+            "path": "interviews/questions/README.pt-BR.md",
+            "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+            "anchor": "TJ06"
+          },
+          "es": {
+            "path": "interviews/questions/README.es.md",
+            "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+            "anchor": "TJ06"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "C/J/V/S anchors",
+          "localized question/model answer/errors/follow-up projected",
+          "manual/documentary limits preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "TJ07",
@@ -41941,7 +44543,42 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/interview-catalog.json",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "jsonPointer": "/records/6"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/questions/README.md",
+            "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+            "anchor": "TJ07"
+          },
+          "pt-BR": {
+            "path": "interviews/questions/README.pt-BR.md",
+            "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+            "anchor": "TJ07"
+          },
+          "es": {
+            "path": "interviews/questions/README.es.md",
+            "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+            "anchor": "TJ07"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "C/J/V/S anchors",
+          "localized question/model answer/errors/follow-up projected",
+          "manual/documentary limits preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "TJ08",
@@ -41964,7 +44601,42 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/interview-catalog.json",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "jsonPointer": "/records/7"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/questions/README.md",
+            "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+            "anchor": "TJ08"
+          },
+          "pt-BR": {
+            "path": "interviews/questions/README.pt-BR.md",
+            "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+            "anchor": "TJ08"
+          },
+          "es": {
+            "path": "interviews/questions/README.es.md",
+            "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+            "anchor": "TJ08"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "C/J/V/S anchors",
+          "localized question/model answer/errors/follow-up projected",
+          "manual/documentary limits preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "TM01",
@@ -41987,7 +44659,42 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/interview-catalog.json",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "jsonPointer": "/records/8"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/questions/README.md",
+            "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+            "anchor": "TM01"
+          },
+          "pt-BR": {
+            "path": "interviews/questions/README.pt-BR.md",
+            "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+            "anchor": "TM01"
+          },
+          "es": {
+            "path": "interviews/questions/README.es.md",
+            "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+            "anchor": "TM01"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "C/J/V/S anchors",
+          "localized question/model answer/errors/follow-up projected",
+          "manual/documentary limits preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "TM02",
@@ -42009,7 +44716,42 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/interview-catalog.json",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "jsonPointer": "/records/9"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/questions/README.md",
+            "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+            "anchor": "TM02"
+          },
+          "pt-BR": {
+            "path": "interviews/questions/README.pt-BR.md",
+            "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+            "anchor": "TM02"
+          },
+          "es": {
+            "path": "interviews/questions/README.es.md",
+            "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+            "anchor": "TM02"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "C/J/V/S anchors",
+          "localized question/model answer/errors/follow-up projected",
+          "manual/documentary limits preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "TM03",
@@ -42032,7 +44774,42 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/interview-catalog.json",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "jsonPointer": "/records/10"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/questions/README.md",
+            "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+            "anchor": "TM03"
+          },
+          "pt-BR": {
+            "path": "interviews/questions/README.pt-BR.md",
+            "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+            "anchor": "TM03"
+          },
+          "es": {
+            "path": "interviews/questions/README.es.md",
+            "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+            "anchor": "TM03"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "C/J/V/S anchors",
+          "localized question/model answer/errors/follow-up projected",
+          "manual/documentary limits preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "TM04",
@@ -42054,7 +44831,42 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/interview-catalog.json",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "jsonPointer": "/records/11"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/questions/README.md",
+            "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+            "anchor": "TM04"
+          },
+          "pt-BR": {
+            "path": "interviews/questions/README.pt-BR.md",
+            "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+            "anchor": "TM04"
+          },
+          "es": {
+            "path": "interviews/questions/README.es.md",
+            "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+            "anchor": "TM04"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "C/J/V/S anchors",
+          "localized question/model answer/errors/follow-up projected",
+          "manual/documentary limits preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "TM05",
@@ -42076,7 +44888,42 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/interview-catalog.json",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "jsonPointer": "/records/12"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/questions/README.md",
+            "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+            "anchor": "TM05"
+          },
+          "pt-BR": {
+            "path": "interviews/questions/README.pt-BR.md",
+            "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+            "anchor": "TM05"
+          },
+          "es": {
+            "path": "interviews/questions/README.es.md",
+            "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+            "anchor": "TM05"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "C/J/V/S anchors",
+          "localized question/model answer/errors/follow-up projected",
+          "manual/documentary limits preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "TM06",
@@ -42099,7 +44946,42 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/interview-catalog.json",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "jsonPointer": "/records/13"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/questions/README.md",
+            "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+            "anchor": "TM06"
+          },
+          "pt-BR": {
+            "path": "interviews/questions/README.pt-BR.md",
+            "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+            "anchor": "TM06"
+          },
+          "es": {
+            "path": "interviews/questions/README.es.md",
+            "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+            "anchor": "TM06"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "C/J/V/S anchors",
+          "localized question/model answer/errors/follow-up projected",
+          "manual/documentary limits preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "TM07",
@@ -42121,7 +45003,42 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/interview-catalog.json",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "jsonPointer": "/records/14"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/questions/README.md",
+            "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+            "anchor": "TM07"
+          },
+          "pt-BR": {
+            "path": "interviews/questions/README.pt-BR.md",
+            "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+            "anchor": "TM07"
+          },
+          "es": {
+            "path": "interviews/questions/README.es.md",
+            "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+            "anchor": "TM07"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "C/J/V/S anchors",
+          "localized question/model answer/errors/follow-up projected",
+          "manual/documentary limits preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "TM08",
@@ -42144,7 +45061,42 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/interview-catalog.json",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "jsonPointer": "/records/15"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/questions/README.md",
+            "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+            "anchor": "TM08"
+          },
+          "pt-BR": {
+            "path": "interviews/questions/README.pt-BR.md",
+            "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+            "anchor": "TM08"
+          },
+          "es": {
+            "path": "interviews/questions/README.es.md",
+            "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+            "anchor": "TM08"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "C/J/V/S anchors",
+          "localized question/model answer/errors/follow-up projected",
+          "manual/documentary limits preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "TS01",
@@ -42167,7 +45119,42 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/interview-catalog.json",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "jsonPointer": "/records/16"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/questions/README.md",
+            "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+            "anchor": "TS01"
+          },
+          "pt-BR": {
+            "path": "interviews/questions/README.pt-BR.md",
+            "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+            "anchor": "TS01"
+          },
+          "es": {
+            "path": "interviews/questions/README.es.md",
+            "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+            "anchor": "TS01"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "C/J/V/S anchors",
+          "localized question/model answer/errors/follow-up projected",
+          "manual/documentary limits preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "TS02",
@@ -42189,7 +45176,42 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/interview-catalog.json",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "jsonPointer": "/records/17"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/questions/README.md",
+            "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+            "anchor": "TS02"
+          },
+          "pt-BR": {
+            "path": "interviews/questions/README.pt-BR.md",
+            "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+            "anchor": "TS02"
+          },
+          "es": {
+            "path": "interviews/questions/README.es.md",
+            "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+            "anchor": "TS02"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "C/J/V/S anchors",
+          "localized question/model answer/errors/follow-up projected",
+          "manual/documentary limits preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "TS03",
@@ -42211,7 +45233,42 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/interview-catalog.json",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "jsonPointer": "/records/18"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/questions/README.md",
+            "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+            "anchor": "TS03"
+          },
+          "pt-BR": {
+            "path": "interviews/questions/README.pt-BR.md",
+            "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+            "anchor": "TS03"
+          },
+          "es": {
+            "path": "interviews/questions/README.es.md",
+            "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+            "anchor": "TS03"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "C/J/V/S anchors",
+          "localized question/model answer/errors/follow-up projected",
+          "manual/documentary limits preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "TS04",
@@ -42233,7 +45290,42 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/interview-catalog.json",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "jsonPointer": "/records/19"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/questions/README.md",
+            "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+            "anchor": "TS04"
+          },
+          "pt-BR": {
+            "path": "interviews/questions/README.pt-BR.md",
+            "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+            "anchor": "TS04"
+          },
+          "es": {
+            "path": "interviews/questions/README.es.md",
+            "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+            "anchor": "TS04"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "C/J/V/S anchors",
+          "localized question/model answer/errors/follow-up projected",
+          "manual/documentary limits preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "TS05",
@@ -42256,7 +45348,42 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/interview-catalog.json",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "jsonPointer": "/records/20"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/questions/README.md",
+            "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+            "anchor": "TS05"
+          },
+          "pt-BR": {
+            "path": "interviews/questions/README.pt-BR.md",
+            "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+            "anchor": "TS05"
+          },
+          "es": {
+            "path": "interviews/questions/README.es.md",
+            "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+            "anchor": "TS05"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "C/J/V/S anchors",
+          "localized question/model answer/errors/follow-up projected",
+          "manual/documentary limits preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "TS06",
@@ -42279,7 +45406,42 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/interview-catalog.json",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "jsonPointer": "/records/21"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/questions/README.md",
+            "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+            "anchor": "TS06"
+          },
+          "pt-BR": {
+            "path": "interviews/questions/README.pt-BR.md",
+            "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+            "anchor": "TS06"
+          },
+          "es": {
+            "path": "interviews/questions/README.es.md",
+            "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+            "anchor": "TS06"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "C/J/V/S anchors",
+          "localized question/model answer/errors/follow-up projected",
+          "manual/documentary limits preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "TS07",
@@ -42302,7 +45464,42 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/interview-catalog.json",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "jsonPointer": "/records/22"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/questions/README.md",
+            "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+            "anchor": "TS07"
+          },
+          "pt-BR": {
+            "path": "interviews/questions/README.pt-BR.md",
+            "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+            "anchor": "TS07"
+          },
+          "es": {
+            "path": "interviews/questions/README.es.md",
+            "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+            "anchor": "TS07"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "C/J/V/S anchors",
+          "localized question/model answer/errors/follow-up projected",
+          "manual/documentary limits preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "TS08",
@@ -42326,7 +45523,42 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/interview-catalog.json",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "jsonPointer": "/records/23"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/questions/README.md",
+            "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+            "anchor": "TS08"
+          },
+          "pt-BR": {
+            "path": "interviews/questions/README.pt-BR.md",
+            "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+            "anchor": "TS08"
+          },
+          "es": {
+            "path": "interviews/questions/README.es.md",
+            "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+            "anchor": "TS08"
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "C/J/V/S anchors",
+          "localized question/model answer/errors/follow-up projected",
+          "manual/documentary limits preserved"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "MI-J01",
@@ -42378,7 +45610,53 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/mock-catalog.json",
+          "blob": "617b883336ed645dfdbaaee1564a1962e23e6ebc",
+          "jsonPointer": "/records/0"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/mocks/junior/README.md",
+            "blob": "9a07b12f5eb15415e018cddc2eb3c0ce7441490d",
+            "anchor": [
+              "MI-J01-R1",
+              "MI-J01-R2",
+              "MI-J01-R3"
+            ]
+          },
+          "pt-BR": {
+            "path": "interviews/mocks/junior/README.pt-BR.md",
+            "blob": "443f4ce59bf1c8106114a93d978fd83e079c3c9a",
+            "anchor": [
+              "MI-J01-R1",
+              "MI-J01-R2",
+              "MI-J01-R3"
+            ]
+          },
+          "es": {
+            "path": "interviews/mocks/junior/README.es.md",
+            "blob": "39f824a2ae300cc8d3f9474ca6243482f992b7e2",
+            "anchor": [
+              "MI-J01-R1",
+              "MI-J01-R2",
+              "MI-J01-R3"
+            ]
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "three rounds and exact agenda total",
+          "C/J/V/S anchors and manual/documentary limits projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "MI-M01",
@@ -42431,7 +45709,53 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/mock-catalog.json",
+          "blob": "617b883336ed645dfdbaaee1564a1962e23e6ebc",
+          "jsonPointer": "/records/1"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/mocks/mid/README.md",
+            "blob": "2b0542716c06670ca31f3932c4d296df059bb91c",
+            "anchor": [
+              "MI-M01-R1",
+              "MI-M01-R2",
+              "MI-M01-R3"
+            ]
+          },
+          "pt-BR": {
+            "path": "interviews/mocks/mid/README.pt-BR.md",
+            "blob": "839fe37be3a0a26eca2848bc3eaa58900c7dfd07",
+            "anchor": [
+              "MI-M01-R1",
+              "MI-M01-R2",
+              "MI-M01-R3"
+            ]
+          },
+          "es": {
+            "path": "interviews/mocks/mid/README.es.md",
+            "blob": "c88974b4fb2e1279b223d7422cb83ea1654030b0",
+            "anchor": [
+              "MI-M01-R1",
+              "MI-M01-R2",
+              "MI-M01-R3"
+            ]
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "three rounds and exact agenda total",
+          "C/J/V/S anchors and manual/documentary limits projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     },
     {
       "id": "MI-S01",
@@ -42486,7 +45810,53 @@
       "evidence": "documentary",
       "verified": false,
       "nativeCredit": false,
-      "reviewStatus": "PENDING"
+      "reviewStatus": "PENDING",
+      "checkpoint7": {
+        "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+        "canonical": {
+          "path": "curriculum/mock-catalog.json",
+          "blob": "617b883336ed645dfdbaaee1564a1962e23e6ebc",
+          "jsonPointer": "/records/2"
+        },
+        "projectionLocators": {
+          "en": {
+            "path": "interviews/mocks/senior/README.md",
+            "blob": "9e77da061cab14a4313112a367379ebdd2648164",
+            "anchor": [
+              "MI-S01-R1",
+              "MI-S01-R2",
+              "MI-S01-R3"
+            ]
+          },
+          "pt-BR": {
+            "path": "interviews/mocks/senior/README.pt-BR.md",
+            "blob": "cd8425bdd497634cdf8f33c46216ad894b19bcb9",
+            "anchor": [
+              "MI-S01-R1",
+              "MI-S01-R2",
+              "MI-S01-R3"
+            ]
+          },
+          "es": {
+            "path": "interviews/mocks/senior/README.es.md",
+            "blob": "d23306bae8cb36164eaed41492d7b9794a92ba9e",
+            "anchor": [
+              "MI-S01-R1",
+              "MI-S01-R2",
+              "MI-S01-R3"
+            ]
+          }
+        },
+        "fullProjectionExactAllLocales": true,
+        "sourceOwnershipAndPathsMatched": true,
+        "sourceIdsExist": true,
+        "checks": [
+          "three rounds and exact agenda total",
+          "C/J/V/S anchors and manual/documentary limits projected"
+        ],
+        "finalSemanticDisposition": "PENDING",
+        "nativeCreditGranted": false
+      }
     }
   ],
   "projects": [
@@ -45940,5 +49310,152 @@
     },
     "gate": "HOLD_PARTIAL_COVERAGE",
     "noNewNativeCredit": true
+  },
+  "checkpoint7": {
+    "date": "2026-12-12",
+    "sourceRevision": "4c21445b22972a85c5da9f4e1d7059d6d495df6c",
+    "sourceTree": "245d7a6ebc43a9babd5d4159943f6159972034a4",
+    "sourceParent": "2e10cd0367c44085e6ac91b526e568e4176688e6",
+    "priorMatrixBlob": "fb799780d610509bc426b8af0b4ef5c79d1363dd",
+    "priorCoverage": {
+      "entryRows": 88,
+      "localeRows": 264,
+      "fullTextEntries": 67,
+      "fullTextFiles": 201,
+      "unreadFiles": 63,
+      "finalSemanticAccepted": 0,
+      "commandIntents": 120,
+      "variants": 720,
+      "assessmentRecords": 75,
+      "quizPromptAnswerRead": 12,
+      "projectEntries": 8,
+      "commandCatalogInitialIntentRead": 2,
+      "commandCatalogInitialVariantRead": 12,
+      "allOtherRecordReviewPending": true,
+      "fullProjectionComparedEntries": 14,
+      "fullProjectionComparedFiles": 42,
+      "fullTextReadOrComparedEntries": 81,
+      "fullTextReadOrComparedFiles": 243,
+      "notReadOrComparedEntries": 7,
+      "notReadOrComparedFiles": 21,
+      "notFullTextReadFiles": 63,
+      "commandIntentsNominallyCompared": 120,
+      "commandVariantsNominallyCompared": 720,
+      "commandProjectionFilesCompared": 42,
+      "commandNativeHistoricalAdjudicationFieldsMatched": 24,
+      "commandFinalSemanticAccepted": 0
+    },
+    "baseline": "5efb1615bc86330c8740594371e025d20c4ded6d",
+    "baselineTree": "2fe58829b13568bf1771e3ca72e6ddbe78633203",
+    "baselineSignature": "verified/valid",
+    "ruleset": {
+      "id": 28407104,
+      "enforcement": "active",
+      "bypassActors": 0,
+      "currentUserCanBypass": "never",
+      "allowedMergeMethods": [
+        "squash"
+      ]
+    },
+    "specifications": {
+      "en": "86190cb9b1d89a74411a1a9f656c34cf0483d0d5",
+      "pt-BR": "a67be47ad9096c1abc39f626f76d4a3b27e467d4",
+      "es": "946145e0d14985b765f4de68d28ca8208c4c5c21"
+    },
+    "method": "Read-only reconstruction in JavaScript from inspected pinned renderer rules and canonical sources; compared exact text of all 24 M09 pages, including previously read junior quiz triad; no repository validators, tests, examples, or native execution. Canonical English prompt/answer/solution summaries and selected risk contexts reviewed; not independent full semantic review of all localized text or individual source claim adjudication.",
+    "catalogs": {
+      "assessment": {
+        "path": "curriculum/assessment-catalog.json",
+        "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+        "renderer": "scripts/render_assessments.py",
+        "rendererBlob": "e20f606c372878fd864ff85ea71c6135afbbf4a7"
+      },
+      "interview": {
+        "path": "curriculum/interview-catalog.json",
+        "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+        "renderer": "scripts/render_interviews.py",
+        "rendererBlob": "ca7c372c58ef2b67e7f54c0aa268bd36376fecd9"
+      },
+      "mock": {
+        "path": "curriculum/mock-catalog.json",
+        "blob": "617b883336ed645dfdbaaee1564a1962e23e6ebc",
+        "renderer": "scripts/render_mocks.py",
+        "rendererBlob": "493e77b18a5f9f1b26557945d9d846d2e9538ad5"
+      }
+    },
+    "projectionCoverage": {
+      "files": 24,
+      "exact": 24,
+      "newlyComparedFiles": 21,
+      "newlyComparedTriads": 7,
+      "priorReadFilesRecompared": 3,
+      "localLinkOccurrences": 681
+    },
+    "recordCoverage": {
+      "total": 75,
+      "unique": 75,
+      "ledgerBindingsMatched": 75,
+      "sourceIdOccurrences": 173,
+      "uniqueSourceIds": 61,
+      "localizedSourceOccurrences": 519,
+      "missingSourceTargets": 0,
+      "quiz": {
+        "total": 36,
+        "choice": 24,
+        "boolean": 6,
+        "text": 6,
+        "typedAnswerMatches": 36,
+        "bySeniority": [
+          12,
+          12,
+          12
+        ]
+      },
+      "challenge": {
+        "total": 12,
+        "bySeniority": [
+          4,
+          4,
+          4
+        ],
+        "rubric100AndCriticalVeto": 12,
+        "plannedNativeSlots": 18,
+        "documentarySlots": 54,
+        "nativeCredit": 0
+      },
+      "technical": {
+        "total": 24,
+        "bySeniority": [
+          8,
+          8,
+          8
+        ],
+        "fourAnchors": 24
+      },
+      "mock": {
+        "total": 3,
+        "rounds": 9,
+        "agendaMinutes": [
+          30,
+          45,
+          60
+        ],
+        "matchingAgendaTotals": 3,
+        "fourAnchorsPerRound": 9
+      },
+      "technicalAndMockManualDocumentaryUnverifiedZeroCredit": 27,
+      "finalSemanticAccepted": 0
+    },
+    "curriculumShaModesMatched": 264,
+    "findings": {
+      "total": 11,
+      "major": 1,
+      "minor": 10,
+      "newConfirmed": 0,
+      "classificationCorrection": "QA15-008 already MAJOR in prior matrix; no severity changed.",
+      "preserved": "QA15-001–011, four OBS and CI-06.03; CJ01/CM01/TJ05 remain advisory under QA15-008, not established as additional direct expansion defects."
+    },
+    "limitations": "No independent full semantic review of M08/M09 localized projections; 75 assessments, 120 intents/720 variants, 88 entry final dispositions, eight project final dispositions and per-claim source/native evidence association remain pending. Historic logs not reread, no execution or new credit. No Gate B PASS, no 15C.",
+    "gate": "HOLD_PARTIAL_COVERAGE"
   }
 }
