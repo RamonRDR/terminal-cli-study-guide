@@ -191,6 +191,13 @@ def check_catalog(catalog, schema, manifest, specs):
         visited.add(key)
     for key in published:
         visit(key)
+    # Publication and acyclicity do not imply curricular order.
+    earlier = set()
+    for module in manifest["modules"]:
+        for entry in module["entries"]:
+            require(set(entry["prerequisites"]) <= earlier,
+                    "forward prerequisite: " + entry["id"])
+            earlier.add(entry["id"])
     for locale in LOCALES:
         for record, row in zip(records, inventory_from_spec(specs[locale])):
             rid, refs, columns = row

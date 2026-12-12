@@ -182,18 +182,38 @@ class AssessmentTests(unittest.TestCase):
             self.validate(data)
 
     def test_manifest_status_path_reference(self):
-        for mutate in (
-            lambda m: m["modules"][9]["entries"][0].__setitem__("status", "planned"),
-            lambda m: m["modules"][9]["entries"][0]["localizedPaths"].__setitem__("es", "../escape.md"),
-            lambda m: m["modules"][9]["entries"][0]["localizedPaths"].__setitem__("es", "quizzes/junior/README.md"),
-            lambda m: m["modules"][9]["entries"][0].__setitem__("prerequisites", ["m09.mock-senior"]),
-            lambda m: m["modules"][9]["entries"][0].__setitem__("prerequisites", ["m09.quiz-junior"]),
-            lambda m: m.__setitem__("schemaVersion", "1.0.0"),
+        # Keep the six historical mutations and distinguish the actual rejection.
+        for name, mutate, reason in (
+            ("unpublished", lambda m: m["modules"][9]["entries"][0].__setitem__(
+                "status", "planned"), "publication inventory"),
+            ("escape", lambda m: m["modules"][9]["entries"][0]["localizedPaths"].__setitem__(
+                "es", "../escape.md"), "reserved path drift"),
+            ("collision", lambda m: m["modules"][9]["entries"][0]["localizedPaths"].__setitem__(
+                "es", "quizzes/junior/README.md"), "path collision"),
+            ("published forward", lambda m: m["modules"][9]["entries"][0].__setitem__(
+                "prerequisites", ["m09.mock-senior"]), "forward prerequisite: m09.quiz-junior"),
+            ("self cycle", lambda m: m["modules"][9]["entries"][0].__setitem__(
+                "prerequisites", ["m09.quiz-junior"]), "prerequisite cycle"),
+            ("version", lambda m: m.__setitem__("schemaVersion", "1.0.0"), "manifest contract"),
+            ("unknown", lambda m: m["modules"][9]["entries"][0].__setitem__(
+                "prerequisites", ["m09.nonexistent"]), "unpublished prerequisite"),
+            ("two-node cycle", lambda m: m["modules"][9]["entries"][0].__setitem__(
+                "prerequisites", ["m09.mock-junior"]), "prerequisite cycle"),
+            ("cross-module forward", lambda m: m["modules"][8]["entries"][0].__setitem__(
+                "prerequisites", ["m09.mock-senior"]), "forward prerequisite: m08.command-discovery"),
         ):
             manifest = copy.deepcopy(self.manifest)
             mutate(manifest)
-            with self.subTest(mutate=mutate), self.assertRaises(ValueError):
+            self.assertNotEqual(manifest, self.manifest)
+            with self.subTest(case=name), self.assertRaisesRegex(ValueError, reason):
                 self.validate(manifest=manifest)
+
+        # The real manifest and an earlier published edge must still pass.
+        self.validate()
+        earlier = copy.deepcopy(self.manifest)
+        earlier["modules"][9]["entries"][1]["prerequisites"] = ["m09.quiz-junior"]
+        self.assertNotEqual(earlier, self.manifest)
+        self.validate(manifest=earlier)
 
     def test_schema_keyword_fail_closed(self):
         for node in ({"type": "integer", "unexpected": True},
