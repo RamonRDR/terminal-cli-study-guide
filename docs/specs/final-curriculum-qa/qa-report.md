@@ -166,3 +166,43 @@ Line 19 explicitly requires verified noninteractive CMD as in PATH lab; line 25 
 Oracle / Oráculo: m03.path-variable Examples lines 27/31; docs/specs/environment-configuration/README.md:9,52 (FMA-15); no historical defect reopened.
 
 OBS-07.01/08.01 and OBS-12.01 historical nonblocking status confirmed in roadmap, content disposition pending; OBS-13.01 pending. CI-06.03 retained as authorized limitation. No historical findings reopened. 120/720 command and 75 assessment records and eight project dimensions remain pending, with initial reads unchanged. Gate B HOLD; no 15C authorization.
+
+## Checkpoint 4 · cumulative continuation
+
+HEAD `53738307a0dd3cfb1965a5eda3fdbec7a80485cc` · Tree `14bdaf3edd96d7bd86f429cfaecdd5265824f30c` · Prior matrix `662313eccd1f1108016dbeacbab48da7dc67b72c` · 2026-12-12 · Gate B HOLD.
+
+51 previously unread files (17 triads) inspected; 180/264 files, 60/88 triads (68.18%); M00–M06 full textual coverage, not final semantic approval. 84 files/28 triads remain. All 264 curriculum path/blob/modes match signed baseline. Representative M05 S1–S5 and M06 S1–S4 source locators recorded; 30/30, 68 invocations, six probes, S4 6/6; 24/24, 60 invocations, six probes respectively are historical, not rerun. Scheduling stays documentary; optional GUI/Git/runtime examples not promoted. Full per-claim association and exhaustive links remain pending.
+
+| Module | IDs read | Files read | Pending files |
+| --- | ---: | ---: | ---: |
+| M00 | 8/8 | 24/24 | 0 |
+| M01 | 8/8 | 24/24 | 0 |
+| M02 | 7/7 | 21/21 | 0 |
+| M03 | 7/7 | 21/21 | 0 |
+| M04 | 9/9 | 27/27 | 0 |
+| M05 | 10/10 | 30/30 | 0 |
+| M06 | 9/9 | 27/27 | 0 |
+| M07 | 1/8 | 3/24 | 21 |
+| M08 | 0/14 | 0/42 | 42 |
+| M09 | 1/8 | 3/24 | 21 |
+| Total | 60/88 | 180/264 | 84 |
+
+### New finding
+
+**QA15-008 · MAJOR · R2/R3 · CMD status**
+
+CMD examples expand %ERRORLEVEL% immediately but neither require its environment variable to be absent nor specify enabled command extensions. In an otherwise trusted disposable child inheriting ERRORLEVEL, displayed status can be unrelated to the command result. Establish dynamic status prerequisites before the observed operation or use a verified status mechanism that distinguishes success/failure; do not print previous inherited values. Separate authorization: clarify/reset the named marker only in disposable CMD before the tested operation, require verified extensions; add focused positive/negative regression only if approved. Check same pattern elsewhere before consolidating scope, no historical finding reopened.
+
+- `modules/m06/tool-discovery/README.md:32–34` · `21b67be3377aa8e347ec2c974f8efe4498eaa5f2`
+- `modules/m06/tool-discovery/README.pt-BR.md:32–34` · `3fa8c735fb47289e418cd3a39081268591ff0ba8`
+- `modules/m06/tool-discovery/README.es.md:32–34` · `db8118bff51026813c0cab249be476f458335ee3`
+- `modules/m06/workspace-layout/README.md:34–36` · `50ffcca5985d7fb1b94e4f8a5dbf8e9e1664932b`
+- `modules/m06/workspace-layout/README.pt-BR.md:34–36` · `f0fc8019a54785d50af6860b8522516f21c64f37`
+- `modules/m06/workspace-layout/README.es.md:34–36` · `e323c49a91993519b2a941bc642d86c48bfe25a9`
+- `modules/m06/reproducibility/README.md:30–30` · `7441e5e7dbce82d6fd81a738a824edf9f262e4bf`
+- `modules/m06/reproducibility/README.pt-BR.md:30–30` · `52f79f6139377e786f8cfb27770059e5ea7251aa`
+- `modules/m06/reproducibility/README.es.md:30–30` · `c91de366ec6b63663d263a081ff0a477f9867193`
+
+Oracle / Oráculo: Microsoft Learn if documentation, https://learn.microsoft.com/windows-server/administration/windows-commands/if (command extensions and ERRORLEVEL shadowing); m03.environment Examples line 19 (child inherits environment); m05.error-handling Examples lines 40–42 (clears ERRORLEVEL before call). Source inspection only, no native reproduction.
+
+Historical observations reconciled, retained open for separately approved consolidation: OBS-07.01 (7416346426), five confirmed M05 triads with future wording; OBS-08.01 (7427145409), six M06 triads, QA15-002 is local-app subset; OBS-12.01 (7637830586), TM07 Portuguese gender agreement, canonical record 14, projection line 351; OBS-13.01 (7643751257), MI-S01-R3 two successful runners versus completed, canonical record 2 round 2, three projections line 63. Exact paths/blobs/locators and minimal scope in ledger. Targeted M09 reads do not count as full reads. No reopening historical findings. CI-06.03 retained. Remaining 120/720 commands, 75 assessments, eight projects and pending semantic dimensions unchanged; Gate B HOLD, no 15C.

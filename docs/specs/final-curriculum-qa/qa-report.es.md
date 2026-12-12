@@ -166,3 +166,43 @@ Línea 19 exige CMD no interactivo comprobado como laboratorio PATH; línea 25 p
 Oracle / Oráculo: m03.path-variable Examples lines 27/31; docs/specs/environment-configuration/README.md:9,52 (FMA-15); no historical defect reopened.
 
 Estado histórico no bloqueante OBS-07.01/08.01 y OBS-12.01 confirmado en roadmap, disposición de contenido pendiente; OBS-13.01 pendiente. CI-06.03 conservada como limitación autorizada. Ningún hallazgo histórico reabierto. Siguen pendientes 120/720 comandos, 75 evaluaciones y dimensiones de ocho proyectos, con lecturas iniciales intactas. Gate B HOLD; sin autorización 15C.
+
+## Checkpoint 4 · continuación acumulativa
+
+HEAD `53738307a0dd3cfb1965a5eda3fdbec7a80485cc` · Tree `14bdaf3edd96d7bd86f429cfaecdd5265824f30c` · Prior matrix `662313eccd1f1108016dbeacbab48da7dc67b72c` · 2026-12-12 · Gate B HOLD.
+
+51 archivos antes no leídos (17 tríos) inspeccionados; 180/264 archivos, 60/88 tríos (68,18%); M00–M06 cobertura textual completa, no aceptación semántica final. Restan 84 archivos/28 tríos. Todos los 264 caminos/blob/modos curriculares coinciden con baseline firmada. Localizadores representativos M05 S1–S5 y M06 S1–S4 registrados; 30/30, 68 invocaciones, seis sondas, S4 6/6; 24/24, 60 invocaciones, seis sondas respectivamente son históricos, no reejecutados. Programación documental; GUI/Git/runtimes opcionales sin promoción. Asociación por afirmación y enlaces exhaustivos pendientes.
+
+| Module | IDs read | Files read | Pending files |
+| --- | ---: | ---: | ---: |
+| M00 | 8/8 | 24/24 | 0 |
+| M01 | 8/8 | 24/24 | 0 |
+| M02 | 7/7 | 21/21 | 0 |
+| M03 | 7/7 | 21/21 | 0 |
+| M04 | 9/9 | 27/27 | 0 |
+| M05 | 10/10 | 30/30 | 0 |
+| M06 | 9/9 | 27/27 | 0 |
+| M07 | 1/8 | 3/24 | 21 |
+| M08 | 0/14 | 0/42 | 42 |
+| M09 | 1/8 | 3/24 | 21 |
+| Total | 60/88 | 180/264 | 84 |
+
+### Nuevo hallazgo
+
+**QA15-008 · MAJOR · R2/R3 · CMD status**
+
+Ejemplos CMD expanden %ERRORLEVEL% inmediatamente, pero no exigen ausencia de variable homónima ni extensiones habilitadas. En hijo desechable confiable que herede ERRORLEVEL, el estado mostrado puede no corresponder al comando. Establecer precondiciones del estado dinámico antes de operación observada o usar mecanismo verificado que discrimine éxito/fallo; no mostrar valores heredados previos. Autorización separada: aclarar/limpiar solo marcador nombrado en CMD desechable antes de operación, exigir extensiones verificadas; regresión positiva/negativa enfocada solo si aprobada. Comprobar patrón en otros lugares antes de consolidar alcance, sin reabrir hallazgo histórico.
+
+- `modules/m06/tool-discovery/README.md:32–34` · `21b67be3377aa8e347ec2c974f8efe4498eaa5f2`
+- `modules/m06/tool-discovery/README.pt-BR.md:32–34` · `3fa8c735fb47289e418cd3a39081268591ff0ba8`
+- `modules/m06/tool-discovery/README.es.md:32–34` · `db8118bff51026813c0cab249be476f458335ee3`
+- `modules/m06/workspace-layout/README.md:34–36` · `50ffcca5985d7fb1b94e4f8a5dbf8e9e1664932b`
+- `modules/m06/workspace-layout/README.pt-BR.md:34–36` · `f0fc8019a54785d50af6860b8522516f21c64f37`
+- `modules/m06/workspace-layout/README.es.md:34–36` · `e323c49a91993519b2a941bc642d86c48bfe25a9`
+- `modules/m06/reproducibility/README.md:30–30` · `7441e5e7dbce82d6fd81a738a824edf9f262e4bf`
+- `modules/m06/reproducibility/README.pt-BR.md:30–30` · `52f79f6139377e786f8cfb27770059e5ea7251aa`
+- `modules/m06/reproducibility/README.es.md:30–30` · `c91de366ec6b63663d263a081ff0a477f9867193`
+
+Oracle / Oráculo: Microsoft Learn if documentation, https://learn.microsoft.com/windows-server/administration/windows-commands/if (command extensions and ERRORLEVEL shadowing); m03.environment Examples line 19 (child inherits environment); m05.error-handling Examples lines 40–42 (clears ERRORLEVEL before call). Source inspection only, no native reproduction.
+
+OBS históricas reconciliadas, permanecen abiertas para consolidación autorizada por separado: OBS-07.01 (7416346426), cinco tríos M05 confirmados con lenguaje futuro; OBS-08.01 (7427145409), seis tríos M06, QA15-002 subconjunto local-app; OBS-12.01 (7637830586), concordancia de género TM07 PT-BR, registro canónico 14, proyección línea 351; OBS-13.01 (7643751257), MI-S01-R3 dos runners exitosos frente a concluidos, registro canónico 2 ronda 2, tres proyecciones línea 63. Caminos/blobs/localizadores y alcance mínimo en matriz. Lecturas dirigidas M09 no cuentan como completas. Ningún hallazgo histórico reabierto. CI-06.03 conservada. Restan 120/720 comandos, 75 evaluaciones, ocho proyectos y dimensiones semánticas pendientes; Gate B HOLD, sin 15C.
