@@ -39,10 +39,8 @@ class CurriculumTests(unittest.TestCase):
         self.assertTrue(all(e["status"] == "planned" for e in entries))
         actual = [e for m in self.published["modules"] for e in m["entries"]]
         self.assertEqual([e["id"] for e in actual if e["status"] == "published"],
-                         [e["id"] for e in actual if e["moduleId"] in ("M00", "M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08")
-                          or e["id"] in ("m09.quiz-junior", "m09.quiz-mid", "m09.quiz-senior", "m09.challenges",
-                                      "m09.technical-questions")])
-        self.assertEqual(self.published["status"], "in-progress")
+                         [e["id"] for e in actual])
+        self.assertEqual(self.published["status"], "published")
 
     def test_negative_fixtures(self):
         for fixture in self.fixtures:
@@ -126,7 +124,7 @@ class CurriculumTests(unittest.TestCase):
 
     def test_published_trilingual_files(self):
         paths, contents = self.publication_data()
-        self.assertEqual(len(contents), 255)
+        self.assertEqual(len(contents), 264)
         self.assertEqual(validate_manifest(self.published, self.schema, paths, contents), [])
 
     def test_missing_published_locale_and_wrong_case(self):
@@ -151,9 +149,18 @@ class CurriculumTests(unittest.TestCase):
 
     def test_planned_collision_after_publication(self):
         paths, contents = self.publication_data()
-        planned = self.published["modules"][9]["entries"][5]["localizedPaths"]["en"]
+        data = copy.deepcopy(self.published)
+        data["status"] = "in-progress"
+        entry = data["modules"][9]["entries"][5]
+        entry["status"] = "planned"
+        reserved = set(entry["localizedPaths"].values())
+        clean_paths = [p for p in paths if p not in reserved]
+        clean_contents = {p: value for p, value in contents.items() if p not in reserved}
+        self.assertEqual(validate_manifest(data, self.schema, clean_paths, clean_contents), [])
         self.assertTrue(any("planned path already tracked" in e for e in
-                            validate_manifest(self.published, self.schema, paths + [planned], contents)))
+                            validate_manifest(data, self.schema,
+                                              clean_paths + [entry["localizedPaths"]["en"]],
+                                              clean_contents)))
 
     def test_guide_status_and_unpublished_dependency(self):
         paths, contents = self.publication_data()

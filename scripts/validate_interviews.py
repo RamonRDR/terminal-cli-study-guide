@@ -65,10 +65,10 @@ def check_paths(manifest, tracked):
     entries = {e["id"]: e for m in manifest["modules"] for e in m["entries"]}
     require(len(entries) == 88 and sum(len(m["entries"]) for m in manifest["modules"]) == 88,
             "interview manifest inventory")
-    require(Counter(e["status"] for e in entries.values()) == {"published": 85, "planned": 3},
+    require(Counter(e["status"] for e in entries.values()) == {"published": 88},
             "interview publication count")
-    require({k for k, e in entries.items() if e["status"] == "planned"} ==
-            {"m09.mock-junior", "m09.mock-mid", "m09.mock-senior"}, "interview reserved status")
+    require(manifest["status"] == "published" and all(entries[k]["status"] == "published"
+            for k in ("m09.mock-junior", "m09.mock-mid", "m09.mock-senior")), "interview reserved status")
     require(entries[ENTRY]["localizedPaths"] ==
             {l: "interviews/questions/README" + s + ".md" for l, s in zip(LOCALES, SUFFIXES)},
             "interview reserved paths")

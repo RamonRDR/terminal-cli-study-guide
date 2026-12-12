@@ -1,0 +1,717 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Terminal & CLI mock interview catalog 1.0.0",
+  "$defs": {
+    "localized": {
+      "type": "object",
+      "required": [
+        "en",
+        "pt-BR",
+        "es"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "pt-BR": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "es": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "anchors": {
+      "type": "object",
+      "required": [
+        "C",
+        "J",
+        "V",
+        "S"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "C": {
+          "$ref": "#/$defs/localized"
+        },
+        "J": {
+          "$ref": "#/$defs/localized"
+        },
+        "V": {
+          "$ref": "#/$defs/localized"
+        },
+        "S": {
+          "$ref": "#/$defs/localized"
+        }
+      }
+    },
+    "round": {
+      "type": "object",
+      "required": [
+        "id",
+        "order",
+        "minutes",
+        "sourceIds",
+        "title",
+        "prompt",
+        "modelAnswer",
+        "commonError",
+        "followUp",
+        "expectedFollowUp",
+        "evaluationAnchors"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^MI-[JMS]01-R[123]$"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "sourceIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^m0[0-9]\\.[a-z0-9-]+$"
+          }
+        },
+        "title": {
+          "$ref": "#/$defs/localized"
+        },
+        "prompt": {
+          "$ref": "#/$defs/localized"
+        },
+        "modelAnswer": {
+          "$ref": "#/$defs/localized"
+        },
+        "commonError": {
+          "$ref": "#/$defs/localized"
+        },
+        "followUp": {
+          "$ref": "#/$defs/localized"
+        },
+        "expectedFollowUp": {
+          "$ref": "#/$defs/localized"
+        },
+        "evaluationAnchors": {
+          "$ref": "#/$defs/anchors"
+        }
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "parentEntryId",
+        "order",
+        "difficulty",
+        "recommendedSeniority",
+        "durationMinutes",
+        "title",
+        "objective",
+        "scenario",
+        "instructions",
+        "feedback",
+        "openingMinutes",
+        "closingMinutes",
+        "rounds",
+        "execution",
+        "assessment",
+        "evidence",
+        "verified",
+        "nativeCredit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^MI-[JMS]01$"
+        },
+        "parentEntryId": {
+          "enum": [
+            "m09.mock-junior",
+            "m09.mock-mid",
+            "m09.mock-senior"
+          ]
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "difficulty": {
+          "enum": [
+            "foundational",
+            "intermediate",
+            "advanced"
+          ]
+        },
+        "recommendedSeniority": {
+          "enum": [
+            "junior",
+            "mid-level",
+            "senior"
+          ]
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "enum": [
+            30,
+            45,
+            60
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/localized"
+        },
+        "objective": {
+          "$ref": "#/$defs/localized"
+        },
+        "scenario": {
+          "$ref": "#/$defs/localized"
+        },
+        "instructions": {
+          "$ref": "#/$defs/localized"
+        },
+        "feedback": {
+          "$ref": "#/$defs/localized"
+        },
+        "openingMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "closingMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "rounds": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/round"
+          }
+        },
+        "execution": {
+          "const": "local_only"
+        },
+        "assessment": {
+          "const": "manual"
+        },
+        "evidence": {
+          "const": "documentary"
+        },
+        "verified": {
+          "const": false
+        },
+        "nativeCredit": {
+          "const": false
+        }
+      }
+    }
+  },
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "profile",
+    "locales",
+    "rubric",
+    "records"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "profile": {
+      "const": "Standard"
+    },
+    "locales": {
+      "const": [
+        "en",
+        "pt-BR",
+        "es"
+      ]
+    },
+    "rubric": {
+      "type": "object",
+      "required": [
+        "dimensions",
+        "scores",
+        "roundMaximum",
+        "sessionMaximum",
+        "bands",
+        "criticalVeto",
+        "assessment",
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "dimensions": {
+          "const": [
+            "C",
+            "J",
+            "V",
+            "S"
+          ]
+        },
+        "scores": {
+          "const": [
+            0,
+            1,
+            2
+          ]
+        },
+        "roundMaximum": {
+          "const": 8
+        },
+        "sessionMaximum": {
+          "const": 24
+        },
+        "bands": {
+          "const": [
+            {
+              "min": 0,
+              "max": 14,
+              "result": "insufficient"
+            },
+            {
+              "min": 15,
+              "max": 20,
+              "result": "revise"
+            },
+            {
+              "min": 21,
+              "max": 24,
+              "result": "satisfactory"
+            }
+          ]
+        },
+        "criticalVeto": {
+          "const": true
+        },
+        "assessment": {
+          "const": "manual"
+        },
+        "description": {
+          "$ref": "#/$defs/localized"
+        }
+      }
+    },
+    "records": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/record"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "MI-J01"
+                },
+                "parentEntryId": {
+                  "const": "m09.mock-junior"
+                },
+                "order": {
+                  "const": 1
+                },
+                "difficulty": {
+                  "const": "foundational"
+                },
+                "recommendedSeniority": {
+                  "const": "junior"
+                },
+                "durationMinutes": {
+                  "const": 30
+                },
+                "openingMinutes": {
+                  "const": 3
+                },
+                "closingMinutes": {
+                  "const": 4
+                },
+                "rounds": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "prefixItems": [
+                    {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/round"
+                        },
+                        {
+                          "properties": {
+                            "id": {
+                              "const": "MI-J01-R1"
+                            },
+                            "order": {
+                              "const": 1
+                            },
+                            "minutes": {
+                              "const": 7
+                            },
+                            "sourceIds": {
+                              "const": [
+                                "m00.terminal-concepts",
+                                "m00.command-anatomy",
+                                "m00.quoting-escaping",
+                                "m00.exit-status"
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/round"
+                        },
+                        {
+                          "properties": {
+                            "id": {
+                              "const": "MI-J01-R2"
+                            },
+                            "order": {
+                              "const": 2
+                            },
+                            "minutes": {
+                              "const": 8
+                            },
+                            "sourceIds": {
+                              "const": [
+                                "m01.paths",
+                                "m01.copy-move",
+                                "m01.metadata-links",
+                                "m01.delete-safely",
+                                "m00.safe-workspace"
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/round"
+                        },
+                        {
+                          "properties": {
+                            "id": {
+                              "const": "MI-J01-R3"
+                            },
+                            "order": {
+                              "const": 3
+                            },
+                            "minutes": {
+                              "const": 8
+                            },
+                            "sourceIds": {
+                              "const": [
+                                "m03.path-variable",
+                                "m03.environment-diagnostics",
+                                "m04.error-diagnostics",
+                                "m06.tool-discovery"
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "items": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/record"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "MI-M01"
+                },
+                "parentEntryId": {
+                  "const": "m09.mock-mid"
+                },
+                "order": {
+                  "const": 2
+                },
+                "difficulty": {
+                  "const": "intermediate"
+                },
+                "recommendedSeniority": {
+                  "const": "mid-level"
+                },
+                "durationMinutes": {
+                  "const": 45
+                },
+                "openingMinutes": {
+                  "const": 5
+                },
+                "closingMinutes": {
+                  "const": 5
+                },
+                "rounds": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "prefixItems": [
+                    {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/round"
+                        },
+                        {
+                          "properties": {
+                            "id": {
+                              "const": "MI-M01-R1"
+                            },
+                            "order": {
+                              "const": 1
+                            },
+                            "minutes": {
+                              "const": 10
+                            },
+                            "sourceIds": {
+                              "const": [
+                                "m02.streams",
+                                "m02.pipelines",
+                                "m02.encoding",
+                                "m02.filter-text"
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/round"
+                        },
+                        {
+                          "properties": {
+                            "id": {
+                              "const": "MI-M01-R2"
+                            },
+                            "order": {
+                              "const": 2
+                            },
+                            "minutes": {
+                              "const": 12
+                            },
+                            "sourceIds": {
+                              "const": [
+                                "m03.path-variable",
+                                "m03.profiles",
+                                "m03.environment-diagnostics",
+                                "m04.permissions",
+                                "m06.reproducibility"
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/round"
+                        },
+                        {
+                          "properties": {
+                            "id": {
+                              "const": "MI-M01-R3"
+                            },
+                            "order": {
+                              "const": 3
+                            },
+                            "minutes": {
+                              "const": 13
+                            },
+                            "sourceIds": {
+                              "const": [
+                                "m05.error-handling",
+                                "m05.logging",
+                                "m05.idempotency",
+                                "m05.portable-automation",
+                                "m07.backup-restore-utility"
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "items": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/record"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "MI-S01"
+                },
+                "parentEntryId": {
+                  "const": "m09.mock-senior"
+                },
+                "order": {
+                  "const": 3
+                },
+                "difficulty": {
+                  "const": "advanced"
+                },
+                "recommendedSeniority": {
+                  "const": "senior"
+                },
+                "durationMinutes": {
+                  "const": 60
+                },
+                "openingMinutes": {
+                  "const": 5
+                },
+                "closingMinutes": {
+                  "const": 5
+                },
+                "rounds": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "prefixItems": [
+                    {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/round"
+                        },
+                        {
+                          "properties": {
+                            "id": {
+                              "const": "MI-S01-R1"
+                            },
+                            "order": {
+                              "const": 1
+                            },
+                            "minutes": {
+                              "const": 15
+                            },
+                            "sourceIds": {
+                              "const": [
+                                "m05.portable-automation",
+                                "m06.structured-data",
+                                "m06.reproducibility",
+                                "m07.cross-platform-health-check",
+                                "m08.developer-workflows"
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/round"
+                        },
+                        {
+                          "properties": {
+                            "id": {
+                              "const": "MI-S01-R2"
+                            },
+                            "order": {
+                              "const": 2
+                            },
+                            "minutes": {
+                              "const": 15
+                            },
+                            "sourceIds": {
+                              "const": [
+                                "m04.processes",
+                                "m04.stop-process",
+                                "m05.scheduling",
+                                "m05.idempotency",
+                                "m06.local-app",
+                                "m07.resilient-automation-pipeline"
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/round"
+                        },
+                        {
+                          "properties": {
+                            "id": {
+                              "const": "MI-S01-R3"
+                            },
+                            "order": {
+                              "const": 3
+                            },
+                            "minutes": {
+                              "const": 20
+                            },
+                            "sourceIds": {
+                              "const": [
+                                "m06.professional-practice",
+                                "m06.reproducibility",
+                                "m07.cross-platform-health-check",
+                                "m07.resilient-automation-pipeline",
+                                "m09.technical-questions"
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "items": false
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "items": false
+    }
+  }
+}
