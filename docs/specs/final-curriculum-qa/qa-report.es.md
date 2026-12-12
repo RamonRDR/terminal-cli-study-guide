@@ -464,3 +464,61 @@ Oracle: m04.jobs:27,31,39; https://learn.microsoft.com/en-gb/powershell/module/m
 ### Alcance y limitaciones
 
 Campos canónicos EN/PT-BR/ES y 180 variantes leídos; fragmentos dirigidos de diez lecciones fuente EN fijadas; proyecciones exactas y anclas del checkpoint6 reutilizadas, sin aceptación independiente de fuentes traducidas. 164 documentary, 14 unverified, 2 unavailable sin cambios. Ilustración histórica job-B PS5.1 conservada; 24 alcances nativos sin cambios. Identidad durante vida del PID, aislamiento de perfil/historial, timeout/limpieza, compatibilidad de runtime y unidades pendientes donde se indica. Sin ejecución, validador, pruebas, relectura de logs, crédito nuevo, cambios curriculares ni 15C. Conservados los 18 hallazgos anteriores.
+
+## Checkpoint 12 · Adjudicación semántica de comandos, bloque 4
+
+HEAD `0b3eb7e013ef1537b84f64b1ac033c572fbddd1c` · Tree `923cfa2e0341bfc7ea4fdfe0bce850cce8537bb5` · Parent `4ad0ee9ea420dd88b7d5ab78dac72981d82cf955` · Prior matrix `138b1120cd68770e74d6f6ad21a01d808d16a8f3` · 2026-12-12 · Gate B HOLD.
+
+Main `5efb1615bc86330c8740594371e025d20c4ded6d` verified/valid · Tree `2fe58829b13568bf1771e3ca72e6ddbe78633203` · Ruleset 28407104 active · bypass 0.
+
+Examinadas: 22/120 · 132/720 (88–95,104,105,107–114,116–119). Intenciones: 0 PASS / 8 HOLD / 14 PENDING. Variantes: 15 PASS / 42 HOLD / 75 PENDING.
+
+| Categoría | Examinadas | Intenciones PASS/HOLD/PENDING | Variantes PASS/HOLD/PENDING |
+| --- | ---: | ---: | ---: |
+| m08.network | 8 | 0/5/3 | 0/29/19 |
+| m08.scripting-control | 7 | 0/1/6 | 9/6/27 |
+| m08.developer-workflows | 7 | 0/2/5 | 6/7/29 |
+
+Acumulado candidato: 120/120 · 720/720. Intenciones: 42 PASS / 20 HOLD / 58 PENDING. Variantes: 447 PASS / 80 HOLD / 193 PENDING.
+
+### QA15-022 · MINOR · R1/R2
+
+Inventarios locales generales son documentales, pero M08 permite inspección local de solo lectura mientras M04 vinculado restringe estas actividades a registros ficticios y prohíbe inventarios reales sin filtrar. Aclarar solo referencia frente a diagnóstico acotado autorizado aparte; sin divulgación observada.
+
+Oracle: m04.network-diagnostics:15,21,23,25,29,37; canonical records 88–91,94.
+
+`curriculum/command-catalog.json` · `a76c60380bf19cf6bf9ee4f518081494d71366b5` · records 88–91,94 · 29 variants.
+
+### QA15-023 · MINOR · R2/R3
+
+Ramas de fallo emiten FAILED sin retener o propagar explícitamente estado original. M05 exige conservar evidencia de fallo. Rotular ejemplo solo de rama y distinguir resultado gestionado de estado propagado; oráculo exacto si se enseña propagación.
+
+Oracle: m05.error-handling:15,21,26–32; fixed record 110.
+
+`curriculum/command-catalog.json` · `a76c60380bf19cf6bf9ee4f518081494d71366b5` · records 110 · 6 variants.
+
+### QA15-024 · MINOR · R1/R2
+
+Diff deshabilita diff externo/textconv pero no paginador configurado; M06 deshabilita paginador explícitamente y fixture dice sin helpers externos. Alinear no-pager o configuración verificada explícita; conservar estado opcional y no afirmar ausencia universal de escritura.
+
+Oracle: m06.git-cli-context:19,27,36,40; https://git-scm.com/docs/git ; https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration
+
+`curriculum/command-catalog.json` · `a76c60380bf19cf6bf9ee4f518081494d71366b5` · records 116 · 6 variants.
+
+### QA15-025 · MINOR · R2
+
+CMD ver informa versión del SO Windows, no versión independiente del ejecutable del shell. Rotular metadato sustituto del SO y verificar ejecutable/versión aparte si hace falta.
+
+Oracle: m06.reproducibility:15; m04.system-info:25; https://learn.microsoft.com/windows-server/administration/windows-commands/ver
+
+`curriculum/command-catalog.json` · `a76c60380bf19cf6bf9ee4f518081494d71366b5` · records 119 · 1 variants.
+
+2 MAJOR · 23 MINOR · 0 BLOCKER.
+
+### Alcance y limitaciones
+
+Campos canónicos EN/PT-BR/ES y 132 variantes leídos; fragmentos dirigidos de 13 lecciones fuente EN fijadas; proyecciones exactas y anclas checkpoint6 reutilizadas, sin aceptación independiente de fuentes traducidas. Conservados 119 documentary y 13 unverified, 21 hallazgos previos, cuatro OBS, CI-06.03 y 24 alcances nativos históricos. Sin ejecución, validador, pruebas, relectura de logs, crédito nuevo, cambios curriculares ni 15C.
+
+### Dimensiones residuales antes de Gate B
+
+88 disposiciones finales por entrada y ocho proyectos siguen pendientes; cuatro evaluaciones (2 HOLD, 2 PENDING); 20 HOLD y 58 PENDING intenciones, 80 HOLD y 193 PENDING variantes. Todos 120/720 examinados individualmente, pero 63 páginas solo comparadas por proyección; paridad semántica, progresión de prerrequisitos, navegación/terminología, reconciliación de fuentes localizadas y evidencias por afirmación, y localizadores exactos y disposiciones propuestas de hallazgos aún requieren consolidación. Sin dispensa implícita de afirmaciones materiales desconocidas; Gate B HOLD. Revisión final independiente pertenece a etapa autorizada por separado.

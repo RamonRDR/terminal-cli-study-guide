@@ -464,3 +464,61 @@ Oracle: m04.jobs:27,31,39; https://learn.microsoft.com/en-gb/powershell/module/m
 ### Scope and limitations
 
 Canonical EN/PT-BR/ES fields and 180 variants read; ten pinned EN source lessons targeted; exact checkpoint6 projections and anchors reused, not independent localized source acceptance. 164 documentary, 14 unverified, 2 unavailable unchanged. PS5.1 historical job-B illustration preserved; 24 native scopes unchanged. PID lifetime, profile/history isolation, timeout/cleanup, runtime compatibility and units remain pending where marked. No execution, validator, tests, log reread, new credit, curriculum changes or 15C. All 18 prior findings preserved.
+
+## Checkpoint 12 · Command semantic adjudication, block 4
+
+HEAD `0b3eb7e013ef1537b84f64b1ac033c572fbddd1c` · Tree `923cfa2e0341bfc7ea4fdfe0bce850cce8537bb5` · Parent `4ad0ee9ea420dd88b7d5ab78dac72981d82cf955` · Prior matrix `138b1120cd68770e74d6f6ad21a01d808d16a8f3` · 2026-12-12 · Gate B HOLD.
+
+Main `5efb1615bc86330c8740594371e025d20c4ded6d` verified/valid · Tree `2fe58829b13568bf1771e3ca72e6ddbe78633203` · Ruleset 28407104 active · bypass 0.
+
+Reviewed: 22/120 · 132/720 (88–95,104,105,107–114,116–119). Intents: 0 PASS / 8 HOLD / 14 PENDING. Variants: 15 PASS / 42 HOLD / 75 PENDING.
+
+| Category | Reviewed | Intents PASS/HOLD/PENDING | Variants PASS/HOLD/PENDING |
+| --- | ---: | ---: | ---: |
+| m08.network | 8 | 0/5/3 | 0/29/19 |
+| m08.scripting-control | 7 | 0/1/6 | 9/6/27 |
+| m08.developer-workflows | 7 | 0/2/5 | 6/7/29 |
+
+Cumulative candidate: 120/120 · 720/720. Intents: 42 PASS / 20 HOLD / 58 PENDING. Variants: 447 PASS / 80 HOLD / 193 PENDING.
+
+### QA15-022 · MINOR · R1/R2
+
+General local inventories are documentary but M08 permits read-only local inspection while linked M04 restricts these activities to fictional records and prohibits unfiltered live inventories. Clarify reference-only versus separately authorized scoped diagnostics; no observed disclosure.
+
+Oracle: m04.network-diagnostics:15,21,23,25,29,37; canonical records 88–91,94.
+
+`curriculum/command-catalog.json` · `a76c60380bf19cf6bf9ee4f518081494d71366b5` · records 88–91,94 · 29 variants.
+
+### QA15-023 · MINOR · R2/R3
+
+Failure branches emit FAILED without explicitly retaining or propagating original status. M05 requires preserving failure evidence. Label branch-only example and distinguish handled outcome from propagated status; exact oracle if propagation is taught.
+
+Oracle: m05.error-handling:15,21,26–32; fixed record 110.
+
+`curriculum/command-catalog.json` · `a76c60380bf19cf6bf9ee4f518081494d71366b5` · records 110 · 6 variants.
+
+### QA15-024 · MINOR · R1/R2
+
+Diff disables external diff/textconv but not configured pager; M06 explicitly disables pager and fixture says no external helpers. Align no-pager or explicit verified configuration; preserve optional status and no blanket no-write claim.
+
+Oracle: m06.git-cli-context:19,27,36,40; https://git-scm.com/docs/git ; https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration
+
+`curriculum/command-catalog.json` · `a76c60380bf19cf6bf9ee4f518081494d71366b5` · records 116 · 6 variants.
+
+### QA15-025 · MINOR · R2
+
+CMD ver reports Windows OS version, not independent shell executable version. Label as OS metadata proxy and separately verify executable/version if needed.
+
+Oracle: m06.reproducibility:15; m04.system-info:25; https://learn.microsoft.com/windows-server/administration/windows-commands/ver
+
+`curriculum/command-catalog.json` · `a76c60380bf19cf6bf9ee4f518081494d71366b5` · records 119 · 1 variants.
+
+2 MAJOR · 23 MINOR · 0 BLOCKER.
+
+### Scope and limitations
+
+Canonical EN/PT-BR/ES fields and 132 variants read; targeted excerpts of 13 pinned EN source lessons; checkpoint6 exact projections and anchors reused, not independent source-locale acceptance. 119 documentary and 13 unverified preserved. All prior 21 findings, four OBS, CI-06.03 and 24 historical native scopes preserved. No execution, validator, tests, log reread, new credit, curriculum changes or 15C.
+
+### Residual dimensions before Gate B
+
+88 entry-level final dispositions and eight projects remain pending; four assessments (2 HOLD, 2 PENDING); 20 HOLD and 58 PENDING intents, 80 HOLD and 193 PENDING variants. All 120/720 individually examined, but 63 pages projection-only; semantic parity, prerequisite progression, navigation/terminology, source-locale/per-claim evidence reconciliation, and exact finding locators and proposed dispositions still require consolidation. No implicit waiver of unknown material claims; Gate B HOLD. Independent final review belongs to its separately authorized stage.
