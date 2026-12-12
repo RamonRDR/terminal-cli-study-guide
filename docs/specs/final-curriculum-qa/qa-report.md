@@ -417,3 +417,50 @@ Oracle: https://man.freebsd.org/cgi/man.cgi?apropos=0&arch=default&format=html&m
 ### Scope and limitations
 
 Canonical EN/PT-BR/ES fields, 216 fixed variants, 12 pinned projections and 12 targeted English source lessons; checkpoint6 exact comparison reused. Candidate PASS is not native verification or independent Gate B acceptance. All 205 documentary and 11 unverified statuses preserved; no execution, validators, tests, historical log reread or new credit. All previous 15 findings, four OBS, CI-06.03, assessment/project dispositions and historical evidence preserved. No curricular correction or 15C.
+
+## Checkpoint 11 · Command semantic adjudication, block 3
+
+HEAD `4ad0ee9ea420dd88b7d5ab78dac72981d82cf955` · Tree `3af018ecd23c190f8654939a521330b3c693b229` · Parent `cbd72d0dcac9ee3a33c822ea59919b20f8fd281f` · Prior matrix `ae564d3bc55846fe1d32426a0e8c105457bea5eb` · 2026-12-12 · Gate B HOLD.
+
+Main `5efb1615bc86330c8740594371e025d20c4ded6d` verified/valid · Tree `2fe58829b13568bf1771e3ca72e6ddbe78633203` · Ruleset 28407104 active · bypass 0.
+
+Reviewed: 30/120 · 180/720 (57,58,60–87). Intents: 9 PASS / 3 HOLD / 18 PENDING. Variants: 113 PASS / 11 HOLD / 56 PENDING.
+
+| Category | Reviewed | Intents PASS/HOLD/PENDING | Variants PASS/HOLD/PENDING |
+| --- | ---: | ---: | ---: |
+| m08.environment-config | 6 | 2/1/3 | 23/3/10 |
+| m08.process-job-control | 8 | 0/2/6 | 12/8/28 |
+| m08.permissions-identity | 8 | 6/0/2 | 44/0/4 |
+| m08.system-resources | 8 | 1/0/7 | 34/0/14 |
+
+Cumulative candidate: 98/120 · 588/720. Intents: 42 PASS / 12 HOLD / 44 PENDING. Variants: 432 PASS / 38 HOLD / 118 PENDING. Remaining: 22/120 · 132/720.
+
+### QA15-019 · MINOR · R1/R2
+
+Empty inherited PATH creates an empty trailing search component contrary to excluding current directory. Require verified nonempty trusted PATH with no empty/relative entries, or separately bounded list.
+
+Oracle: m03.path-variable:15,19,23,25,41; https://manpages.ubuntu.com/manpages/trusty/man1/bash.1.html (PATH null component); analogous Zsh colon-list syntax.
+
+`curriculum/command-catalog.json` · `a76c60380bf19cf6bf9ee4f518081494d71366b5` · `/records/61` · variants 0–2.
+
+### QA15-020 · MINOR · R1/R2
+
+General list includes other visible processes; linked M04 restricts live inspection to own training shell or finite owned child. Redaction does not restrict collection. Distinguish documentary list or constrain live isolated owned targets.
+
+Oracle: m04.processes:15,19,23,33,37,41; canonical fixed commands; no observed disclosure.
+
+`curriculum/command-catalog.json` · `a76c60380bf19cf6bf9ee4f518081494d71366b5` · `/records/64` · variants 0–5.
+
+### QA15-021 · MINOR · R2/R3
+
+Receive-Job without Keep consumes cached output, contrary to read-only effect. Describe consumption and retention with Keep; retain completed-job identity and cleanup.
+
+Oracle: m04.jobs:27,31,39; https://learn.microsoft.com/en-gb/powershell/module/microsoft.powershell.core/about/about_jobs?view=powershell-5.1 ; https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_jobs?view=powershell-7.6
+
+`curriculum/command-catalog.json` · `a76c60380bf19cf6bf9ee4f518081494d71366b5` · `/records/70` · variants 4–5.
+
+2 MAJOR · 19 MINOR · 0 BLOCKER.
+
+### Scope and limitations
+
+Canonical EN/PT-BR/ES fields and 180 variants read; ten pinned EN source lessons targeted; exact checkpoint6 projections and anchors reused, not independent localized source acceptance. 164 documentary, 14 unverified, 2 unavailable unchanged. PS5.1 historical job-B illustration preserved; 24 native scopes unchanged. PID lifetime, profile/history isolation, timeout/cleanup, runtime compatibility and units remain pending where marked. No execution, validator, tests, log reread, new credit, curriculum changes or 15C. All 18 prior findings preserved.
