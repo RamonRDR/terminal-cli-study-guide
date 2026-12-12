@@ -485,6 +485,79 @@ class RealPinTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "local reference"):
             consumer.consume(self.repo, self.lock_file(lock, "link.json"))
 
+    def test_reference_resource_bounds(self):
+        # Deterministic work accounting, not wall-clock performance thresholds.
+        short = "# x" + " " * 100 + "x"
+        long = "# x" + " " * 800 + "x"
+        for value in (short, long):
+            budget = consumer.ReferenceBudget(deadline())
+            targets, anchors = consumer.document_references(value, budget)
+            self.assertEqual(targets, [])
+            self.assertEqual(len(anchors), 1)
+            self.assertEqual(budget.work, len(value))
+        with self.assertRaisesRegex(ValueError, "reference line size bound"):
+            consumer.document_references("# x" + " " * consumer.MAX_REFERENCE_LINE,
+                                         consumer.ReferenceBudget(deadline()))
+        with self.assertRaisesRegex(ValueError, "reference line work bound"):
+            consumer.document_references("[" * 2048, consumer.ReferenceBudget(deadline()))
+        with patch.object(consumer, "MAX_REFERENCE_WORK", 16):
+            budget = consumer.ReferenceBudget(deadline())
+            consumer.document_references("12345678", budget)
+            consumer.document_references("12345678", budget)
+            with self.assertRaisesRegex(ValueError, "reference total work bound"):
+                consumer.document_references("x", budget)
+        with patch.object(consumer, "MAX_REFERENCE_LINES", 2):
+            with self.assertRaisesRegex(ValueError, "reference document line bound"):
+                consumer.document_references("\n\n\n", consumer.ReferenceBudget(deadline()))
+        with patch.object(consumer, "MAX_REFERENCE_TOTAL_LINES", 2):
+            budget = consumer.ReferenceBudget(deadline())
+            consumer.document_references("\n\n", budget)
+            with self.assertRaisesRegex(ValueError, "reference total line bound"):
+                consumer.document_references("\n", budget)
+        with self.assertRaisesRegex(ValueError, "deadline"):
+            consumer.document_references("# Heading", consumer.ReferenceBudget(time.monotonic() - 1))
+
+    def test_contextual_reference_positives_end_to_end(self):
+        raw = (
+            '# [Topic][ref]\n'
+            '# [Other][]\n'
+            '# [Short]\n'
+            '# Inline \x60<!--\x60 example\n\n'
+            '[ref]: README.md\n[Other]: README.md\n[Short]: README.md\n\n'
+            '[one](#topic) [two](#other) [three](#short)\n'
+            '<img alt="\x60" src="LICENSE" title="\x60">\n'
+            '<img alt="[literal](absent.md)" src="LICENSE" title="<!--">\n'
+            '[angle](<LICENSE> "title")\n'
+            '\x60<!--\x60 \x60<img src="absent.png">\x60\n'
+            '<!-- \x60<img src="absent.png">\x60\n'
+            'still a comment -->\n'
+            '[real](README.md)\n'
+        ).encode()
+        lock = self.synthetic("fixture-only.md", raw)
+        self.assertEqual(consumer.consume(self.repo, self.lock_file(lock, "context-positive.json"))[0],
+                         EXPECTED[0] + 1)
+
+    def test_contextual_reference_negatives_end_to_end(self):
+        cases = (
+            ('<img alt="\x60" src="absent.png" title="\x60">', "invalid local reference"),
+            ('<img alt="[literal](README.md)" src="absent.png" title="<!--">',
+             "invalid local reference"),
+            ('# [Topic][ref]\n\n[ref]: README.md\n\n[jump](#topicref)',
+             "invalid local reference anchor"),
+            ('# [Topic][]\n\n[Topic]: README.md\n\n[jump](#topictopic)',
+             "invalid local reference anchor"),
+            ('\x60<!--\x60 [real](absent.md)', "invalid local reference"),
+            ('<!-- real comment --> <a href="absent.md">jump</a>', "invalid local reference"),
+            ('<!-- unclosed', "unclosed HTML comment"),
+            ('<img\nsrc="absent.png">', "unsupported active HTML tag syntax"),
+            ('# x' + ' ' * consumer.MAX_REFERENCE_LINE, "reference line size bound"),
+        )
+        for index, (body, reason) in enumerate(cases):
+            with self.subTest(index=index):
+                lock = self.synthetic("fixture-only.md", ("# Fixture\n\n" + body + "\n").encode())
+                with self.assertRaisesRegex(ValueError, "^" + reason + "$"):
+                    consumer.consume(self.repo, self.lock_file(lock, f"context-negative-{index}.json"))
+
     def test_supported_references_end_to_end(self):
         # Every local target exists in the pinned inventory; code examples are inert.
         raw = (

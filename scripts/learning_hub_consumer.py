@@ -8,6 +8,7 @@ from collections import Counter
 import hashlib
 from html import unescape
 from html.parser import HTMLParser
+from io import StringIO
 import os
 from pathlib import Path
 import re
@@ -55,7 +56,8 @@ TOTAL_SECONDS = 240
 MAX_DEPTH = 32
 # Bounded guide-side reference grammar; not a Markdown renderer.
 FENCE = re.compile(r"^[ ]{0,3}(\x60{3,}|~{3,})(.*)$")
-INLINE_CODE = re.compile(r"(?<!\x60)(\x60+)(?!\x60)(.*?)\1(?!\x60)")
+BACKTICKS = re.compile(r"\x60+")
+HTML_START = re.compile(r"</?[A-Za-z][A-Za-z0-9-]*(?=[\s/>]|$)")
 LABEL = r"(?:[^\[\]\n]|\[[^\[\]\n]*\])*"
 DEST = r"(?:<[^<>\n]+>|(?:[^\s()<>\n]|\([^()\n]*\))+)"
 TITLE = r"""(?:[ \t]+(?:"[^"\n]*"|'[^'\n]*'|\([^()\n]*\)))?"""
@@ -64,11 +66,17 @@ DEFINITION = re.compile(r"^[ ]{0,3}\[([^\]\n]+)\]:[ \t]*(" + DEST + r")" + TITLE
 REFERENCE_LINK = re.compile(r"!?\[(" + LABEL + r")\]\[([^\]\n]*)\]")
 SHORT_REFERENCE = re.compile(r"!?\[(" + LABEL + r")\]")
 HTML_TAG = re.compile(r"""</?[A-Za-z][A-Za-z0-9-]*(?=[\s/>])(?:[^<>"']|"[^"]*"|'[^']*')*>""")
-HEADING = re.compile(r"^[ ]{0,3}#{1,6}[ \t]+(.+?)[ \t]*#*[ \t]*$")
+HEADING_PREFIX = re.compile(r"^[ ]{0,3}#{1,6}[ \t]+")
 SETEXT = re.compile(r"^[ ]{0,3}(?:=+|-+)[ \t]*$")
 ACTIVE_ATTRIBUTES = {"href", "src", "srcset", "poster", "action", "formaction",
                      "data", "xlink:href", "background", "cite", "longdesc", "ping"}
 MAX_REFERENCES = 20000
+MAX_REFERENCE_LINE = 16384
+MAX_REFERENCE_LINES = 32768
+MAX_REFERENCE_TOTAL_LINES = 131072
+MAX_REFERENCE_LINE_WORK = 1048576
+MAX_REFERENCE_WORK = 64 * 1024 * 1024
+HTML_TOKEN = re.compile(r"\0H[0-9]+\0")
 
 
 def require(condition, reason):
@@ -351,50 +359,143 @@ def verify_stage(root, files, dirs, deadline):
     require(found_files == set(files) and found_dirs == dirs, "incomplete staged inventory")
 
 
-def without_blocks(text):
-    """Remove fenced code and comments; preserve line boundaries."""
+class ReferenceBudget:
+    """Deterministic bounds on line size and candidate scans, shared by all documents."""
+
+    def __init__(self, deadline):
+        self.deadline = deadline
+        self.work = 0
+        self.lines = 0
+
+    def charge(self, line):
+        remaining(self.deadline)
+        require(len(line) <= MAX_REFERENCE_LINE, "reference line size bound")
+        self.lines += 1
+        require(self.lines <= MAX_REFERENCE_TOTAL_LINES, "reference total line bound")
+        # Each bounded regex pass can scan a line at each possible opener.
+        # Count every opener, including malformed ones, before any such pass.
+        cost = max(1, len(line)) * (1 + sum(line.count(c) for c in "[<\x60"))
+        require(cost <= MAX_REFERENCE_LINE_WORK, "reference line work bound")
+        self.work += cost
+        require(self.work <= MAX_REFERENCE_WORK, "reference total work bound")
+
+
+def contextual_line(line, comment, budget):
+    """Recognize comments, code spans and complete HTML tags in source order.
+
+    Return a masked reference line and a visible-heading line. HTML attributes
+    are opaque to Markdown backtick/comment recognition. Code spans are
+    single-line in the supported guide grammar.
+    """
+    runs = list(BACKTICKS.finditer(line))
+    following = {}
+    next_run = {}
+    for run in reversed(runs):
+        length = run.end() - run.start()
+        following[run.start()] = next_run.get(length)
+        next_run[length] = run.start()
+    masked, visible, literals, html = [], [], {}, {}
+    i = 0
+    while i < len(line):
+        remaining(budget.deadline)
+        if comment:
+            close = line.find("-->", i)
+            if close < 0:
+                return "".join(masked), "".join(visible), literals, html, True
+            i = close + 3
+            comment = False
+            masked.append(" ")
+            visible.append(" ")
+            continue
+        if line.startswith("<!--", i):
+            comment = True
+            i += 4
+            continue
+        if line[i] == "<" and HTML_START.match(line, i):
+            tag = HTML_TAG.match(line, i)
+            require(tag is not None, "unsupported active HTML tag syntax")
+            token = "\0H" + str(len(html)) + "\0"
+            html[token] = tag[0]
+            masked.append(token)
+            visible.append(token)
+            i = tag.end()
+            continue
+        if line[i] == "\x60":
+            j = i + 1
+            while j < len(line) and line[j] == "\x60":
+                j += 1
+            close = following.get(i)
+            if close is not None:
+                stop = close + j - i
+                literal = line[j:close]
+                token = "\0" + str(len(literals)) + "\0"
+                literals[token] = literal
+                masked.append(" " * (stop - i))
+                visible.append(token)
+                i = stop
+                continue
+            masked.append(line[i:j])
+            visible.append(line[i:j])
+            i = j
+            continue
+        masked.append(line[i])
+        visible.append(line[i])
+        i += 1
+    return "".join(masked), "".join(visible), literals, html, comment
+
+
+def reference_lines(text, budget):
+    """Remove inert blocks; retain line-level context for heading labels."""
+    require("\0" not in text, "invalid reference text")
     fence = None
-    result = []
+    comment = False
     list_context = False
     blank = True
-    for line in text.splitlines():
-        # Quote containers can contain live references. Strip their markers,
-        # but do not treat indented list continuations as standalone code.
+    for number, raw_line in enumerate(StringIO(text, newline=None), 1):
+        require(number <= MAX_REFERENCE_LINES, "reference document line bound")
+        line = raw_line.rstrip("\n")
+        budget.charge(line)
         line = re.sub(r"^(?:[ ]{0,3}>[ \t]?)+", "", line)
         list_item = re.match(r"^[ ]{0,3}(?:[-+*]|\d{1,9}[.)])[ \t]+", line)
-        if list_item and fence is None:
+        if list_item and fence is None and not comment:
             list_context = True
-        elif line.strip() and not line.startswith((" ", "\t")) and blank and fence is None:
+        elif line.strip() and not line.startswith((" ", "\t")) and blank and fence is None and not comment:
             list_context = False
-        match = FENCE.match(line)
+        match = FENCE.match(line) if not comment else None
         if fence:
             if match and match[1][0] == fence[0] and len(match[1]) >= len(fence) and not match[2].strip():
                 fence = None
-            result.append("")
+            yield "", "", {}, {}
         elif match:
             fence = match[1]
-            result.append("")
+            yield "", "", {}, {}
         else:
-            if line.startswith(("    ", "\t")):
-                if list_context:
-                    require(not FENCE.match(line.lstrip()), "unsupported nested code fence")
-                    result.append(line.lstrip())
-                else:
-                    result.append("")
-            elif list_item:
-                result.append(line[list_item.end():])
-            else:
-                result.append(line)
+            if not comment and line.startswith(("    ", "\t")):
+                if not list_context:
+                    yield "", "", {}, {}
+                    blank = not line.strip()
+                    continue
+                require(not FENCE.match(line.lstrip()), "unsupported nested code fence")
+                line = line.lstrip()
+            elif list_item and not comment:
+                line = line[list_item.end():]
+            masked, visible, literals, html, comment = contextual_line(line, comment, budget)
+            yield masked, visible, literals, html
         blank = not line.strip()
     require(fence is None, "unclosed code fence")
-    active = re.sub(r"<!--[\s\S]*?-->", lambda m: "\n" * m[0].count("\n"), "\n".join(result))
-    require("<!--" not in active, "unclosed HTML comment")
-    return active
+    require(not comment, "unclosed HTML comment")
 
 
-def mask_inline(text):
-    # Preserve brackets around code labels, but not reference syntax in code.
-    return INLINE_CODE.sub(lambda m: " " * len(m[0]), text)
+def heading_text(line):
+    """Linear prefix recognition and closing marker removal."""
+    match = HEADING_PREFIX.match(line)
+    if not match:
+        return None
+    body = line[match.end():].rstrip()
+    trimmed = body.rstrip("#")
+    if trimmed != body and (not trimmed or trimmed[-1] in " \t"):
+        body = trimmed.rstrip()
+    return body
 
 
 def reference_key(label):
@@ -433,104 +534,112 @@ class ReferenceHTML(HTMLParser):
         self.handle_starttag(tag, attrs)
 
 
-def heading_slug(value):
-    # GitHub-style heading IDs for the explicitly supported ATX/Setext subset.
-    value = HTML_TAG.sub("", value)
+def heading_slug(value, definitions, literals):
+    # Only visible labels contribute to the bounded heading-ID grammar.
     value = INLINE_LINK.sub(lambda m: m[1], value)
+    value = HTML_TOKEN.sub("", value)
+
+    def visible_reference(match):
+        key = reference_key(match[2] or match[1])
+        require(key in definitions, "undefined Markdown reference")
+        return match[1]
+
+    value = REFERENCE_LINK.sub(visible_reference, value)
+    value = SHORT_REFERENCE.sub(lambda m: m[1] if reference_key(m[1]) in definitions else m[0], value)
+    # Restore only literal code text, never reinterpret it as Markdown.
+    value = re.sub(r"\0[0-9]+\0", lambda m: literals[m[0]], value)
     value = unescape(value).strip().lower()
     return "".join("-" if c == " " else c for c in value
                    if c in " -_" or unicodedata.category(c)[0] in "LMN")
 
 
-def document_references(text):
-    active = without_blocks(text)
-    masked = mask_inline(active)
+def document_references(text, budget):
+    lines = list(reference_lines(text, budget))
     definitions = {}
     targets = []
     anchors = set()
     heading_ids = set()
     heading_counts = Counter()
 
-    def add_heading(value):
-        slug = heading_slug(value)
+    # Definitions can occur after the heading or link that uses them.
+    active = []
+    for masked, visible, literals, html in lines:
+        remaining(budget.deadline)
+        definition = DEFINITION.fullmatch(masked)
+        if definition:
+            key = reference_key(definition[1])
+            require(key and key not in definitions, "ambiguous Markdown reference definition")
+            definitions[key] = destination(HTML_TOKEN.sub(lambda m: html[m[0]], definition[2]))
+            targets.append(definitions[key])
+            active.append(("", "", {}, {}))
+        else:
+            require(not re.match(r"^[ ]{0,3}\[[^\]\n]+\]:", masked),
+                    "unsupported Markdown reference definition")
+            active.append((masked, visible, literals, html))
+
+    def add_heading(value, literals):
+        slug = heading_slug(value, definitions, literals)
         if not slug:
             return
         index = heading_counts[slug]
         candidate = slug if index == 0 else f"{slug}-{index}"
         while candidate in heading_ids:
+            remaining(budget.deadline)
             index += 1
             candidate = f"{slug}-{index}"
         heading_counts[slug] = index + 1
         heading_ids.add(candidate)
 
-    previous = ""
-    for line in active.splitlines():
-        heading = HEADING.match(line)
-        if heading:
-            add_heading(heading[1])
-        elif SETEXT.fullmatch(line) and previous.strip() and not previous.lstrip().startswith(("#", "|", "-", "*", ">")):
-            add_heading(previous)
-        previous = line
-
-    def collect_definition(match):
-        key = reference_key(match[1])
-        require(key and key not in definitions, "ambiguous Markdown reference definition")
-        definitions[key] = destination(match[2])
-        targets.append(definitions[key])
-        return ""
+    previous, previous_literals = "", {}
+    for masked, visible, literals, _ in active:
+        remaining(budget.deadline)
+        heading = heading_text(visible)
+        if heading is not None:
+            add_heading(heading, literals)
+        elif SETEXT.fullmatch(masked) and previous.strip() and not previous.lstrip().startswith(("#", "|", "-", "*", ">")):
+            add_heading(previous, previous_literals)
+        previous, previous_literals = visible, literals
 
     parser = ReferenceHTML()
-    # Ignore angle-bracket destinations belonging to supported Markdown
-    # references; inspect actual HTML independently of link-label extraction.
-    html_input = INLINE_LINK.sub(lambda m: m[1], masked)
-    html_input = "\n".join(line for line in html_input.splitlines()
-                           if not DEFINITION.fullmatch(line))
-    for tag in HTML_TAG.findall(html_input):
-        parser.feed(tag)
-    parser.close()
-    targets.extend(parser.targets)
-    for anchor in parser.anchors:
-        require(anchor not in anchors and anchor not in heading_ids, "duplicate HTML anchor")
-        anchors.add(anchor)
-
-    lines = []
-    for line in masked.splitlines():
-        definition = DEFINITION.fullmatch(line)
-        if definition:
-            collect_definition(definition)
-        else:
-            require(not re.match(r"^[ ]{0,3}\[[^\]\n]+\]:", line),
-                    "unsupported Markdown reference definition")
-            lines.append(line)
-    masked = "\n".join(lines)
 
     def collect_inline(match):
-        targets.append(destination(match[2]))
-        # Keep a nested image reference in a linked image label visible.
-        return match[1] if "![" in match[1] else ""
-
-    # A linked image can contain a nested inline link; repeat once after outer extraction.
-    for _ in range(2):
-        masked = INLINE_LINK.sub(collect_inline, masked)
+        targets.append(destination(HTML_TOKEN.sub(lambda m: html[m[0]], match[2])))
+        # Preserve live HTML within a visible label and nested image syntax;
+        # tokens in the consumed destination/title are not active HTML tags.
+        return match[1] if "![" in match[1] else "".join(HTML_TOKEN.findall(match[1]))
 
     def collect_reference(match):
         key = reference_key(match[2] or match[1])
         require(key in definitions, "undefined Markdown reference")
         targets.append(definitions[key])
-        return ""
+        return "".join(HTML_TOKEN.findall(match[1]))
 
-    masked = REFERENCE_LINK.sub(collect_reference, masked)
-    for match in SHORT_REFERENCE.finditer(masked):
-        key = reference_key(match[1])
-        if key in definitions:
-            targets.append(definitions[key])
-        elif match[0].startswith("!["):
-            raise ValueError("undefined Markdown image reference")
-
-    require(not re.search(r"\]\(|!\[", SHORT_REFERENCE.sub(
-        lambda m: "" if reference_key(m[1]) in definitions else m[0], masked)),
-        "unsupported active Markdown reference")
-
+    for masked, _, _, html in active:
+        remaining(budget.deadline)
+        for _ in range(2):
+            masked = INLINE_LINK.sub(collect_inline, masked)
+        masked = REFERENCE_LINK.sub(collect_reference, masked)
+        # Remaining complete HTML tokens are active; their attributes
+        # never pass through the Markdown regexes.
+        for tag in HTML_TOKEN.finditer(masked):
+            remaining(budget.deadline)
+            parser.feed(html[tag[0]])
+        masked = HTML_TOKEN.sub("", masked)
+        for match in SHORT_REFERENCE.finditer(masked):
+            key = reference_key(match[1])
+            if key in definitions:
+                targets.append(definitions[key])
+            elif match[0].startswith("!["):
+                raise ValueError("undefined Markdown image reference")
+        require(not re.search(r"\]\(|!\[", SHORT_REFERENCE.sub(
+            lambda m: "" if reference_key(m[1]) in definitions else m[0], masked)),
+            "unsupported active Markdown reference")
+        require(len(targets) <= MAX_REFERENCES, "reference count bound")
+    parser.close()
+    targets.extend(parser.targets)
+    for anchor in parser.anchors:
+        require(anchor not in anchors and anchor not in heading_ids, "duplicate HTML anchor")
+        anchors.add(anchor)
     require(len(targets) <= MAX_REFERENCES, "reference count bound")
     return targets, anchors | heading_ids
 
@@ -538,9 +647,10 @@ def document_references(text):
 def validate_references(root, contents, files, deadline):
     documents = {}
     total = 0
+    budget = ReferenceBudget(deadline)
     for path, text in contents.items():
         remaining(deadline)
-        targets, anchors = document_references(text)
+        targets, anchors = document_references(text, budget)
         total += len(targets)
         require(total <= MAX_REFERENCES, "reference count bound")
         documents[path] = targets, anchors
