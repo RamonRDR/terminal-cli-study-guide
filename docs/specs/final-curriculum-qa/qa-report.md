@@ -583,3 +583,18 @@ Candidate adjudication complete for 88/88 entries: Junior mock PASS after three-
 ## PE-01 scope execution: full raw reading coverage
 
 All 38 residual independent raw page reads completed (27 previously without full-content review and 11 previously indexed), bringing the strict reading dimension to 264/264 files, 88/88 trios, without duplicate credit. The 88 candidate entry dispositions remain 47 PASS/41 HOLD; 120 intents, 720 variants, 75 assessments and eight projects retain prior dispositions. All 31 findings remain open (2 MAJOR, 29 MINOR). QA15-015 also affects the derived localized CS01 archive reference label (PT/ES line 327); no new finding or native credit. The global source-locale claim, semantic prerequisite, anchor and final finding-scope dimensions are not yet certified. Gate B HOLD; no acceptance candidate or Sprint 15C. [Consolidated scope-execution evidence](qa-scope-execution.json).
+
+## PE-01 · Cumulative T07–T10 candidate consolidation
+
+The 264/264 independent full reads and 88/88 locale trios are reused by immutable identity, with no repeated read credit. Canonical/source reconciliation records 120 intents (83 PASS/37 HOLD), 720 variants (595/125), 75 assessments (71/4), nine mock rounds and eight project HOLDs; entry candidate dispositions remain 47 PASS/41 HOLD. The 87 entry and 11 module edges have progression rationales and exact localized prerequisite evidence. Historical source statuses remain 643 documentary, 51 unverified, 2 unavailable, 24 native-verified; zero new native credit.
+
+Navigation extraction in 15 bounded batches: 264 pages, 2,862 local link occurrences, 792 language links, 261 localized prerequisite links, 264 guide links, 462 of 468 expected neighboring links; zero missing existing local targets or cross-locale destination errors. No local fragment hyperlinks occur in the examined pages. Record headings: 360 operation, 216 non-mock assessment, 27 mock-round headings; nine mock session parent-page associations, not GitHub heading anchors. QA15-032 records six missing forward links at two M09 group boundaries in three locales. QA15-033 records the three guide indexes' stale M05–M09 planned status and absent module entry points, despite 88 published manifest entries. v1.0.0 remains a release target.
+
+All 31 original IDs preserved; QA15-032 (MINOR) and QA15-033 (MAJOR) added: 33 tracked IDs, 3 MAJOR, 30 MINOR, 0 BLOCKER. QA15-002 linked to historical OBS-08.01, not counted as a new independent defect; QA15-005 includes nine M04 trios, QA15-015 includes eight derived archive-title link occurrences in PT/ES across QS07, QS11, CS01 and TS02, and QA15-031 retains both Mid/Senior R1 scopes. CM02 PT wording is semantically consistent with A then B in context; no new finding. Seventy-five targeted direct locator pages and 167/167 inherited canonical pointer checks retained. No corrections performed; minimum scopes remain proposals for separate authorization.
+
+**Disposition: candidate T07–T10 consolidation delivered; Gate B HOLD.** Cumulative individual candidate reasoning, full localized read evidence and exact source mappings are not independent fresh source-language claim certification. Open MAJOR findings QA15-008, QA15-013 and QA15-033 remain unresolved. No final AC acceptance, no curriculum/code/catalog/renderer changes, tests, CI invocation, PR, merge, repin, release, integration or subsequent sprint started.
+
+- [Navigation ledger](qa-navigation-ledger.json)
+- [Consolidated findings](qa-findings-consolidated.json)
+- [Cumulative semantic reconciliation](qa-semantic-reconciliation.json)
+- [Candidate consolidation receipt](qa-final-consolidation.json)
