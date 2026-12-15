@@ -546,3 +546,14 @@ Gate B HOLD. PENDING restantes exigen oráculos puntuales de fuentes/fixtures/es
 Leer base, deltas 13 y 14, después [14B](qa-checkpoint-14b.json). QA15-027 visibilidad/miembros de búsqueda, QA15-028 expansión de variable heredada CMD, QA15-029 salvedad OSVersion legado, QA15-030 efecto de variable de bucle en sesión; todos MINOR. Ampliados QA15-019 PATH Windows, QA15-014 historial DOSKEY y QA15-022 límite offline/live. 30 hallazgos abiertos: 2 MAJOR, 28 MINOR, 0 BLOCKER. Documentación Microsoft y fragmentos de fuentes fijadas distinguen ejemplos documentales de evidencia nativa.
 
 Gate B HOLD. Sin ejecución ni crédito nuevo. Restan disposiciones finales de entradas, paridad de idiomas de fuentes, navegación, prerrequisitos, consolidación de hallazgos y revisión independiente; HOLD de proyectos/evaluaciones intactos. Sin correcciones ni workflows.
+
+
+## Checkpoint 15 · Adjudicación parcial de entradas y reconciliación de la matriz
+
+Source `5ace4f89db5952ff89f9d6bae3508cce14169f6e` · tree `77735cfa0a14aec8665b0fff20b2276899a3653f` · [qa-checkpoint-15.json](qa-checkpoint-15.json).
+
+Matriz inmutable y suplementos 13/14/14B reconciliados por ID; 264/264 coincidencias de ruta/blob/modo en los árboles actual y baseline firmada; 10 módulos, 88 entradas, 11 relaciones de módulos y 87 de entradas confrontadas nominalmente con el manifiesto fijado. Seis blobs originales y Ruleset 28407104 conservados. Estados efectivos: intenciones 83 PASS/37 HOLD; variantes 595 PASS/125 HOLD; evaluaciones 71 PASS/4 HOLD; proyectos 8 HOLD. Clasificaciones originales: 643 documentary, 51 unverified, 2 unavailable, 24 native-verified. Cero crédito nuevo.
+
+Revisión localizada completa de m00.terminal-concepts (PASS candidato) y m09.quiz-junior (HOLD QA15-012, dimensiones de fuentes referenciadas pendientes); seis páginas, 72 ocurrencias de enlaces locales, ningún destino ausente. Fuentes representativas M00 y cierre previo diferenciados de ejemplos literales; sin releer logs. Tres páginas Junior antes comparadas por proyección leídas; quedan 60. Entradas candidatas 1 PASS/1 HOLD/86 PENDING. Los 30 hallazgos originales indexados con registros y procedencia (2 MAJOR, 28 MINOR, 0 BLOCKER); consolidación final de alcance exacto/dependencias pendiente; ningún hallazgo nuevo ni waiver. Tres especificaciones leídas; encabezados y secciones residuales de informes inspeccionados, sin aceptación integral independiente de informes.
+
+Gate B HOLD. Quedan 86 disposiciones, 60 páginas de proyección, revisión residual de afirmaciones/fuentes, grafo semántico/navegación, consolidación exacta de hallazgos y dimensiones pendientes. Conservar HOLD previos, salvedades y 15D independiente. Sin cambios curriculares, ejecución, CI, PR ni 15C.

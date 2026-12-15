@@ -546,3 +546,14 @@ Gate B HOLD. Remaining PENDING require targeted source/fixture/status oracles, e
 Read base, deltas 13 and 14, then [14B](qa-checkpoint-14b.json). QA15-027 search visibility/membership, QA15-028 CMD inherited variable expansion, QA15-029 legacy OSVersion caveat, QA15-030 loop variable session effect; all MINOR. Extend existing QA15-019 Windows PATH, QA15-014 DOSKEY console history and QA15-022 offline/live scope. 30 open findings: 2 MAJOR, 28 MINOR, 0 BLOCKER. Microsoft documentation and pinned source excerpts distinguish fixed documentary examples from native evidence.
 
 Gate B HOLD. No new execution or credit. Final entry dispositions, source-locale parity, navigation, prerequisites, finding consolidation and independent sign-off remain; project/assessment HOLD unchanged. No fixes or workflows.
+
+
+## Checkpoint 15 · Partial entry adjudication and ledger reconciliation
+
+Source `5ace4f89db5952ff89f9d6bae3508cce14169f6e` · tree `77735cfa0a14aec8665b0fff20b2276899a3653f` · [qa-checkpoint-15.json](qa-checkpoint-15.json).
+
+Immutable ledger and deltas 13/14/14B reconciled by ID; 264/264 path/blob/mode matches against current and signed baseline trees; 10 modules, 88 entries, all 11 module and 87 entry edges matched the pinned manifest nominally. All six original artifact blobs and rule 28407104 unchanged. Effective statuses: intents 83 PASS/37 HOLD; variants 595 PASS/125 HOLD; assessments 71 PASS/4 HOLD; projects 8 HOLD. Original variant statuses: 643 documentary, 51 unverified, 2 unavailable, 24 native-verified. No new credit.
+
+Full localized review of m00.terminal-concepts (candidate PASS) and m09.quiz-junior (HOLD QA15-012, referenced source dimensions still pending); six pages, 72 local link occurrences, no missing targets. Representative M00 smoke sources and prior closure distinguished from literal examples; no historical logs reread. Junior quiz 3 formerly projection-only pages read; 60 remain. Entry candidates 1 PASS/1 HOLD/86 PENDING. All 30 original findings indexed with original records and provenance (2 MAJOR, 28 MINOR, 0 BLOCKER); final exact scope/dependency consolidation remains pending; no new finding or waiver. Three specifications read; report headings and residual sections inspected, not independent full report acceptance.
+
+Gate B HOLD. Remaining: 86 entry dispositions, 60 projection-only pages, residual source-claim and semantic graph/navigation review, exact findings consolidation and pending dimensions. Preserve all earlier HOLD, advisories and independent 15D. No curriculum changes, execution, CI, PR or 15C.
