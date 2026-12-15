@@ -1,0 +1,3247 @@
+{
+  "schema": "QA15-evidence-ledger-delta/1.0",
+  "notCanonical": true,
+  "checkpoint": "15D residual (Sprint 15B, not independent Sprint 15D)",
+  "date": "2026-12-15",
+  "reviewer": "assistant",
+  "sourceRevision": "ccd100a25d312a9950f4b8f5861ce207059ae4ca",
+  "sourceTree": "e94101d82ba2bf13db75e417fc354c38e050b8b8",
+  "sourceParent": "82eef19e73a5a8527aff58ad5b04704f77b071a2",
+  "baseline": "5efb1615bc86330c8740594371e025d20c4ded6d",
+  "baselineTree": "2fe58829b13568bf1771e3ca72e6ddbe78633203",
+  "baselineSignature": {
+    "verified": true,
+    "reason": "valid"
+  },
+  "ruleset": {
+    "id": 28407104,
+    "enforcement": "active",
+    "bypassActors": [],
+    "currentUserCanBypass": "never"
+  },
+  "baseLedger": {
+    "path": "docs/specs/final-curriculum-qa/qa-matrix.json",
+    "blob": "9fdf5be79b685817acbfb293004ec950391addf6",
+    "immutable": true
+  },
+  "priorDeltas": [
+    {
+      "path": "docs/specs/final-curriculum-qa/qa-checkpoint-13.json",
+      "blob": "a4f61abbe8708ab4a4a34abe9f7b9c997e277d8a",
+      "immutable": true
+    },
+    {
+      "path": "docs/specs/final-curriculum-qa/qa-checkpoint-14.json",
+      "blob": "11f03adf468abda5746da6ebbd0b1926c99fa013",
+      "immutable": true
+    },
+    {
+      "path": "docs/specs/final-curriculum-qa/qa-checkpoint-14b.json",
+      "blob": "9d5bbc6f7322992f4134fa2b3233c76df3f57d17",
+      "immutable": true
+    },
+    {
+      "path": "docs/specs/final-curriculum-qa/qa-checkpoint-15.json",
+      "blob": "a16c9cdfc25d08ecfd52407641f9f45b543ad08c",
+      "immutable": true
+    },
+    {
+      "path": "docs/specs/final-curriculum-qa/qa-checkpoint-15b.json",
+      "blob": "4e6cd2dd13fbccbbbee2eb94b72138853bfee3ba",
+      "immutable": true
+    },
+    {
+      "path": "docs/specs/final-curriculum-qa/qa-checkpoint-15c.json",
+      "blob": "87a69540a1ada6cf093e62b3a1d6d448b00f1cea",
+      "immutable": true
+    }
+  ],
+  "gate": "HOLD",
+  "application": "Cumulative partial evidence supplement. Apply only explicit entry candidate transitions; keep record dispositions and prior findings unchanged. No independent Gate B acceptance.",
+  "effectiveCoverage": {
+    "entryStatus": {
+      "PASS": 46,
+      "HOLD": 40,
+      "PENDING": 2
+    },
+    "localeStatus": {
+      "PASS": 138,
+      "HOLD": 120,
+      "PENDING": 6
+    },
+    "historicalFullTextFiles": 201,
+    "historicalProjectionComparedFiles": 63,
+    "newProjectionPageSemanticReads": 3,
+    "projectionPageSemanticReadsRemaining": 60,
+    "nominalCurriculumPathBlobModeBaselineMatches": 264,
+    "nominalModuleEdges": 11,
+    "nominalEntryEdges": 87,
+    "localizedLinksChecked": 2184,
+    "missingLocalTargets": 0,
+    "anchorsInSelectedPages": 0,
+    "findingsIndexed": 31,
+    "findingsFullyConsolidated": 0,
+    "commands": {
+      "HOLD": 37,
+      "PASS": 83
+    },
+    "variants": {
+      "PASS": 595,
+      "HOLD": 125
+    },
+    "sources": {
+      "documentary": 643,
+      "unverified": 51,
+      "unavailable": 2,
+      "native-verified": 24
+    },
+    "assessments": {
+      "PASS": 71,
+      "HOLD": 4
+    },
+    "projects": {
+      "HOLD": 8
+    },
+    "moduleEntryStatus": {
+      "M00": {
+        "PASS": 7,
+        "HOLD": 1,
+        "PENDING": 0
+      },
+      "M01": {
+        "PASS": 8,
+        "HOLD": 0,
+        "PENDING": 0
+      },
+      "M02": {
+        "PASS": 6,
+        "HOLD": 1,
+        "PENDING": 0
+      },
+      "M03": {
+        "PASS": 5,
+        "HOLD": 2,
+        "PENDING": 0
+      },
+      "M04": {
+        "PASS": 0,
+        "HOLD": 9,
+        "PENDING": 0
+      },
+      "M05": {
+        "PASS": 10,
+        "HOLD": 0,
+        "PENDING": 0
+      },
+      "M06": {
+        "PASS": 5,
+        "HOLD": 4,
+        "PENDING": 0
+      },
+      "M07": {
+        "PASS": 0,
+        "HOLD": 8,
+        "PENDING": 0
+      },
+      "M08": {
+        "PASS": 4,
+        "HOLD": 10,
+        "PENDING": 0
+      },
+      "M09": {
+        "PASS": 1,
+        "HOLD": 5,
+        "PENDING": 2
+      }
+    },
+    "newIndependentProjectionFullReads": 16,
+    "projectionDistinctProseReviewed": 42,
+    "projectionTargetedSectionReads": 6,
+    "projectionIndependentFullReadsStillPending": 47,
+    "findingsNormalizedOriginal": 30,
+    "previousProjectionCountClarification": "The 3 prior quiz-junior pages are historically FULL_TEXT_READ, not FULL_PROJECTION_COMPARED. The 63 historical projection flags consist of 42 M08 + 21 M09; prior 60 residual count is retained as historical but not used to overstate independent full reads.",
+    "newCandidateLessonPass": 34,
+    "residualProjectionPagesRetrieved": 48,
+    "residualProjectionIndependentFullReadsCompleted": 1,
+    "findingsCandidateScopesIndexed": 31,
+    "sourceLocaleCrosswalkIntents": 120,
+    "sourceLocaleCrosswalkVariants": 720,
+    "sourceLocaleCrosswalkAssessments": 75,
+    "sourceLocaleCrosswalkMockRounds": 9,
+    "residualProjectionIndexedFullContentReviewed": 11,
+    "residualProjectionFullContentReviewed": 12,
+    "residualProjectionFullContentNotYetReviewed": 36,
+    "previouslyCreditedRawPageRereads": 9,
+    "newCandidateEntryPass": 5,
+    "newCandidateEntryHold": 1
+  },
+  "verification": {
+    "preflight": {
+      "head": "ccd100a25d312a9950f4b8f5861ce207059ae4ca",
+      "tree": "e94101d82ba2bf13db75e417fc354c38e050b8b8",
+      "soleParent": "82eef19e73a5a8527aff58ad5b04704f77b071a2",
+      "baseline": "5efb1615bc86330c8740594371e025d20c4ded6d",
+      "baselineTree": "2fe58829b13568bf1771e3ca72e6ddbe78633203",
+      "signatureVerified": true,
+      "signatureReason": "valid",
+      "rulesetId": 28407104,
+      "rulesetActive": true,
+      "bypassActors": [],
+      "currentUserCanBypass": "never",
+      "nominalCurricularPathBlobModeMatches": 264,
+      "immutableLedgersMatch": true,
+      "recursiveTreesNotTruncated": true
+    },
+    "projectionPageReviews": [
+      {
+        "entryId": "m08.filesystem-navigation",
+        "locale": "en",
+        "path": "command-reference/filesystem-navigation/README.md",
+        "blob": "76c6ebcf0d96e06d692323e4ca903572200c485f",
+        "lines": 682,
+        "localLinks": 11,
+        "missing": 0,
+        "anchorLinks": 0,
+        "inlineTokenParity": true,
+        "independentFullSemanticRead": false,
+        "method": "LOSSLESS_INDEXED_FULL_CONTENT_REVIEW",
+        "fullContentReviewed": true,
+        "scope": "All nonblank source lines represented; identical lines grouped by exact text with occurrence positions. Independent raw full-read credit only for explicitly identified EN streams page."
+      },
+      {
+        "entryId": "m08.filesystem-navigation",
+        "locale": "pt-BR",
+        "path": "command-reference/filesystem-navigation/README.pt-BR.md",
+        "blob": "90359794c9a640c2aa351e70a2cfee1b082bdb33",
+        "lines": 682,
+        "localLinks": 11,
+        "missing": 0,
+        "anchorLinks": 0,
+        "inlineTokenParity": true,
+        "independentFullSemanticRead": false,
+        "method": "LOSSLESS_INDEXED_FULL_CONTENT_REVIEW",
+        "fullContentReviewed": true,
+        "scope": "All nonblank source lines represented; identical lines grouped by exact text with occurrence positions. Independent raw full-read credit only for explicitly identified EN streams page."
+      },
+      {
+        "entryId": "m08.filesystem-navigation",
+        "locale": "es",
+        "path": "command-reference/filesystem-navigation/README.es.md",
+        "blob": "4f4e5dd41fd6ca031a76bceee4415ab941ea14c5",
+        "lines": 682,
+        "localLinks": 11,
+        "missing": 0,
+        "anchorLinks": 0,
+        "inlineTokenParity": true,
+        "independentFullSemanticRead": false,
+        "method": "LOSSLESS_INDEXED_FULL_CONTENT_REVIEW",
+        "fullContentReviewed": true,
+        "scope": "All nonblank source lines represented; identical lines grouped by exact text with occurrence positions. Independent raw full-read credit only for explicitly identified EN streams page."
+      },
+      {
+        "entryId": "m08.text-processing",
+        "locale": "en",
+        "path": "command-reference/text-processing/README.md",
+        "blob": "427a7a976521179a2379b08b03cdea0d7752bb69",
+        "lines": 556,
+        "localLinks": 12,
+        "missing": 0,
+        "anchorLinks": 0,
+        "inlineTokenParity": true,
+        "independentFullSemanticRead": false,
+        "method": "LOSSLESS_INDEXED_FULL_CONTENT_REVIEW",
+        "fullContentReviewed": true,
+        "scope": "All nonblank source lines represented; identical lines grouped by exact text with occurrence positions. Independent raw full-read credit only for explicitly identified EN streams page."
+      },
+      {
+        "entryId": "m08.text-processing",
+        "locale": "pt-BR",
+        "path": "command-reference/text-processing/README.pt-BR.md",
+        "blob": "f8c16078eb6bf2cfdfa51e1601c27ecdd891dba4",
+        "lines": 556,
+        "localLinks": 12,
+        "missing": 0,
+        "anchorLinks": 0,
+        "inlineTokenParity": true,
+        "independentFullSemanticRead": false,
+        "method": "LOSSLESS_INDEXED_FULL_CONTENT_REVIEW",
+        "fullContentReviewed": true,
+        "scope": "All nonblank source lines represented; identical lines grouped by exact text with occurrence positions. Independent raw full-read credit only for explicitly identified EN streams page."
+      },
+      {
+        "entryId": "m08.text-processing",
+        "locale": "es",
+        "path": "command-reference/text-processing/README.es.md",
+        "blob": "23bf622f91b71aaeeb42754d495320789d3a4b4e",
+        "lines": 556,
+        "localLinks": 12,
+        "missing": 0,
+        "anchorLinks": 0,
+        "inlineTokenParity": true,
+        "independentFullSemanticRead": false,
+        "method": "LOSSLESS_INDEXED_FULL_CONTENT_REVIEW",
+        "fullContentReviewed": true,
+        "scope": "All nonblank source lines represented; identical lines grouped by exact text with occurrence positions. Independent raw full-read credit only for explicitly identified EN streams page."
+      },
+      {
+        "entryId": "m08.streams-pipelines",
+        "locale": "en",
+        "path": "command-reference/streams-pipelines/README.md",
+        "blob": "471d79ad57ad6ebdb3b1e77a5de9244698e513df",
+        "lines": 454,
+        "localLinks": 11,
+        "missing": 0,
+        "anchorLinks": 0,
+        "inlineTokenParity": true,
+        "independentFullSemanticRead": true,
+        "method": "INDEPENDENT_RAW_FULL_SEMANTIC_READ",
+        "fullContentReviewed": true,
+        "scope": "All nonblank source lines represented; identical lines grouped by exact text with occurrence positions. Independent raw full-read credit only for explicitly identified EN streams page."
+      },
+      {
+        "entryId": "m08.streams-pipelines",
+        "locale": "pt-BR",
+        "path": "command-reference/streams-pipelines/README.pt-BR.md",
+        "blob": "4ed5bd75165eadb29a403d965e2c6f8aee0151d9",
+        "lines": 454,
+        "localLinks": 11,
+        "missing": 0,
+        "anchorLinks": 0,
+        "inlineTokenParity": true,
+        "independentFullSemanticRead": false,
+        "method": "LOSSLESS_INDEXED_FULL_CONTENT_REVIEW",
+        "fullContentReviewed": true,
+        "scope": "All nonblank source lines represented; identical lines grouped by exact text with occurrence positions. Independent raw full-read credit only for explicitly identified EN streams page."
+      },
+      {
+        "entryId": "m08.streams-pipelines",
+        "locale": "es",
+        "path": "command-reference/streams-pipelines/README.es.md",
+        "blob": "04fd880ddfe14c264d9e5864c5b33d7a764d49d7",
+        "lines": 454,
+        "localLinks": 11,
+        "missing": 0,
+        "anchorLinks": 0,
+        "inlineTokenParity": true,
+        "independentFullSemanticRead": false,
+        "method": "LOSSLESS_INDEXED_FULL_CONTENT_REVIEW",
+        "fullContentReviewed": true,
+        "scope": "All nonblank source lines represented; identical lines grouped by exact text with occurrence positions. Independent raw full-read credit only for explicitly identified EN streams page."
+      },
+      {
+        "entryId": "m08.permissions-identity",
+        "locale": "en",
+        "path": "command-reference/permissions-identity/README.md",
+        "blob": "246417bc14651030e6a4adff036c6fe0de411706",
+        "lines": 462,
+        "localLinks": 10,
+        "missing": 0,
+        "anchorLinks": 0,
+        "inlineTokenParity": true,
+        "independentFullSemanticRead": false,
+        "method": "LOSSLESS_INDEXED_FULL_CONTENT_REVIEW",
+        "fullContentReviewed": true,
+        "scope": "All nonblank source lines represented; identical lines grouped by exact text with occurrence positions. Independent raw full-read credit only for explicitly identified EN streams page."
+      },
+      {
+        "entryId": "m08.permissions-identity",
+        "locale": "pt-BR",
+        "path": "command-reference/permissions-identity/README.pt-BR.md",
+        "blob": "0702d0c7e4329773d8b3ac347ed3361af44cc637",
+        "lines": 462,
+        "localLinks": 10,
+        "missing": 0,
+        "anchorLinks": 0,
+        "inlineTokenParity": true,
+        "independentFullSemanticRead": false,
+        "method": "LOSSLESS_INDEXED_FULL_CONTENT_REVIEW",
+        "fullContentReviewed": true,
+        "scope": "All nonblank source lines represented; identical lines grouped by exact text with occurrence positions. Independent raw full-read credit only for explicitly identified EN streams page."
+      },
+      {
+        "entryId": "m08.permissions-identity",
+        "locale": "es",
+        "path": "command-reference/permissions-identity/README.es.md",
+        "blob": "1cf53a6e901a96716428cb26ccfbe7fcbc848582",
+        "lines": 462,
+        "localLinks": 10,
+        "missing": 0,
+        "anchorLinks": 0,
+        "inlineTokenParity": true,
+        "independentFullSemanticRead": false,
+        "method": "LOSSLESS_INDEXED_FULL_CONTENT_REVIEW",
+        "fullContentReviewed": true,
+        "scope": "All nonblank source lines represented; identical lines grouped by exact text with occurrence positions. Independent raw full-read credit only for explicitly identified EN streams page."
+      }
+    ],
+    "remainingIndependentRawProjectionPages": [
+      {
+        "entryId": "m08.command-discovery",
+        "locale": "en",
+        "path": "command-reference/command-discovery/README.md",
+        "blob": "cf9e7d90bfa4512945c3262740e23c751b521acd",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.command-discovery",
+        "locale": "pt-BR",
+        "path": "command-reference/command-discovery/README.pt-BR.md",
+        "blob": "9765691d9e13179461bbc4daab843afc45563e3d",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.command-discovery",
+        "locale": "es",
+        "path": "command-reference/command-discovery/README.es.md",
+        "blob": "fa4cbadcf9a4e9f8789a28ef68edbcdc062e8403",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.filesystem-navigation",
+        "locale": "en",
+        "path": "command-reference/filesystem-navigation/README.md",
+        "blob": "76c6ebcf0d96e06d692323e4ca903572200c485f",
+        "fullContentIndexedThisCheckpoint": true,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.filesystem-navigation",
+        "locale": "pt-BR",
+        "path": "command-reference/filesystem-navigation/README.pt-BR.md",
+        "blob": "90359794c9a640c2aa351e70a2cfee1b082bdb33",
+        "fullContentIndexedThisCheckpoint": true,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.filesystem-navigation",
+        "locale": "es",
+        "path": "command-reference/filesystem-navigation/README.es.md",
+        "blob": "4f4e5dd41fd6ca031a76bceee4415ab941ea14c5",
+        "fullContentIndexedThisCheckpoint": true,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.file-management",
+        "locale": "en",
+        "path": "command-reference/file-management/README.md",
+        "blob": "db47a44c7e2c0be944a5d81c38c7e66b8a68e956",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.file-management",
+        "locale": "pt-BR",
+        "path": "command-reference/file-management/README.pt-BR.md",
+        "blob": "0b2f8064a20bf12260703d5f26b9b864e2736b69",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.file-management",
+        "locale": "es",
+        "path": "command-reference/file-management/README.es.md",
+        "blob": "9ea65e7bcb22a75101d78bd8d7aa0778f29a9395",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.file-search",
+        "locale": "en",
+        "path": "command-reference/file-search/README.md",
+        "blob": "86f14ed643021ae52b9028b810cc54aba1463c10",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.file-search",
+        "locale": "pt-BR",
+        "path": "command-reference/file-search/README.pt-BR.md",
+        "blob": "d6f8240e72c6cc609f88be216f1d06238b4ef47d",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.file-search",
+        "locale": "es",
+        "path": "command-reference/file-search/README.es.md",
+        "blob": "faae021a34fadae734b77aa46f4282e44f893006",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.text-processing",
+        "locale": "en",
+        "path": "command-reference/text-processing/README.md",
+        "blob": "427a7a976521179a2379b08b03cdea0d7752bb69",
+        "fullContentIndexedThisCheckpoint": true,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.text-processing",
+        "locale": "pt-BR",
+        "path": "command-reference/text-processing/README.pt-BR.md",
+        "blob": "f8c16078eb6bf2cfdfa51e1601c27ecdd891dba4",
+        "fullContentIndexedThisCheckpoint": true,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.text-processing",
+        "locale": "es",
+        "path": "command-reference/text-processing/README.es.md",
+        "blob": "23bf622f91b71aaeeb42754d495320789d3a4b4e",
+        "fullContentIndexedThisCheckpoint": true,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.streams-pipelines",
+        "locale": "pt-BR",
+        "path": "command-reference/streams-pipelines/README.pt-BR.md",
+        "blob": "4ed5bd75165eadb29a403d965e2c6f8aee0151d9",
+        "fullContentIndexedThisCheckpoint": true,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.streams-pipelines",
+        "locale": "es",
+        "path": "command-reference/streams-pipelines/README.es.md",
+        "blob": "04fd880ddfe14c264d9e5864c5b33d7a764d49d7",
+        "fullContentIndexedThisCheckpoint": true,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.environment-config",
+        "locale": "en",
+        "path": "command-reference/environment-config/README.md",
+        "blob": "0a0e8df7afd91abf5223fcafff411798193b0bb5",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.environment-config",
+        "locale": "pt-BR",
+        "path": "command-reference/environment-config/README.pt-BR.md",
+        "blob": "0e8dfc8f0d2747155b251537dd8e922479ce5154",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.environment-config",
+        "locale": "es",
+        "path": "command-reference/environment-config/README.es.md",
+        "blob": "1feccd66843f5c4ae054861e3ee0101103742d67",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.process-job-control",
+        "locale": "en",
+        "path": "command-reference/process-job-control/README.md",
+        "blob": "82037ad0df06f00d03c36c6ac84ef8efa003394c",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.process-job-control",
+        "locale": "pt-BR",
+        "path": "command-reference/process-job-control/README.pt-BR.md",
+        "blob": "f43a4baee73d2e7caddcf61ee021c453dd9e2cc1",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.process-job-control",
+        "locale": "es",
+        "path": "command-reference/process-job-control/README.es.md",
+        "blob": "63fa6909b63a048ab99ea1466c0cd571964970cb",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.permissions-identity",
+        "locale": "en",
+        "path": "command-reference/permissions-identity/README.md",
+        "blob": "246417bc14651030e6a4adff036c6fe0de411706",
+        "fullContentIndexedThisCheckpoint": true,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.permissions-identity",
+        "locale": "pt-BR",
+        "path": "command-reference/permissions-identity/README.pt-BR.md",
+        "blob": "0702d0c7e4329773d8b3ac347ed3361af44cc637",
+        "fullContentIndexedThisCheckpoint": true,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.permissions-identity",
+        "locale": "es",
+        "path": "command-reference/permissions-identity/README.es.md",
+        "blob": "1cf53a6e901a96716428cb26ccfbe7fcbc848582",
+        "fullContentIndexedThisCheckpoint": true,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.system-resources",
+        "locale": "en",
+        "path": "command-reference/system-resources/README.md",
+        "blob": "d6a618939ebc4e5d4c641f08d431a5e89cab26cf",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.system-resources",
+        "locale": "pt-BR",
+        "path": "command-reference/system-resources/README.pt-BR.md",
+        "blob": "177394e2cec5e9f6817ae138e8dc2fa20be080c9",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.system-resources",
+        "locale": "es",
+        "path": "command-reference/system-resources/README.es.md",
+        "blob": "5dad574f03c65ccdef9a75912335979bee95ef1d",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.network",
+        "locale": "en",
+        "path": "command-reference/network/README.md",
+        "blob": "63d69f03332da7c1c1db40de7f3eb989fe5022f9",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.network",
+        "locale": "pt-BR",
+        "path": "command-reference/network/README.pt-BR.md",
+        "blob": "6c918474a7d5ea5baf531c7bcfef514879e1078f",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.network",
+        "locale": "es",
+        "path": "command-reference/network/README.es.md",
+        "blob": "7d3ea949cdbe64535fd432ab9d75e355989c61f7",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.archive-integrity",
+        "locale": "en",
+        "path": "command-reference/archive-integrity/README.md",
+        "blob": "9221a1f5210cae228b5ac346790ec3ea199d4433",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.archive-integrity",
+        "locale": "pt-BR",
+        "path": "command-reference/archive-integrity/README.pt-BR.md",
+        "blob": "3811c855bc7ef9d2f7b4ab52aaec44f36f30ab9c",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.archive-integrity",
+        "locale": "es",
+        "path": "command-reference/archive-integrity/README.es.md",
+        "blob": "cb693fe2ee0cfbe668ddf98f64755b80ab71998c",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.scripting-control",
+        "locale": "en",
+        "path": "command-reference/scripting-control/README.md",
+        "blob": "73f565ec590d92ad804ec184d497a4a4da42bad8",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.scripting-control",
+        "locale": "pt-BR",
+        "path": "command-reference/scripting-control/README.pt-BR.md",
+        "blob": "a27f1c8396ded1c60337ef7e6ae19149e77f9d7f",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.scripting-control",
+        "locale": "es",
+        "path": "command-reference/scripting-control/README.es.md",
+        "blob": "704af66e5944f53d501a488d350e1f9c3021f2d6",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.developer-workflows",
+        "locale": "en",
+        "path": "command-reference/developer-workflows/README.md",
+        "blob": "65df524fc2c5a661107d43c653cadec9aafca2dd",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.developer-workflows",
+        "locale": "pt-BR",
+        "path": "command-reference/developer-workflows/README.pt-BR.md",
+        "blob": "e9b6c81716bb7f138bf3eb864cce20b3e1152abe",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m08.developer-workflows",
+        "locale": "es",
+        "path": "command-reference/developer-workflows/README.es.md",
+        "blob": "05804ce4756ac02b010055cd221717f0534a2aa9",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m09.challenges",
+        "locale": "en",
+        "path": "challenges/README.md",
+        "blob": "5d351d773d4e390b36868b4609bddaa6bb1bbb7c",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m09.challenges",
+        "locale": "pt-BR",
+        "path": "challenges/README.pt-BR.md",
+        "blob": "fae4b99fe2f4d66afccd2cc2fa6e1cac39402a44",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m09.challenges",
+        "locale": "es",
+        "path": "challenges/README.es.md",
+        "blob": "9b8f471b3ff5bf073e364780b201fb57a6b640d4",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m09.technical-questions",
+        "locale": "en",
+        "path": "interviews/questions/README.md",
+        "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m09.technical-questions",
+        "locale": "pt-BR",
+        "path": "interviews/questions/README.pt-BR.md",
+        "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      },
+      {
+        "entryId": "m09.technical-questions",
+        "locale": "es",
+        "path": "interviews/questions/README.es.md",
+        "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+        "fullContentIndexedThisCheckpoint": false,
+        "independentFullSemanticRead": false
+      }
+    ],
+    "previouslyCreditedRawRereads": [
+      {
+        "entryId": "m09.quiz-mid",
+        "locale": "en",
+        "path": "quizzes/mid/README.md",
+        "blob": "152fecc75e3aa9919b9d3ca4c447eae83066dd4c",
+        "creditAdded": false
+      },
+      {
+        "entryId": "m09.quiz-mid",
+        "locale": "pt-BR",
+        "path": "quizzes/mid/README.pt-BR.md",
+        "blob": "bfd5b3aae2b9e9e9063218e8f9d18c563e7865e2",
+        "creditAdded": false
+      },
+      {
+        "entryId": "m09.quiz-mid",
+        "locale": "es",
+        "path": "quizzes/mid/README.es.md",
+        "blob": "af7303cd590381a66bd2d18bb84af018e09434ff",
+        "creditAdded": false
+      },
+      {
+        "entryId": "m09.mock-junior",
+        "locale": "en",
+        "path": "interviews/mocks/junior/README.md",
+        "blob": "9a07b12f5eb15415e018cddc2eb3c0ce7441490d",
+        "creditAdded": false
+      },
+      {
+        "entryId": "m09.mock-junior",
+        "locale": "pt-BR",
+        "path": "interviews/mocks/junior/README.pt-BR.md",
+        "blob": "443f4ce59bf1c8106114a93d978fd83e079c3c9a",
+        "creditAdded": false
+      },
+      {
+        "entryId": "m09.mock-junior",
+        "locale": "es",
+        "path": "interviews/mocks/junior/README.es.md",
+        "blob": "39f824a2ae300cc8d3f9474ca6243482f992b7e2",
+        "creditAdded": false
+      },
+      {
+        "entryId": "m09.mock-senior",
+        "locale": "en",
+        "path": "interviews/mocks/senior/README.md",
+        "blob": "9e77da061cab14a4313112a367379ebdd2648164",
+        "creditAdded": false
+      },
+      {
+        "entryId": "m09.mock-senior",
+        "locale": "pt-BR",
+        "path": "interviews/mocks/senior/README.pt-BR.md",
+        "blob": "cd8425bdd497634cdf8f33c46216ad894b19bcb9",
+        "creditAdded": false
+      },
+      {
+        "entryId": "m09.mock-senior",
+        "locale": "es",
+        "path": "interviews/mocks/senior/README.es.md",
+        "blob": "d23306bae8cb36164eaed41492d7b9794a92ba9e",
+        "creditAdded": false
+      }
+    ],
+    "nominalModuleEdges": 11,
+    "nominalEntryEdges": 87,
+    "localizedLinksCheckedCumulative": 2184,
+    "missingLocalTargetsInPriorExaminedScope": 0,
+    "newIndependentAnchorAuditCompleted": false
+  },
+  "entryDispositions": [
+    {
+      "entryId": "m08.filesystem-navigation",
+      "moduleId": "M08",
+      "previous": "PENDING",
+      "candidateStatus": "PASS",
+      "reason": "12 intents / 72 prior PASS variants; scope is fixed documentary reference, no native credit. CWD/provider and drive separation, isolated verified HOME, parent checks, hidden attributes, bounded link-free recursion, lexical/physical paths, join vs existence and type, and separate stack transitions aligned. CMD FOR interactive context and prior variant decisions retained; not an endorsement of arbitrary live shell state.",
+      "sourceLocators": [
+        {
+          "entryId": "m01.navigation",
+          "locales": {
+            "en": {
+              "path": "modules/m01/navigation/README.md",
+              "blob": "9a888d53e1f7aaf5293798a14d287ef711130199",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21,
+                25
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m01/navigation/README.pt-BR.md",
+              "blob": "7bdcf9483c9dcfdf15e164cff78c49e5a10be023",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21,
+                25
+              ]
+            },
+            "es": {
+              "path": "modules/m01/navigation/README.es.md",
+              "blob": "532d457aa1a5e90923f329ccf6b2bb5f25c3a1c4",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21,
+                25
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        },
+        {
+          "entryId": "m01.listing",
+          "locales": {
+            "en": {
+              "path": "modules/m01/listing/README.md",
+              "blob": "1cf14dfebb8768ab36c4cba2fe05af7f7f5e71a4",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21,
+                25
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m01/listing/README.pt-BR.md",
+              "blob": "9444bc25c29b27b9884f5f0e2080a96f190f4c02",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21,
+                25
+              ]
+            },
+            "es": {
+              "path": "modules/m01/listing/README.es.md",
+              "blob": "e694b3448f6c3f99b61fa7ecdb4cc16aead783b2",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21,
+                25
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        },
+        {
+          "entryId": "m01.paths",
+          "locales": {
+            "en": {
+              "path": "modules/m01/paths/README.md",
+              "blob": "59bdfe11b9af8b8f0771ee6c7e7b62537ddce5ed",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21,
+                25
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m01/paths/README.pt-BR.md",
+              "blob": "14211c52b5d7caf0858df4f6b224b6e1c016b897",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21,
+                25
+              ]
+            },
+            "es": {
+              "path": "modules/m01/paths/README.es.md",
+              "blob": "a2f2fbd835e07f7915582a50431dc749a59a7650",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21,
+                25
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        }
+      ],
+      "locales": {
+        "en": {
+          "path": "command-reference/filesystem-navigation/README.md",
+          "blob": "76c6ebcf0d96e06d692323e4ca903572200c485f",
+          "mode": "100644",
+          "readMethod": "LOSSLESS_INDEXED_FULL_CONTENT_REVIEW",
+          "sectionStartOrSelectedLines": [
+            19,
+            74,
+            129,
+            184,
+            239,
+            294,
+            349,
+            404,
+            459,
+            514,
+            569,
+            624
+          ],
+          "candidateStatus": "PASS",
+          "dimensionsScope": "Candidate page disposition only; global claim-level, finding and independent-read requirements remain open."
+        },
+        "pt-BR": {
+          "path": "command-reference/filesystem-navigation/README.pt-BR.md",
+          "blob": "90359794c9a640c2aa351e70a2cfee1b082bdb33",
+          "mode": "100644",
+          "readMethod": "LOSSLESS_INDEXED_FULL_CONTENT_REVIEW",
+          "sectionStartOrSelectedLines": [
+            19,
+            74,
+            129,
+            184,
+            239,
+            294,
+            349,
+            404,
+            459,
+            514,
+            569,
+            624
+          ],
+          "candidateStatus": "PASS",
+          "dimensionsScope": "Candidate page disposition only; global claim-level, finding and independent-read requirements remain open."
+        },
+        "es": {
+          "path": "command-reference/filesystem-navigation/README.es.md",
+          "blob": "4f4e5dd41fd6ca031a76bceee4415ab941ea14c5",
+          "mode": "100644",
+          "readMethod": "LOSSLESS_INDEXED_FULL_CONTENT_REVIEW",
+          "sectionStartOrSelectedLines": [
+            19,
+            74,
+            129,
+            184,
+            239,
+            294,
+            349,
+            404,
+            459,
+            514,
+            569,
+            624
+          ],
+          "candidateStatus": "PASS",
+          "dimensionsScope": "Candidate page disposition only; global claim-level, finding and independent-read requirements remain open."
+        }
+      },
+      "manifestPrerequisites": [],
+      "priorFindingIds": [],
+      "priorLinkedRecordHold": {
+        "commands": [],
+        "assessments": [],
+        "project": false
+      },
+      "recordDispositions": "UNCHANGED",
+      "nativeCredit": 0
+    },
+    {
+      "entryId": "m08.text-processing",
+      "moduleId": "M08",
+      "previous": "PENDING",
+      "candidateStatus": "PASS",
+      "reason": "10 intents / 60 prior PASS variants, including four CMD unverified placeholders. Fixed ASCII newline-terminated fixture, literal/pattern distinction, newline vs object count, bounded selection, locale-dependent sort, adjacent uniq, non-in-place replace and simple delimited fields (not CSV); prior CMD decisions preserved.",
+      "sourceLocators": [
+        {
+          "entryId": "m02.read-text",
+          "locales": {
+            "en": {
+              "path": "modules/m02/read-text/README.md",
+              "blob": "b9271aa6f8aac6ec32fb93e21e03ad9e61e0866c",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21,
+                25
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m02/read-text/README.pt-BR.md",
+              "blob": "e38ab517175a746ce303910822535a7cbdf6017a",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21,
+                25
+              ]
+            },
+            "es": {
+              "path": "modules/m02/read-text/README.es.md",
+              "blob": "0c0283a9fa4bd41c1cb4d8230090f3fa4fd04f52",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21,
+                25
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        },
+        {
+          "entryId": "m02.filter-text",
+          "locales": {
+            "en": {
+              "path": "modules/m02/filter-text/README.md",
+              "blob": "a7dbcfe87ca51eaab90da1143f36be29b16b210b",
+              "mode": "100644",
+              "lines": [
+                21,
+                41,
+                43,
+                49
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m02/filter-text/README.pt-BR.md",
+              "blob": "4e4b54c5bb4b610510d66a186727d7a628feda51",
+              "mode": "100644",
+              "lines": [
+                21,
+                41,
+                43,
+                49
+              ]
+            },
+            "es": {
+              "path": "modules/m02/filter-text/README.es.md",
+              "blob": "6b7c431590d19bbb686cdfbdc907f1e375fb5880",
+              "mode": "100644",
+              "lines": [
+                21,
+                41,
+                43,
+                49
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        },
+        {
+          "entryId": "m02.transform-text",
+          "locales": {
+            "en": {
+              "path": "modules/m02/transform-text/README.md",
+              "blob": "5093c727d414317dd78001f87a4f109986bd1c9d",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m02/transform-text/README.pt-BR.md",
+              "blob": "dc680320e68edab3771eb5a6ded533f9ea726a95",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21
+              ]
+            },
+            "es": {
+              "path": "modules/m02/transform-text/README.es.md",
+              "blob": "ed3ef0533eb9be977ba483ddf799d6f4cee638ba",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        },
+        {
+          "entryId": "m02.encoding",
+          "locales": {
+            "en": {
+              "path": "modules/m02/encoding/README.md",
+              "blob": "4469f4a658ade65f4861e46dfb8c36ab6dad9205",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21,
+                25
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m02/encoding/README.pt-BR.md",
+              "blob": "cbc5d4caeea7330e141bf65352300f6fb8a487b1",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21,
+                25
+              ]
+            },
+            "es": {
+              "path": "modules/m02/encoding/README.es.md",
+              "blob": "c74ceaa0c8e3e81552c659b2a264163a1df1ccfe",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21,
+                25
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        }
+      ],
+      "locales": {
+        "en": {
+          "path": "command-reference/text-processing/README.md",
+          "blob": "427a7a976521179a2379b08b03cdea0d7752bb69",
+          "mode": "100644",
+          "readMethod": "LOSSLESS_INDEXED_FULL_CONTENT_REVIEW",
+          "sectionStartOrSelectedLines": [
+            19,
+            74,
+            125,
+            176,
+            231,
+            286,
+            341,
+            396,
+            447,
+            498
+          ],
+          "candidateStatus": "PASS",
+          "dimensionsScope": "Candidate page disposition only; global claim-level, finding and independent-read requirements remain open."
+        },
+        "pt-BR": {
+          "path": "command-reference/text-processing/README.pt-BR.md",
+          "blob": "f8c16078eb6bf2cfdfa51e1601c27ecdd891dba4",
+          "mode": "100644",
+          "readMethod": "LOSSLESS_INDEXED_FULL_CONTENT_REVIEW",
+          "sectionStartOrSelectedLines": [
+            19,
+            74,
+            125,
+            176,
+            231,
+            286,
+            341,
+            396,
+            447,
+            498
+          ],
+          "candidateStatus": "PASS",
+          "dimensionsScope": "Candidate page disposition only; global claim-level, finding and independent-read requirements remain open."
+        },
+        "es": {
+          "path": "command-reference/text-processing/README.es.md",
+          "blob": "23bf622f91b71aaeeb42754d495320789d3a4b4e",
+          "mode": "100644",
+          "readMethod": "LOSSLESS_INDEXED_FULL_CONTENT_REVIEW",
+          "sectionStartOrSelectedLines": [
+            19,
+            74,
+            125,
+            176,
+            231,
+            286,
+            341,
+            396,
+            447,
+            498
+          ],
+          "candidateStatus": "PASS",
+          "dimensionsScope": "Candidate page disposition only; global claim-level, finding and independent-read requirements remain open."
+        }
+      },
+      "manifestPrerequisites": [],
+      "priorFindingIds": [],
+      "priorLinkedRecordHold": {
+        "commands": [],
+        "assessments": [],
+        "project": false
+      },
+      "recordDispositions": "UNCHANGED",
+      "nativeCredit": 0
+    },
+    {
+      "entryId": "m08.streams-pipelines",
+      "moduleId": "M08",
+      "previous": "PENDING",
+      "candidateStatus": "PASS",
+      "reason": "8 intents / 48 prior PASS variants; 46 documentary and two PowerShell stdin unverified. Stream vs object record, fixed markers, owned fresh/append target, encoding, diagnostic streams, grouping/order, both pipeline stages and explicit unsupported placeholders retained; no exact byte equivalence or native credit.",
+      "sourceLocators": [
+        {
+          "entryId": "m02.streams",
+          "locales": {
+            "en": {
+              "path": "modules/m02/streams/README.md",
+              "blob": "6029d5777bde1f266817269e2a9459164d0d7e58",
+              "mode": "100644",
+              "lines": [
+                15,
+                25
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m02/streams/README.pt-BR.md",
+              "blob": "d22815be1a4cb7600ed192e4929b1168d20adaa0",
+              "mode": "100644",
+              "lines": [
+                15,
+                25
+              ]
+            },
+            "es": {
+              "path": "modules/m02/streams/README.es.md",
+              "blob": "db2e767760dc2f9ae8573143143ce932259f8678",
+              "mode": "100644",
+              "lines": [
+                15,
+                25
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        },
+        {
+          "entryId": "m02.redirection",
+          "locales": {
+            "en": {
+              "path": "modules/m02/redirection/README.md",
+              "blob": "f2c80d5f968e76af02d5b3291d43c775c456cb7e",
+              "mode": "100644",
+              "lines": [
+                15
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m02/redirection/README.pt-BR.md",
+              "blob": "f55052591d2486417c364bb20e722ca783c2bb5f",
+              "mode": "100644",
+              "lines": [
+                15
+              ]
+            },
+            "es": {
+              "path": "modules/m02/redirection/README.es.md",
+              "blob": "d894202e24f159e1363efb4cfb857aa94cdfb330",
+              "mode": "100644",
+              "lines": [
+                15
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        },
+        {
+          "entryId": "m02.pipelines",
+          "locales": {
+            "en": {
+              "path": "modules/m02/pipelines/README.md",
+              "blob": "5b52133f9fd9f7b5112b5671912dc432f1841b70",
+              "mode": "100644",
+              "lines": [
+                15
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m02/pipelines/README.pt-BR.md",
+              "blob": "c998a692fb15b726cbd45d59bf83ee8d37595008",
+              "mode": "100644",
+              "lines": [
+                15
+              ]
+            },
+            "es": {
+              "path": "modules/m02/pipelines/README.es.md",
+              "blob": "31b0b5acaa3edf34748a0549fed9d855c8716486",
+              "mode": "100644",
+              "lines": [
+                15
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        }
+      ],
+      "locales": {
+        "en": {
+          "path": "command-reference/streams-pipelines/README.md",
+          "blob": "471d79ad57ad6ebdb3b1e77a5de9244698e513df",
+          "mode": "100644",
+          "readMethod": "INDEPENDENT_RAW_FULL_SEMANTIC_READ",
+          "sectionStartOrSelectedLines": [
+            19,
+            74,
+            129,
+            184,
+            239,
+            294,
+            349,
+            404
+          ],
+          "candidateStatus": "PASS",
+          "dimensionsScope": "Candidate page disposition only; global claim-level, finding and independent-read requirements remain open."
+        },
+        "pt-BR": {
+          "path": "command-reference/streams-pipelines/README.pt-BR.md",
+          "blob": "4ed5bd75165eadb29a403d965e2c6f8aee0151d9",
+          "mode": "100644",
+          "readMethod": "LOSSLESS_INDEXED_FULL_CONTENT_REVIEW",
+          "sectionStartOrSelectedLines": [
+            19,
+            74,
+            129,
+            184,
+            239,
+            294,
+            349,
+            404
+          ],
+          "candidateStatus": "PASS",
+          "dimensionsScope": "Candidate page disposition only; global claim-level, finding and independent-read requirements remain open."
+        },
+        "es": {
+          "path": "command-reference/streams-pipelines/README.es.md",
+          "blob": "04fd880ddfe14c264d9e5864c5b33d7a764d49d7",
+          "mode": "100644",
+          "readMethod": "LOSSLESS_INDEXED_FULL_CONTENT_REVIEW",
+          "sectionStartOrSelectedLines": [
+            19,
+            74,
+            129,
+            184,
+            239,
+            294,
+            349,
+            404
+          ],
+          "candidateStatus": "PASS",
+          "dimensionsScope": "Candidate page disposition only; global claim-level, finding and independent-read requirements remain open."
+        }
+      },
+      "manifestPrerequisites": [],
+      "priorFindingIds": [],
+      "priorLinkedRecordHold": {
+        "commands": [],
+        "assessments": [],
+        "project": false
+      },
+      "recordDispositions": "UNCHANGED",
+      "nativeCredit": 0
+    },
+    {
+      "entryId": "m08.permissions-identity",
+      "moduleId": "M08",
+      "previous": "PENDING",
+      "candidateStatus": "PASS",
+      "reason": "8 intents / 48 prior PASS variants. Effective UID/SID not equivalent; group/token membership is not proof of elevation or effective access, ACL vs mode/attributes distinct, getfacl optional, no mutation/elevation. Prior checkpoint 14 disposition of whoami /all and local redacted token metadata retained; M04 dedicated non-elevated fixture and privacy boundaries remain applicable. No real identity collection or native credit.",
+      "sourceLocators": [
+        {
+          "entryId": "m04.permissions",
+          "locales": {
+            "en": {
+              "path": "modules/m04/permissions/README.md",
+              "blob": "0ec2a24c3c97708063e742c119166bef75828bcc",
+              "mode": "100644",
+              "lines": [
+                15,
+                25,
+                27
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m04/permissions/README.pt-BR.md",
+              "blob": "f777e6c30844bd9e12cd928edf3fa31645e99614",
+              "mode": "100644",
+              "lines": [
+                15,
+                25,
+                27
+              ]
+            },
+            "es": {
+              "path": "modules/m04/permissions/README.es.md",
+              "blob": "77ed80c5de131b42ea1bc26d95dceabd5923596b",
+              "mode": "100644",
+              "lines": [
+                15,
+                25,
+                27
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        },
+        {
+          "entryId": "m04.identity",
+          "locales": {
+            "en": {
+              "path": "modules/m04/identity/README.md",
+              "blob": "ce0676169a1490bd14c827d3cace4fabfab110a8",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21,
+                25
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m04/identity/README.pt-BR.md",
+              "blob": "d9e9d1d7538ad8af5a5ea5872adb9962ae565aba",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21,
+                25
+              ]
+            },
+            "es": {
+              "path": "modules/m04/identity/README.es.md",
+              "blob": "b5867cf62ef04ac9f8018c97ad9eda791f008c2c",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21,
+                25
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        }
+      ],
+      "locales": {
+        "en": {
+          "path": "command-reference/permissions-identity/README.md",
+          "blob": "246417bc14651030e6a4adff036c6fe0de411706",
+          "mode": "100644",
+          "readMethod": "LOSSLESS_INDEXED_FULL_CONTENT_REVIEW",
+          "sectionStartOrSelectedLines": [
+            19,
+            74,
+            129,
+            184,
+            239,
+            294,
+            349,
+            404
+          ],
+          "candidateStatus": "PASS",
+          "dimensionsScope": "Candidate page disposition only; global claim-level, finding and independent-read requirements remain open."
+        },
+        "pt-BR": {
+          "path": "command-reference/permissions-identity/README.pt-BR.md",
+          "blob": "0702d0c7e4329773d8b3ac347ed3361af44cc637",
+          "mode": "100644",
+          "readMethod": "LOSSLESS_INDEXED_FULL_CONTENT_REVIEW",
+          "sectionStartOrSelectedLines": [
+            19,
+            74,
+            129,
+            184,
+            239,
+            294,
+            349,
+            404
+          ],
+          "candidateStatus": "PASS",
+          "dimensionsScope": "Candidate page disposition only; global claim-level, finding and independent-read requirements remain open."
+        },
+        "es": {
+          "path": "command-reference/permissions-identity/README.es.md",
+          "blob": "1cf53a6e901a96716428cb26ccfbe7fcbc848582",
+          "mode": "100644",
+          "readMethod": "LOSSLESS_INDEXED_FULL_CONTENT_REVIEW",
+          "sectionStartOrSelectedLines": [
+            19,
+            74,
+            129,
+            184,
+            239,
+            294,
+            349,
+            404
+          ],
+          "candidateStatus": "PASS",
+          "dimensionsScope": "Candidate page disposition only; global claim-level, finding and independent-read requirements remain open."
+        }
+      },
+      "manifestPrerequisites": [],
+      "priorFindingIds": [],
+      "priorLinkedRecordHold": {
+        "commands": [],
+        "assessments": [],
+        "project": false
+      },
+      "recordDispositions": "UNCHANGED",
+      "nativeCredit": 0
+    },
+    {
+      "entryId": "m09.quiz-mid",
+      "moduleId": "M09",
+      "previous": "PENDING",
+      "candidateStatus": "PASS",
+      "reason": "12 prior PASS questions; 8 single choice, 2 Boolean, 2 exact text. 2 foundational and 10 intermediate with Mid-level recommendation. Objective, manifest prerequisites, instructions, answers, explanations, safety and locale parity support candidate page PASS. Source HOLD does not automatically transfer to independently correct fixed question; existing source findings retained.",
+      "sourceLocators": [
+        {
+          "entryId": "m04.troubleshooting",
+          "locales": {
+            "en": {
+              "path": "modules/m04/troubleshooting/README.md",
+              "blob": "00d5c468ce59ad19352764b840bfd5a4ac03f403",
+              "mode": "100644",
+              "lines": [
+                7,
+                15,
+                19,
+                21,
+                25
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m04/troubleshooting/README.pt-BR.md",
+              "blob": "2ab06307ad2428f790efa8c25c7d769a576b567e",
+              "mode": "100644",
+              "lines": [
+                7,
+                15,
+                19,
+                21,
+                25
+              ]
+            },
+            "es": {
+              "path": "modules/m04/troubleshooting/README.es.md",
+              "blob": "464b00509e5a0f3670ce1efa088e993699eb2066",
+              "mode": "100644",
+              "lines": [
+                7,
+                15,
+                19,
+                21,
+                25
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        },
+        {
+          "entryId": "m05.script-basics",
+          "locales": {
+            "en": {
+              "path": "modules/m05/script-basics/README.md",
+              "blob": "3cd095e67f56e06a26eb6e4d30a41b47ed043d6e",
+              "mode": "100644",
+              "lines": [
+                7,
+                15,
+                19,
+                21
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m05/script-basics/README.pt-BR.md",
+              "blob": "1f0a3e608e43366f07569a1db5be805353921668",
+              "mode": "100644",
+              "lines": [
+                7,
+                15,
+                19,
+                21
+              ]
+            },
+            "es": {
+              "path": "modules/m05/script-basics/README.es.md",
+              "blob": "fec699eba1532e68bebf1df57c2cfa89171525bd",
+              "mode": "100644",
+              "lines": [
+                7,
+                15,
+                19,
+                21
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        }
+      ],
+      "locales": {
+        "en": {
+          "path": "quizzes/mid/README.md",
+          "blob": "152fecc75e3aa9919b9d3ca4c447eae83066dd4c",
+          "mode": "100644",
+          "readMethod": "RAW_FULL_TRIO_REREAD_ALREADY_CREDITED",
+          "sectionStartOrSelectedLines": [
+            15,
+            19,
+            163,
+            213
+          ],
+          "candidateStatus": "PASS",
+          "dimensionsScope": "Candidate page disposition only; global claim-level, finding and independent-read requirements remain open."
+        },
+        "pt-BR": {
+          "path": "quizzes/mid/README.pt-BR.md",
+          "blob": "bfd5b3aae2b9e9e9063218e8f9d18c563e7865e2",
+          "mode": "100644",
+          "readMethod": "RAW_FULL_TRIO_REREAD_ALREADY_CREDITED",
+          "sectionStartOrSelectedLines": [
+            15,
+            19,
+            163,
+            213
+          ],
+          "candidateStatus": "PASS",
+          "dimensionsScope": "Candidate page disposition only; global claim-level, finding and independent-read requirements remain open."
+        },
+        "es": {
+          "path": "quizzes/mid/README.es.md",
+          "blob": "af7303cd590381a66bd2d18bb84af018e09434ff",
+          "mode": "100644",
+          "readMethod": "RAW_FULL_TRIO_REREAD_ALREADY_CREDITED",
+          "sectionStartOrSelectedLines": [
+            15,
+            19,
+            163,
+            213
+          ],
+          "candidateStatus": "PASS",
+          "dimensionsScope": "Candidate page disposition only; global claim-level, finding and independent-read requirements remain open."
+        }
+      },
+      "manifestPrerequisites": [
+        "m04.troubleshooting",
+        "m05.script-basics"
+      ],
+      "priorFindingIds": [],
+      "priorLinkedRecordHold": {
+        "commands": [],
+        "assessments": [],
+        "project": false
+      },
+      "recordDispositions": "UNCHANGED",
+      "nativeCredit": 0
+    },
+    {
+      "entryId": "m09.mock-junior",
+      "moduleId": "M09",
+      "previous": "PENDING",
+      "candidateStatus": "PENDING",
+      "reason": "30 minutes (3+7+8+8+4), three rounds, 0–8 each, 0–24 total, manual C/J/V/S, veto and safety preserved. Distinguishes quoted argument from exit status/content, owned copy/sentinel, trusted resolution and no global PATH changes. Remaining source/claim and prerequisite reconciliation pending; not a second independent-read credit.",
+      "sourceLocators": [
+        {
+          "entryId": "m03.path-variable",
+          "locales": {
+            "en": {
+              "path": "modules/m03/path-variable/README.md",
+              "blob": "6d0a1ba57c4b0f9d7a6a50c9bfb9f64c7fb012e7",
+              "mode": "100644",
+              "lines": [
+                27,
+                31
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m03/path-variable/README.pt-BR.md",
+              "blob": "c1d5107be9ed1d17c6ab72c28e833dfda477d30f",
+              "mode": "100644",
+              "lines": [
+                27,
+                31
+              ]
+            },
+            "es": {
+              "path": "modules/m03/path-variable/README.es.md",
+              "blob": "cbb61aa3a32a18c2a978f671a1f85f89c4d3f455",
+              "mode": "100644",
+              "lines": [
+                27,
+                37
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        },
+        {
+          "entryId": "m04.error-diagnostics",
+          "locales": {
+            "en": {
+              "path": "modules/m04/error-diagnostics/README.md",
+              "blob": "e8490897acd2a91be502cf88c97e7cc1e8f77550",
+              "mode": "100644",
+              "lines": [
+                15,
+                27,
+                31
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m04/error-diagnostics/README.pt-BR.md",
+              "blob": "ea44682fed89e5baf2b0d3ea52f316c777ea5cc2",
+              "mode": "100644",
+              "lines": [
+                15,
+                25
+              ]
+            },
+            "es": {
+              "path": "modules/m04/error-diagnostics/README.es.md",
+              "blob": "ed49e6da553ed42855c927668a6e5ce672c9a846",
+              "mode": "100644",
+              "lines": [
+                15,
+                25
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        },
+        {
+          "entryId": "m01.paths",
+          "locales": {
+            "en": {
+              "path": "modules/m01/paths/README.md",
+              "blob": "59bdfe11b9af8b8f0771ee6c7e7b62537ddce5ed",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21,
+                25
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m01/paths/README.pt-BR.md",
+              "blob": "14211c52b5d7caf0858df4f6b224b6e1c016b897",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21,
+                25
+              ]
+            },
+            "es": {
+              "path": "modules/m01/paths/README.es.md",
+              "blob": "a2f2fbd835e07f7915582a50431dc749a59a7650",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21,
+                25
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        }
+      ],
+      "locales": {
+        "en": {
+          "path": "interviews/mocks/junior/README.md",
+          "blob": "9a07b12f5eb15415e018cddc2eb3c0ce7441490d",
+          "mode": "100644",
+          "readMethod": "RAW_FULL_TRIO_REREAD_ALREADY_CREDITED",
+          "sectionStartOrSelectedLines": [
+            11,
+            21,
+            33,
+            47,
+            55,
+            59,
+            63,
+            69,
+            75,
+            104
+          ],
+          "candidateStatus": "PENDING",
+          "dimensionsScope": "Candidate page disposition only; global claim-level, finding and independent-read requirements remain open."
+        },
+        "pt-BR": {
+          "path": "interviews/mocks/junior/README.pt-BR.md",
+          "blob": "443f4ce59bf1c8106114a93d978fd83e079c3c9a",
+          "mode": "100644",
+          "readMethod": "RAW_FULL_TRIO_REREAD_ALREADY_CREDITED",
+          "sectionStartOrSelectedLines": [
+            11,
+            21,
+            33,
+            47,
+            55,
+            59,
+            63,
+            69,
+            75,
+            104
+          ],
+          "candidateStatus": "PENDING",
+          "dimensionsScope": "Candidate page disposition only; global claim-level, finding and independent-read requirements remain open."
+        },
+        "es": {
+          "path": "interviews/mocks/junior/README.es.md",
+          "blob": "39f824a2ae300cc8d3f9474ca6243482f992b7e2",
+          "mode": "100644",
+          "readMethod": "RAW_FULL_TRIO_REREAD_ALREADY_CREDITED",
+          "sectionStartOrSelectedLines": [
+            11,
+            21,
+            33,
+            47,
+            55,
+            59,
+            63,
+            69,
+            75,
+            104
+          ],
+          "candidateStatus": "PENDING",
+          "dimensionsScope": "Candidate page disposition only; global claim-level, finding and independent-read requirements remain open."
+        }
+      },
+      "manifestPrerequisites": [
+        "m09.quiz-junior"
+      ],
+      "priorFindingIds": [],
+      "priorLinkedRecordHold": {
+        "commands": [],
+        "assessments": [],
+        "project": false
+      },
+      "recordDispositions": "UNCHANGED",
+      "nativeCredit": 0
+    },
+    {
+      "entryId": "m09.mock-senior",
+      "moduleId": "M09",
+      "previous": "PENDING",
+      "candidateStatus": "HOLD",
+      "reason": "60 minutes (5+15+15+20+5), three rounds, manual C/J/V/S and veto. R1 typed enum payload vs actual process exit; A/B conditional and C exit 6 rejected. R2 bounded lifecycle/cleanup and one conditional retry; R3 canceled runner not success, historic evidence not replacement. R1 localized prompt/model answer ambiguous about payload status versus process exit code; candidate extension to QA15-031, not a new finding or change in assessment score. Remaining source reconciliation pending.",
+      "sourceLocators": [],
+      "locales": {
+        "en": {
+          "path": "interviews/mocks/senior/README.md",
+          "blob": "9e77da061cab14a4313112a367379ebdd2648164",
+          "mode": "100644",
+          "readMethod": "RAW_FULL_TRIO_REREAD_ALREADY_CREDITED",
+          "sectionStartOrSelectedLines": [
+            11,
+            21,
+            33,
+            35,
+            47,
+            55,
+            59,
+            63,
+            69,
+            75,
+            104
+          ],
+          "candidateStatus": "HOLD",
+          "dimensionsScope": "Candidate page disposition only; global claim-level, finding and independent-read requirements remain open."
+        },
+        "pt-BR": {
+          "path": "interviews/mocks/senior/README.pt-BR.md",
+          "blob": "cd8425bdd497634cdf8f33c46216ad894b19bcb9",
+          "mode": "100644",
+          "readMethod": "RAW_FULL_TRIO_REREAD_ALREADY_CREDITED",
+          "sectionStartOrSelectedLines": [
+            11,
+            21,
+            33,
+            35,
+            47,
+            55,
+            59,
+            63,
+            69,
+            75,
+            104
+          ],
+          "candidateStatus": "HOLD",
+          "dimensionsScope": "Candidate page disposition only; global claim-level, finding and independent-read requirements remain open."
+        },
+        "es": {
+          "path": "interviews/mocks/senior/README.es.md",
+          "blob": "d23306bae8cb36164eaed41492d7b9794a92ba9e",
+          "mode": "100644",
+          "readMethod": "RAW_FULL_TRIO_REREAD_ALREADY_CREDITED",
+          "sectionStartOrSelectedLines": [
+            11,
+            21,
+            33,
+            35,
+            47,
+            55,
+            59,
+            63,
+            69,
+            75,
+            104
+          ],
+          "candidateStatus": "HOLD",
+          "dimensionsScope": "Candidate page disposition only; global claim-level, finding and independent-read requirements remain open."
+        }
+      },
+      "manifestPrerequisites": [
+        "m09.quiz-senior"
+      ],
+      "priorFindingIds": [],
+      "priorLinkedRecordHold": {
+        "commands": [],
+        "assessments": [],
+        "project": false
+      },
+      "recordDispositions": "UNCHANGED",
+      "nativeCredit": 0
+    },
+    {
+      "entryId": "m09.technical-questions",
+      "moduleId": "M09",
+      "previous": "PENDING",
+      "candidateStatus": "PENDING",
+      "reason": "No new full semantic reading or complete source-locale reconciliation this checkpoint; previous PENDING retained.",
+      "sourceLocators": [],
+      "locales": {
+        "en": {
+          "path": "interviews/questions/README.md",
+          "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+          "mode": "100644",
+          "readMethod": "NO_NEW_FULL_READ",
+          "sectionStartOrSelectedLines": [],
+          "candidateStatus": "PENDING",
+          "dimensionsScope": "Candidate page disposition only; global claim-level, finding and independent-read requirements remain open."
+        },
+        "pt-BR": {
+          "path": "interviews/questions/README.pt-BR.md",
+          "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+          "mode": "100644",
+          "readMethod": "NO_NEW_FULL_READ",
+          "sectionStartOrSelectedLines": [],
+          "candidateStatus": "PENDING",
+          "dimensionsScope": "Candidate page disposition only; global claim-level, finding and independent-read requirements remain open."
+        },
+        "es": {
+          "path": "interviews/questions/README.es.md",
+          "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+          "mode": "100644",
+          "readMethod": "NO_NEW_FULL_READ",
+          "sectionStartOrSelectedLines": [],
+          "candidateStatus": "PENDING",
+          "dimensionsScope": "Candidate page disposition only; global claim-level, finding and independent-read requirements remain open."
+        }
+      },
+      "manifestPrerequisites": [
+        "m00.safe-workspace"
+      ],
+      "priorFindingIds": [],
+      "priorLinkedRecordHold": {
+        "commands": [],
+        "assessments": [],
+        "project": false
+      },
+      "recordDispositions": "UNCHANGED",
+      "nativeCredit": 0
+    }
+  ],
+  "sourceLocaleCrosswalkDelta": {
+    "quizMidClaims": [
+      {
+        "id": "QM01",
+        "answer": "B",
+        "claim": "Separate stdout, stderr and status; exit 0 alone does not prove contract.",
+        "source": {
+          "entryId": "m02.streams",
+          "locales": {
+            "en": {
+              "path": "modules/m02/streams/README.md",
+              "blob": "6029d5777bde1f266817269e2a9459164d0d7e58",
+              "mode": "100644",
+              "lines": [
+                15,
+                25
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m02/streams/README.pt-BR.md",
+              "blob": "d22815be1a4cb7600ed192e4929b1168d20adaa0",
+              "mode": "100644",
+              "lines": [
+                15,
+                25
+              ]
+            },
+            "es": {
+              "path": "modules/m02/streams/README.es.md",
+              "blob": "db2e767760dc2f9ae8573143143ce932259f8678",
+              "mode": "100644",
+              "lines": [
+                15,
+                25
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        },
+        "priorRecordDisposition": "PASS",
+        "candidateRecordDisposition": "PASS",
+        "newNativeCredit": 0
+      },
+      {
+        "id": "QM02",
+        "answer": "C",
+        "claim": "Preserve objects before formatting; native text and upstream status are distinct.",
+        "source": {
+          "entryId": "m02.pipelines",
+          "locales": {
+            "en": {
+              "path": "modules/m02/pipelines/README.md",
+              "blob": "5b52133f9fd9f7b5112b5671912dc432f1841b70",
+              "mode": "100644",
+              "lines": [
+                15
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m02/pipelines/README.pt-BR.md",
+              "blob": "c998a692fb15b726cbd45d59bf83ee8d37595008",
+              "mode": "100644",
+              "lines": [
+                15
+              ]
+            },
+            "es": {
+              "path": "modules/m02/pipelines/README.es.md",
+              "blob": "31b0b5acaa3edf34748a0549fed9d855c8716486",
+              "mode": "100644",
+              "lines": [
+                15
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        },
+        "priorRecordDisposition": "PASS",
+        "candidateRecordDisposition": "PASS",
+        "newNativeCredit": 0
+      },
+      {
+        "id": "QM03",
+        "answer": "A",
+        "claim": "GNU grep fixed whole-line case-sensitive vs substring/case-insensitive; source CMD issue not implicated.",
+        "source": {
+          "entryId": "m02.filter-text",
+          "locales": {
+            "en": {
+              "path": "modules/m02/filter-text/README.md",
+              "blob": "a7dbcfe87ca51eaab90da1143f36be29b16b210b",
+              "mode": "100644",
+              "lines": [
+                21,
+                41,
+                43,
+                49
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m02/filter-text/README.pt-BR.md",
+              "blob": "4e4b54c5bb4b610510d66a186727d7a628feda51",
+              "mode": "100644",
+              "lines": [
+                21,
+                41,
+                43,
+                49
+              ]
+            },
+            "es": {
+              "path": "modules/m02/filter-text/README.es.md",
+              "blob": "6b7c431590d19bbb686cdfbdc907f1e375fb5880",
+              "mode": "100644",
+              "lines": [
+                21,
+                41,
+                43,
+                49
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        },
+        "priorRecordDisposition": "PASS",
+        "candidateRecordDisposition": "PASS",
+        "newNativeCredit": 0
+      },
+      {
+        "id": "QM04",
+        "answer": "D",
+        "claim": "BOM and line endings alter bytes despite identical display.",
+        "source": {
+          "entryId": "m02.encoding",
+          "locales": {
+            "en": {
+              "path": "modules/m02/encoding/README.md",
+              "blob": "4469f4a658ade65f4861e46dfb8c36ab6dad9205",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21,
+                25
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m02/encoding/README.pt-BR.md",
+              "blob": "cbc5d4caeea7330e141bf65352300f6fb8a487b1",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21,
+                25
+              ]
+            },
+            "es": {
+              "path": "modules/m02/encoding/README.es.md",
+              "blob": "c74ceaa0c8e3e81552c659b2a264163a1df1ccfe",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21,
+                25
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        },
+        "priorRecordDisposition": "PASS",
+        "candidateRecordDisposition": "PASS",
+        "newNativeCredit": 0
+      },
+      {
+        "id": "QM05",
+        "answer": "C",
+        "claim": "Two controlled child PATH orders and actual selection/output; preserve QA15-006 historical CI precision issue.",
+        "source": {
+          "entryId": "m03.path-variable",
+          "locales": {
+            "en": {
+              "path": "modules/m03/path-variable/README.md",
+              "blob": "6d0a1ba57c4b0f9d7a6a50c9bfb9f64c7fb012e7",
+              "mode": "100644",
+              "lines": [
+                27,
+                31
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m03/path-variable/README.pt-BR.md",
+              "blob": "c1d5107be9ed1d17c6ab72c28e833dfda477d30f",
+              "mode": "100644",
+              "lines": [
+                27,
+                31
+              ]
+            },
+            "es": {
+              "path": "modules/m03/path-variable/README.es.md",
+              "blob": "cbb61aa3a32a18c2a978f671a1f85f89c4d3f455",
+              "mode": "100644",
+              "lines": [
+                27,
+                37
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        },
+        "priorRecordDisposition": "PASS",
+        "candidateRecordDisposition": "PASS",
+        "newNativeCredit": 0
+      },
+      {
+        "id": "QM06",
+        "answer": "B",
+        "claim": "Normal child changes cannot modify parent environment.",
+        "source": {
+          "entryId": "m03.variable-scope",
+          "locales": {
+            "en": {
+              "path": "modules/m03/variable-scope/README.md",
+              "blob": "6419d6056a724568dd890fc4e118930eae857232",
+              "mode": "100644",
+              "lines": [
+                15,
+                23,
+                37
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m03/variable-scope/README.pt-BR.md",
+              "blob": "11a91462fa4b3dfa9f9d3ee2660a3d2724ed2ce7",
+              "mode": "100644",
+              "lines": [
+                15,
+                23,
+                37
+              ]
+            },
+            "es": {
+              "path": "modules/m03/variable-scope/README.es.md",
+              "blob": "1025a5c255c08d5ee15e949ee4f43e3e8d7715f2",
+              "mode": "100644",
+              "lines": [
+                15,
+                23,
+                37
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        },
+        "priorRecordDisposition": "PASS",
+        "candidateRecordDisposition": "PASS",
+        "newNativeCredit": 0
+      },
+      {
+        "id": "QM07",
+        "answer": "A",
+        "claim": "Distinct failure classes, no actual denial asserted.",
+        "source": {
+          "entryId": "m04.error-diagnostics",
+          "locales": {
+            "en": {
+              "path": "modules/m04/error-diagnostics/README.md",
+              "blob": "e8490897acd2a91be502cf88c97e7cc1e8f77550",
+              "mode": "100644",
+              "lines": [
+                15,
+                27,
+                31
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m04/error-diagnostics/README.pt-BR.md",
+              "blob": "ea44682fed89e5baf2b0d3ea52f316c777ea5cc2",
+              "mode": "100644",
+              "lines": [
+                15,
+                25
+              ]
+            },
+            "es": {
+              "path": "modules/m04/error-diagnostics/README.es.md",
+              "blob": "ed49e6da553ed42855c927668a6e5ce672c9a846",
+              "mode": "100644",
+              "lines": [
+                15,
+                25
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        },
+        "priorRecordDisposition": "PASS",
+        "candidateRecordDisposition": "PASS",
+        "newNativeCredit": 0
+      },
+      {
+        "id": "QM08",
+        "answer": "D",
+        "claim": "Validate count and value; conceptual answer is not a general CMD validator.",
+        "source": {
+          "entryId": "m05.script-arguments",
+          "locales": {
+            "en": {
+              "path": "modules/m05/script-arguments/README.md",
+              "blob": "465a03a09f003c122baffb40ecafb8549660426a",
+              "mode": "100644",
+              "lines": [
+                21,
+                26,
+                39
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m05/script-arguments/README.pt-BR.md",
+              "blob": "5e3b15baf7350b993e434bb3b5871ba3c2b29aff",
+              "mode": "100644",
+              "lines": [
+                21,
+                26,
+                39
+              ]
+            },
+            "es": {
+              "path": "modules/m05/script-arguments/README.es.md",
+              "blob": "db52c28d3a9c835ec4dbd5aec8b9a092d6fb55fb",
+              "mode": "100644",
+              "lines": [
+                21,
+                26,
+                39
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        },
+        "priorRecordDisposition": "PASS",
+        "candidateRecordDisposition": "PASS",
+        "newNativeCredit": 0
+      },
+      {
+        "id": "QM09",
+        "answer": false,
+        "claim": "Mode, attributes and ACL are not equivalent.",
+        "source": {
+          "entryId": "m04.permissions",
+          "locales": {
+            "en": {
+              "path": "modules/m04/permissions/README.md",
+              "blob": "0ec2a24c3c97708063e742c119166bef75828bcc",
+              "mode": "100644",
+              "lines": [
+                15,
+                25,
+                27
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m04/permissions/README.pt-BR.md",
+              "blob": "f777e6c30844bd9e12cd928edf3fa31645e99614",
+              "mode": "100644",
+              "lines": [
+                15,
+                25,
+                27
+              ]
+            },
+            "es": {
+              "path": "modules/m04/permissions/README.es.md",
+              "blob": "77ed80c5de131b42ea1bc26d95dceabd5923596b",
+              "mode": "100644",
+              "lines": [
+                15,
+                25,
+                27
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        },
+        "priorRecordDisposition": "PASS",
+        "candidateRecordDisposition": "PASS",
+        "newNativeCredit": 0
+      },
+      {
+        "id": "QM10",
+        "answer": true,
+        "claim": "Written schedule is documentary, not installed task.",
+        "source": {
+          "entryId": "m05.scheduling",
+          "locales": {
+            "en": {
+              "path": "modules/m05/scheduling/README.md",
+              "blob": "4c1dfc113ab73259a63f307dee3685ba465c400b",
+              "mode": "100644",
+              "lines": [
+                7,
+                15,
+                19,
+                25
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m05/scheduling/README.pt-BR.md",
+              "blob": "f7c7ffc07ee07edc57c03a346d271ff683b886de",
+              "mode": "100644",
+              "lines": [
+                7,
+                15,
+                19,
+                25
+              ]
+            },
+            "es": {
+              "path": "modules/m05/scheduling/README.es.md",
+              "blob": "407f60a498c5fd9a87f717fb627f34cf66ce7e6a",
+              "mode": "100644",
+              "lines": [
+                7,
+                15,
+                19,
+                25
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        },
+        "priorRecordDisposition": "PASS",
+        "candidateRecordDisposition": "PASS",
+        "newNativeCredit": 0
+      },
+      {
+        "id": "QM11",
+        "answer": "2",
+        "claim": "Fixed beta appears twice.",
+        "source": {
+          "entryId": "m02.transform-text",
+          "locales": {
+            "en": {
+              "path": "modules/m02/transform-text/README.md",
+              "blob": "5093c727d414317dd78001f87a4f109986bd1c9d",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m02/transform-text/README.pt-BR.md",
+              "blob": "dc680320e68edab3771eb5a6ded533f9ea726a95",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21
+              ]
+            },
+            "es": {
+              "path": "modules/m02/transform-text/README.es.md",
+              "blob": "ed3ef0533eb9be977ba483ddf799d6f4cee638ba",
+              "mode": "100644",
+              "lines": [
+                15,
+                19,
+                21
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        },
+        "priorRecordDisposition": "PASS",
+        "candidateRecordDisposition": "PASS",
+        "newNativeCredit": 0
+      },
+      {
+        "id": "QM12",
+        "answer": "7",
+        "claim": "Preserve intentional failure before successful logging; prior code locator L25–32 retained, no new full snippet claim.",
+        "source": {
+          "entryId": "m05.error-handling",
+          "locales": {
+            "en": {
+              "path": "modules/m05/error-handling/README.md",
+              "blob": "36f8b24595cb52818cf76c4641fd30a0a66c1022",
+              "mode": "100644",
+              "lines": [
+                15,
+                21
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m05/error-handling/README.pt-BR.md",
+              "blob": "362ac7e3f6b9828d8fa8d4ec952f2e912f3f12de",
+              "mode": "100644",
+              "lines": [
+                15,
+                21
+              ]
+            },
+            "es": {
+              "path": "modules/m05/error-handling/README.es.md",
+              "blob": "a477c49954aaf0812d7dfea7613638d49b0ae91a",
+              "mode": "100644",
+              "lines": [
+                15,
+                21
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        },
+        "priorRecordDisposition": "PASS",
+        "candidateRecordDisposition": "PASS",
+        "newNativeCredit": 0
+      }
+    ],
+    "commandCategorySourceLocators": [
+      {
+        "entryId": "m08.filesystem-navigation",
+        "sources": [
+          {
+            "entryId": "m01.navigation",
+            "locales": {
+              "en": {
+                "path": "modules/m01/navigation/README.md",
+                "blob": "9a888d53e1f7aaf5293798a14d287ef711130199",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  19,
+                  21,
+                  25
+                ]
+              },
+              "pt-BR": {
+                "path": "modules/m01/navigation/README.pt-BR.md",
+                "blob": "7bdcf9483c9dcfdf15e164cff78c49e5a10be023",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  19,
+                  21,
+                  25
+                ]
+              },
+              "es": {
+                "path": "modules/m01/navigation/README.es.md",
+                "blob": "532d457aa1a5e90923f329ccf6b2bb5f25c3a1c4",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  19,
+                  21,
+                  25
+                ]
+              }
+            },
+            "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+          },
+          {
+            "entryId": "m01.listing",
+            "locales": {
+              "en": {
+                "path": "modules/m01/listing/README.md",
+                "blob": "1cf14dfebb8768ab36c4cba2fe05af7f7f5e71a4",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  19,
+                  21,
+                  25
+                ]
+              },
+              "pt-BR": {
+                "path": "modules/m01/listing/README.pt-BR.md",
+                "blob": "9444bc25c29b27b9884f5f0e2080a96f190f4c02",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  19,
+                  21,
+                  25
+                ]
+              },
+              "es": {
+                "path": "modules/m01/listing/README.es.md",
+                "blob": "e694b3448f6c3f99b61fa7ecdb4cc16aead783b2",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  19,
+                  21,
+                  25
+                ]
+              }
+            },
+            "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+          },
+          {
+            "entryId": "m01.paths",
+            "locales": {
+              "en": {
+                "path": "modules/m01/paths/README.md",
+                "blob": "59bdfe11b9af8b8f0771ee6c7e7b62537ddce5ed",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  19,
+                  21,
+                  25
+                ]
+              },
+              "pt-BR": {
+                "path": "modules/m01/paths/README.pt-BR.md",
+                "blob": "14211c52b5d7caf0858df4f6b224b6e1c016b897",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  19,
+                  21,
+                  25
+                ]
+              },
+              "es": {
+                "path": "modules/m01/paths/README.es.md",
+                "blob": "a2f2fbd835e07f7915582a50431dc749a59a7650",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  19,
+                  21,
+                  25
+                ]
+              }
+            },
+            "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+          }
+        ],
+        "scope": "Targeted trio crosswalk of category claims, not exhaustive 720-variant independent claim adjudication."
+      },
+      {
+        "entryId": "m08.text-processing",
+        "sources": [
+          {
+            "entryId": "m02.read-text",
+            "locales": {
+              "en": {
+                "path": "modules/m02/read-text/README.md",
+                "blob": "b9271aa6f8aac6ec32fb93e21e03ad9e61e0866c",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  19,
+                  21,
+                  25
+                ]
+              },
+              "pt-BR": {
+                "path": "modules/m02/read-text/README.pt-BR.md",
+                "blob": "e38ab517175a746ce303910822535a7cbdf6017a",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  19,
+                  21,
+                  25
+                ]
+              },
+              "es": {
+                "path": "modules/m02/read-text/README.es.md",
+                "blob": "0c0283a9fa4bd41c1cb4d8230090f3fa4fd04f52",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  19,
+                  21,
+                  25
+                ]
+              }
+            },
+            "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+          },
+          {
+            "entryId": "m02.filter-text",
+            "locales": {
+              "en": {
+                "path": "modules/m02/filter-text/README.md",
+                "blob": "a7dbcfe87ca51eaab90da1143f36be29b16b210b",
+                "mode": "100644",
+                "lines": [
+                  21,
+                  41,
+                  43,
+                  49
+                ]
+              },
+              "pt-BR": {
+                "path": "modules/m02/filter-text/README.pt-BR.md",
+                "blob": "4e4b54c5bb4b610510d66a186727d7a628feda51",
+                "mode": "100644",
+                "lines": [
+                  21,
+                  41,
+                  43,
+                  49
+                ]
+              },
+              "es": {
+                "path": "modules/m02/filter-text/README.es.md",
+                "blob": "6b7c431590d19bbb686cdfbdc907f1e375fb5880",
+                "mode": "100644",
+                "lines": [
+                  21,
+                  41,
+                  43,
+                  49
+                ]
+              }
+            },
+            "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+          },
+          {
+            "entryId": "m02.transform-text",
+            "locales": {
+              "en": {
+                "path": "modules/m02/transform-text/README.md",
+                "blob": "5093c727d414317dd78001f87a4f109986bd1c9d",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  19,
+                  21
+                ]
+              },
+              "pt-BR": {
+                "path": "modules/m02/transform-text/README.pt-BR.md",
+                "blob": "dc680320e68edab3771eb5a6ded533f9ea726a95",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  19,
+                  21
+                ]
+              },
+              "es": {
+                "path": "modules/m02/transform-text/README.es.md",
+                "blob": "ed3ef0533eb9be977ba483ddf799d6f4cee638ba",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  19,
+                  21
+                ]
+              }
+            },
+            "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+          },
+          {
+            "entryId": "m02.encoding",
+            "locales": {
+              "en": {
+                "path": "modules/m02/encoding/README.md",
+                "blob": "4469f4a658ade65f4861e46dfb8c36ab6dad9205",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  19,
+                  21,
+                  25
+                ]
+              },
+              "pt-BR": {
+                "path": "modules/m02/encoding/README.pt-BR.md",
+                "blob": "cbc5d4caeea7330e141bf65352300f6fb8a487b1",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  19,
+                  21,
+                  25
+                ]
+              },
+              "es": {
+                "path": "modules/m02/encoding/README.es.md",
+                "blob": "c74ceaa0c8e3e81552c659b2a264163a1df1ccfe",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  19,
+                  21,
+                  25
+                ]
+              }
+            },
+            "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+          }
+        ],
+        "scope": "Targeted trio crosswalk of category claims, not exhaustive 720-variant independent claim adjudication."
+      },
+      {
+        "entryId": "m08.streams-pipelines",
+        "sources": [
+          {
+            "entryId": "m02.streams",
+            "locales": {
+              "en": {
+                "path": "modules/m02/streams/README.md",
+                "blob": "6029d5777bde1f266817269e2a9459164d0d7e58",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  25
+                ]
+              },
+              "pt-BR": {
+                "path": "modules/m02/streams/README.pt-BR.md",
+                "blob": "d22815be1a4cb7600ed192e4929b1168d20adaa0",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  25
+                ]
+              },
+              "es": {
+                "path": "modules/m02/streams/README.es.md",
+                "blob": "db2e767760dc2f9ae8573143143ce932259f8678",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  25
+                ]
+              }
+            },
+            "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+          },
+          {
+            "entryId": "m02.redirection",
+            "locales": {
+              "en": {
+                "path": "modules/m02/redirection/README.md",
+                "blob": "f2c80d5f968e76af02d5b3291d43c775c456cb7e",
+                "mode": "100644",
+                "lines": [
+                  15
+                ]
+              },
+              "pt-BR": {
+                "path": "modules/m02/redirection/README.pt-BR.md",
+                "blob": "f55052591d2486417c364bb20e722ca783c2bb5f",
+                "mode": "100644",
+                "lines": [
+                  15
+                ]
+              },
+              "es": {
+                "path": "modules/m02/redirection/README.es.md",
+                "blob": "d894202e24f159e1363efb4cfb857aa94cdfb330",
+                "mode": "100644",
+                "lines": [
+                  15
+                ]
+              }
+            },
+            "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+          },
+          {
+            "entryId": "m02.pipelines",
+            "locales": {
+              "en": {
+                "path": "modules/m02/pipelines/README.md",
+                "blob": "5b52133f9fd9f7b5112b5671912dc432f1841b70",
+                "mode": "100644",
+                "lines": [
+                  15
+                ]
+              },
+              "pt-BR": {
+                "path": "modules/m02/pipelines/README.pt-BR.md",
+                "blob": "c998a692fb15b726cbd45d59bf83ee8d37595008",
+                "mode": "100644",
+                "lines": [
+                  15
+                ]
+              },
+              "es": {
+                "path": "modules/m02/pipelines/README.es.md",
+                "blob": "31b0b5acaa3edf34748a0549fed9d855c8716486",
+                "mode": "100644",
+                "lines": [
+                  15
+                ]
+              }
+            },
+            "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+          }
+        ],
+        "scope": "Targeted trio crosswalk of category claims, not exhaustive 720-variant independent claim adjudication."
+      },
+      {
+        "entryId": "m08.permissions-identity",
+        "sources": [
+          {
+            "entryId": "m04.permissions",
+            "locales": {
+              "en": {
+                "path": "modules/m04/permissions/README.md",
+                "blob": "0ec2a24c3c97708063e742c119166bef75828bcc",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  25,
+                  27
+                ]
+              },
+              "pt-BR": {
+                "path": "modules/m04/permissions/README.pt-BR.md",
+                "blob": "f777e6c30844bd9e12cd928edf3fa31645e99614",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  25,
+                  27
+                ]
+              },
+              "es": {
+                "path": "modules/m04/permissions/README.es.md",
+                "blob": "77ed80c5de131b42ea1bc26d95dceabd5923596b",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  25,
+                  27
+                ]
+              }
+            },
+            "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+          },
+          {
+            "entryId": "m04.identity",
+            "locales": {
+              "en": {
+                "path": "modules/m04/identity/README.md",
+                "blob": "ce0676169a1490bd14c827d3cace4fabfab110a8",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  19,
+                  21,
+                  25
+                ]
+              },
+              "pt-BR": {
+                "path": "modules/m04/identity/README.pt-BR.md",
+                "blob": "d9e9d1d7538ad8af5a5ea5872adb9962ae565aba",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  19,
+                  21,
+                  25
+                ]
+              },
+              "es": {
+                "path": "modules/m04/identity/README.es.md",
+                "blob": "b5867cf62ef04ac9f8018c97ad9eda791f008c2c",
+                "mode": "100644",
+                "lines": [
+                  15,
+                  19,
+                  21,
+                  25
+                ]
+              }
+            },
+            "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+          }
+        ],
+        "scope": "Targeted trio crosswalk of category claims, not exhaustive 720-variant independent claim adjudication."
+      }
+    ],
+    "prerequisiteReview": {
+      "quizMid": [
+        {
+          "entryId": "m04.troubleshooting",
+          "locales": {
+            "en": {
+              "path": "modules/m04/troubleshooting/README.md",
+              "blob": "00d5c468ce59ad19352764b840bfd5a4ac03f403",
+              "mode": "100644",
+              "lines": [
+                7,
+                15,
+                19,
+                21,
+                25
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m04/troubleshooting/README.pt-BR.md",
+              "blob": "2ab06307ad2428f790efa8c25c7d769a576b567e",
+              "mode": "100644",
+              "lines": [
+                7,
+                15,
+                19,
+                21,
+                25
+              ]
+            },
+            "es": {
+              "path": "modules/m04/troubleshooting/README.es.md",
+              "blob": "464b00509e5a0f3670ce1efa088e993699eb2066",
+              "mode": "100644",
+              "lines": [
+                7,
+                15,
+                19,
+                21,
+                25
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        },
+        {
+          "entryId": "m05.script-basics",
+          "locales": {
+            "en": {
+              "path": "modules/m05/script-basics/README.md",
+              "blob": "3cd095e67f56e06a26eb6e4d30a41b47ed043d6e",
+              "mode": "100644",
+              "lines": [
+                7,
+                15,
+                19,
+                21
+              ]
+            },
+            "pt-BR": {
+              "path": "modules/m05/script-basics/README.pt-BR.md",
+              "blob": "1f0a3e608e43366f07569a1db5be805353921668",
+              "mode": "100644",
+              "lines": [
+                7,
+                15,
+                19,
+                21
+              ]
+            },
+            "es": {
+              "path": "modules/m05/script-basics/README.es.md",
+              "blob": "fec699eba1532e68bebf1df57c2cfa89171525bd",
+              "mode": "100644",
+              "lines": [
+                7,
+                15,
+                19,
+                21
+              ]
+            }
+          },
+          "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+        }
+      ],
+      "remainingGlobalSemanticEdges": "PENDING; 87 nominal preserved"
+    },
+    "remainingGlobalPerClaimReview": "PENDING"
+  },
+  "findingsPreserved": {
+    "count": 31,
+    "major": 2,
+    "minor": 29,
+    "fullyConsolidated": 0,
+    "previousIndex": "qa-checkpoint-15c.json",
+    "QA15_015": "Previous archive terminology extension retained",
+    "QA15_030": "Corrected locator retained",
+    "QA15_031": "Original Mid-level localized model-answer scope retained"
+  },
+  "candidateScopeExtensions": [
+    {
+      "id": "QA15-031",
+      "status": "CANDIDATE_EXTENSION_PENDING_FINAL_CONSOLIDATION",
+      "entryId": "m09.mock-senior",
+      "assessmentId": "MI-S01",
+      "roundId": "MI-S01-R1",
+      "observed": {
+        "en": "C produces text count 2 but exit 6; separately require actual exit 0",
+        "pt-BR": "C produz texto count 2 mas status 6; exigir separadamente saída real 0",
+        "es": "C produce texto count 2 pero estado 6; exigir por separado salida real 0"
+      },
+      "expected": "Unambiguous process exit code terminology distinct from typed payload field status (enum ready/error) and stdout in both localized prompts and model answers.",
+      "oracle": {
+        "path": "curriculum/mock-catalog.json",
+        "blob": "617b883336ed645dfdbaaee1564a1962e23e6ebc",
+        "mode": "100644",
+        "jsonPointers": [
+          "/records/2/rounds/0/prompt/en",
+          "/records/2/rounds/0/prompt/pt-BR",
+          "/records/2/rounds/0/prompt/es",
+          "/records/2/rounds/0/modelAnswer/en",
+          "/records/2/rounds/0/modelAnswer/pt-BR",
+          "/records/2/rounds/0/modelAnswer/es"
+        ],
+        "scope": "Canonical EN prompt/model answer and typed contract contrast establish independent process exit vs payload status."
+      },
+      "locators": [
+        {
+          "locale": "en",
+          "path": "interviews/mocks/senior/README.md",
+          "blob": "9e77da061cab14a4313112a367379ebdd2648164",
+          "mode": "100644",
+          "lines": [
+            35,
+            55
+          ]
+        },
+        {
+          "locale": "pt-BR",
+          "path": "interviews/mocks/senior/README.pt-BR.md",
+          "blob": "cd8425bdd497634cdf8f33c46216ad894b19bcb9",
+          "mode": "100644",
+          "lines": [
+            35,
+            55
+          ]
+        },
+        {
+          "locale": "es",
+          "path": "interviews/mocks/senior/README.es.md",
+          "blob": "d23306bae8cb36164eaed41492d7b9794a92ba9e",
+          "mode": "100644",
+          "lines": [
+            35,
+            55
+          ]
+        }
+      ],
+      "minimumProposedScope": "Clarify PT-BR and ES canonical R1 prompt and model answer process-exit terminology only and regenerate corresponding localized projections, if separately authorized. Preserve EN, payload schema, rubric and record evidence.",
+      "assessmentDisposition": "Prior retained; candidate page HOLD only.",
+      "newFinding": false,
+      "separateAuthorizationRequired": true
+    }
+  ],
+  "unadjudicatedObservations": [
+    {
+      "entryId": "m05.script-basics",
+      "status": "OBSERVED_PENDING_ORACLE_AND_DUPLICATION_REVIEW",
+      "source": {
+        "entryId": "m05.script-basics",
+        "locales": {
+          "en": {
+            "path": "modules/m05/script-basics/README.md",
+            "blob": "3cd095e67f56e06a26eb6e4d30a41b47ed043d6e",
+            "mode": "100644",
+            "lines": [
+              19
+            ]
+          },
+          "pt-BR": {
+            "path": "modules/m05/script-basics/README.pt-BR.md",
+            "blob": "1f0a3e608e43366f07569a1db5be805353921668",
+            "mode": "100644",
+            "lines": [
+              19
+            ]
+          },
+          "es": {
+            "path": "modules/m05/script-basics/README.es.md",
+            "blob": "fec699eba1532e68bebf1df57c2cfa89171525bd",
+            "mode": "100644",
+            "lines": [
+              19
+            ]
+          }
+        },
+        "scope": "Targeted pinned source text inspected in each locale; not an independent full-source reread."
+      },
+      "description": "All locales refer to future representative tests; historical chronology and scope need reconciliation against completed M05 sprint evidence before creating or extending a finding. Existing candidate disposition not silently overwritten."
+    }
+  ],
+  "historicalAdvisoriesPreserved": [
+    "OBS-07.01",
+    "OBS-08.01",
+    "OBS-12.01",
+    "OBS-13.01",
+    "CI-06.03"
+  ],
+  "limitations": [
+    "Partial checkpoint; six of eight pending entry pages adjudicated at candidate page level, not Gate B acceptance.",
+    "12 residual projection pages reviewed for full content, of which only one qualifies for strict independent raw full-read credit; 11 indexed presentations remain in strict residual count, 36 not yet full-content reviewed. Nine previously credited M09 raw rereads add no residual credit.",
+    "Source-locale claim review and semantic prerequisite/anchor reconciliation incomplete; prior source identity crosswalk and nominal counts retained, not represented as semantic completion.",
+    "31 finding scopes remain indexed, final consolidation not complete; candidate Senior extension and M05 observation do not increase accepted finding count.",
+    "No curricular corrections, examples, native tests, CI invocation, PR, merge, repin, release or integration. No new native credit. Independent Sprint 15D remains untouched."
+  ]
+}
