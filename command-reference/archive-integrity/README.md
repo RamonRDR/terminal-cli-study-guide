@@ -78,7 +78,7 @@ Safety: Only small self-created archive and exact known member allowlist. Reject
   - Fixed operands: `-cf demo.tar demo`
   - Dependencies: `tar.exe` · `tool`
   - Input: `fixture-path` · Output: `state`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `native` · `m08.archive-integrity` · `exact-native`
   - runId: `48083642831`
   - jobId: `147538104732`
@@ -157,7 +157,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `-tf demo.tar`
   - Dependencies: `tar.exe` · `tool`
   - Input: `fixture-path` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m07.backup-restore-utility` · `lookup-only`
 - **windows-powershell-5.1** · `m08.archive-integrity.list-archive.windows-powershell-5.1` · `unverified`. No safe exact variant specified; do not infer support or impossibility.
   - Fixed invocation: Not specified; do not execute.
@@ -228,7 +228,7 @@ Safety: Only small self-created archive and exact known member allowlist. Reject
   - Fixed operands: `-xf demo.tar -C fresh`
   - Dependencies: `tar.exe` · `tool`
   - Input: `fixture-path` · Output: `state`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `native` · `m08.archive-integrity` · `exact-native`
   - runId: `48083642831`
   - jobId: `147538104732`
@@ -417,7 +417,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `-hashfile note.txt SHA256`
   - Dependencies: `certutil.exe` · `tool`
   - Input: `fixture-path` · Output: `text:digest`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `native` · `m08.archive-integrity` · `exact-native`
   - runId: `48083642831`
   - jobId: `147538104732`
@@ -520,7 +520,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `-hashfile note.txt SHA256`
   - Dependencies: `certutil.exe` · `tool`
   - Input: `fixture-path` · Output: `text:digest`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `native` · `m08.archive-integrity` · `exact-native`
   - runId: `48083642831`
   - jobId: `147538104732`

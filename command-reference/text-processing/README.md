@@ -54,7 +54,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `note.txt`
   - Dependencies: `builtin` · `shell`
   - Input: `text-file` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m02.read-text` · `lookup-only`
 - **windows-powershell-5.1** · `m08.text-processing.read-text.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Get-Content -LiteralPath note.txt`
@@ -321,7 +321,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `/v /c "" < note.txt`
   - Dependencies: `find.exe` · `tool`
   - Input: `text-file` · Output: `text:number`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m02.read-text` · `lookup-only`
 - **windows-powershell-5.1** · `m08.text-processing.count-lines.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `(Get-Content -LiteralPath note.txt | Measure-Object).Count`
@@ -376,7 +376,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `< note.txt`
   - Dependencies: `sort.exe` · `tool`
   - Input: `text-file` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m02.read-text` · `lookup-only`
 - **windows-powershell-5.1** · `m08.text-processing.sort-lines.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Get-Content -LiteralPath note.txt | Sort-Object -CaseSensitive`
@@ -533,7 +533,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `/f "tokens=1 delims=|" %I in (records.txt) do @echo %I`
   - Dependencies: `builtin` · `shell`
   - Input: `text-file` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m02.read-text` · `lookup-only`
 - **windows-powershell-5.1** · `m08.text-processing.select-fields.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Get-Content -LiteralPath records.txt | ForEach-Object { ($_ -split '\|', 2)[0] }`

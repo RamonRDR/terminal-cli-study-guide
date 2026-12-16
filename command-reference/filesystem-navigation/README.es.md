@@ -54,7 +54,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `(none)`
   - Dependencias: `builtin` · `shell`
   - Entrada: `path/session` · Salida: `text:path`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m01.navigation` · `lookup-only`
 - **windows-powershell-5.1** · `m08.filesystem-navigation.current-directory.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Get-Location`
@@ -109,7 +109,7 @@ Seguridad: Use shell desechable separado con home y entorno aislados. Compruebe 
   - Operandos fijos: `/d demo`
   - Dependencias: `builtin` · `shell`
   - Entrada: `path/session` · Salida: `state`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m01.navigation` · `lookup-only`
 - **windows-powershell-5.1** · `m08.filesystem-navigation.change-directory.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Set-Location -LiteralPath demo`
@@ -164,7 +164,7 @@ Seguridad: Use shell desechable separado con home y entorno aislados. Compruebe 
   - Operandos fijos: `..`
   - Dependencias: `builtin` · `shell`
   - Entrada: `path/session` · Salida: `state`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m01.navigation` · `lookup-only`
 - **windows-powershell-5.1** · `m08.filesystem-navigation.parent-directory.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Set-Location ..`
@@ -219,7 +219,7 @@ Seguridad: Use shell desechable separado con home y entorno aislados. Compruebe 
   - Operandos fijos: `/d "%USERPROFILE%"`
   - Dependencias: `builtin` · `shell`
   - Entrada: `path/session` · Salida: `state`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m01.navigation` · `lookup-only`
 - **windows-powershell-5.1** · `m08.filesystem-navigation.home-directory.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Set-Location -LiteralPath $env:USERPROFILE`
@@ -274,7 +274,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `demo`
   - Dependencias: `builtin` · `shell`
   - Entrada: `path/session` · Salida: `text`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m01.navigation` · `lookup-only`
 - **windows-powershell-5.1** · `m08.filesystem-navigation.list-directory.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Get-ChildItem -LiteralPath demo`
@@ -329,7 +329,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `/a demo`
   - Dependencias: `builtin` · `shell`
   - Entrada: `path/session` · Salida: `text`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m01.navigation` · `lookup-only`
 - **windows-powershell-5.1** · `m08.filesystem-navigation.list-hidden.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Get-ChildItem -LiteralPath demo -Force`
@@ -384,7 +384,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `/s /b demo`
   - Dependencias: `builtin` · `shell`
   - Entrada: `path/session` · Salida: `text:path`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m01.navigation` · `lookup-only`
 - **windows-powershell-5.1** · `m08.filesystem-navigation.list-recursive.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Get-ChildItem -LiteralPath demo -Recurse`
@@ -439,7 +439,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `demo`
   - Dependencias: `builtin` · `shell`
   - Entrada: `path/session` · Salida: `text`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m01.navigation` · `lookup-only`
 - **windows-powershell-5.1** · `m08.filesystem-navigation.list-details.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Get-ChildItem -LiteralPath demo | Select-Object Name,Length,LastWriteTime`
@@ -494,7 +494,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `%I in (demo) do @echo %~fI`
   - Dependencias: `builtin` · `shell`
   - Entrada: `path/session` · Salida: `text:path`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m01.navigation` · `lookup-only`
 - **windows-powershell-5.1** · `m08.filesystem-navigation.absolute-path.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Resolve-Path -LiteralPath demo`
@@ -549,7 +549,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `demo\note.txt`
   - Dependencias: `builtin` · `shell`
   - Entrada: `path/session` · Salida: `text:path`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m01.navigation` · `lookup-only`
 - **windows-powershell-5.1** · `m08.filesystem-navigation.join-path.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Join-Path -Path demo -ChildPath note.txt`
@@ -604,7 +604,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `exist "demo\note.txt" (echo EXISTS) else (echo ABSENT)`
   - Dependencias: `builtin` · `shell`
   - Entrada: `path/session` · Salida: `text`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m01.navigation` · `lookup-only`
 - **windows-powershell-5.1** · `m08.filesystem-navigation.path-exists.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Test-Path -LiteralPath demo/note.txt`
@@ -659,7 +659,7 @@ Seguridad: Use shell desechable separado con home y entorno aislados. Compruebe 
   - Operandos fijos: `demo && popd`
   - Dependencias: `builtin` · `shell`
   - Entrada: `path/session` · Salida: `state`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m01.navigation` · `lookup-only`
 - **windows-powershell-5.1** · `m08.filesystem-navigation.directory-stack.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Push-Location -LiteralPath demo -ErrorAction Stop; Pop-Location`

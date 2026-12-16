@@ -54,7 +54,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `& dir demo`
   - Dependencies: `builtin` · `shell`
   - Input: `workspace/structured-fixture` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m06.tool-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.developer-workflows.inspect-workspace.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Get-Location; Get-ChildItem -LiteralPath demo`
@@ -75,7 +75,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
 
 Discover an optional local Python runtime without installing it; presence or version does not prove application compatibility.
 
-Details: Only fixed shown operands are in scope; inspect tool help for other options.
+Details: Candidate discovery only: CMD where.exe also searches the current directory and PowerShell Get-Command without -CommandType Application can match other command kinds. Use the M06 trusted lookup before running anything.
 
 Fixture: Disposable demo/ workspace; fixed app emits demo, demo.json object count=2, demo.csv name,count with quoted comma in name. Optional Git only in isolated repo without external helpers/network; Python optional.
 
@@ -109,7 +109,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `python.exe`
   - Dependencies: `where.exe` · `optional` · Optional; no installation required
   - Input: `workspace/structured-fixture` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m06.tool-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.developer-workflows.discover-runtime.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Get-Command python -ErrorAction Stop`
@@ -164,7 +164,7 @@ Safety: Use reviewed fixed fictional worker, retain identity/handle, bound runti
   - Fixed operands: `/d /c demo.cmd`
   - Dependencies: `cmd.exe` · `tool`
   - Input: `workspace/structured-fixture` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m06.tool-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.developer-workflows.run-local-app.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `powershell.exe -NoProfile -File .\demo.ps1`
@@ -189,7 +189,7 @@ Details: Only fixed shown operands are in scope; inspect tool help for other opt
 
 Fixture: Disposable demo/ workspace; fixed app emits demo, demo.json object count=2, demo.csv name,count with quoted comma in name. Optional Git only in isolated repo without external helpers/network; Python optional.
 
-Effect: Read or observe only; local output may be sensitive.
+Effect: Inspects working-tree and staged state; Git may refresh cached index metadata, so no byte-level no-write guarantee. Output may be sensitive.
 
 Safety: Use a disposable fixture or read-only local inspection; redact host data. Check tool availability, version and output.
 
@@ -219,7 +219,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `status --short`
   - Dependencies: `git` · `optional` · Optional; no installation required
   - Input: `workspace/structured-fixture` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m06.tool-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.developer-workflows.inspect-git-status.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `git status --short`
@@ -240,7 +240,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
 
 Inspect the unstaged change to a known fictional tracked file in the disposable repository; no external diff driver.
 
-Details: Only fixed shown operands are in scope; inspect tool help for other options.
+Details: External diff and textconv are disabled, but a configured pager is not; run with git --no-pager or verify that no pager or other external helper is configured, as in M06.
 
 Fixture: Disposable demo/ workspace; fixed app emits demo, demo.json object count=2, demo.csv name,count with quoted comma in name. Optional Git only in isolated repo without external helpers/network; Python optional.
 
@@ -274,7 +274,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `diff --no-ext-diff --no-textconv -- note.txt`
   - Dependencies: `git` · `optional` · Optional; no installation required
   - Input: `workspace/structured-fixture` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m06.tool-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.developer-workflows.inspect-git-diff.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `git diff --no-ext-diff --no-textconv -- note.txt`
@@ -329,7 +329,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `-c "import json; print(json.load(open('demo.json', encoding='utf-8'))['count'])"`
   - Dependencies: `python` · `optional` · Optional; no installation required
   - Input: `workspace/structured-fixture` · Output: `text:number`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m06.tool-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.developer-workflows.inspect-json.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `(Get-Content -LiteralPath demo.json -Raw | ConvertFrom-Json).count`
@@ -389,7 +389,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
 
 Record the working directory and selected shell version locally; redact personal paths and record exact external tool versions separately.
 
-Details: Only fixed shown operands are in scope; inspect tool help for other options.
+Details: CMD ver reports the Windows operating-system version, not an independent version of the shell executable; record the trusted executable identity separately if needed.
 
 Fixture: Disposable demo/ workspace; fixed app emits demo, demo.json object count=2, demo.csv name,count with quoted comma in name. Optional Git only in isolated repo without external helpers/network; Python optional.
 
@@ -423,7 +423,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `& ver`
   - Dependencies: `builtin` · `shell`
   - Input: `workspace/structured-fixture` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m06.tool-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.developer-workflows.record-reproducibility.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Get-Location; $PSVersionTable.PSVersion`

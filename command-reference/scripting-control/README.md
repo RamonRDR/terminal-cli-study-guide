@@ -54,7 +54,7 @@ Safety: Use reviewed fixed fictional worker, retain identity/handle, bound runti
   - Fixed operands: `/d /c demo.cmd`
   - Dependencies: `cmd.exe` · `tool`
   - Input: `script/session` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m05.script-arguments` · `lookup-only`
 - **windows-powershell-5.1** · `m08.scripting-control.run-fixed-script.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `powershell.exe -NoProfile -File .\demo.ps1`
@@ -109,7 +109,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `%~1`
   - Dependencies: `builtin` · `shell`
   - Input: `script/session` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m05.script-arguments` · `lookup-only`
 - **windows-powershell-5.1** · `m08.scripting-control.read-arguments.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `$args[0]`
@@ -130,7 +130,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
 
 Inspect the immediately preceding fixed native command status; PowerShell native exit code is not the same as success of a cmdlet.
 
-Details: For PowerShell cmdlets inspect success and error records instead of native LASTEXITCODE.
+Details: CMD %ERRORLEVEL% shows the dynamic exit code only with command extensions enabled and no environment variable named ERRORLEVEL; clear it with set "ERRORLEVEL=" before the observed command. PowerShell LASTEXITCODE is the program-defined exit code of the immediately preceding native command; for cmdlets inspect $? and error records instead.
 
 Fixture: Reviewed fixed demo scripts, fictional argument demo and owned note.txt; CMD FOR examples interactive except positional arguments inside batch.
 
@@ -164,7 +164,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `%ERRORLEVEL%`
   - Dependencies: `builtin` · `shell`
   - Input: `script/session` · Output: `text:number`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m05.script-arguments` · `lookup-only`
 - **windows-powershell-5.1** · `m08.scripting-control.inspect-exit-status.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `$LASTEXITCODE`
@@ -219,7 +219,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `exist note.txt (echo READY) else (echo ABSENT)`
   - Dependencies: `builtin` · `shell`
   - Input: `script/session` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m05.script-arguments` · `lookup-only`
 - **windows-powershell-5.1** · `m08.scripting-control.conditional-branch.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `if (Test-Path -LiteralPath note.txt -PathType Leaf) { 'READY' } else { 'ABSENT' }`
@@ -244,7 +244,7 @@ Details: Only fixed shown operands are in scope; inspect tool help for other opt
 
 Fixture: Reviewed fixed demo scripts, fictional argument demo and owned note.txt; CMD FOR examples interactive except positional arguments inside batch.
 
-Effect: Read or observe only; local output may be sensitive.
+Effect: Prints the fixed values; POSIX and PowerShell assign the loop variable x in the current disposable shell or script scope. No file changes.
 
 Safety: Use a disposable fixture or read-only local inspection; redact host data. Check tool availability, version and output.
 
@@ -274,7 +274,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `%X in (alpha beta) do @echo %X`
   - Dependencies: `builtin` · `shell`
   - Input: `script/session` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m05.script-arguments` · `lookup-only`
 - **windows-powershell-5.1** · `m08.scripting-control.iterate-values.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `foreach ($x in 'alpha','beta') { $x }`
@@ -346,7 +346,7 @@ Safety: Use a separate disposable shell with isolated home and environment. Veri
 
 Handle a controlled child exit or terminating error explicitly; do not suppress unexpected failures.
 
-Details: Only fixed shown operands are in scope; inspect tool help for other options.
+Details: Branch-only illustration: the FAILED marker shows a handled outcome, not the original exit status. To propagate failure, capture the exact status immediately and exit with it, checked by an independent oracle.
 
 Fixture: Reviewed fixed demo scripts, fictional argument demo and owned note.txt; CMD FOR examples interactive except positional arguments inside batch.
 
@@ -380,7 +380,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `/d /c exit 7 || echo FAILED`
   - Dependencies: `cmd.exe`, `builtin` · `tool`
   - Input: `script/session` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m05.script-arguments` · `lookup-only`
 - **windows-powershell-5.1** · `m08.scripting-control.handle-failure.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `try { throw 'demo-error' } catch { 'FAILED' }`
@@ -435,7 +435,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `Would create fresh.txt`
   - Dependencies: `builtin` · `shell`
   - Input: `script/session` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m05.script-arguments` · `lookup-only`
 - **windows-powershell-5.1** · `m08.scripting-control.dry-run-guard.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `New-Item -ItemType File -Path fresh.txt -WhatIf`

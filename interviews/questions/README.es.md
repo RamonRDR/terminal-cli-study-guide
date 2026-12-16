@@ -116,7 +116,7 @@ Dificultad: Fundamental · Senioridad recomendada: Junior.
 
 **Pregunta:** Un hijo nativo finito ficticio debe emitir stdout `result=green`, stderr vacío y salida 0. Traza muestra mismo stdout, stderr vacío y salida 6. Explica decisión y papel del estado frente a flujos, incluida captura del resultado real.
 
-**Respuesta modelo:** La traza falla el contrato de éxito pese a stdout igual y stderr vacío. Stdout lleva resultados, stderr diagnósticos y estado es separado; significados dependen del programa. Captura estado nativo inmediatamente: Bash/Zsh `$?`, CMD ERRORLEVEL en contexto correcto de expansión, PowerShell `$LASTEXITCODE` para programas nativos; PowerShell `$?` es Boolean de éxito de operación. Compara estado y flujos independientemente con fixture declarada; repetición correcta requiere los tres valores esperados y salida del hijo confirmada. No cero puede ser esperado en otro caso negativo; no diagnostiques causa solo por número.
+**Respuesta modelo:** La traza falla el contrato de éxito pese a stdout igual y stderr vacío. Stdout lleva resultados, stderr diagnósticos y estado es separado; significados dependen del programa. Captura estado nativo inmediatamente: Bash/Zsh `$?`, CMD ERRORLEVEL en contexto correcto de expansión, con command extensions habilitadas y sin variable heredada llamada ERRORLEVEL, PowerShell `$LASTEXITCODE` para programas nativos; PowerShell `$?` es Boolean de éxito de operación. Compara estado y flujos independientemente con fixture declarada; repetición correcta requiere los tres valores esperados y salida del hijo confirmada. No cero puede ser esperado en otro caso negativo; no diagnostiques causa solo por número.
 
 **Anclas de evaluación (2 puntos cada)**
 
@@ -434,7 +434,7 @@ Dificultad: Avanzada · Senioridad recomendada: Senior.
 
 **Profundización:** ¿Cómo divergen archivos de igual longitud pese a salidas exitosas de herramienta?
 
-Referencias curriculares: [Archivos comprimidos e integridad](../../command-reference/archive-integrity/README.es.md) · [Utilidad de copia y restauración](../../projects/backup-restore-utility/README.es.md)
+Referencias curriculares: [Archivado e integridad](../../command-reference/archive-integrity/README.es.md) · [Utilidad de copia y restauración](../../projects/backup-restore-utility/README.es.md)
 
 ### TS03 · Diseñar política de publicación fail-closed para escritor único privado
 

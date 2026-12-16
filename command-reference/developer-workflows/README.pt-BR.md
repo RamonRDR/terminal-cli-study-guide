@@ -54,7 +54,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `& dir demo`
   - Dependências: `builtin` · `shell`
   - Entrada: `workspace/structured-fixture` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m06.tool-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.developer-workflows.inspect-workspace.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `Get-Location; Get-ChildItem -LiteralPath demo`
@@ -75,7 +75,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
 
 Descubra runtime Python local opcional sem instalar; presença ou versão não prova compatibilidade da aplicação.
 
-Detalhes: Só operandos fixos exibidos no escopo; consulte ajuda para outras opções.
+Detalhes: Somente descoberta de candidatos: where.exe no CMD também pesquisa o diretório atual e Get-Command no PowerShell sem -CommandType Application pode casar outros tipos de comando. Use a consulta confiável do M06 antes de executar algo.
 
 Fixture: Workspace demo/ descartável; app fixo emite demo, demo.json objeto count=2, demo.csv name,count com vírgula entre aspas no nome. Git opcional só repo isolado sem helpers externos/rede; Python opcional.
 
@@ -109,7 +109,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `python.exe`
   - Dependências: `where.exe` · `optional` · Opcional; instalação não exigida
   - Entrada: `workspace/structured-fixture` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m06.tool-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.developer-workflows.discover-runtime.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `Get-Command python -ErrorAction Stop`
@@ -164,7 +164,7 @@ Segurança: Use worker fixo fictício revisado, retenha identidade/handle, limit
   - Operandos fixos: `/d /c demo.cmd`
   - Dependências: `cmd.exe` · `tool`
   - Entrada: `workspace/structured-fixture` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m06.tool-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.developer-workflows.run-local-app.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `powershell.exe -NoProfile -File .\demo.ps1`
@@ -189,7 +189,7 @@ Detalhes: Só operandos fixos exibidos no escopo; consulte ajuda para outras op�
 
 Fixture: Workspace demo/ descartável; app fixo emite demo, demo.json objeto count=2, demo.csv name,count com vírgula entre aspas no nome. Git opcional só repo isolado sem helpers externos/rede; Python opcional.
 
-Efeito: Ler ou observar apenas; saída local pode ser sensível.
+Efeito: Inspeciona estado do working tree e do stage; o Git pode atualizar metadados em cache do índice, então não há garantia de nenhuma escrita. Saída pode ser sensível.
 
 Segurança: Use fixture descartável ou inspeção local somente leitura; oculte dados do host. Confira ferramenta, versão e saída.
 
@@ -219,7 +219,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `status --short`
   - Dependências: `git` · `optional` · Opcional; instalação não exigida
   - Entrada: `workspace/structured-fixture` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m06.tool-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.developer-workflows.inspect-git-status.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `git status --short`
@@ -240,7 +240,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
 
 Consulte alteração não staged de arquivo fictício rastreado no repositório descartável; sem driver diff externo.
 
-Detalhes: Só operandos fixos exibidos no escopo; consulte ajuda para outras opções.
+Detalhes: Diff externo e textconv estão desabilitados, mas pager configurado não; execute com git --no-pager ou confira que nenhum pager ou outro helper externo está configurado, como no M06.
 
 Fixture: Workspace demo/ descartável; app fixo emite demo, demo.json objeto count=2, demo.csv name,count com vírgula entre aspas no nome. Git opcional só repo isolado sem helpers externos/rede; Python opcional.
 
@@ -274,7 +274,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `diff --no-ext-diff --no-textconv -- note.txt`
   - Dependências: `git` · `optional` · Opcional; instalação não exigida
   - Entrada: `workspace/structured-fixture` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m06.tool-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.developer-workflows.inspect-git-diff.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `git diff --no-ext-diff --no-textconv -- note.txt`
@@ -329,7 +329,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `-c "import json; print(json.load(open('demo.json', encoding='utf-8'))['count'])"`
   - Dependências: `python` · `optional` · Opcional; instalação não exigida
   - Entrada: `workspace/structured-fixture` · Saída: `text:number`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m06.tool-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.developer-workflows.inspect-json.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `(Get-Content -LiteralPath demo.json -Raw | ConvertFrom-Json).count`
@@ -389,7 +389,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
 
 Registre diretório atual e versão do shell localmente; oculte caminhos pessoais e registre versões exatas de ferramentas externas separadamente.
 
-Detalhes: Só operandos fixos exibidos no escopo; consulte ajuda para outras opções.
+Detalhes: ver no CMD informa a versão do sistema operacional Windows, não uma versão independente do executável do shell; registre a identidade do executável confiável separadamente se necessário.
 
 Fixture: Workspace demo/ descartável; app fixo emite demo, demo.json objeto count=2, demo.csv name,count com vírgula entre aspas no nome. Git opcional só repo isolado sem helpers externos/rede; Python opcional.
 
@@ -423,7 +423,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `& ver`
   - Dependências: `builtin` · `shell`
   - Entrada: `workspace/structured-fixture` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m06.tool-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.developer-workflows.record-reproducibility.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `Get-Location; $PSVersionTable.PSVersion`

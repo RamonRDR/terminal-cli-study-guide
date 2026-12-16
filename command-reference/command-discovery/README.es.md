@@ -20,7 +20,7 @@ Lecciones y proyectos relacionados (solo consulta): [Ayuda y descubrimiento](../
 
 Localice el ejecutable o comando resuelto por el shell; revise el resultado antes de ejecutarlo.
 
-Detalles: Solo operandos fijos mostrados en alcance; consulte ayuda para otras opciones.
+Detalles: Los resultados son candidatos, no prueba de identidad del ejecutable: where.exe en CMD sin calificador PATH también busca en el directorio actual. Para resolución confiable de aplicación use la consulta más restringida de M06.
 
 Fixture: Shell local desechable y nombres conocidos; ayuda puede faltar.
 
@@ -54,7 +54,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `cmd.exe`
   - Dependencias: `where.exe` · `tool`
   - Entrada: `command-name` · Salida: `text`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m00.help-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.command-discovery.locate-command.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Get-Command Get-Location`
@@ -160,7 +160,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `cmd.exe`
   - Dependencias: `where.exe` · `tool`
   - Entrada: `command-name` · Salida: `text`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m00.help-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.command-discovery.list-command-candidates.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Get-Command Get-Location -All`
@@ -207,7 +207,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `/?`
   - Dependencias: `builtin` · `shell`
   - Entrada: `command-name` · Salida: `text`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m00.help-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.command-discovery.view-usage.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Get-Help Get-Location`
@@ -262,7 +262,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `dir`
   - Dependencias: `help.exe` · `tool`
   - Entrada: `command-name` · Salida: `text`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m00.help-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.command-discovery.read-help.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Get-Help Get-Location -Full`
@@ -317,7 +317,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `| findstr /I "copy"`
   - Dependencias: `help.exe`, `findstr.exe` · `tool`
   - Entrada: `command-name` · Salida: `text`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m00.help-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.command-discovery.find-help-topic.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Get-Help *Location*`
@@ -372,7 +372,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `(none)`
   - Dependencias: `builtin` · `shell`
   - Entrada: `command-name` · Salida: `text`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m00.help-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.command-discovery.inspect-command-version.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `$PSVersionTable.PSVersion`
@@ -393,7 +393,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
 
 Inspeccione la definición del alias, no una implementación supuesta; puede no existir.
 
-Detalles: Solo operandos fijos mostrados en alcance; consulte ayuda para otras opciones.
+Detalles: doskey /macros en CMD lista todas las macros de la consola actual; ejecútelo solo en una consola nueva y aislada con únicamente macros ficticias verificadas. Las macros DOSKEY sustituyen entrada de consola, no son alias POSIX.
 
 Fixture: Shell local desechable y nombres conocidos; ayuda puede faltar.
 
@@ -427,7 +427,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `/macros`
   - Dependencias: `doskey.exe` · `tool`
   - Entrada: `command-name` · Salida: `text`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m00.help-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.command-discovery.resolve-alias.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Get-Alias dir`

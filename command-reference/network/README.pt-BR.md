@@ -20,7 +20,7 @@ Aulas e projetos relacionados (apenas consulta): [Diagnóstico básico de rede](
 
 Consulte endereços de interfaces locais sem consultas externas; não publique IPs reais.
 
-Detalhes: Só operandos fixos exibidos no escopo; consulte ajuda para outras opções.
+Detalhes: Inventários locais gerais são apenas referência no M08; diagnóstico real segue a atividade restrita do M04 com registros fictícios. Sem contato externo, sem publicar inventários reais, sem crédito nativo.
 
 Fixture: Diagnóstico local somente leitura; loopback numérico só para sonda ativa, timeout externo; sem DNS externo, varredura ou configuração.
 
@@ -54,7 +54,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `(none)`
   - Dependências: `ipconfig.exe` · `tool`
   - Entrada: `local-network` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m04.network-diagnostics` · `lookup-only`
 - **windows-powershell-5.1** · `m08.network.local-addresses.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `Get-NetIPAddress`
@@ -75,7 +75,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
 
 Consulte estado de interfaces localmente; sem habilitar, desabilitar ou configurar.
 
-Detalhes: Só operandos fixos exibidos no escopo; consulte ajuda para outras opções.
+Detalhes: Inventários locais gerais são apenas referência no M08; diagnóstico real segue a atividade restrita do M04 com registros fictícios. Sem contato externo, sem publicar inventários reais, sem crédito nativo.
 
 Fixture: Diagnóstico local somente leitura; loopback numérico só para sonda ativa, timeout externo; sem DNS externo, varredura ou configuração.
 
@@ -109,7 +109,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `interface show interface`
   - Dependências: `netsh.exe` · `tool`
   - Entrada: `local-network` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m04.network-diagnostics` · `lookup-only`
 - **windows-powershell-5.1** · `m08.network.interface-state.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `Get-NetAdapter`
@@ -130,7 +130,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
 
 Leia rotas locais sem adicionar ou remover rotas; oculte topologia real.
 
-Detalhes: Só operandos fixos exibidos no escopo; consulte ajuda para outras opções.
+Detalhes: Inventários locais gerais são apenas referência no M08; diagnóstico real segue a atividade restrita do M04 com registros fictícios. Sem contato externo, sem publicar inventários reais, sem crédito nativo.
 
 Fixture: Diagnóstico local somente leitura; loopback numérico só para sonda ativa, timeout externo; sem DNS externo, varredura ou configuração.
 
@@ -164,7 +164,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `print`
   - Dependências: `route.exe` · `tool`
   - Entrada: `local-network` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m04.network-diagnostics` · `lookup-only`
 - **windows-powershell-5.1** · `m08.network.local-routes.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `Get-NetRoute`
@@ -185,7 +185,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
 
 Consulte configuração local do resolvedor, sem consultar DNS externo; configuração real pode ser sensível.
 
-Detalhes: Só operandos fixos exibidos no escopo; consulte ajuda para outras opções.
+Detalhes: Inventários locais gerais são apenas referência no M08; diagnóstico real segue a atividade restrita do M04 com registros fictícios. Sem contato externo, sem publicar inventários reais, sem crédito nativo.
 
 Fixture: Diagnóstico local somente leitura; loopback numérico só para sonda ativa, timeout externo; sem DNS externo, varredura ou configuração.
 
@@ -219,7 +219,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `/all`
   - Dependências: `ipconfig.exe` · `tool`
   - Entrada: `local-network` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m04.network-diagnostics` · `lookup-only`
 - **windows-powershell-5.1** · `m08.network.dns-config.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `Get-DnsClientServerAddress`
@@ -325,7 +325,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `-n 1 -w 1000 127.0.0.1`
   - Dependências: `ping.exe` · `tool`
   - Entrada: `local-network` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m04.network-diagnostics` · `lookup-only`
 - **windows-powershell-5.1** · `m08.network.loopback-reachability.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `Test-Connection -ComputerName 127.0.0.1 -Count 1`
@@ -352,7 +352,7 @@ Fixture: Diagnóstico local somente leitura; loopback numérico só para sonda a
 
 Efeito: Ler ou observar apenas; saída local pode ser sensível.
 
-Segurança: Use fixture descartável ou inspeção local somente leitura; oculte dados do host. Confira ferramenta, versão e saída.
+Segurança: Inventários locais gerais são apenas referência no M08; diagnóstico real segue a atividade restrita do M04 com registros fictícios. Sem contato externo, sem publicar inventários reais, sem crédito nativo.
 
 - **ubuntu-bash** · `m08.network.list-listeners.ubuntu-bash` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `ss -ltn`

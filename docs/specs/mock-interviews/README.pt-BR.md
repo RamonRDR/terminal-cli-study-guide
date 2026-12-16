@@ -102,7 +102,7 @@ Fontes: `m02.streams`, `m02.pipelines`, `m02.encoding`, `m02.filter-text`.
 
 Enunciado: Produtor fictício emite registros UTF-8 A e B em stdout, aviso em stderr e status 7. Consumidor Windows espera texto e pipeline PowerShell pode carregar objetos. Projete diagnóstico sem publicar relatório inválido.
 
-Resposta-modelo planejada: Capturar streams separados, preservar status do produtor, declarar encoding e fronteira objeto-texto, comparar registros e bytes esperados ou normalização declarada; status 7 bloqueia publicação mesmo com registros aparentemente corretos.
+Resposta-modelo planejada: Capturar streams separados, preservar código de saída do produtor, declarar encoding e fronteira objeto-texto, comparar registros e bytes esperados ou normalização declarada; código de saída 7 bloqueia publicação mesmo com registros aparentemente corretos.
 
 Erro comum: Misturar stderr aos dados ou confiar apenas no último comando.
 
@@ -157,9 +157,9 @@ Abertura 5 min; MI-S01-R1 15 min; MI-S01-R2 15 min; MI-S01-R3 20 min; Encerramen
 
 Fontes: `m05.portable-automation`, `m06.structured-data`, `m06.reproducibility`, `m07.cross-platform-health-check`, `m08.developer-workflows`.
 
-Enunciado: Relatório fictício multiplataforma deve retornar registro estável {status, count} de Bash, CMD e PowerShell. A produz texto count 2; B produz objeto count 2; C produz texto count 2 mas status 6. Projete fronteira de adaptadores e aceite.
+Enunciado: Relatório fictício multiplataforma deve retornar registro estável {status, count} de Bash, CMD e PowerShell. A produz texto count 2; B produz objeto count 2; C produz texto count 2 mas código de saída 6. Projete fronteira de adaptadores e aceite.
 
-Resposta-modelo planejada: Definir contrato tipado, adaptador por shell e conversão explícita, status e streams separados do payload; A/B só aceitos com schema, valores esperados e sucesso real, C rejeitado. Comparar oráculo independente, erro e repetição por ambiente indicado; justificar portabilidade versus recursos nativos.
+Resposta-modelo planejada: Definir contrato tipado, adaptador por shell e conversão explícita, código de saída e streams separados do payload; A/B só aceitos com schema, valores esperados e sucesso real, C rejeitado. Comparar oráculo independente, erro e repetição por ambiente indicado; justificar portabilidade versus recursos nativos.
 
 Erro comum: Tratar exibição igual como saída tipada equivalente e sucesso.
 

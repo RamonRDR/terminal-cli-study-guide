@@ -116,7 +116,7 @@ Dificuldade: Fundamental · Senioridade recomendada: Junior.
 
 **Pergunta:** Um filho nativo finito fictício deve emitir stdout `result=green`, stderr vazio e saída 0. Rastro mostra mesmo stdout, stderr vazio e saída 6. Explique decisão e papel do status versus streams, incluindo captura do resultado real.
 
-**Resposta-modelo:** O rastro falha no contrato de sucesso apesar de stdout igual e stderr vazio. Stdout carrega resultados, stderr diagnósticos e status é separado; significados dependem do programa. Capture status nativo imediatamente: Bash/Zsh `$?`, CMD ERRORLEVEL no contexto correto de expansão, PowerShell `$LASTEXITCODE` para programas nativos; PowerShell `$?` é Boolean de sucesso da operação. Compare status e streams independentemente com fixture declarada; repetição correta exige três valores esperados e saída do filho confirmada. Não zero pode ser esperado em outro caso negativo; não diagnostique causa só pelo número.
+**Resposta-modelo:** O rastro falha no contrato de sucesso apesar de stdout igual e stderr vazio. Stdout carrega resultados, stderr diagnósticos e status é separado; significados dependem do programa. Capture status nativo imediatamente: Bash/Zsh `$?`, CMD ERRORLEVEL no contexto correto de expansão, com command extensions habilitadas e sem variável herdada chamada ERRORLEVEL, PowerShell `$LASTEXITCODE` para programas nativos; PowerShell `$?` é Boolean de sucesso da operação. Compare status e streams independentemente com fixture declarada; repetição correta exige três valores esperados e saída do filho confirmada. Não zero pode ser esperado em outro caso negativo; não diagnostique causa só pelo número.
 
 **Âncoras de avaliação (2 pontos cada)**
 
@@ -434,7 +434,7 @@ Dificuldade: Avançada · Senioridade recomendada: Senior.
 
 **Aprofundamento:** Como arquivos de mesmo tamanho divergem apesar de saídas de ferramenta bem-sucedidas?
 
-Referências curriculares: [Arquivos compactados e integridade](../../command-reference/archive-integrity/README.pt-BR.md) · [Utilitário de backup e restauração](../../projects/backup-restore-utility/README.pt-BR.md)
+Referências curriculares: [Arquivamento e integridade](../../command-reference/archive-integrity/README.pt-BR.md) · [Utilitário de backup e restauração](../../projects/backup-restore-utility/README.pt-BR.md)
 
 ### TS03 · Projetar política de publicação fail-closed para escritor único privado
 

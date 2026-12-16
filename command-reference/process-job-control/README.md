@@ -20,7 +20,7 @@ Related lessons and projects (lookup only): [Process inspection](../../modules/m
 
 Inspect the local process list read-only; redact host-specific names and IDs rather than publishing them.
 
-Details: Only fixed shown operands are in scope; inspect tool help for other options.
+Details: A general listing shows other visible processes; it is reference only. Live practice inspects only your own training shell or a finite owned child, as in M04; never publish real metadata or terminate from this list.
 
 Fixture: Owned short-lived worker and retained identity supplied by disposable harness; demo.sh/demo.zsh/demo.cmd/demo.ps1 emit fixed marker then exit.
 
@@ -54,7 +54,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `(none)`
   - Dependencies: `tasklist.exe` · `tool`
   - Input: `owned-process/job` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m04.processes` · `lookup-only`
 - **windows-powershell-5.1** · `m08.process-job-control.list-processes.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Get-Process | Select-Object Id,ProcessName`
@@ -109,7 +109,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `/FI "PID eq %CHILD_PID%"`
   - Dependencies: `tasklist.exe` · `tool`
   - Input: `owned-process/job` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m04.processes` · `lookup-only`
 - **windows-powershell-5.1** · `m08.process-job-control.inspect-process.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Get-Process -Id $childId`
@@ -164,7 +164,7 @@ Safety: Use reviewed fixed fictional worker, retain identity/handle, bound runti
   - Fixed operands: `/d /c demo.cmd`
   - Dependencies: `cmd.exe` · `tool`
   - Input: `owned-process/job` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m04.processes` · `lookup-only`
 - **windows-powershell-5.1** · `m08.process-job-control.start-child.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `powershell.exe -NoProfile -File .\demo.ps1`
@@ -342,7 +342,7 @@ Details: Only fixed shown operands are in scope; inspect tool help for other opt
 
 Fixture: Owned short-lived worker and retained identity supplied by disposable harness; demo.sh/demo.zsh/demo.cmd/demo.ps1 emit fixed marker then exit.
 
-Effect: Read or observe only; local output may be sensitive.
+Effect: Reads and consumes the cached job output; use -Keep to retain it. Output may be sensitive.
 
 Safety: Use a disposable fixture or read-only local inspection; redact host data. Check tool availability, version and output.
 

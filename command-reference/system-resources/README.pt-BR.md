@@ -20,7 +20,7 @@ Aulas e projetos relacionados (apenas consulta): [Informações de sistema e rec
 
 Leia informações locais de versão do sistema; versões do kernel e distribuição são distintas.
 
-Detalhes: Só operandos fixos exibidos no escopo; consulte ajuda para outras opções.
+Detalhes: Windows PowerShell 5.1 lê OSVersion pelo .NET Framework legado, que pode informar versão de compatibilidade; é metadado informado pelo runtime, não oracle independente do SO.
 
 Fixture: Informação local somente leitura; consulte volume do workspace descartável, oculte detalhes reais.
 
@@ -54,7 +54,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `(none)`
   - Dependências: `builtin` · `shell`
   - Entrada: `local-system` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m04.system-info` · `lookup-only`
 - **windows-powershell-5.1** · `m08.system-resources.os-version.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `[Environment]::OSVersion.Version`
@@ -75,7 +75,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
 
 Consulte kernel ou build do SO informado; não equipare metadados Windows a release de kernel POSIX.
 
-Detalhes: Só operandos fixos exibidos no escopo; consulte ajuda para outras opções.
+Detalhes: Windows PowerShell 5.1 lê OSVersion pelo .NET Framework legado, que pode informar versão de compatibilidade; trate como metadado informado pelo runtime.
 
 Fixture: Informação local somente leitura; consulte volume do workspace descartável, oculte detalhes reais.
 
@@ -109,7 +109,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `(none)`
   - Dependências: `builtin` · `shell`
   - Entrada: `local-system` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m04.system-info` · `lookup-only`
 - **windows-powershell-5.1** · `m08.system-resources.kernel-version.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `[Environment]::OSVersion.Version`
@@ -164,7 +164,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `%PROCESSOR_ARCHITECTURE%`
   - Dependências: `builtin` · `shell`
   - Entrada: `local-system` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m04.system-info` · `lookup-only`
 - **windows-powershell-5.1** · `m08.system-resources.architecture.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `$env:PROCESSOR_ARCHITECTURE`
@@ -219,7 +219,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `(none)`
   - Dependências: `hostname.exe` · `tool`
   - Entrada: `local-system` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m04.system-info` · `lookup-only`
 - **windows-powershell-5.1** · `m08.system-resources.hostname.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `[Environment]::MachineName`
@@ -240,7 +240,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
 
 Consulte CPU local; quantidade de processadores lógicos não é necessariamente núcleos físicos.
 
-Detalhes: Só operandos fixos exibidos no escopo; consulte ajuda para outras opções.
+Detalhes: A contagem é de processadores lógicos visíveis a este processo; pode variar com versão do SO, grupos de processadores, afinidade e valores herdados do ambiente como NUMBER_OF_PROCESSORS.
 
 Fixture: Informação local somente leitura; consulte volume do workspace descartável, oculte detalhes reais.
 
@@ -274,7 +274,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `%NUMBER_OF_PROCESSORS%`
   - Dependências: `builtin` · `shell`
   - Entrada: `local-system` · Saída: `text:number`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m04.system-info` · `lookup-only`
 - **windows-powershell-5.1** · `m08.system-resources.cpu-info.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `[Environment]::ProcessorCount`
@@ -380,7 +380,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `.`
   - Dependências: `builtin` · `shell`
   - Entrada: `local-system` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m04.system-info` · `lookup-only`
 - **windows-powershell-5.1** · `m08.system-resources.disk-space.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `Get-PSDrive -Name $PWD.Drive.Name`

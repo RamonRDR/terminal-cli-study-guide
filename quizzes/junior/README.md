@@ -172,7 +172,7 @@ D checks the interpreter; `$PSVersionTable.PSVersion` reports its version. A is 
 
 **QJ03 · Answer:** A.
 
-A identifies the executable, long-list option and path. B makes the path the command; C makes the option the command; D ignores argument roles.
+A identifies the command name, long-list option and path operand; whether ls resolves to an executable, alias or function depends on the shell. B makes the path the command; C makes the option the command; D ignores argument roles.
 
 **QJ04 · Answer:** C.
 

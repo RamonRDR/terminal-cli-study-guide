@@ -98,7 +98,7 @@ Aplicação própria sob supervisão emite marcador start e depois stop. O que e
 
 Dificuldade: Avançada · Senioridade recomendada: Senior · Formato: Escolha única.
 
-Referências curriculares: [Arquivos compactados e integridade](../../command-reference/archive-integrity/README.pt-BR.md)
+Referências curriculares: [Arquivamento e integridade](../../command-reference/archive-integrity/README.pt-BR.md)
 
 Backup privado tem mesmo tamanho em bytes da origem mas digest diferente. Qual decisão correta de integridade?
 
@@ -144,7 +144,7 @@ Escolha um valor Boolean: true ou false.
 
 Dificuldade: Avançada · Senioridade recomendada: Senior · Formato: Texto exato.
 
-Referências curriculares: [Arquivos compactados e integridade](../../command-reference/archive-integrity/README.pt-BR.md)
+Referências curriculares: [Arquivamento e integridade](../../command-reference/archive-integrity/README.pt-BR.md)
 
 Ferramenta SHA-256 fictícia sai 0 mas digest observado difere do esperado independentemente. Tokens de classificação são MATCH, MISMATCH, MISSING. Informe só token maiúsculo exato aplicável.
 

@@ -54,7 +54,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `(none)`
   - Dependencies: `builtin` · `shell`
   - Input: `path/session` · Output: `text:path`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m01.navigation` · `lookup-only`
 - **windows-powershell-5.1** · `m08.filesystem-navigation.current-directory.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Get-Location`
@@ -109,7 +109,7 @@ Safety: Use a separate disposable shell with isolated home and environment. Veri
   - Fixed operands: `/d demo`
   - Dependencies: `builtin` · `shell`
   - Input: `path/session` · Output: `state`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m01.navigation` · `lookup-only`
 - **windows-powershell-5.1** · `m08.filesystem-navigation.change-directory.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Set-Location -LiteralPath demo`
@@ -164,7 +164,7 @@ Safety: Use a separate disposable shell with isolated home and environment. Veri
   - Fixed operands: `..`
   - Dependencies: `builtin` · `shell`
   - Input: `path/session` · Output: `state`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m01.navigation` · `lookup-only`
 - **windows-powershell-5.1** · `m08.filesystem-navigation.parent-directory.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Set-Location ..`
@@ -219,7 +219,7 @@ Safety: Use a separate disposable shell with isolated home and environment. Veri
   - Fixed operands: `/d "%USERPROFILE%"`
   - Dependencies: `builtin` · `shell`
   - Input: `path/session` · Output: `state`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m01.navigation` · `lookup-only`
 - **windows-powershell-5.1** · `m08.filesystem-navigation.home-directory.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Set-Location -LiteralPath $env:USERPROFILE`
@@ -274,7 +274,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `demo`
   - Dependencies: `builtin` · `shell`
   - Input: `path/session` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m01.navigation` · `lookup-only`
 - **windows-powershell-5.1** · `m08.filesystem-navigation.list-directory.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Get-ChildItem -LiteralPath demo`
@@ -329,7 +329,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `/a demo`
   - Dependencies: `builtin` · `shell`
   - Input: `path/session` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m01.navigation` · `lookup-only`
 - **windows-powershell-5.1** · `m08.filesystem-navigation.list-hidden.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Get-ChildItem -LiteralPath demo -Force`
@@ -384,7 +384,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `/s /b demo`
   - Dependencies: `builtin` · `shell`
   - Input: `path/session` · Output: `text:path`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m01.navigation` · `lookup-only`
 - **windows-powershell-5.1** · `m08.filesystem-navigation.list-recursive.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Get-ChildItem -LiteralPath demo -Recurse`
@@ -439,7 +439,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `demo`
   - Dependencies: `builtin` · `shell`
   - Input: `path/session` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m01.navigation` · `lookup-only`
 - **windows-powershell-5.1** · `m08.filesystem-navigation.list-details.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Get-ChildItem -LiteralPath demo | Select-Object Name,Length,LastWriteTime`
@@ -494,7 +494,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `%I in (demo) do @echo %~fI`
   - Dependencies: `builtin` · `shell`
   - Input: `path/session` · Output: `text:path`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m01.navigation` · `lookup-only`
 - **windows-powershell-5.1** · `m08.filesystem-navigation.absolute-path.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Resolve-Path -LiteralPath demo`
@@ -549,7 +549,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `demo\note.txt`
   - Dependencies: `builtin` · `shell`
   - Input: `path/session` · Output: `text:path`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m01.navigation` · `lookup-only`
 - **windows-powershell-5.1** · `m08.filesystem-navigation.join-path.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Join-Path -Path demo -ChildPath note.txt`
@@ -604,7 +604,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `exist "demo\note.txt" (echo EXISTS) else (echo ABSENT)`
   - Dependencies: `builtin` · `shell`
   - Input: `path/session` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m01.navigation` · `lookup-only`
 - **windows-powershell-5.1** · `m08.filesystem-navigation.path-exists.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Test-Path -LiteralPath demo/note.txt`
@@ -659,7 +659,7 @@ Safety: Use a separate disposable shell with isolated home and environment. Veri
   - Fixed operands: `demo && popd`
   - Dependencies: `builtin` · `shell`
   - Input: `path/session` · Output: `state`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m01.navigation` · `lookup-only`
 - **windows-powershell-5.1** · `m08.filesystem-navigation.directory-stack.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Push-Location -LiteralPath demo -ErrorAction Stop; Pop-Location`
