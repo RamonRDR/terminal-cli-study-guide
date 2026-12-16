@@ -580,4 +580,4 @@ Documentary/manual; local_only; zero native credit. References describe concepts
 
 ## Navigation
 
-[Guide](../../README.md) · [Previous: Practical challenges](../../challenges/README.md)
+[Guide](../../README.md) · [Previous: Practical challenges](../../challenges/README.md) · [Next: Junior mock interview](../mocks/junior/README.md)

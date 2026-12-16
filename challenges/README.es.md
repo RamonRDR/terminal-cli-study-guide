@@ -474,4 +474,4 @@ Puntúa solo criterios comprobados: 80–100 aprobado, 60–79 revisión, 0–59
 
 ## Navegación
 
-[Guía](../docs/localized/README.es.md) · [Anterior: Cuestionarios Senior](../quizzes/senior/README.es.md)
+[Guía](../docs/localized/README.es.md) · [Anterior: Cuestionarios Senior](../quizzes/senior/README.es.md) · [Siguiente: Preguntas técnicas](../interviews/questions/README.es.md)

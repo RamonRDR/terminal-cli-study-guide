@@ -474,4 +474,4 @@ Pontue só critérios comprovados: 80–100 aprovado, 60–79 revisão, 0–59 i
 
 ## Navegação
 
-[Guia](../docs/localized/README.pt-BR.md) · [Anterior: Quizzes Senior](../quizzes/senior/README.pt-BR.md)
+[Guia](../docs/localized/README.pt-BR.md) · [Anterior: Quizzes Senior](../quizzes/senior/README.pt-BR.md) · [Próximo: Perguntas técnicas](../interviews/questions/README.pt-BR.md)

@@ -474,4 +474,4 @@ Score only evidenced criteria: 80–100 pass, 60–79 revision, 0–59 insuffici
 
 ## Navigation
 
-[Guide](../README.md) · [Previous: Senior quizzes](../quizzes/senior/README.md)
+[Guide](../README.md) · [Previous: Senior quizzes](../quizzes/senior/README.md) · [Next: Technical questions](../interviews/questions/README.md)

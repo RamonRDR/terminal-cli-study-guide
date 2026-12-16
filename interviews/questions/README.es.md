@@ -580,4 +580,4 @@ Documental/manual; local_only; cero crédito nativo. Referencias describen conce
 
 ## Navegación
 
-[Guía](../../docs/localized/README.es.md) · [Anterior: Retos prácticos](../../challenges/README.es.md)
+[Guía](../../docs/localized/README.es.md) · [Anterior: Retos prácticos](../../challenges/README.es.md) · [Siguiente: Simulacro Junior](../mocks/junior/README.es.md)
