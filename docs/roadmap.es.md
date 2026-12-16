@@ -20,7 +20,7 @@
 - 15 · QA curricular final: cerrada
 - 16 · Identidad visual: cerrada
 - 17 · README y presentación: candidata
-- 18 · Publicación final v1.0.0: planificada
+- 18 · Publicación final v1.0.0: candidata (etiqueta y Release tras el merge)
 
 Integración tras la publicación requiere aprobación separada.
 
@@ -161,3 +161,7 @@ Sprint 15 CERRADA 24/24. Main `c2a9fd836f039998d2fcf50516a7ca3b32730a21` · tree
 ## Cierre de Sprint 16 / Sprint 17
 
 Sprint 16 integrada como main `5e88de9f` (PR #17), cerrada 24/24 después de que el job macOS posmerge se ejecutara en el intento 5 del run 49830778163 (intentos 1–4 sin runner alojado). La Sprint 17 alinea los tres README con la presentación Learning Hub. [Sprint 17](specs/repository-presentation/README.es.md).
+
+## Sprint 18
+
+Notas de versión, changelog 1.0.0 y estado 1.0 en el README; la etiqueta y el GitHub Release siguen al merge y la verificación. [Sprint 18](specs/final-release/README.es.md) · [Notas de versión](releases/v1.0.0.es.md).

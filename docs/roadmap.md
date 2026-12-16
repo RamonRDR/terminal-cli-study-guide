@@ -20,7 +20,7 @@
 - 15 · Curriculum Final QA: closed
 - 16 · Visual Identity: closed
 - 17 · README & Repository Presentation: candidate
-- 18 · Final Release v1.0.0: planned
+- 18 · Final Release v1.0.0: candidate (tag and Release after merge)
 
 Integration after release requires separate approval.
 
@@ -161,3 +161,7 @@ Sprint 15 CLOSED 24/24. Main `c2a9fd836f039998d2fcf50516a7ca3b32730a21` · tree 
 ## Sprint 16 closure / Sprint 17
 
 Sprint 16 merged as main `5e88de9f` (PR #17), closed 24/24 after the macOS post-merge job ran on attempt 5 of run 49830778163 (attempts 1–4 not acquired by a hosted runner). Sprint 17 aligns the three READMEs with the Learning Hub presentation. [Sprint 17](specs/repository-presentation/README.md).
+
+## Sprint 18
+
+Release notes, changelog 1.0.0 and README 1.0 status; tag and GitHub Release follow merge and verification. [Sprint 18](specs/final-release/README.md) · [Release notes](releases/v1.0.0.md).
