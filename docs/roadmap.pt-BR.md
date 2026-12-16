@@ -18,7 +18,7 @@
 - 13 · Simulados: encerrada
 - 14 · Fundação Learning Hub: encerrada
 - 15 · QA curricular final: encerrada
-- 16 · Identidade visual: encerrada 23/24 (AC-16.24 pendente de capacidade de runner macOS na main)
+- 16 · Identidade visual: encerrada
 - 17 · README e apresentação: candidata
 - 18 · Release final v1.0.0: candidata (tag e Release após o merge)
 
@@ -160,7 +160,7 @@ Sprint 15 ENCERRADA 24/24. Main `c2a9fd836f039998d2fcf50516a7ca3b32730a21` · tr
 
 ## Encerramento da Sprint 16 / Sprint 17
 
-Sprint 16 integrada como main `5e88de9f` (PR #17), 23/24; o AC-16.24 aguarda um job macOS pós-merge que o GitHub não conseguiu agendar. A Sprint 17 alinha os três READMEs à apresentação Learning Hub. [Sprint 17](specs/repository-presentation/README.pt-BR.md).
+Sprint 16 integrada como main `5e88de9f` (PR #17), encerrada 24/24 depois que o job macOS pós-merge rodou na tentativa 5 do run 49830778163 (tentativas 1–4 sem runner hospedado). A Sprint 17 alinha os três READMEs à apresentação Learning Hub. [Sprint 17](specs/repository-presentation/README.pt-BR.md).
 
 ## Sprint 18
 
