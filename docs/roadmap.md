@@ -17,8 +17,8 @@
 - 12 · Technical Interviews: closed
 - 13 · Mock Interviews: closed
 - 14 · Learning Hub Foundation: closed
-- 15 · Curriculum Final QA: 15A specification candidate
-- 16 · Visual Identity: planned
+- 15 · Curriculum Final QA: closed
+- 16 · Visual Identity: 16C Draft PR candidate (16B exports accepted)
 - 17 · README & Repository Presentation: planned
 - 18 · Final Release v1.0.0: planned
 
@@ -145,3 +145,15 @@ Sprint 14 CLOSED 24/24; signature, exact tree, sole parent, automatic branch del
 15A planning only: traceable semantic QA of 10 modules/88 IDs/264 localized files, 75 assessments/eight projects, 120 intents/720 variants, evidence reuse and controlled findings. 24 AC pending; 15B read-only audit, 15C separately authorized corrections/PR, 15D independent audit, 15E guarded squash and real postmerge closure. No curriculum edit, repin, new runtime/native credit, registry activation or release. OBS and limitations retained.
 
 [Sprint 15A](specs/final-curriculum-qa/README.md).
+
+## Sprint 15 closure / Sprint 16A
+
+Sprint 15 CLOSED 24/24. Main `c2a9fd836f039998d2fcf50516a7ca3b32730a21` · tree `eea883c402b65cde19d8d084d236c9fc8c4e4676` · sole parent `5efb1615bc86330c8740594371e025d20c4ded6d` · signature valid · PR #16 squash, branch deleted, Ruleset 28407104 unchanged · push/main 49795490541 attempt 1 SUCCESS, 852/852 (284 per runner), 63/63 · [Closure 7770864806](https://github.com/RamonRDR/terminal-cli-study-guide/pull/16#issuecomment-7770864806) · [FMA-15.01 7770119509](https://github.com/RamonRDR/terminal-cli-study-guide/pull/16#issuecomment-7770119509). 33/33 QA findings corrected; pinned reference judged by frozen Sprint 14 tooling; lock, contract 0.2.0 and schemas unchanged; no new native credit. Progress 16/19 (84.21%).
+
+16A specification only: approved direction (parent geometry, terminal prompt glyph), Terminal accent `#17C964` on dark and two proposed light tokens, 22 own exports plus copied shared badges, 24 AC pending. 16B–16E separate approvals.
+
+[Sprint 16A](specs/visual-identity/README.md).
+
+## Sprint 16B / 16C
+
+16B: 22 deterministic exports and 12 byte-identical shared copies; final sheet accepted by the maintainer on 2026-12-16. Light symbol uses the existing parent tokens `#007D80` and `#06111F` (Git V1 precedent); `#0E7A3C` is the only new token, pending Brand Book acceptance. Logo 1000 × 300 follows the Git submark. 16C: standard-library asset validator with discriminating tests; Draft PR. 16D and 16E need separate approval. [Asset provenance](specs/visual-identity/asset-provenance.json).

@@ -1,0 +1,278 @@
+{
+  "sprint": "16B",
+  "state": "ACCEPTED_BY_MAINTAINER",
+  "generator": {
+    "path": "scripts/visual_identity/generate_assets.py",
+    "sha256": "8b1f8e44727108cf095d65e14230dc58461097c689b6744e6567a4e00bcbf3c3",
+    "ciScope": "excluded; maintainer tool only",
+    "fonts": {
+      "release": "Inter 4.1 (rsms/inter, SIL OFL 1.1), not versioned",
+      "zipSha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e",
+      "Inter-Bold.otf": "9fc6261e817d0b1b2bf1953d8799bb1c837d11aeebbf83ae352e7b4d6de6425d",
+      "Inter-Regular.otf": "d4f2b9e148059a15f014cb0f0b8fea8cd11bfa447dd483bedf1b0adc0e2ba799"
+    },
+    "rasterizer": "rsvg-convert 2.58.0 (librsvg), native size",
+    "selfcheck": "PASS: Git V1 parameters rebuild the 11 approved Git V1 SVGs byte-identical (RamonRDR/git-study-guide@c0b8b35e285cf9632868810500aec625f2501478); rsvg-convert reproduces 5 of the 11 approved Git PNGs byte-identical (4 symbols and banner); the other 6 differ only by 1-4 alpha levels of rounded-corner antialiasing",
+    "determinism": "two consecutive runs produced byte-identical output"
+  },
+  "tokens": {
+    "accentDark": "#17C964",
+    "accentDeep": "#0E7A3C",
+    "frameLight": "#007D80 (existing parent light token, Git V1 precedent)",
+    "bookLight": "#06111F (Git V1 precedent)",
+    "shared": [
+      "#06111F",
+      "#F1F5F9",
+      "#00D0C9",
+      "#B7C9DA",
+      "#31475C"
+    ]
+  },
+  "deviationsFrom16A": [
+    "Light-variant frame uses the existing parent token #007D80 (4.52:1 on #F1F5F9) instead of the proposed #007F7A, and the light book uses #06111F instead of #1F2937, following the approved Git V1 light symbol; only #0E7A3C remains a new token.",
+    "Logo 1000 x 300 follows the approved Git V1 submark; the Brand Book parent figure 900 x 240 is recorded as a divergence."
+  ],
+  "cardMetrics": {
+    "modules": 10,
+    "commandIntents": 120,
+    "projects": 8,
+    "quizzes": 36
+  },
+  "ownExports": [
+    {
+      "path": "docs/assets/learning-hub/banner.png",
+      "sha256": "c75bac4d7a34cb664d6bef9c62de8b81a33013536fb67cc1e3d7d077f6ae9029",
+      "width": 1280,
+      "height": 400,
+      "derivedFrom": "docs/assets/learning-hub/banner.svg"
+    },
+    {
+      "path": "docs/assets/learning-hub/banner.svg",
+      "sha256": "2c5bcd54d75799d9d2d42e2a8a40e40d91798413008cbae9482d8ac088c614af",
+      "width": 1280,
+      "height": 400,
+      "title": "Terminal &amp; CLI Study Guide — Study. Understand. Practice."
+    },
+    {
+      "path": "docs/assets/learning-hub/logo-mark-light.png",
+      "sha256": "aafae4ea148f00a57ff99fd5b3c1fe370acdbc1be780e7fd81ce8125399b5f1c",
+      "width": 384,
+      "height": 384,
+      "derivedFrom": "docs/assets/learning-hub/logo-mark-light.svg"
+    },
+    {
+      "path": "docs/assets/learning-hub/logo-mark-light.svg",
+      "sha256": "3432ec2107d47032b891e76663d4f03a1786a21801ae90579c6e81ffc0dfb4b7",
+      "width": 384,
+      "height": 384,
+      "title": "Terminal &amp; CLI Study Guide symbol — light"
+    },
+    {
+      "path": "docs/assets/learning-hub/logo-mark-mono-dark.png",
+      "sha256": "888f8c56b3432677ba84d317befb603cfd315bfaa4e6e51ffa365fc92c58b70f",
+      "width": 384,
+      "height": 384,
+      "derivedFrom": "docs/assets/learning-hub/logo-mark-mono-dark.svg"
+    },
+    {
+      "path": "docs/assets/learning-hub/logo-mark-mono-dark.svg",
+      "sha256": "3523feda0c27e612903c3f42b3dcf16b576704fa2de7841165daf25058ce79e3",
+      "width": 384,
+      "height": 384,
+      "title": "Terminal &amp; CLI Study Guide symbol — mono-dark"
+    },
+    {
+      "path": "docs/assets/learning-hub/logo-mark-mono-light.png",
+      "sha256": "b3446edf3ef3a356825fe799e1b4e7f0040efe7a9456522c9525464e1f6e65d1",
+      "width": 384,
+      "height": 384,
+      "derivedFrom": "docs/assets/learning-hub/logo-mark-mono-light.svg"
+    },
+    {
+      "path": "docs/assets/learning-hub/logo-mark-mono-light.svg",
+      "sha256": "e952d5ace9e3e90e6e7e41f2716a29ccb66ae2484811860f8fd1ed131ab6259d",
+      "width": 384,
+      "height": 384,
+      "title": "Terminal &amp; CLI Study Guide symbol — mono-light"
+    },
+    {
+      "path": "docs/assets/learning-hub/logo-mark.png",
+      "sha256": "52fd858bc0fcefd976a9401eae53a5d070ce926a9ae75c044789ca2a621aa412",
+      "width": 384,
+      "height": 384,
+      "derivedFrom": "docs/assets/learning-hub/logo-mark.svg"
+    },
+    {
+      "path": "docs/assets/learning-hub/logo-mark.svg",
+      "sha256": "94d4b072d2a6053c7c9e3b5e2c5fd4c710a451bc83c4c8cafa5fd8ddb38846e6",
+      "width": 384,
+      "height": 384,
+      "title": "Terminal &amp; CLI Study Guide symbol — dark"
+    },
+    {
+      "path": "docs/assets/learning-hub/logo.png",
+      "sha256": "348b1edb9b5db594d3e50f4f0cea56253af6a1b13f1d13d973109fc356a9544d",
+      "width": 1000,
+      "height": 300,
+      "derivedFrom": "docs/assets/learning-hub/logo.svg"
+    },
+    {
+      "path": "docs/assets/learning-hub/logo.svg",
+      "sha256": "337ee3cf5cb37415f71dd9554e2d05ee25f38efb10b1e939406940ce577a8adc",
+      "width": 1000,
+      "height": 300,
+      "title": "Ramon Rodriguez Learning Hub — Terminal &amp; CLI Study Guide"
+    },
+    {
+      "path": "docs/assets/learning-hub/repository-preview.png",
+      "sha256": "65ace94de973fad05b5475c7876a7ff96ebd19042dcb1b0bd2fef0b99b6515a4",
+      "width": 1280,
+      "height": 640,
+      "derivedFrom": "docs/assets/learning-hub/repository-preview.svg"
+    },
+    {
+      "path": "docs/assets/learning-hub/repository-preview.svg",
+      "sha256": "b32d6263e5e746b125217aa2903aea98f326d49259caba38f8a5754d1f565bae",
+      "width": 1280,
+      "height": 640,
+      "title": "Terminal &amp; CLI Study Guide — repository social preview"
+    },
+    {
+      "path": "docs/assets/learning-hub/study-guide-card.png",
+      "sha256": "6dd517c30f11bef470469d14856de18c80545a5a2d074995b3ae86fa6d147f3b",
+      "width": 640,
+      "height": 400,
+      "derivedFrom": "docs/assets/learning-hub/study-guide-card.svg"
+    },
+    {
+      "path": "docs/assets/learning-hub/study-guide-card.svg",
+      "sha256": "3656584cda7a42d62e2924fbcf5a391e4531c04a3c7ad4908bf45befd6ad20c8",
+      "width": 640,
+      "height": 400,
+      "title": "Terminal &amp; CLI Study Guide — 10 modules, 120 cataloged command intents, 8 projects, 36 quizzes"
+    },
+    {
+      "path": "docs/assets/learning-hub/study-terminal-en.png",
+      "sha256": "cc0a343bf5734ca31e9e5644d667d44aaefc5258889e9fe9ffc8fa144a0ffaca",
+      "width": 207,
+      "height": 34,
+      "derivedFrom": "docs/assets/learning-hub/study-terminal-en.svg"
+    },
+    {
+      "path": "docs/assets/learning-hub/study-terminal-en.svg",
+      "sha256": "28c198e7ce2c283f40f2ef87b7677b682eec1784c24b4d4f47f96ac7e45f398f",
+      "width": 207,
+      "height": 34,
+      "title": "Study Terminal"
+    },
+    {
+      "path": "docs/assets/learning-hub/study-terminal-es.png",
+      "sha256": "f40ae16e8fed0c743f4d001d73dd4ead661a55507cea9261067c1ca70d2d4534",
+      "width": 207,
+      "height": 34,
+      "derivedFrom": "docs/assets/learning-hub/study-terminal-es.svg"
+    },
+    {
+      "path": "docs/assets/learning-hub/study-terminal-es.svg",
+      "sha256": "ccc8eaa50c8f9e3a732401ce7f3c6bccd02e55d8e830eb45cbcc7360e719f7f0",
+      "width": 207,
+      "height": 34,
+      "title": "Estudia Terminal"
+    },
+    {
+      "path": "docs/assets/learning-hub/study-terminal-pt-br.png",
+      "sha256": "ebbe785d01cec60433032f42e8d9a9f7f592af5284834e96a5ae8c26b24dbe01",
+      "width": 207,
+      "height": 34,
+      "derivedFrom": "docs/assets/learning-hub/study-terminal-pt-br.svg"
+    },
+    {
+      "path": "docs/assets/learning-hub/study-terminal-pt-br.svg",
+      "sha256": "0aa194d25c8c4dcced08ac7e83bd3c28f05d3487d8fb2a8416360fa34943f99e",
+      "width": 207,
+      "height": 34,
+      "title": "Estude Terminal"
+    }
+  ],
+  "sharedCopies": [
+    {
+      "path": "docs/assets/language-badges/language-en-v2.svg",
+      "sha256": "83b8396dab24f70a11392abcab179b2f3986a0b0c1d593df34f2c6fca8739f40",
+      "source": "RamonRDR/git-study-guide@c0b8b35e285cf9632868810500aec625f2501478:docs/assets/language-badges/language-en-v2.svg",
+      "sourceSha256": "83b8396dab24f70a11392abcab179b2f3986a0b0c1d593df34f2c6fca8739f40"
+    },
+    {
+      "path": "docs/assets/language-badges/language-es-v2.svg",
+      "sha256": "5d972c578ae4476e39a4c1bc03410b794f5fe3d1a267f1cdb4680b491052db52",
+      "source": "RamonRDR/git-study-guide@c0b8b35e285cf9632868810500aec625f2501478:docs/assets/language-badges/language-es-v2.svg",
+      "sourceSha256": "5d972c578ae4476e39a4c1bc03410b794f5fe3d1a267f1cdb4680b491052db52"
+    },
+    {
+      "path": "docs/assets/language-badges/language-pt-br-v2.svg",
+      "sha256": "abbd61dbf8eb290441118c1525bd452a4949918da7dc6ad77ec00aa9b6009fcf",
+      "source": "RamonRDR/git-study-guide@c0b8b35e285cf9632868810500aec625f2501478:docs/assets/language-badges/language-pt-br-v2.svg",
+      "sourceSha256": "abbd61dbf8eb290441118c1525bd452a4949918da7dc6ad77ec00aa9b6009fcf"
+    },
+    {
+      "path": "docs/assets/learning-hub/badge-en.svg",
+      "sha256": "599a193d306bafd974449ab7caff0dd4f80db8783d689a7c43d565229aa8370e",
+      "source": "RamonRDR/git-study-guide@c0b8b35e285cf9632868810500aec625f2501478:docs/assets/learning-hub/badge-en.svg",
+      "sourceSha256": "599a193d306bafd974449ab7caff0dd4f80db8783d689a7c43d565229aa8370e"
+    },
+    {
+      "path": "docs/assets/learning-hub/badge-es.svg",
+      "sha256": "9ee66b7848848e207f36589a0e0e72a18693d4e1244c6ce57dc470777cec019a",
+      "source": "RamonRDR/git-study-guide@c0b8b35e285cf9632868810500aec625f2501478:docs/assets/learning-hub/badge-es.svg",
+      "sourceSha256": "9ee66b7848848e207f36589a0e0e72a18693d4e1244c6ce57dc470777cec019a"
+    },
+    {
+      "path": "docs/assets/learning-hub/badge-pt-br.svg",
+      "sha256": "18b701fc98c5590e22c219d9c2bd903b33efe40fe4aa79ee7391c6702d48f94a",
+      "source": "RamonRDR/git-study-guide@c0b8b35e285cf9632868810500aec625f2501478:docs/assets/learning-hub/badge-pt-br.svg",
+      "sourceSha256": "18b701fc98c5590e22c219d9c2bd903b33efe40fe4aa79ee7391c6702d48f94a"
+    },
+    {
+      "path": "docs/assets/learning-hub/study-git-en.svg",
+      "sha256": "400f0e5be8d80f890811edd5805cc352461e5b1f4150b684d3866fc67dc1f414",
+      "source": "RamonRDR/git-study-guide@c0b8b35e285cf9632868810500aec625f2501478:docs/assets/learning-hub/study-git-en.svg",
+      "sourceSha256": "400f0e5be8d80f890811edd5805cc352461e5b1f4150b684d3866fc67dc1f414"
+    },
+    {
+      "path": "docs/assets/learning-hub/study-git-es.svg",
+      "sha256": "59482a5e493044537b1a6523b1965bff748d8da2f834cdaa65d53299c5f72f66",
+      "source": "RamonRDR/git-study-guide@c0b8b35e285cf9632868810500aec625f2501478:docs/assets/learning-hub/study-git-es.svg",
+      "sourceSha256": "59482a5e493044537b1a6523b1965bff748d8da2f834cdaa65d53299c5f72f66"
+    },
+    {
+      "path": "docs/assets/learning-hub/study-git-pt-br.svg",
+      "sha256": "790bdfec450f31c7ace8e091758d6811be5e8e26095a65ee988f8b1c16082541",
+      "source": "RamonRDR/git-study-guide@c0b8b35e285cf9632868810500aec625f2501478:docs/assets/learning-hub/study-git-pt-br.svg",
+      "sourceSha256": "790bdfec450f31c7ace8e091758d6811be5e8e26095a65ee988f8b1c16082541"
+    },
+    {
+      "path": "docs/assets/learning-hub/study-python-en.svg",
+      "sha256": "665258f974609fd88abb0000119ab29eb747fc2174a9b01013c73c6fc5589653",
+      "source": "RamonRDR/git-study-guide@c0b8b35e285cf9632868810500aec625f2501478:docs/assets/learning-hub/study-python-en.svg",
+      "sourceSha256": "665258f974609fd88abb0000119ab29eb747fc2174a9b01013c73c6fc5589653"
+    },
+    {
+      "path": "docs/assets/learning-hub/study-python-es.svg",
+      "sha256": "262931c97954a0b5a98e22a2125b967bcca5e62630e9c087526bfae96a59e133",
+      "source": "RamonRDR/git-study-guide@c0b8b35e285cf9632868810500aec625f2501478:docs/assets/learning-hub/study-python-es.svg",
+      "sourceSha256": "262931c97954a0b5a98e22a2125b967bcca5e62630e9c087526bfae96a59e133"
+    },
+    {
+      "path": "docs/assets/learning-hub/study-python-pt-br.svg",
+      "sha256": "137aeeedaea83de038f4ba4c304bd9035edee9aa37410c4b4de828d4e3d74c6a",
+      "source": "RamonRDR/git-study-guide@c0b8b35e285cf9632868810500aec625f2501478:docs/assets/learning-hub/study-python-pt-br.svg",
+      "sourceSha256": "137aeeedaea83de038f4ba4c304bd9035edee9aa37410c4b4de828d4e3d74c6a"
+    }
+  ],
+  "acceptance": {
+    "date": "2026-12-16",
+    "channel": "maintainer conversation (in chat)",
+    "scope": "final export sheet of the 22 own exports and 12 shared copies at commit d7cfb083b69961f8699b3ec1fc967f4169c291a0, including the Git V1 light tokens #007D80/#06111F, the card subtitle and #17C964 card metrics",
+    "criterion": "AC-16.15",
+    "pending": "Brand Book acceptance of the new token #0E7A3C before 16D; private archive of masters and review sheet by the maintainer (AC-16.16)"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "sprint": "16C",
+  "base": "c2a9fd836f039998d2fcf50516a7ca3b32730a21",
+  "findings": [
+    {
+      "id": "VI16-001",
+      "severity": "MAJOR",
+      "origin": "pre-existing",
+      "title": "Windows job at the ten-minute timeout",
+      "evidence": "push/main run 49795490541 Windows job 9m52s (unit step 401 s); PR #17 runs 49807712148 and 49809938465 cancelled at 10m00s in the M08 smoke step with 294/294 unit tests passing; unit step on Windows grew from 70 s to 401 s across runs 48983755476..49795490541, dominated by test_learning_hub_consumer (308-349 s).",
+      "disposition": "FIXED: timeout-minutes 10 -> 20 in .github/workflows/quality.yml, approved by the maintainer (in chat, 2026-12-16); job names, steps and the three required checks unchanged."
+    },
+    {
+      "id": "VI16-002",
+      "severity": "MINOR",
+      "origin": "16C",
+      "title": "Asset tests copied the full specs tree",
+      "evidence": "First fixture copied docs/specs (13 MB) and curriculum per test.",
+      "disposition": "FIXED: fixtures copy about 0.6 MB; test_assets measured 1.8 s on Windows."
+    },
+    {
+      "id": "VI16-003",
+      "severity": "MINOR",
+      "origin": "16C",
+      "title": "Shared copies keep live text",
+      "evidence": "study-python-*.svg and language-*-v2.svg (Python Study Guide v2.0.0 originals) use <text> with Arial/Helvetica fallbacks.",
+      "disposition": "ACCEPTED EXCEPTION: byte-identical copies are not redrawn (AC-16.08); the outline rule is enforced on the 22 own exports only, and the validator allows text solely for recorded shared copies."
+    },
+    {
+      "id": "VI16-004",
+      "severity": "INFO",
+      "origin": "16B",
+      "title": "Exporter antialiasing differs from Git V1 PNGs",
+      "evidence": "rsvg-convert 2.58 reproduces 5/11 Git V1 PNGs byte-identical; 6 differ by 1-4 alpha levels at rounded corners.",
+      "disposition": "ACCEPTED: visually identical; own PNGs are derived from own SVGs and hashed."
+    },
+    {
+      "id": "VI16-005",
+      "severity": "MAJOR",
+      "origin": "16D independent audit",
+      "title": "Processing instructions and DTDs checked only after parsing",
+      "evidence": "ElementTree drops <?xml-stylesheet href=...?>, so a remote stylesheet passed; DOCTYPE/entity detection ran after expansion.",
+      "disposition": "FIXED: raw-text rejection before parsing; negative cases for stylesheet instruction and DOCTYPE/entity."
+    },
+    {
+      "id": "VI16-006",
+      "severity": "MINOR",
+      "origin": "Codex review 6373205317 (thread 4947491675, P2)",
+      "title": "Case-variant or escaped CSS url() bypassed the remote-reference check",
+      "evidence": "fill=\"URL(https://...)\" passed at 990e8b4.",
+      "disposition": "FIXED: case-folded check after XML character decoding, backslash escapes rejected; negative cases URL(, &#x55;rl( and CSS escape."
+    },
+    {
+      "id": "VI16-007",
+      "severity": "MINOR",
+      "origin": "Codex review 6373205317 (thread 4947491697, P2)",
+      "title": "Nested files escaped the asset inventory",
+      "evidence": "docs/assets/learning-hub/drafts/extra.svg passed at 990e8b4.",
+      "disposition": "FIXED: recursive inventory, subdirectories rejected; nested negative case."
+    },
+    {
+      "id": "VI16-008",
+      "severity": "INFO",
+      "origin": "16D independent audit",
+      "title": "Branch commit authorship",
+      "evidence": "After a worker restart, commits d7cfb08..990e8b4 were authored by the agent identity instead of the maintainer noreply identity used by e4b36b3.",
+      "disposition": "NO HISTORY REWRITE (no force push): maintainer identity restored for later commits; the squash commit on main must show the maintainer noreply author, to be verified in 16E."
+    }
+  ]
+}
