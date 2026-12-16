@@ -54,7 +54,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `demo`
   - Dependencias: `builtin` · `shell`
   - Entrada: `literal-marker` · Salida: `text`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m02.streams` · `lookup-only`
 - **windows-powershell-5.1** · `m08.streams-pipelines.write-stdout.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Write-Output 'demo'`
@@ -109,7 +109,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `demo-error 1>&2`
   - Dependencias: `builtin` · `shell`
   - Entrada: `literal-marker` · Salida: `text:stderr`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m02.streams` · `lookup-only`
 - **windows-powershell-5.1** · `m08.streams-pipelines.write-stderr.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Write-Error 'demo-error'`
@@ -164,7 +164,7 @@ Seguridad: Compruebe raíz confiable, padre y destino exacto; rechace enlaces, j
   - Operandos fijos: `demo>fresh.txt`
   - Dependencias: `builtin` · `shell`
   - Entrada: `literal-marker` · Salida: `state`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m02.streams` · `lookup-only`
 - **windows-powershell-5.1** · `m08.streams-pipelines.redirect-stdout.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Write-Output 'demo' > fresh.txt`
@@ -219,7 +219,7 @@ Seguridad: Compruebe raíz confiable, padre y destino exacto; rechace enlaces, j
   - Operandos fijos: `demo>>note.txt`
   - Dependencias: `builtin` · `shell`
   - Entrada: `literal-marker` · Salida: `state`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m02.streams` · `lookup-only`
 - **windows-powershell-5.1** · `m08.streams-pipelines.append-stdout.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Write-Output 'demo' >> note.txt`
@@ -274,7 +274,7 @@ Seguridad: Compruebe raíz confiable, padre y destino exacto; rechace enlaces, j
   - Operandos fijos: `demo-error 1>&2) 2>fresh.txt`
   - Dependencias: `builtin` · `shell`
   - Entrada: `literal-marker` · Salida: `state`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m02.streams` · `lookup-only`
 - **windows-powershell-5.1** · `m08.streams-pipelines.redirect-stderr.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Write-Error 'demo-error' 2> fresh.txt`
@@ -329,7 +329,7 @@ Seguridad: Compruebe raíz confiable, padre y destino exacto; rechace enlaces, j
   - Operandos fijos: `demo & echo error 1>&2) >fresh.txt 2>&1`
   - Dependencias: `builtin` · `shell`
   - Entrada: `literal-marker` · Salida: `state`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m02.streams` · `lookup-only`
 - **windows-powershell-5.1** · `m08.streams-pipelines.merge-streams.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `& { Write-Output 'demo'; Write-Error 'error' } > fresh.txt 2>&1`
@@ -439,7 +439,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `/v /c "" < note.txt`
   - Dependencias: `find.exe` · `tool`
   - Entrada: `text-stream` · Salida: `text:number`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m02.streams` · `lookup-only`
 - **windows-powershell-5.1** · `m08.streams-pipelines.provide-stdin.windows-powershell-5.1` · `unverified`. Sin variante exacta segura especificada; no inferir soporte ni imposibilidad.
   - Invocación fija: No especificada; no ejecute.

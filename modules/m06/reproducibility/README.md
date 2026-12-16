@@ -25,7 +25,10 @@ cat './demo report.txt'
 printf 'status=%s\n' "$?"
 ```
 
+In CMD, before the observed command, run `set "ERRORLEVEL="` so that no inherited environment variable named ERRORLEVEL hides the dynamic value; `%ERRORLEVEL%` expands to the last exit code only while command extensions are enabled (the default; do not start CMD with `/e:off`).
+
 ```batch
+set "ERRORLEVEL="
 type "demo report.txt"
 echo status=%ERRORLEVEL%
 ```

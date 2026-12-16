@@ -22,7 +22,7 @@ Usa nombres ficticios únicos en shell aislado. Inspecciona alias y ejecuta func
 
 Bash/Zsh: `alias m03alias='printf alias-marker'`; `alias m03alias`; `m03func() { printf '%s\n' function-marker; }`; `m03func`.
 
-PowerShell: `Set-Alias -Name m03alias -Value Write-Output -Scope Local`; `(Get-Command m03alias).CommandType`; `function m03func { 'function-marker' }`; `m03func`. CMD: `echo internal-marker`; `m03-probe.cmd`.
+PowerShell: `Set-Alias -Name m03alias -Value Write-Output -Scope Local`; `(Get-Command m03alias).CommandType`; `function m03func { 'function-marker' }`; `m03func`. CMD (en el CMD no interactivo comprobado del laboratorio PATH, nunca en una consola DOSKEY interactiva): `echo internal-marker`; `m03-probe.cmd`.
 
 [Alcance fijo de evidencias](../../../docs/specs/environment-configuration/README.es.md).
 

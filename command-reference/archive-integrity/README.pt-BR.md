@@ -1,10 +1,10 @@
-# Arquivos compactados e integridade
+# Arquivamento e integridade
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
 ## Objetivo
 
-Comparar operações de compactação e verificação de integridade
+Comparar operações de arquivamento, compressão e verificação de integridade
 
 ## Escopo
 
@@ -16,15 +16,15 @@ Aulas e projetos relacionados (apenas consulta): [Utilitário de backup e restau
 
 ## Operações
 
-### Criar arquivo compactado (m08.archive-integrity.create-archive)
+### Criar arquivo TAR ou ZIP (m08.archive-integrity.create-archive)
 
-Crie arquivo compactado da árvore demo pequena comum sem links em caminho ausente; TAR e ZIP são formatos distintos.
+Crie arquivo TAR ou ZIP da árvore demo pequena comum sem links em caminho ausente; empacotar não implica compressão, e TAR e ZIP são formatos distintos.
 
 Detalhes: Só operandos fixos exibidos no escopo; consulte ajuda para outras opções.
 
 Fixture: note.txt bytes ASCII abc exatos (sem newline); copy.txt idêntico ou alterado independentemente; demo/ arquivos comuns visíveis. expected.sha256: digest fixo ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad, dois espaços, note.txt e LF. Saídas ausentes; fresh de extração pré-criado vazio e verificado.
 
-Efeito: Escreve arquivo compactado ou restaurado limitado.
+Efeito: Escreve arquivo de pacote ou restaurado limitado.
 
 Segurança: Só arquivo pequeno próprio e allowlist exata de membros. Rejeite travessia, caminhos absolutos, links, junctions e destinos ocupados antes de extrair. Limite tamanho e compare bytes independentemente.
 
@@ -78,7 +78,7 @@ Segurança: Só arquivo pequeno próprio e allowlist exata de membros. Rejeite t
   - Operandos fixos: `-cf demo.tar demo`
   - Dependências: `tar.exe` · `tool`
   - Entrada: `fixture-path` · Saída: `state`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `native` · `m08.archive-integrity` · `exact-native`
   - runId: `48083642831`
   - jobId: `147538104732`
@@ -157,7 +157,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `-tf demo.tar`
   - Dependências: `tar.exe` · `tool`
   - Entrada: `fixture-path` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m07.backup-restore-utility` · `lookup-only`
 - **windows-powershell-5.1** · `m08.archive-integrity.list-archive.windows-powershell-5.1` · `unverified`. Sem variante exata segura especificada; não inferir suporte nem impossibilidade.
   - Invocação fixa: Não especificada; não execute.
@@ -174,7 +174,7 @@ Detalhes: Só operandos fixos exibidos no escopo; consulte ajuda para outras op�
 
 Fixture: note.txt bytes ASCII abc exatos (sem newline); copy.txt idêntico ou alterado independentemente; demo/ arquivos comuns visíveis. expected.sha256: digest fixo ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad, dois espaços, note.txt e LF. Saídas ausentes; fresh de extração pré-criado vazio e verificado.
 
-Efeito: Escreve arquivo compactado ou restaurado limitado.
+Efeito: Escreve arquivo de pacote ou restaurado limitado.
 
 Segurança: Só arquivo pequeno próprio e allowlist exata de membros. Rejeite travessia, caminhos absolutos, links, junctions e destinos ocupados antes de extrair. Limite tamanho e compare bytes independentemente.
 
@@ -228,7 +228,7 @@ Segurança: Só arquivo pequeno próprio e allowlist exata de membros. Rejeite t
   - Operandos fixos: `-xf demo.tar -C fresh`
   - Dependências: `tar.exe` · `tool`
   - Entrada: `fixture-path` · Saída: `state`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `native` · `m08.archive-integrity` · `exact-native`
   - runId: `48083642831`
   - jobId: `147538104732`
@@ -277,7 +277,7 @@ Detalhes: Só operandos fixos exibidos no escopo; consulte ajuda para outras op�
 
 Fixture: note.txt bytes ASCII abc exatos (sem newline); copy.txt idêntico ou alterado independentemente; demo/ arquivos comuns visíveis. expected.sha256: digest fixo ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad, dois espaços, note.txt e LF. Saídas ausentes; fresh de extração pré-criado vazio e verificado.
 
-Efeito: Escreve arquivo compactado ou restaurado limitado.
+Efeito: Escreve arquivo de pacote ou restaurado limitado.
 
 Segurança: Só arquivo pequeno próprio e allowlist exata de membros. Rejeite travessia, caminhos absolutos, links, junctions e destinos ocupados antes de extrair. Limite tamanho e compare bytes independentemente.
 
@@ -320,7 +320,7 @@ Detalhes: Só operandos fixos exibidos no escopo; consulte ajuda para outras op�
 
 Fixture: note.txt bytes ASCII abc exatos (sem newline); copy.txt idêntico ou alterado independentemente; demo/ arquivos comuns visíveis. expected.sha256: digest fixo ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad, dois espaços, note.txt e LF. Saídas ausentes; fresh de extração pré-criado vazio e verificado.
 
-Efeito: Escreve arquivo compactado ou restaurado limitado.
+Efeito: Escreve arquivo de pacote ou restaurado limitado.
 
 Segurança: Só arquivo pequeno próprio e allowlist exata de membros. Rejeite travessia, caminhos absolutos, links, junctions e destinos ocupados antes de extrair. Limite tamanho e compare bytes independentemente.
 
@@ -417,7 +417,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `-hashfile note.txt SHA256`
   - Dependências: `certutil.exe` · `tool`
   - Entrada: `fixture-path` · Saída: `text:digest`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `native` · `m08.archive-integrity` · `exact-native`
   - runId: `48083642831`
   - jobId: `147538104732`
@@ -520,7 +520,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `-hashfile note.txt SHA256`
   - Dependências: `certutil.exe` · `tool`
   - Entrada: `fixture-path` · Saída: `text:digest`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `native` · `m08.archive-integrity` · `exact-native`
   - runId: `48083642831`
   - jobId: `147538104732`

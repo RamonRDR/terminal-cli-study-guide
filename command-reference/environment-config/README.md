@@ -20,7 +20,7 @@ Related lessons and projects (lookup only): [Environment variables](../../module
 
 Read only the fictional CLI_DEMO variable in a disposable child; distinguish missing and empty values.
 
-Details: Only fixed shown operands are in scope; inspect tool help for other options.
+Details: CMD set CLI_DEMO is a prefix query, not an exact-name check: first verify that only the fictional CLI_ variables exist in the isolated child. CMD cannot hold an empty variable, so missing and empty are not distinguishable there.
 
 Fixture: Isolated child with fictional CLI_DEMO=demo and CLI_MODE=test; empty trusted tools directory, no real profiles/history.
 
@@ -54,7 +54,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `CLI_DEMO`
   - Dependencies: `builtin` · `shell`
   - Input: `session-environment` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m03.environment` · `lookup-only`
 - **windows-powershell-5.1** · `m08.environment-config.read-env.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `$env:CLI_DEMO`
@@ -109,7 +109,7 @@ Safety: Use a separate disposable shell with isolated home and environment. Veri
   - Fixed operands: `"CLI_DEMO=demo"`
   - Dependencies: `builtin` · `shell`
   - Input: `session-environment` · Output: `state`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m03.environment` · `lookup-only`
 - **windows-powershell-5.1** · `m08.environment-config.set-session-env.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `$env:CLI_DEMO = 'demo'`
@@ -164,7 +164,7 @@ Safety: Use a separate disposable shell with isolated home and environment. Veri
   - Fixed operands: `"CLI_DEMO="`
   - Dependencies: `builtin` · `shell`
   - Input: `session-environment` · Output: `state`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m03.environment` · `lookup-only`
 - **windows-powershell-5.1** · `m08.environment-config.unset-session-env.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Remove-Item -LiteralPath Env:CLI_DEMO`
@@ -185,7 +185,7 @@ Safety: Use a separate disposable shell with isolated home and environment. Veri
 
 List only known fictional environment values; do not dump an actual environment containing secrets.
 
-Details: Only fixed shown operands are in scope; inspect tool help for other options.
+Details: CMD set CLI_ lists every variable whose name starts with CLI_; run it only after verifying that the isolated child holds only the fictional CLI_DEMO and CLI_MODE.
 
 Fixture: Isolated child with fictional CLI_DEMO=demo and CLI_MODE=test; empty trusted tools directory, no real profiles/history.
 
@@ -219,7 +219,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `CLI_`
   - Dependencies: `builtin` · `shell`
   - Input: `session-environment` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m03.environment` · `lookup-only`
 - **windows-powershell-5.1** · `m08.environment-config.list-env.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Get-ChildItem Env:CLI_DEMO,Env:CLI_MODE`
@@ -240,7 +240,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
 
 Inspect PATH locally without publishing real paths; delimiters differ between POSIX and Windows.
 
-Details: Only fixed shown operands are in scope; inspect tool help for other options.
+Details: CMD echo %PATH% needs a defined value without special characters; if PATH is undefined or empty, echo reports the echo mode instead of a value.
 
 Fixture: Isolated child with fictional CLI_DEMO=demo and CLI_MODE=test; empty trusted tools directory, no real profiles/history.
 
@@ -274,7 +274,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `%PATH%`
   - Dependencies: `builtin` · `shell`
   - Input: `session-environment` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m03.environment` · `lookup-only`
 - **windows-powershell-5.1** · `m08.environment-config.inspect-path.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `$env:PATH -split ';'`
@@ -295,7 +295,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
 
 Prepend the verified absolute path of an empty trusted fixture tools directory only in a disposable child; never add the current directory or unknown executables.
 
-Details: Only fixed shown operands are in scope; inspect tool help for other options.
+Details: Verify first that the inherited PATH is nonempty and has no empty or relative entries; an empty PATH leaves a trailing empty component that searches the current directory.
 
 Fixture: Isolated child with fictional CLI_DEMO=demo and CLI_MODE=test; empty trusted tools directory, no real profiles/history.
 
@@ -329,7 +329,7 @@ Safety: Use a separate disposable shell with isolated home and environment. Veri
   - Fixed operands: `"PATH=%CD%\tools;%PATH%"`
   - Dependencies: `builtin` · `shell`
   - Input: `session-environment` · Output: `state`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m03.environment` · `lookup-only`
 - **windows-powershell-5.1** · `m08.environment-config.prepend-child-path.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `$env:PATH = (Join-Path $PWD.Path 'tools') + ';' + $env:PATH`
@@ -435,7 +435,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `/history`
   - Dependencies: `doskey.exe` · `tool`
   - Input: `session-environment` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m03.environment` · `lookup-only`
 - **windows-powershell-5.1** · `m08.environment-config.inspect-history.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Get-History`

@@ -167,11 +167,11 @@ O manifesto fixa as 14 categorias e quantidades; os IDs de intenção abaixo sã
 7. `m08.network.list-listeners` · Listar serviços locais em escuta
 8. `m08.network.check-owned-port` · Verificar porta loopback própria
 
-### Arquivos compactados e integridade (8)
+### Arquivamento e integridade (8)
 
 `m08.archive-integrity` · M07 P05 binary oracle (not archive/hash evidence); proposed A1/A2
 
-1. `m08.archive-integrity.create-archive` · Criar arquivo compactado
+1. `m08.archive-integrity.create-archive` · Criar arquivo TAR ou ZIP
 2. `m08.archive-integrity.list-archive` · Listar membros do arquivo
 3. `m08.archive-integrity.extract-archive` · Extrair arquivo confiável
 4. `m08.archive-integrity.compress-file` · Compactar arquivo individual

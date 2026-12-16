@@ -87,11 +87,11 @@ Difficulty: Advanced · Recommended seniority: Senior · Format: Single choice.
 
 Curriculum references: [Local application lifecycle](../../modules/m06/local-app/README.md)
 
-A finite own application emits a start marker and later a stop marker. What establishes its lifecycle result?
+An own application under supervision emits a start marker and later a stop marker. What establishes its full supervised lifecycle result, as opposed to a finite natural exit?
 
 - A. A stop message always proves termination.
 - B. The start marker alone proves readiness and exit.
-- C. Verify readiness by the specified check, retain child identity, wait for actual exit and verify cleanup.
+- C. Verify readiness by the specified check, retain child identity, send the cooperative stop request to that same child, wait for its actual exit and verify cleanup separately.
 - D. Kill every process with the same name.
 
 ### QS07 · Reject same-size corruption through independent digest and inventory
@@ -184,7 +184,7 @@ A distinguishes schema and transport without assuming optional tools. C breaks q
 
 **QS06 · Answer:** C.
 
-C independently checks the lifecycle phases and scope. B conflates existence and readiness; A substitutes text for exit; D targets unrelated processes.
+C checks each phase on the same retained child: readiness, the cooperative stop request, actual exit, and cleanup as separate evidence. A natural exit without a stop request shows completion only, not the full supervised lifecycle. B conflates existence and readiness; A substitutes text for exit; D targets unrelated processes.
 
 **QS07 · Answer:** D.
 

@@ -17,12 +17,12 @@ DIFFICULTIES = ("foundational", "intermediate", "advanced")
 FOLDERS = ("junior", "mid", "senior")
 ANCHORS = ("C", "J", "V", "S")
 PINS = {
-    CATALOG: "617b883336ed645dfdbaaee1564a1962e23e6ebc",
+    CATALOG: "c256c80eadd4b4d7d8bafdef2e41ae8ce6148d71",
     SCHEMA: "bbd6bf543e1a1cbc852a30aa3bac30c9434ea620",
     RENDERER: "493e77b18a5f9f1b26557945d9d846d2e9538ad5",
     SPEC + ".md": "f9cdfe2bb80c1d0332827d40322e84fb3d9b63f1",
-    SPEC + ".pt-BR.md": "1187d7ae3d81708817bace0367ba174b72f48cd4",
-    SPEC + ".es.md": "30f639e04798d52f93082d9def780b591330e106",
+    SPEC + ".pt-BR.md": "aa96838d71f186bac1438da0cdc555e60390021e",
+    SPEC + ".es.md": "44164733b94a90b58ac4320ab340941c1e2e93c9",
 }
 FIELDS = {
     "en": ("Scenario", "Sources", "Prompt", "Planned model response", "Common mistake",

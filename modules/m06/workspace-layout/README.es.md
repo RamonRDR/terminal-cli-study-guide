@@ -28,7 +28,10 @@ cat './missing.txt'
 printf 'missing=%s\n' "$?"
 ```
 
+En CMD, antes del comando observado, ejecute `set "ERRORLEVEL="` para que ninguna variable de entorno heredada llamada ERRORLEVEL oculte el valor dinámico; `%ERRORLEVEL%` se expande al último código de salida solo mientras las command extensions estén habilitadas (predeterminado; no inicie CMD con `/e:off`).
+
 ```batch
+set "ERRORLEVEL="
 cd
 type "demo report.txt"
 echo read=%ERRORLEVEL%

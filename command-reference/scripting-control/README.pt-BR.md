@@ -54,7 +54,7 @@ Segurança: Use worker fixo fictício revisado, retenha identidade/handle, limit
   - Operandos fixos: `/d /c demo.cmd`
   - Dependências: `cmd.exe` · `tool`
   - Entrada: `script/session` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m05.script-arguments` · `lookup-only`
 - **windows-powershell-5.1** · `m08.scripting-control.run-fixed-script.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `powershell.exe -NoProfile -File .\demo.ps1`
@@ -109,7 +109,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `%~1`
   - Dependências: `builtin` · `shell`
   - Entrada: `script/session` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m05.script-arguments` · `lookup-only`
 - **windows-powershell-5.1** · `m08.scripting-control.read-arguments.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `$args[0]`
@@ -130,7 +130,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
 
 Consulte status do comando nativo fixo imediatamente anterior; exit code nativo PowerShell não equivale ao sucesso de cmdlet.
 
-Detalhes: Para cmdlets PowerShell confira sucesso e registros de erro em vez de LASTEXITCODE nativo.
+Detalhes: No CMD, %ERRORLEVEL% mostra o código de saída dinâmico somente com command extensions habilitadas e sem variável de ambiente chamada ERRORLEVEL; limpe-a com set "ERRORLEVEL=" antes do comando observado. No PowerShell, LASTEXITCODE é o código de saída definido pelo programa nativo imediatamente anterior; para cmdlets confira $? e registros de erro.
 
 Fixture: Scripts demo fixos revisados, argumento fictício demo e note.txt próprio; FOR CMD interativo salvo argumentos posicionais em batch.
 
@@ -164,7 +164,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `%ERRORLEVEL%`
   - Dependências: `builtin` · `shell`
   - Entrada: `script/session` · Saída: `text:number`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m05.script-arguments` · `lookup-only`
 - **windows-powershell-5.1** · `m08.scripting-control.inspect-exit-status.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `$LASTEXITCODE`
@@ -219,7 +219,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `exist note.txt (echo READY) else (echo ABSENT)`
   - Dependências: `builtin` · `shell`
   - Entrada: `script/session` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m05.script-arguments` · `lookup-only`
 - **windows-powershell-5.1** · `m08.scripting-control.conditional-branch.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `if (Test-Path -LiteralPath note.txt -PathType Leaf) { 'READY' } else { 'ABSENT' }`
@@ -244,7 +244,7 @@ Detalhes: Só operandos fixos exibidos no escopo; consulte ajuda para outras op�
 
 Fixture: Scripts demo fixos revisados, argumento fictício demo e note.txt próprio; FOR CMD interativo salvo argumentos posicionais em batch.
 
-Efeito: Ler ou observar apenas; saída local pode ser sensível.
+Efeito: Imprime os valores fixos; POSIX e PowerShell atribuem a variável de laço x no escopo atual do shell ou script descartável. Sem alteração de arquivos.
 
 Segurança: Use fixture descartável ou inspeção local somente leitura; oculte dados do host. Confira ferramenta, versão e saída.
 
@@ -274,7 +274,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `%X in (alpha beta) do @echo %X`
   - Dependências: `builtin` · `shell`
   - Entrada: `script/session` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m05.script-arguments` · `lookup-only`
 - **windows-powershell-5.1** · `m08.scripting-control.iterate-values.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `foreach ($x in 'alpha','beta') { $x }`
@@ -346,7 +346,7 @@ Segurança: Use shell descartável separado com home e ambiente isolados. Confir
 
 Trate exit de filho controlado ou erro terminante explicitamente; não suprima falhas inesperadas.
 
-Detalhes: Só operandos fixos exibidos no escopo; consulte ajuda para outras opções.
+Detalhes: Ilustração apenas do desvio: o marcador FAILED mostra resultado tratado, não o código de saída original. Para propagar a falha, capture o status exato imediatamente e saia com ele, conferido por oracle independente.
 
 Fixture: Scripts demo fixos revisados, argumento fictício demo e note.txt próprio; FOR CMD interativo salvo argumentos posicionais em batch.
 
@@ -380,7 +380,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `/d /c exit 7 || echo FAILED`
   - Dependências: `cmd.exe`, `builtin` · `tool`
   - Entrada: `script/session` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m05.script-arguments` · `lookup-only`
 - **windows-powershell-5.1** · `m08.scripting-control.handle-failure.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `try { throw 'demo-error' } catch { 'FAILED' }`
@@ -435,7 +435,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `Would create fresh.txt`
   - Dependências: `builtin` · `shell`
   - Entrada: `script/session` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m05.script-arguments` · `lookup-only`
 - **windows-powershell-5.1** · `m08.scripting-control.dry-run-guard.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `New-Item -ItemType File -Path fresh.txt -WhatIf`

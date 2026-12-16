@@ -54,7 +54,7 @@ Segurança: Confira raiz confiável, pai e alvo exato; rejeite links, junctions 
   - Operandos fixos: `fresh`
   - Dependências: `builtin` · `shell`
   - Entrada: `fixture-path` · Saída: `state`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m01.create-files` · `lookup-only`
 - **windows-powershell-5.1** · `m08.file-management.create-directory.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `New-Item -ItemType Directory -Path fresh`
@@ -109,7 +109,7 @@ Segurança: Confira raiz confiável, pai e alvo exato; rejeite links, junctions 
   - Operandos fixos: `nul > fresh.txt`
   - Dependências: `builtin` · `shell`
   - Entrada: `fixture-path` · Saída: `state`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m01.create-files` · `lookup-only`
 - **windows-powershell-5.1** · `m08.file-management.create-file.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `New-Item -ItemType File -Path fresh.txt`
@@ -164,7 +164,7 @@ Segurança: Confira raiz confiável, pai e alvo exato; rejeite links, junctions 
   - Operandos fixos: `demo>fresh.txt`
   - Dependências: `builtin` · `shell`
   - Entrada: `fixture-path` · Saída: `state`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m01.create-files` · `lookup-only`
 - **windows-powershell-5.1** · `m08.file-management.write-file.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `Set-Content -LiteralPath fresh.txt -Value 'demo' -Encoding ascii`
@@ -185,7 +185,7 @@ Segurança: Confira raiz confiável, pai e alvo exato; rejeite links, junctions 
 
 Acrescente um registro fictício a arquivo regular próprio; confira bytes anteriores e encoding.
 
-Detalhes: Só operandos fixos exibidos no escopo; consulte ajuda para outras opções.
+Detalhes: Acrescente novo registro somente a arquivo vazio ou cujos bytes anteriores usem encoding compatível e terminem com quebra de linha nativa; caso contrário o texto se une ao último registro.
 
 Fixture: note.txt próprio com bytes fictícios e demo/ sem links. Destinos fresh ou renamed ausentes salvo fixture existente de append/exclusão.
 
@@ -219,7 +219,7 @@ Segurança: Confira raiz confiável, pai e alvo exato; rejeite links, junctions 
   - Operandos fixos: `demo>>note.txt`
   - Dependências: `builtin` · `shell`
   - Entrada: `fixture-path` · Saída: `state`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m01.create-files` · `lookup-only`
 - **windows-powershell-5.1** · `m08.file-management.append-file.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `Add-Content -LiteralPath note.txt -Value 'demo' -Encoding ascii`
@@ -274,7 +274,7 @@ Segurança: Confira raiz confiável, pai e alvo exato; rejeite links, junctions 
   - Operandos fixos: `/b note.txt fresh.txt`
   - Dependências: `builtin` · `shell`
   - Entrada: `fixture-path` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m01.create-files` · `lookup-only`
 - **windows-powershell-5.1** · `m08.file-management.copy-file.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `Copy-Item -LiteralPath note.txt -Destination fresh.txt`
@@ -295,7 +295,7 @@ Segurança: Confira raiz confiável, pai e alvo exato; rejeite links, junctions 
 
 Copie árvore demo pequena sem links ao diretório fresh ausente; confira árvore e bytes independentemente.
 
-Detalhes: Só operandos fixos exibidos no escopo; consulte ajuda para outras opções.
+Detalhes: XCOPY /E /I ignora arquivos ocultos e de sistema sem /H; limite a fixture a entradas comuns visíveis e não de sistema e compare membros, diretórios vazios e bytes.
 
 Fixture: note.txt próprio com bytes fictícios e demo/ sem links. Destinos fresh ou renamed ausentes salvo fixture existente de append/exclusão.
 
@@ -329,7 +329,7 @@ Segurança: Confira raiz confiável, pai e alvo exato; rejeite links, junctions 
   - Operandos fixos: `demo fresh /E /I`
   - Dependências: `xcopy.exe` · `tool`
   - Entrada: `fixture-path` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m01.create-files` · `lookup-only`
 - **windows-powershell-5.1** · `m08.file-management.copy-directory.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `Copy-Item -LiteralPath demo -Destination fresh -Recurse`
@@ -384,7 +384,7 @@ Segurança: Confira raiz confiável, pai e alvo exato; rejeite links, junctions 
   - Operandos fixos: `note.txt fresh.txt`
   - Dependências: `builtin` · `shell`
   - Entrada: `fixture-path` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m01.create-files` · `lookup-only`
 - **windows-powershell-5.1** · `m08.file-management.move-file.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `Move-Item -LiteralPath note.txt -Destination fresh.txt`
@@ -439,7 +439,7 @@ Segurança: Confira raiz confiável, pai e alvo exato; rejeite links, junctions 
   - Operandos fixos: `note.txt renamed.txt`
   - Dependências: `builtin` · `shell`
   - Entrada: `fixture-path` · Saída: `state`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m01.create-files` · `lookup-only`
 - **windows-powershell-5.1** · `m08.file-management.rename-entry.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `Rename-Item -LiteralPath note.txt -NewName renamed.txt`
@@ -494,7 +494,7 @@ Segurança: Ilustrativo até verificar independentemente arquivo regular própri
   - Operandos fixos: `/p fresh.txt`
   - Dependências: `builtin` · `shell`
   - Entrada: `fixture-path` · Saída: `state`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m01.create-files` · `lookup-only`
 - **windows-powershell-5.1** · `m08.file-management.remove-file.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `Remove-Item -LiteralPath fresh.txt -Confirm`
@@ -549,7 +549,7 @@ Segurança: Ilustrativo até verificar independentemente arquivo regular própri
   - Operandos fixos: `fresh`
   - Dependências: `builtin` · `shell`
   - Entrada: `fixture-path` · Saída: `state`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m01.create-files` · `lookup-only`
 - **windows-powershell-5.1** · `m08.file-management.remove-empty-directory.windows-powershell-5.1` · `unverified`. Sem variante exata segura especificada; não inferir suporte nem impossibilidade.
   - Invocação fixa: Não especificada; não execute.

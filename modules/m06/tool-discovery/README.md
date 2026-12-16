@@ -27,7 +27,10 @@ command -v m06_demo_missing_4821
 printf 'missing=%s\n' "$?"
 ```
 
+In CMD, before the observed command, run `set "ERRORLEVEL="` so that no inherited environment variable named ERRORLEVEL hides the dynamic value; `%ERRORLEVEL%` expands to the last exit code only while command extensions are enabled (the default; do not start CMD with `/e:off`).
+
 ```batch
+set "ERRORLEVEL="
 "%SystemRoot%\System32\where.exe" $PATH:cmd.exe
 echo lookup=%ERRORLEVEL%
 "%SystemRoot%\System32\where.exe" $PATH:m06_demo_missing_4821.exe

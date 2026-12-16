@@ -20,9 +20,9 @@ P08 · senior · advanced.
 
 Input orders.txt contains two logical rows A|2 and B|3, ASCII with final newline. Validate exact two distinct IDs and single-digit quantities; derive total=5 from actual input, stage one result line, compare independent expected value before publishing result.txt. If an exact valid result exists, repeat without rewriting. Reject any conflicting prior result.
 
-Planned native slots: Linux Bash, macOS Bash/Zsh, CMD, PowerShell 5.1/7.
+Native slots verified by representative fixed cases in Sprint 09 CI: Linux Bash, macOS Bash/Zsh, CMD, PowerShell 5.1/7.
 
-All examples and coverage are planned/manual at 09B; fixed CI evidence is deferred to 09C. Git Bash, WSL and terminal emulators are not certified by these examples. No Python or Git required for shell practice.
+Learner examples stay manual: Sprint 09 CI verified separate representative fixed cases for the native slots above, not these exact snippets. Git Bash, WSL and terminal emulators are not certified by these examples. No Python or Git required for shell practice.
 
 ## Safe workspace and fixtures
 

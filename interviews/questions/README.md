@@ -116,7 +116,7 @@ Difficulty: Foundational · Recommended seniority: Junior.
 
 **Question:** A fictional finite native child should emit stdout `result=green`, empty stderr and exit 0. A trace instead shows the same stdout, empty stderr and exit 6. Explain the decision and the role of status versus streams, including how to capture the actual result.
 
-**Model answer:** This trace fails the declared success contract despite matching stdout and empty stderr. Stdout carries results, stderr diagnostics, and exit status is separate; meanings are program-specific. Capture the native status immediately: Bash/Zsh `$?`, CMD ERRORLEVEL in the correct expansion context, PowerShell `$LASTEXITCODE` for native programs; PowerShell `$?` is Boolean operation success. Compare status and streams independently against the declared fixture; a correct repeat must have all three expected values and confirmed child exit. A nonzero may be expected in a different negative case; do not diagnose its cause from the number alone.
+**Model answer:** This trace fails the declared success contract despite matching stdout and empty stderr. Stdout carries results, stderr diagnostics, and exit status is separate; meanings are program-specific. Capture the native status immediately: Bash/Zsh `$?`, CMD ERRORLEVEL in the correct expansion context, with command extensions enabled and no inherited variable named ERRORLEVEL, PowerShell `$LASTEXITCODE` for native programs; PowerShell `$?` is Boolean operation success. Compare status and streams independently against the declared fixture; a correct repeat must have all three expected values and confirmed child exit. A nonzero may be expected in a different negative case; do not diagnose its cause from the number alone.
 
 **Evaluation anchors (2 points each)**
 
@@ -580,4 +580,4 @@ Documentary/manual; local_only; zero native credit. References describe concepts
 
 ## Navigation
 
-[Guide](../../README.md) · [Previous: Practical challenges](../../challenges/README.md)
+[Guide](../../README.md) · [Previous: Practical challenges](../../challenges/README.md) · [Next: Junior mock interview](../mocks/junior/README.md)

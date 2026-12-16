@@ -4,7 +4,7 @@
 
 Estude. Entenda. Pratique.
 
-Guia gratuito e independente do Ramon Rodriguez Learning Hub. Fundação encerrada; aulas M00, M01, M02, M03 e M04 disponíveis neste repositório, demais módulos, projetos, referência e avaliações planejados. v1.0.0 permanece meta, não release. Sem Python, Git ou serviços pagos obrigatórios.
+Guia gratuito e independente do Ramon Rodriguez Learning Hub. Os dez módulos (M00–M09) estão publicados neste repositório: aulas, projetos práticos, referência de comandos e avaliações. A QA final do currículo está em andamento; v1.0.0 permanece meta, não release. Sem Python, Git ou serviços pagos obrigatórios.
 
 [Iniciar M00: Terminal, shell e CLI](../../modules/m00/terminal-concepts/README.pt-BR.md)
 
@@ -15,6 +15,16 @@ Guia gratuito e independente do Ramon Rodriguez Learning Hub. Fundação encerra
 [Iniciar M03: Variáveis de ambiente](../../modules/m03/environment/README.pt-BR.md)
 
 [Iniciar M04: Inspeção de processos](../../modules/m04/processes/README.pt-BR.md)
+
+[Iniciar M05: Estrutura de scripts](../../modules/m05/script-basics/README.pt-BR.md)
+
+[Iniciar M06: Descoberta de ferramentas](../../modules/m06/tool-discovery/README.pt-BR.md)
+
+[Iniciar M07: Construtor de workspace](../../projects/workspace-builder/README.pt-BR.md)
+
+[Iniciar M08: Ajuda e descoberta de comandos](../../command-reference/command-discovery/README.pt-BR.md)
+
+[Iniciar M09: Quizzes Junior](../../quizzes/junior/README.pt-BR.md) · [Desafios práticos](../../challenges/README.pt-BR.md) · [Perguntas técnicas](../../interviews/questions/README.pt-BR.md) · [Simulado Junior](../../interviews/mocks/junior/README.pt-BR.md)
 
 [Roadmap](../roadmap.pt-BR.md) · [Especificação](../specs/project-foundation/specification.pt-BR.md) · [ADR](../adr/README.pt-BR.md)
 

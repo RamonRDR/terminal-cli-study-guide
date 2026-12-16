@@ -41,7 +41,7 @@ Write-Output 'state=stopped'
 
 ## Expected results
 
-Three logical lines state=ready, result=ok, state=stopped and successful completion in the fixed foreground example. The markers alone are not external process evidence. S3 in QA will use an owned retained direct child, readiness identity, native shell check, cooperative stop, actual exit/status, timeout and cleanup; harness supervision distinct from native observation. No six independent native service managers.
+Three logical lines state=ready, result=ok, state=stopped and successful completion in the fixed foreground example. The markers alone are not external process evidence. The separate S3 harness homologated in Sprint 08 CI used an owned retained direct child, readiness identity, native shell check, cooperative stop, actual exit/status, timeout and cleanup; harness supervision distinct from native observation. No six independent native service managers.
 
 ## Common errors
 
@@ -53,7 +53,7 @@ Only own disposable direct child; never kill unrelated processes, open listening
 
 ## Guided activity
 
-Draw the states absent, starting, ready, stopping, exited. For each give a distinct observation, timeout and safe response to failure. Compare foreground script markers with the stronger S3 planned supervision evidence. No Python installation needed.
+Draw the states absent, starting, ready, stopping, exited. For each give a distinct observation, timeout and safe response to failure. Compare foreground script markers with the stronger, separately homologated S3 supervision evidence; this exact snippet was not executed by CI. No Python installation needed.
 
 ## Summary
 

@@ -20,9 +20,9 @@ P08 · senior · advanced.
 
 Entrada orders.txt contém duas linhas lógicas A|2 e B|3, ASCII com quebra final. Valide dois IDs distintos exatos e quantidades de um dígito; derive total=5 da entrada real, prepare linha de resultado, compare valor esperado independente antes de publicar result.txt. Se resultado válido exato existir, repita sem regravar. Rejeite resultado anterior conflitante.
 
-Slots nativos planejados: Linux Bash, macOS Bash/Zsh, CMD, PowerShell 5.1/7.
+Slots nativos verificados por casos fixos representativos no CI da Sprint 09: Linux Bash, macOS Bash/Zsh, CMD, PowerShell 5.1/7.
 
-Todos os exemplos e cobertura são planejados/manuais na 09B; evidência CI fixa fica para 09C. Git Bash, WSL e emuladores não são certificados pelos exemplos. Python ou Git não são exigidos para prática shell.
+Exemplos do estudante permanecem manuais: o CI da Sprint 09 verificou casos fixos representativos e separados para os slots nativos acima, não estes trechos exatos. Git Bash, WSL e emuladores não são certificados pelos exemplos. Python ou Git não são exigidos para prática shell.
 
 ## Ambiente seguro e dados fictícios
 

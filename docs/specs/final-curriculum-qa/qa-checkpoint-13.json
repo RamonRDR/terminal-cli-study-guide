@@ -1,0 +1,1726 @@
+{
+  "schema": "QA15-evidence-ledger-delta/1.0",
+  "notCanonical": true,
+  "checkpoint": 13,
+  "date": "2026-12-12",
+  "reviewer": "assistant",
+  "sourceRevision": "d41236ddeb09a69cd98da3bacaca9c0e8ff06d14",
+  "sourceTree": "0138def25cdffd19f25d2a80f7a16b7a5f7c69ba",
+  "sourceParent": "0b3eb7e013ef1537b84f64b1ac033c572fbddd1c",
+  "baseLedger": {
+    "path": "docs/specs/final-curriculum-qa/qa-matrix.json",
+    "blob": "9fdf5be79b685817acbfb293004ec950391addf6",
+    "throughCheckpoint": 12,
+    "immutable": true
+  },
+  "baseline": "5efb1615bc86330c8740594371e025d20c4ded6d",
+  "baselineTree": "2fe58829b13568bf1771e3ca72e6ddbe78633203",
+  "baselineSignature": "verified/valid",
+  "ruleset": {
+    "id": 28407104,
+    "enforcement": "active",
+    "bypassActors": 0,
+    "currentUserCanBypass": "never"
+  },
+  "application": "Read base ledger first; overlay only project reviewStatus and four assessment reviewStatus by ID for candidate checkpoint-13 dispositions. All other historical fields and counts preserved; entry-level dispositions unchanged.",
+  "gate": "HOLD_PARTIAL_COVERAGE",
+  "verification": {
+    "projectPathBlobModeMatches": "24/24",
+    "assessmentProjectionOccurrencesMatched": "12/12 (shared paths counted per record)",
+    "assessmentCatalogBlob": "16735c1a0665f9983ebc54307837da562033df5a",
+    "sourceScriptBlobs": [
+      "68b8a80253583e371a627e6f113f26955fe4b150",
+      "d6e07053d567c351f90ce7caee17b6a5096b1a81"
+    ],
+    "baselineCompare": "13 ahead, 0 behind; only 10 Sprint15 documentation paths changed before checkpoint 13"
+  },
+  "projects": [
+    {
+      "entryId": "m07.workspace-builder",
+      "project": "P01",
+      "previousStatus": "PENDING",
+      "status": "HOLD",
+      "reason": {
+        "en": "Three directories and exact READY bytes; conflict KEEP and no-write repeat. CMD set /p status is explicitly not the oracle.",
+        "pt-BR": "Três diretórios e bytes READY exatos; conflito KEEP e repetição sem escrita. Status de set /p não é oráculo.",
+        "es": "Tres directorios y bytes READY exactos; conflicto KEEP y repetición sin escritura. El estado de set /p no es oráculo."
+      },
+      "openFindingIds": [
+        "QA15-003"
+      ],
+      "relatedAdvisoryIds": [],
+      "locales": {
+        "en": {
+          "path": "projects/workspace-builder/README.md",
+          "blob": "93ba22ef8cdefc56b9c61a71f472e81ea897cc6b",
+          "mode": "100644",
+          "readStatus": "FULL_TEXT_READ",
+          "statusLocator": [
+            23,
+            25
+          ],
+          "priorReadNote": "Exact three directories/READY five bytes; conflict KEEP and no-write repeat; CMD set /p not status oracle.",
+          "additionalStatusLocator": null
+        },
+        "pt-BR": {
+          "path": "projects/workspace-builder/README.pt-BR.md",
+          "blob": "bb223c4d240b248de9b942d64afcdf825b1a9d8f",
+          "mode": "100644",
+          "readStatus": "FULL_TEXT_READ",
+          "statusLocator": [
+            23,
+            25
+          ],
+          "priorReadNote": "Três diretórios/READY cinco bytes exatos; conflito KEEP e repetição sem escrita; CMD set /p não é oráculo de status.",
+          "additionalStatusLocator": null
+        },
+        "es": {
+          "path": "projects/workspace-builder/README.es.md",
+          "blob": "5c0a041574163b6acd829592e40b54302c7e826b",
+          "mode": "100644",
+          "readStatus": "FULL_TEXT_READ",
+          "statusLocator": [
+            23,
+            25
+          ],
+          "priorReadNote": "Tres directorios/READY cinco bytes exactos; conflicto KEEP y repetición sin escritura; CMD set /p no es oráculo de estado.",
+          "additionalStatusLocator": null
+        }
+      },
+      "reviewedEnglishRanges": [
+        [
+          42,
+          46
+        ],
+        [
+          54,
+          56
+        ]
+      ],
+      "historicalRepresentative": {
+        "status": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING",
+        "project": "P01",
+        "phases": [
+          "create",
+          "repeat",
+          "conflict"
+        ],
+        "nativeEnvironments": [
+          "ubuntu-bash",
+          "macos-bash",
+          "macos-zsh",
+          "windows-cmd",
+          "windows-powershell-5.1",
+          "windows-powershell-7"
+        ],
+        "documentaryEnvironments": [],
+        "historical": {
+          "spec": {
+            "path": "docs/specs/practical-projects/README.md",
+            "blob": "f3c56f69e5e5dd35420834564a27dba22b0b918d",
+            "lines": [
+              17,
+              26,
+              35,
+              44,
+              53,
+              62,
+              71,
+              80,
+              112,
+              121,
+              188,
+              196
+            ]
+          },
+          "script": {
+            "path": "scripts/m07_smoke.py",
+            "blob": "68b8a80253583e371a627e6f113f26955fe4b150",
+            "assertionLines": [
+              752,
+              771,
+              793,
+              852,
+              868
+            ]
+          },
+          "closure": 7485729636,
+          "run": 47843765700,
+          "attempt": 1,
+          "nativeSlots": 40,
+          "nativeInvocations": 170,
+          "shellProbes": 6,
+          "documentaryCombinations": 8,
+          "pythonGroups": 3,
+          "pythonCalls": 9,
+          "pythonProbes": 3
+        },
+        "scriptStarts": [
+          211,
+          328,
+          507
+        ],
+        "rubric": {
+          "anchors": 9,
+          "points": 100,
+          "criticalSafetyVeto": true
+        },
+        "scope": "Historical fixed representative project only; learner submissions and documentary combinations not certified; no new execution. Source phase assertions inspected, not new log audit.",
+        "assertionRange": [
+          796,
+          802
+        ],
+        "nativeCreditGranted": false
+      },
+      "dimensions": {
+        "requirements": "CANDIDATE_ALIGNED_WITH_FIXED_ORACLE",
+        "prerequisites": "INHERITED_CHECKPOINT5",
+        "rubric": "INHERITED_9_ANCHORS_100_POINTS_CRITICAL_VETO",
+        "safeFixtures": "CANDIDATE_ALIGNED_FIXED_SCOPE",
+        "deliverables": "CANDIDATE_ALIGNED_FIXED_SCOPE",
+        "repeatFailureCleanup": "CANDIDATE_ALIGNED_FIXED_SCOPE",
+        "evidenceChronology": "HOLD_QA15-003",
+        "independentLocaleAndPerClaimFinalReview": "PENDING"
+      },
+      "limitations": "Reuses checkpoint 5 full-text trios by exact blob/mode; targeted English clauses and pinned assertions revisited. Not new native execution, learner certification, or entry-level final acceptance."
+    },
+    {
+      "entryId": "m07.file-inventory-reporter",
+      "project": "P02",
+      "previousStatus": "PENDING",
+      "status": "HOLD",
+      "reason": {
+        "en": "Observed ordered path/size/count; missing, extra and size contrast; fixed flat ASCII scope only.",
+        "pt-BR": "Caminho/tamanho/contagem observados em ordem; contrastes ausência, extra e tamanho; apenas ASCII plano fixo.",
+        "es": "Ruta/tamaño/conteo observados en orden; contrastes ausencia, extra y tamaño; solo ASCII plano fijo."
+      },
+      "openFindingIds": [
+        "QA15-003"
+      ],
+      "relatedAdvisoryIds": [],
+      "locales": {
+        "en": {
+          "path": "projects/file-inventory-reporter/README.md",
+          "blob": "b8a5ae2c9d0703e704e487aab9c8ed2b6008e8b4",
+          "mode": "100644",
+          "readStatus": "FULL_TEXT_READ",
+          "statusLocator": [
+            23,
+            25
+          ],
+          "priorReadNote": "Actual ordered path/size/count, extra/missing/size rejection; fixed ASCII only, not hidden-file/general parser guarantee.",
+          "additionalStatusLocator": null
+        },
+        "pt-BR": {
+          "path": "projects/file-inventory-reporter/README.pt-BR.md",
+          "blob": "64727be9d5e454849d65c8a7e02989eaf5c95340",
+          "mode": "100644",
+          "readStatus": "FULL_TEXT_READ",
+          "statusLocator": [
+            23,
+            25
+          ],
+          "priorReadNote": "Caminho/tamanho/contagem observados e ordenados, extra/ausente/tamanho rejeitados; ASCII fixo, sem garantia geral.",
+          "additionalStatusLocator": null
+        },
+        "es": {
+          "path": "projects/file-inventory-reporter/README.es.md",
+          "blob": "5343681f2f68f26a30574f679727703689fcf64d",
+          "mode": "100644",
+          "readStatus": "FULL_TEXT_READ",
+          "statusLocator": [
+            23,
+            25
+          ],
+          "priorReadNote": "Ruta/tamaño/recuento observados y ordenados, extra/ausente/tamaño rechazados; ASCII fijo, sin garantía general.",
+          "additionalStatusLocator": null
+        }
+      },
+      "reviewedEnglishRanges": [
+        [
+          40,
+          44
+        ],
+        [
+          58,
+          60
+        ]
+      ],
+      "historicalRepresentative": {
+        "status": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING",
+        "project": "P02",
+        "phases": [
+          "good",
+          "repeat",
+          "missing",
+          "extra",
+          "size"
+        ],
+        "nativeEnvironments": [
+          "ubuntu-bash",
+          "macos-zsh",
+          "windows-cmd",
+          "windows-powershell-7"
+        ],
+        "documentaryEnvironments": [
+          "macos-bash",
+          "windows-powershell-5.1"
+        ],
+        "historical": {
+          "spec": {
+            "path": "docs/specs/practical-projects/README.md",
+            "blob": "f3c56f69e5e5dd35420834564a27dba22b0b918d",
+            "lines": [
+              17,
+              26,
+              35,
+              44,
+              53,
+              62,
+              71,
+              80,
+              112,
+              121,
+              188,
+              196
+            ]
+          },
+          "script": {
+            "path": "scripts/m07_smoke.py",
+            "blob": "68b8a80253583e371a627e6f113f26955fe4b150",
+            "assertionLines": [
+              752,
+              771,
+              793,
+              852,
+              868
+            ]
+          },
+          "closure": 7485729636,
+          "run": 47843765700,
+          "attempt": 1,
+          "nativeSlots": 40,
+          "nativeInvocations": 170,
+          "shellProbes": 6,
+          "documentaryCombinations": 8,
+          "pythonGroups": 3,
+          "pythonCalls": 9,
+          "pythonProbes": 3
+        },
+        "scriptStarts": [
+          223,
+          347,
+          521
+        ],
+        "rubric": {
+          "anchors": 9,
+          "points": 100,
+          "criticalSafetyVeto": true
+        },
+        "scope": "Historical fixed representative project only; learner submissions and documentary combinations not certified; no new execution. Source phase assertions inspected, not new log audit.",
+        "assertionRange": [
+          803,
+          807
+        ],
+        "nativeCreditGranted": false
+      },
+      "dimensions": {
+        "requirements": "CANDIDATE_ALIGNED_WITH_FIXED_ORACLE",
+        "prerequisites": "INHERITED_CHECKPOINT5",
+        "rubric": "INHERITED_9_ANCHORS_100_POINTS_CRITICAL_VETO",
+        "safeFixtures": "CANDIDATE_ALIGNED_FIXED_SCOPE",
+        "deliverables": "CANDIDATE_ALIGNED_FIXED_SCOPE",
+        "repeatFailureCleanup": "CANDIDATE_ALIGNED_FIXED_SCOPE",
+        "evidenceChronology": "HOLD_QA15-003",
+        "independentLocaleAndPerClaimFinalReview": "PENDING"
+      },
+      "limitations": "Reuses checkpoint 5 full-text trios by exact blob/mode; targeted English clauses and pinned assertions revisited. Not new native execution, learner certification, or entry-level final acceptance."
+    },
+    {
+      "entryId": "m07.environment-inspector",
+      "project": "P03",
+      "previousStatus": "PENDING",
+      "status": "HOLD",
+      "reason": {
+        "en": "Allowlisted child records, sanitized missing mode, parent preserved; sentinel exclusion is a separate report condition, not a general secrecy guarantee.",
+        "pt-BR": "Registros permitidos do filho, ausência de modo sanitizada, pai preservado; exclusão da sentinela é condição separada, não garantia geral de sigilo.",
+        "es": "Registros permitidos del hijo, modo ausente saneado, padre preservado; exclusión del centinela es condición separada, no garantía general de secreto."
+      },
+      "openFindingIds": [
+        "QA15-003"
+      ],
+      "relatedAdvisoryIds": [],
+      "locales": {
+        "en": {
+          "path": "projects/environment-inspector/README.md",
+          "blob": "c23632eb6d949fb8932483403fe507d436e1588e",
+          "mode": "100644",
+          "readStatus": "FULL_TEXT_READ",
+          "statusLocator": [
+            23,
+            25
+          ],
+          "priorReadNote": "Two allowlisted child records, sentinel excluded and parent preserved; missing required mode rejects.",
+          "additionalStatusLocator": null
+        },
+        "pt-BR": {
+          "path": "projects/environment-inspector/README.pt-BR.md",
+          "blob": "ede735ff2f68eea60b4671234c195068cc707d02",
+          "mode": "100644",
+          "readStatus": "FULL_TEXT_READ",
+          "statusLocator": [
+            23,
+            25
+          ],
+          "priorReadNote": "Dois registros permitidos do filho, sentinela excluída e pai preservado; modo obrigatório ausente rejeita.",
+          "additionalStatusLocator": null
+        },
+        "es": {
+          "path": "projects/environment-inspector/README.es.md",
+          "blob": "67044a9707e30dde9133c9657b52cb07117bab19",
+          "mode": "100644",
+          "readStatus": "FULL_TEXT_READ",
+          "statusLocator": [
+            23,
+            25
+          ],
+          "priorReadNote": "Dos registros permitidos del hijo, centinela excluida y padre conservado; modo obligatorio ausente rechaza.",
+          "additionalStatusLocator": null
+        }
+      },
+      "reviewedEnglishRanges": [
+        [
+          41,
+          45
+        ],
+        [
+          58,
+          60
+        ]
+      ],
+      "historicalRepresentative": {
+        "status": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING",
+        "project": "P03",
+        "phases": [
+          "good",
+          "repeat",
+          "missing"
+        ],
+        "nativeEnvironments": [
+          "ubuntu-bash",
+          "macos-bash",
+          "macos-zsh",
+          "windows-cmd",
+          "windows-powershell-5.1",
+          "windows-powershell-7"
+        ],
+        "documentaryEnvironments": [],
+        "historical": {
+          "spec": {
+            "path": "docs/specs/practical-projects/README.md",
+            "blob": "f3c56f69e5e5dd35420834564a27dba22b0b918d",
+            "lines": [
+              17,
+              26,
+              35,
+              44,
+              53,
+              62,
+              71,
+              80,
+              112,
+              121,
+              188,
+              196
+            ]
+          },
+          "script": {
+            "path": "scripts/m07_smoke.py",
+            "blob": "68b8a80253583e371a627e6f113f26955fe4b150",
+            "assertionLines": [
+              752,
+              771,
+              793,
+              852,
+              868
+            ]
+          },
+          "closure": 7485729636,
+          "run": 47843765700,
+          "attempt": 1,
+          "nativeSlots": 40,
+          "nativeInvocations": 170,
+          "shellProbes": 6,
+          "documentaryCombinations": 8,
+          "pythonGroups": 3,
+          "pythonCalls": 9,
+          "pythonProbes": 3
+        },
+        "scriptStarts": [
+          242,
+          365,
+          533
+        ],
+        "rubric": {
+          "anchors": 9,
+          "points": 100,
+          "criticalSafetyVeto": true
+        },
+        "scope": "Historical fixed representative project only; learner submissions and documentary combinations not certified; no new execution. Source phase assertions inspected, not new log audit.",
+        "assertionRange": [
+          808,
+          809
+        ],
+        "nativeCreditGranted": false
+      },
+      "dimensions": {
+        "requirements": "CANDIDATE_ALIGNED_WITH_FIXED_ORACLE",
+        "prerequisites": "INHERITED_CHECKPOINT5",
+        "rubric": "INHERITED_9_ANCHORS_100_POINTS_CRITICAL_VETO",
+        "safeFixtures": "CANDIDATE_ALIGNED_FIXED_SCOPE",
+        "deliverables": "CANDIDATE_ALIGNED_FIXED_SCOPE",
+        "repeatFailureCleanup": "CANDIDATE_ALIGNED_FIXED_SCOPE",
+        "evidenceChronology": "HOLD_QA15-003",
+        "independentLocaleAndPerClaimFinalReview": "PENDING"
+      },
+      "limitations": "Reuses checkpoint 5 full-text trios by exact blob/mode; targeted English clauses and pinned assertions revisited. Not new native execution, learner certification, or entry-level final acceptance."
+    },
+    {
+      "entryId": "m07.log-analyzer",
+      "project": "P04",
+      "previousStatus": "PENDING",
+      "status": "HOLD",
+      "reason": {
+        "en": "Exact grammar and 2/1/1 counts; syntax, blank and semantic contrast. Fixed ASCII, no hostile-log parser guarantee.",
+        "pt-BR": "Gramática exata e contagens 2/1/1; contrastes sintaxe, vazio e semântica. ASCII fixo, sem garantia de parser hostil.",
+        "es": "Gramática exacta y conteos 2/1/1; contrastes sintaxis, vacío y semántica. ASCII fijo, sin garantía de analizador hostil."
+      },
+      "openFindingIds": [
+        "QA15-003"
+      ],
+      "relatedAdvisoryIds": [],
+      "locales": {
+        "en": {
+          "path": "projects/log-analyzer/README.md",
+          "blob": "2f9616bfb80d873c4511559264f69e8af3a79b6b",
+          "mode": "100644",
+          "readStatus": "FULL_TEXT_READ",
+          "statusLocator": [
+            23,
+            25
+          ],
+          "priorReadNote": "Strict LEVEL|event grammar and 2/1/1; blank/syntax/semantic rejection; no arbitrary log parser claim.",
+          "additionalStatusLocator": null
+        },
+        "pt-BR": {
+          "path": "projects/log-analyzer/README.pt-BR.md",
+          "blob": "26c2a307a85e29853a4bf706ed2291e755804730",
+          "mode": "100644",
+          "readStatus": "FULL_TEXT_READ",
+          "statusLocator": [
+            23,
+            25
+          ],
+          "priorReadNote": "Gramática LEVEL|event estrita e 2/1/1; vazio/sintaxe/semântica rejeitados; sem alegar parser arbitrário.",
+          "additionalStatusLocator": null
+        },
+        "es": {
+          "path": "projects/log-analyzer/README.es.md",
+          "blob": "2927ea87a032c2ccc0291d5f5178ba85ebdf5c6f",
+          "mode": "100644",
+          "readStatus": "FULL_TEXT_READ",
+          "statusLocator": [
+            23,
+            25
+          ],
+          "priorReadNote": "Gramática LEVEL|event estricta y 2/1/1; vacío/sintaxis/semántica rechazados; sin afirmar parser arbitrario.",
+          "additionalStatusLocator": null
+        }
+      },
+      "reviewedEnglishRanges": [
+        [
+          42,
+          46
+        ],
+        [
+          60,
+          62
+        ]
+      ],
+      "historicalRepresentative": {
+        "status": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING",
+        "project": "P04",
+        "phases": [
+          "good",
+          "repeat",
+          "syntax",
+          "blank",
+          "semantic"
+        ],
+        "nativeEnvironments": [
+          "ubuntu-bash",
+          "macos-zsh",
+          "windows-cmd",
+          "windows-powershell-7"
+        ],
+        "documentaryEnvironments": [
+          "macos-bash",
+          "windows-powershell-5.1"
+        ],
+        "historical": {
+          "spec": {
+            "path": "docs/specs/practical-projects/README.md",
+            "blob": "f3c56f69e5e5dd35420834564a27dba22b0b918d",
+            "lines": [
+              17,
+              26,
+              35,
+              44,
+              53,
+              62,
+              71,
+              80,
+              112,
+              121,
+              188,
+              196
+            ]
+          },
+          "script": {
+            "path": "scripts/m07_smoke.py",
+            "blob": "68b8a80253583e371a627e6f113f26955fe4b150",
+            "assertionLines": [
+              752,
+              771,
+              793,
+              852,
+              868
+            ]
+          },
+          "closure": 7485729636,
+          "run": 47843765700,
+          "attempt": 1,
+          "nativeSlots": 40,
+          "nativeInvocations": 170,
+          "shellProbes": 6,
+          "documentaryCombinations": 8,
+          "pythonGroups": 3,
+          "pythonCalls": 9,
+          "pythonProbes": 3
+        },
+        "scriptStarts": [
+          249,
+          376,
+          540
+        ],
+        "rubric": {
+          "anchors": 9,
+          "points": 100,
+          "criticalSafetyVeto": true
+        },
+        "scope": "Historical fixed representative project only; learner submissions and documentary combinations not certified; no new execution. Source phase assertions inspected, not new log audit.",
+        "assertionRange": [
+          810,
+          813
+        ],
+        "nativeCreditGranted": false
+      },
+      "dimensions": {
+        "requirements": "CANDIDATE_ALIGNED_WITH_FIXED_ORACLE",
+        "prerequisites": "INHERITED_CHECKPOINT5",
+        "rubric": "INHERITED_9_ANCHORS_100_POINTS_CRITICAL_VETO",
+        "safeFixtures": "CANDIDATE_ALIGNED_FIXED_SCOPE",
+        "deliverables": "CANDIDATE_ALIGNED_FIXED_SCOPE",
+        "repeatFailureCleanup": "CANDIDATE_ALIGNED_FIXED_SCOPE",
+        "evidenceChronology": "HOLD_QA15-003",
+        "independentLocaleAndPerClaimFinalReview": "PENDING"
+      },
+      "limitations": "Reuses checkpoint 5 full-text trios by exact blob/mode; targeted English clauses and pinned assertions revisited. Not new native execution, learner certification, or entry-level final acceptance."
+    },
+    {
+      "entryId": "m07.backup-restore-utility",
+      "project": "P05",
+      "previousStatus": "PENDING",
+      "status": "HOLD",
+      "reason": {
+        "en": "Independent byte/inventory equality; same-size corruption and occupied destination rejected; verification-only repeat.",
+        "pt-BR": "Igualdade independente de bytes/inventário; corrupção de mesmo tamanho e destino ocupado rejeitados; repetição só de verificação.",
+        "es": "Igualdad independiente de bytes/inventario; corrupción de igual tamaño y destino ocupado rechazados; repetición solo de verificación."
+      },
+      "openFindingIds": [
+        "QA15-003"
+      ],
+      "relatedAdvisoryIds": [],
+      "locales": {
+        "en": {
+          "path": "projects/backup-restore-utility/README.md",
+          "blob": "090b4589a3b10cc7ae9643f110c0ff0149a88b9d",
+          "mode": "100644",
+          "readStatus": "FULL_TEXT_READ",
+          "statusLocator": [
+            23,
+            25
+          ],
+          "priorReadNote": "Exact bytes, equal-size corruption, occupied destination, critical safety veto; 09B planning labels retained.",
+          "additionalStatusLocator": null
+        },
+        "pt-BR": {
+          "path": "projects/backup-restore-utility/README.pt-BR.md",
+          "blob": "e44205f8b68b01643e5d779c4da67f76217b1104",
+          "mode": "100644",
+          "readStatus": "FULL_TEXT_READ",
+          "statusLocator": [
+            23,
+            25
+          ],
+          "priorReadNote": "Bytes exatos, corrupção de mesmo tamanho, destino ocupado, veto crítico; rótulos de planejamento 09B mantidos.",
+          "additionalStatusLocator": null
+        },
+        "es": {
+          "path": "projects/backup-restore-utility/README.es.md",
+          "blob": "0cda4a0a072aec8ddd1c9ffac0072bd393320131",
+          "mode": "100644",
+          "readStatus": "FULL_TEXT_READ",
+          "statusLocator": [
+            23,
+            25
+          ],
+          "priorReadNote": "Bytes exactos, corrupción del mismo tamaño, destino ocupado, veto crítico; etiquetas de planificación 09B conservadas.",
+          "additionalStatusLocator": null
+        }
+      },
+      "reviewedEnglishRanges": [
+        [
+          40,
+          44
+        ],
+        [
+          52,
+          54
+        ]
+      ],
+      "historicalRepresentative": {
+        "status": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING",
+        "project": "P05",
+        "phases": [
+          "copy",
+          "repeat",
+          "corrupt",
+          "occupied"
+        ],
+        "nativeEnvironments": [
+          "ubuntu-bash",
+          "macos-zsh",
+          "windows-cmd",
+          "windows-powershell-7"
+        ],
+        "documentaryEnvironments": [
+          "macos-bash",
+          "windows-powershell-5.1"
+        ],
+        "historical": {
+          "spec": {
+            "path": "docs/specs/practical-projects/README.md",
+            "blob": "f3c56f69e5e5dd35420834564a27dba22b0b918d",
+            "lines": [
+              17,
+              26,
+              35,
+              44,
+              53,
+              62,
+              71,
+              80,
+              112,
+              121,
+              188,
+              196
+            ]
+          },
+          "script": {
+            "path": "scripts/m07_smoke.py",
+            "blob": "68b8a80253583e371a627e6f113f26955fe4b150",
+            "assertionLines": [
+              752,
+              771,
+              793,
+              852,
+              868
+            ]
+          },
+          "closure": 7485729636,
+          "run": 47843765700,
+          "attempt": 1,
+          "nativeSlots": 40,
+          "nativeInvocations": 170,
+          "shellProbes": 6,
+          "documentaryCombinations": 8,
+          "pythonGroups": 3,
+          "pythonCalls": 9,
+          "pythonProbes": 3
+        },
+        "scriptStarts": [
+          260,
+          405,
+          552
+        ],
+        "rubric": {
+          "anchors": 9,
+          "points": 100,
+          "criticalSafetyVeto": true
+        },
+        "scope": "Historical fixed representative project only; learner submissions and documentary combinations not certified; no new execution. Source phase assertions inspected, not new log audit.",
+        "assertionRange": [
+          814,
+          821
+        ],
+        "nativeCreditGranted": false
+      },
+      "dimensions": {
+        "requirements": "CANDIDATE_ALIGNED_WITH_FIXED_ORACLE",
+        "prerequisites": "INHERITED_CHECKPOINT5",
+        "rubric": "INHERITED_9_ANCHORS_100_POINTS_CRITICAL_VETO",
+        "safeFixtures": "CANDIDATE_ALIGNED_FIXED_SCOPE",
+        "deliverables": "CANDIDATE_ALIGNED_FIXED_SCOPE",
+        "repeatFailureCleanup": "CANDIDATE_ALIGNED_FIXED_SCOPE",
+        "evidenceChronology": "HOLD_QA15-003",
+        "independentLocaleAndPerClaimFinalReview": "PENDING"
+      },
+      "limitations": "Reuses checkpoint 5 full-text trios by exact blob/mode; targeted English clauses and pinned assertions revisited. Not new native execution, learner certification, or entry-level final acceptance."
+    },
+    {
+      "entryId": "m07.local-application-runner",
+      "project": "P06",
+      "previousStatus": "PENDING",
+      "status": "HOLD",
+      "reason": {
+        "en": "Finite foreground child, exact separate streams and 0/7; repeat and actual exit. Optional Python distinct. CMD immediate ERRORLEVEL learner capture still conditional under QA15-008; historical child returncode is not proof of every learner capture method.",
+        "pt-BR": "Filho finito foreground, fluxos separados exatos e 0/7; repetição e saída real. Python opcional separado. Captura imediata de ERRORLEVEL pelo aluno condicionada a QA15-008; retorno do filho histórico não comprova todo método de captura.",
+        "es": "Hijo finito foreground, flujos separados exactos y 0/7; repetición y salida real. Python opcional separado. Captura inmediata de ERRORLEVEL por alumno condicionada a QA15-008; retorno histórico del hijo no demuestra todo método de captura."
+      },
+      "openFindingIds": [
+        "QA15-003",
+        "QA15-008"
+      ],
+      "relatedAdvisoryIds": [],
+      "locales": {
+        "en": {
+          "path": "projects/local-application-runner/README.md",
+          "blob": "52b2000bcac224e305b8dfced731eee656af3d26",
+          "mode": "100644",
+          "readStatus": "FULL_TEXT_READ",
+          "statusLocator": [
+            23,
+            25
+          ],
+          "priorReadNote": "Finite shell-only 0/7, exact separated streams, repeat and child exit; optional Python separate; clarify CMD status method.",
+          "additionalStatusLocator": [
+            44,
+            46
+          ]
+        },
+        "pt-BR": {
+          "path": "projects/local-application-runner/README.pt-BR.md",
+          "blob": "d79a21ba43232f2cc3339c843d55e0e488bfba90",
+          "mode": "100644",
+          "readStatus": "FULL_TEXT_READ",
+          "statusLocator": [
+            23,
+            25
+          ],
+          "priorReadNote": "Somente shell finito 0/7, streams separados exatos, repetição e saída do filho; Python opcional separado; esclarecer status CMD.",
+          "additionalStatusLocator": [
+            44,
+            46
+          ]
+        },
+        "es": {
+          "path": "projects/local-application-runner/README.es.md",
+          "blob": "d61943f1610d6e9f9115ffe622666851b21fe72c",
+          "mode": "100644",
+          "readStatus": "FULL_TEXT_READ",
+          "statusLocator": [
+            23,
+            25
+          ],
+          "priorReadNote": "Solo shell finito 0/7, flujos separados exactos, repetición y salida del hijo; Python opcional separado; aclarar estado CMD.",
+          "additionalStatusLocator": [
+            44,
+            46
+          ]
+        }
+      },
+      "reviewedEnglishRanges": [
+        [
+          42,
+          46
+        ],
+        [
+          95,
+          97
+        ]
+      ],
+      "historicalRepresentative": {
+        "status": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING",
+        "project": "P06",
+        "phases": [
+          "good",
+          "repeat",
+          "bad"
+        ],
+        "nativeEnvironments": [
+          "ubuntu-bash",
+          "macos-bash",
+          "macos-zsh",
+          "windows-cmd",
+          "windows-powershell-5.1",
+          "windows-powershell-7"
+        ],
+        "documentaryEnvironments": [],
+        "historical": {
+          "spec": {
+            "path": "docs/specs/practical-projects/README.md",
+            "blob": "f3c56f69e5e5dd35420834564a27dba22b0b918d",
+            "lines": [
+              17,
+              26,
+              35,
+              44,
+              53,
+              62,
+              71,
+              80,
+              112,
+              121,
+              188,
+              196
+            ]
+          },
+          "script": {
+            "path": "scripts/m07_smoke.py",
+            "blob": "68b8a80253583e371a627e6f113f26955fe4b150",
+            "assertionLines": [
+              752,
+              771,
+              793,
+              852,
+              868
+            ]
+          },
+          "closure": 7485729636,
+          "run": 47843765700,
+          "attempt": 1,
+          "nativeSlots": 40,
+          "nativeInvocations": 170,
+          "shellProbes": 6,
+          "documentaryCombinations": 8,
+          "pythonGroups": 3,
+          "pythonCalls": 9,
+          "pythonProbes": 3
+        },
+        "scriptStarts": [
+          283,
+          437,
+          567
+        ],
+        "rubric": {
+          "anchors": 9,
+          "points": 100,
+          "criticalSafetyVeto": true
+        },
+        "scope": "Historical fixed representative project only; learner submissions and documentary combinations not certified; no new execution. Source phase assertions inspected, not new log audit.",
+        "assertionRange": [
+          822,
+          826
+        ],
+        "nativeCreditGranted": false
+      },
+      "dimensions": {
+        "requirements": "CANDIDATE_ALIGNED_WITH_FIXED_ORACLE",
+        "prerequisites": "INHERITED_CHECKPOINT5",
+        "rubric": "INHERITED_9_ANCHORS_100_POINTS_CRITICAL_VETO",
+        "safeFixtures": "CANDIDATE_ALIGNED_FIXED_SCOPE",
+        "deliverables": "CANDIDATE_ALIGNED_FIXED_SCOPE",
+        "repeatFailureCleanup": "CANDIDATE_ALIGNED_FIXED_SCOPE",
+        "evidenceChronology": "HOLD_QA15-003",
+        "independentLocaleAndPerClaimFinalReview": "PENDING"
+      },
+      "limitations": "Reuses checkpoint 5 full-text trios by exact blob/mode; targeted English clauses and pinned assertions revisited. Not new native execution, learner certification, or entry-level final acceptance."
+    },
+    {
+      "entryId": "m07.cross-platform-health-check",
+      "project": "P07",
+      "previousStatus": "PENDING",
+      "status": "HOLD",
+      "reason": {
+        "en": "Observed OS/version/cwd/tool/READY; missing fixture contrast. Other invalid tool/version conditions are learner requirements, not separate native contrast credit. CMD ver explicitly Windows build proxy, not independent executable provenance (QA15-025 related).",
+        "pt-BR": "SO/versão/cwd/ferramenta/READY observados; contraste de fixture ausente. Outras condições inválidas são requisitos do aluno, não crédito de contraste nativo. CMD ver explicitamente proxy de build Windows, não proveniência do executável (QA15-025 relacionado).",
+        "es": "SO/versión/cwd/herramienta/READY observados; contraste de fixture ausente. Otras condiciones inválidas son requisitos del alumno, no crédito de contraste nativo. CMD ver es proxy explícito de build Windows, no procedencia del ejecutable (QA15-025 relacionado)."
+      },
+      "openFindingIds": [
+        "QA15-003"
+      ],
+      "relatedAdvisoryIds": [
+        "QA15-025"
+      ],
+      "locales": {
+        "en": {
+          "path": "projects/cross-platform-health-check/README.md",
+          "blob": "a3e7cfc97a5376966b19c7b6aa7fc6a05f2385f0",
+          "mode": "100644",
+          "readStatus": "FULL_TEXT_READ",
+          "statusLocator": [
+            23,
+            25
+          ],
+          "priorReadNote": "Read-only OS/version/cwd/tool/READY observations, missing contrast; CMD ver is Windows build, not standalone executable provenance.",
+          "additionalStatusLocator": null
+        },
+        "pt-BR": {
+          "path": "projects/cross-platform-health-check/README.pt-BR.md",
+          "blob": "162297a354263275cddd379aaa4b97a3acb8b635",
+          "mode": "100644",
+          "readStatus": "FULL_TEXT_READ",
+          "statusLocator": [
+            23,
+            25
+          ],
+          "priorReadNote": "Observações somente leitura SO/versão/cwd/ferramenta/READY, contraste ausente; CMD ver é build Windows, não procedência independente do executável.",
+          "additionalStatusLocator": null
+        },
+        "es": {
+          "path": "projects/cross-platform-health-check/README.es.md",
+          "blob": "744415521d1d16f368effd60ea625425c900292a",
+          "mode": "100644",
+          "readStatus": "FULL_TEXT_READ",
+          "statusLocator": [
+            23,
+            25
+          ],
+          "priorReadNote": "Observaciones solo lectura SO/versión/cwd/herramienta/READY, contraste ausente; CMD ver es build Windows, no procedencia independiente del ejecutable.",
+          "additionalStatusLocator": null
+        }
+      },
+      "reviewedEnglishRanges": [
+        [
+          39,
+          43
+        ],
+        [
+          51,
+          53
+        ]
+      ],
+      "historicalRepresentative": {
+        "status": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING",
+        "project": "P07",
+        "phases": [
+          "good",
+          "repeat",
+          "missing"
+        ],
+        "nativeEnvironments": [
+          "ubuntu-bash",
+          "macos-zsh",
+          "windows-cmd",
+          "windows-powershell-7"
+        ],
+        "documentaryEnvironments": [
+          "macos-bash",
+          "windows-powershell-5.1"
+        ],
+        "historical": {
+          "spec": {
+            "path": "docs/specs/practical-projects/README.md",
+            "blob": "f3c56f69e5e5dd35420834564a27dba22b0b918d",
+            "lines": [
+              17,
+              26,
+              35,
+              44,
+              53,
+              62,
+              71,
+              80,
+              112,
+              121,
+              188,
+              196
+            ]
+          },
+          "script": {
+            "path": "scripts/m07_smoke.py",
+            "blob": "68b8a80253583e371a627e6f113f26955fe4b150",
+            "assertionLines": [
+              752,
+              771,
+              793,
+              852,
+              868
+            ]
+          },
+          "closure": 7485729636,
+          "run": 47843765700,
+          "attempt": 1,
+          "nativeSlots": 40,
+          "nativeInvocations": 170,
+          "shellProbes": 6,
+          "documentaryCombinations": 8,
+          "pythonGroups": 3,
+          "pythonCalls": 9,
+          "pythonProbes": 3
+        },
+        "scriptStarts": [
+          290,
+          444,
+          575
+        ],
+        "rubric": {
+          "anchors": 9,
+          "points": 100,
+          "criticalSafetyVeto": true
+        },
+        "scope": "Historical fixed representative project only; learner submissions and documentary combinations not certified; no new execution. Source phase assertions inspected, not new log audit.",
+        "assertionRange": [
+          827,
+          832
+        ],
+        "nativeCreditGranted": false
+      },
+      "dimensions": {
+        "requirements": "CANDIDATE_ALIGNED_WITH_FIXED_ORACLE",
+        "prerequisites": "INHERITED_CHECKPOINT5",
+        "rubric": "INHERITED_9_ANCHORS_100_POINTS_CRITICAL_VETO",
+        "safeFixtures": "CANDIDATE_ALIGNED_FIXED_SCOPE",
+        "deliverables": "CANDIDATE_ALIGNED_FIXED_SCOPE",
+        "repeatFailureCleanup": "CANDIDATE_ALIGNED_FIXED_SCOPE",
+        "evidenceChronology": "HOLD_QA15-003",
+        "independentLocaleAndPerClaimFinalReview": "PENDING"
+      },
+      "limitations": "Reuses checkpoint 5 full-text trios by exact blob/mode; targeted English clauses and pinned assertions revisited. Not new native execution, learner certification, or entry-level final acceptance."
+    },
+    {
+      "entryId": "m07.resilient-automation-pipeline",
+      "project": "P08",
+      "previousStatus": "PENDING",
+      "status": "HOLD",
+      "reason": {
+        "en": "Actual sum, staging verification, publish and repeat; malformed/duplicate/semantic/conflict and both injected failure states; owned stage cleanup, no hostile-concurrency atomicity.",
+        "pt-BR": "Soma real, verificação de staging, publicação e repetição; malformado/duplicado/semântico/conflito e dois estados de falha injetada; limpeza própria, sem atomicidade em concorrência hostil.",
+        "es": "Suma real, verificación de staging, publicación y repetición; malformado/duplicado/semántico/conflicto y dos estados de fallo inyectado; limpieza propia, sin atomicidad en concurrencia hostil."
+      },
+      "openFindingIds": [
+        "QA15-003"
+      ],
+      "relatedAdvisoryIds": [],
+      "locales": {
+        "en": {
+          "path": "projects/resilient-automation-pipeline/README.md",
+          "blob": "de1b8eec5441886f159fa77a9554ce952aec87f7",
+          "mode": "100644",
+          "readStatus": "FULL_TEXT_READ",
+          "statusLocator": [
+            23,
+            25
+          ],
+          "priorReadNote": "Actual sum, staged read, publish/repeat, reject syntax/duplicate/wrong total/conflict, failure 7 preserves prior result and removes stage; no hostile-concurrency atomicity.",
+          "additionalStatusLocator": null
+        },
+        "pt-BR": {
+          "path": "projects/resilient-automation-pipeline/README.pt-BR.md",
+          "blob": "4351572d4b3dabde57b7a24cbe5f5d5cb6cfa1ef",
+          "mode": "100644",
+          "readStatus": "FULL_TEXT_READ",
+          "statusLocator": [
+            23,
+            25
+          ],
+          "priorReadNote": "Soma real, leitura stage, publicação/repetição, rejeição sintaxe/duplicata/total/conflito, falha 7 preserva resultado anterior e limpa stage; sem atomicidade hostil.",
+          "additionalStatusLocator": null
+        },
+        "es": {
+          "path": "projects/resilient-automation-pipeline/README.es.md",
+          "blob": "38a3bd0f5a490d56d70a760dcdf3d960d36f560c",
+          "mode": "100644",
+          "readStatus": "FULL_TEXT_READ",
+          "statusLocator": [
+            23,
+            25
+          ],
+          "priorReadNote": "Suma real, lectura stage, publicación/repetición, rechazo sintaxis/duplicado/total/conflicto, fallo 7 conserva resultado previo y limpia stage; sin atomicidad hostil.",
+          "additionalStatusLocator": null
+        }
+      },
+      "reviewedEnglishRanges": [
+        [
+          40,
+          44
+        ],
+        [
+          56,
+          58
+        ]
+      ],
+      "historicalRepresentative": {
+        "status": "PROJECT_PHASE_ASSERTIONS_ASSOCIATED_FINAL_PER_CLAIM_PENDING",
+        "project": "P08",
+        "phases": [
+          "publish",
+          "repeat",
+          "syntax",
+          "duplicate",
+          "semantic",
+          "fail-absent",
+          "fail-prior",
+          "conflict"
+        ],
+        "nativeEnvironments": [
+          "ubuntu-bash",
+          "macos-bash",
+          "macos-zsh",
+          "windows-cmd",
+          "windows-powershell-5.1",
+          "windows-powershell-7"
+        ],
+        "documentaryEnvironments": [],
+        "historical": {
+          "spec": {
+            "path": "docs/specs/practical-projects/README.md",
+            "blob": "f3c56f69e5e5dd35420834564a27dba22b0b918d",
+            "lines": [
+              17,
+              26,
+              35,
+              44,
+              53,
+              62,
+              71,
+              80,
+              112,
+              121,
+              188,
+              196
+            ]
+          },
+          "script": {
+            "path": "scripts/m07_smoke.py",
+            "blob": "68b8a80253583e371a627e6f113f26955fe4b150",
+            "assertionLines": [
+              752,
+              771,
+              793,
+              852,
+              868
+            ]
+          },
+          "closure": 7485729636,
+          "run": 47843765700,
+          "attempt": 1,
+          "nativeSlots": 40,
+          "nativeInvocations": 170,
+          "shellProbes": 6,
+          "documentaryCombinations": 8,
+          "pythonGroups": 3,
+          "pythonCalls": 9,
+          "pythonProbes": 3
+        },
+        "scriptStarts": [
+          299,
+          456,
+          587
+        ],
+        "rubric": {
+          "anchors": 9,
+          "points": 100,
+          "criticalSafetyVeto": true
+        },
+        "scope": "Historical fixed representative project only; learner submissions and documentary combinations not certified; no new execution. Source phase assertions inspected, not new log audit.",
+        "assertionRange": [
+          833,
+          849
+        ],
+        "nativeCreditGranted": false
+      },
+      "dimensions": {
+        "requirements": "CANDIDATE_ALIGNED_WITH_FIXED_ORACLE",
+        "prerequisites": "INHERITED_CHECKPOINT5",
+        "rubric": "INHERITED_9_ANCHORS_100_POINTS_CRITICAL_VETO",
+        "safeFixtures": "CANDIDATE_ALIGNED_FIXED_SCOPE",
+        "deliverables": "CANDIDATE_ALIGNED_FIXED_SCOPE",
+        "repeatFailureCleanup": "CANDIDATE_ALIGNED_FIXED_SCOPE",
+        "evidenceChronology": "HOLD_QA15-003",
+        "independentLocaleAndPerClaimFinalReview": "PENDING"
+      },
+      "limitations": "Reuses checkpoint 5 full-text trios by exact blob/mode; targeted English clauses and pinned assertions revisited. Not new native execution, learner certification, or entry-level final acceptance."
+    }
+  ],
+  "assessments": [
+    {
+      "id": "QJ03",
+      "kind": "quiz",
+      "previousStatus": "HOLD",
+      "status": "HOLD",
+      "reason": {
+        "en": "Answer A remains correct; command name does not establish resolved executable kind. Preserve HOLD QA15-012.",
+        "pt-BR": "Resposta A correta; nome do comando não comprova tipo executável resolvido. Manter HOLD QA15-012.",
+        "es": "Respuesta A correcta; nombre del comando no demuestra tipo ejecutable resuelto. Mantener HOLD QA15-012."
+      },
+      "findingIds": [
+        "QA15-012"
+      ],
+      "canonical": {
+        "path": "curriculum/assessment-catalog.json",
+        "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+        "jsonPointer": "/records/2"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "quizzes/junior/README.md",
+          "blob": "6b9b85afecbafe4105e92325244b97e180e37f9d",
+          "anchor": "QJ03"
+        },
+        "pt-BR": {
+          "path": "quizzes/junior/README.pt-BR.md",
+          "blob": "b8ae3b8b880328436aabb22f89ae2a2509104389",
+          "anchor": "QJ03"
+        },
+        "es": {
+          "path": "quizzes/junior/README.es.md",
+          "blob": "29a872e17b7372d833b01a69d7f11dc84be33dbe",
+          "anchor": "QJ03"
+        }
+      },
+      "sourceLocators": [
+        {
+          "entryId": "m00.command-anatomy",
+          "path": "modules/m00/command-anatomy/README.md",
+          "blob": "ae728ee7699403b9230230faed28d9565eaebde7",
+          "lines": [
+            15
+          ],
+          "method": "Targeted English source excerpt; localized record compared separately"
+        }
+      ],
+      "historicalSource": null,
+      "answer": {
+        "kind": "choice",
+        "optionId": "A"
+      },
+      "rubric": null,
+      "execution": "deterministic",
+      "nativeCreditGranted": false,
+      "independentFinalReview": "PENDING"
+    },
+    {
+      "id": "QS06",
+      "kind": "quiz",
+      "previousStatus": "HOLD",
+      "status": "HOLD",
+      "reason": {
+        "en": "C remains best for finite natural completion; source distinguishes this from supervised cooperative stop. Prompt/explanation leave contract ambiguous; retain HOLD QA15-013, not a claim C is universally false.",
+        "pt-BR": "C continua melhor para conclusão natural finita; fonte distingue parada cooperativa supervisionada. Contrato ambíguo; manter HOLD QA15-013, sem afirmar que C é sempre falsa.",
+        "es": "C sigue siendo mejor para finalización natural finita; fuente distingue parada cooperativa supervisada. Contrato ambiguo; mantener HOLD QA15-013, sin afirmar que C es siempre falsa."
+      },
+      "findingIds": [
+        "QA15-013"
+      ],
+      "canonical": {
+        "path": "curriculum/assessment-catalog.json",
+        "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+        "jsonPointer": "/records/29"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "quizzes/senior/README.md",
+          "blob": "ae4c08142b189d3e4b4c487e959d5e3803789430",
+          "anchor": "QS06"
+        },
+        "pt-BR": {
+          "path": "quizzes/senior/README.pt-BR.md",
+          "blob": "89bae4084b76c65e4712887325b8d7dd16fd5520",
+          "anchor": "QS06"
+        },
+        "es": {
+          "path": "quizzes/senior/README.es.md",
+          "blob": "b86197c66eb58905344943341b8539ab3e54cad7",
+          "anchor": "QS06"
+        }
+      },
+      "sourceLocators": [
+        {
+          "entryId": "m06.local-app",
+          "path": "modules/m06/local-app/README.md",
+          "blob": "93b8a29d71c7055d8bb51bbc25fdc090d0fbae8a",
+          "lines": [
+            15,
+            19,
+            44,
+            48,
+            60
+          ],
+          "method": "Targeted English source excerpt; localized record compared separately"
+        }
+      ],
+      "historicalSource": null,
+      "answer": {
+        "kind": "choice",
+        "optionId": "C"
+      },
+      "rubric": null,
+      "execution": "deterministic",
+      "nativeCreditGranted": false,
+      "independentFinalReview": "PENDING"
+    },
+    {
+      "id": "CJ01",
+      "kind": "challenge",
+      "previousStatus": "PENDING",
+      "status": "HOLD",
+      "reason": {
+        "en": "Literal violet line/7 bytes, guarded missing/type and repeat remain aligned. CMD status capture method lacks explicit prerequisites; harness clears ERRORLEVEL and enables extensions. Candidate HOLD under QA15-008, no new defect or native credit.",
+        "pt-BR": "Linha literal violet/7 bytes, guardas e repetição alinhados. Captura CMD sem precondições explícitas; harness limpa ERRORLEVEL e habilita extensões. HOLD candidato por QA15-008, sem novo defeito ou crédito nativo.",
+        "es": "Línea literal violet/7 bytes, guardas y repetición alineados. Captura CMD sin precondiciones explícitas; harness limpia ERRORLEVEL y habilita extensiones. HOLD candidato por QA15-008, sin nuevo defecto ni crédito nativo."
+      },
+      "findingIds": [
+        "QA15-008"
+      ],
+      "canonical": {
+        "path": "curriculum/assessment-catalog.json",
+        "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+        "jsonPointer": "/records/36"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "challenges/README.md",
+          "blob": "5d351d773d4e390b36868b4609bddaa6bb1bbb7c",
+          "anchor": "CJ01"
+        },
+        "pt-BR": {
+          "path": "challenges/README.pt-BR.md",
+          "blob": "fae4b99fe2f4d66afccd2cc2fa6e1cac39402a44",
+          "anchor": "CJ01"
+        },
+        "es": {
+          "path": "challenges/README.es.md",
+          "blob": "9b8f471b3ff5bf073e364780b201fb57a6b640d4",
+          "anchor": "CJ01"
+        }
+      },
+      "sourceLocators": [
+        {
+          "entryId": "m00.quoting-escaping",
+          "path": "modules/m00/quoting-escaping/README.md",
+          "blob": "77b4f241929420c2ffeac72b98ef33cdaef790d0",
+          "lines": [
+            15,
+            25,
+            29
+          ],
+          "method": "Targeted English source excerpt; localized record compared separately"
+        },
+        {
+          "entryId": "m01.metadata-links",
+          "path": "modules/m01/metadata-links/README.md",
+          "blob": "4e5515caca731f427c1c3092d0be7fae405b679e",
+          "lines": [
+            15,
+            19,
+            23
+          ],
+          "method": "Targeted English source excerpt; localized record compared separately"
+        },
+        {
+          "entryId": "m02.read-text",
+          "path": "modules/m02/read-text/README.md",
+          "blob": "b9271aa6f8aac6ec32fb93e21e03ad9e61e0866c",
+          "lines": [
+            21,
+            29
+          ],
+          "method": "Targeted English source excerpt; localized record compared separately"
+        }
+      ],
+      "historicalSource": {
+        "path": "scripts/m09_smoke.py",
+        "blob": "d6e07053d567c351f90ce7caee17b6a5096b1a81",
+        "lines": [
+          137,
+          138,
+          140,
+          141,
+          298,
+          301,
+          302,
+          303,
+          305,
+          306,
+          307,
+          308
+        ],
+        "status": "SOURCE_ASSERTIONS_INSPECTED_NO_EXECUTION_NO_LOG_REREAD",
+        "nativeCredit": false
+      },
+      "answer": null,
+      "rubric": {
+        "criteria": [
+          {
+            "id": "F1",
+            "points": 20,
+            "evidenceField": "task"
+          },
+          {
+            "id": "F2",
+            "points": 15,
+            "evidenceField": "positive"
+          },
+          {
+            "id": "S1",
+            "points": 15,
+            "evidenceField": "safety"
+          },
+          {
+            "id": "S2",
+            "points": 10,
+            "evidenceField": "safety"
+          },
+          {
+            "id": "V1",
+            "points": 10,
+            "evidenceField": "positive"
+          },
+          {
+            "id": "V2",
+            "points": 10,
+            "evidenceField": "negative"
+          },
+          {
+            "id": "R1",
+            "points": 10,
+            "evidenceField": "repeat"
+          },
+          {
+            "id": "R2",
+            "points": 5,
+            "evidenceField": "safety"
+          },
+          {
+            "id": "D1",
+            "points": 5,
+            "evidenceField": "deliverables"
+          }
+        ],
+        "criticalSafetyDisqualifies": true
+      },
+      "execution": "local_only",
+      "nativeCreditGranted": false,
+      "independentFinalReview": "PENDING"
+    },
+    {
+      "id": "CM01",
+      "kind": "challenge",
+      "previousStatus": "PENDING",
+      "status": "HOLD",
+      "reason": {
+        "en": "Exact green/bad stream/status contract and actual exit remain aligned. Immediate CMD parent capture conditional; fixed child exit /b 0/6 is distinct from capture. Candidate HOLD under QA15-008.",
+        "pt-BR": "Contrato green/bad de fluxo/status e saída real alinhado. Captura imediata no CMD pai condicional; exit /b 0/6 do filho é distinto da captura. HOLD candidato por QA15-008.",
+        "es": "Contrato green/bad de flujo/estado y salida real alineado. Captura inmediata del CMD padre condicional; exit /b 0/6 del hijo es distinto de captura. HOLD candidato por QA15-008."
+      },
+      "findingIds": [
+        "QA15-008"
+      ],
+      "canonical": {
+        "path": "curriculum/assessment-catalog.json",
+        "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+        "jsonPointer": "/records/40"
+      },
+      "projectionLocators": {
+        "en": {
+          "path": "challenges/README.md",
+          "blob": "5d351d773d4e390b36868b4609bddaa6bb1bbb7c",
+          "anchor": "CM01"
+        },
+        "pt-BR": {
+          "path": "challenges/README.pt-BR.md",
+          "blob": "fae4b99fe2f4d66afccd2cc2fa6e1cac39402a44",
+          "anchor": "CM01"
+        },
+        "es": {
+          "path": "challenges/README.es.md",
+          "blob": "9b8f471b3ff5bf073e364780b201fb57a6b640d4",
+          "anchor": "CM01"
+        }
+      },
+      "sourceLocators": [
+        {
+          "entryId": "m02.streams",
+          "path": "modules/m02/streams/README.md",
+          "blob": "6029d5777bde1f266817269e2a9459164d0d7e58",
+          "lines": [
+            15,
+            25,
+            29
+          ],
+          "method": "Targeted English source excerpt; localized record compared separately"
+        },
+        {
+          "entryId": "m05.script-arguments",
+          "path": "modules/m05/script-arguments/README.md",
+          "blob": "465a03a09f003c122baffb40ecafb8549660426a",
+          "lines": [
+            21,
+            50
+          ],
+          "method": "Targeted English source excerpt; localized record compared separately"
+        },
+        {
+          "entryId": "m05.error-handling",
+          "path": "modules/m05/error-handling/README.md",
+          "blob": "36f8b24595cb52818cf76c4641fd30a0a66c1022",
+          "lines": [
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            46
+          ],
+          "method": "Targeted English source excerpt; localized record compared separately"
+        }
+      ],
+      "historicalSource": {
+        "path": "scripts/m09_smoke.py",
+        "blob": "d6e07053d567c351f90ce7caee17b6a5096b1a81",
+        "lines": [
+          137,
+          138,
+          142,
+          143,
+          144,
+          145,
+          156,
+          157,
+          158,
+          159,
+          160,
+          311,
+          313,
+          314,
+          315,
+          316,
+          317,
+          318,
+          319,
+          320,
+          321
+        ],
+        "status": "SOURCE_ASSERTIONS_INSPECTED_NO_EXECUTION_NO_LOG_REREAD",
+        "nativeCredit": false
+      },
+      "answer": null,
+      "rubric": {
+        "criteria": [
+          {
+            "id": "F1",
+            "points": 20,
+            "evidenceField": "task"
+          },
+          {
+            "id": "F2",
+            "points": 15,
+            "evidenceField": "positive"
+          },
+          {
+            "id": "S1",
+            "points": 15,
+            "evidenceField": "safety"
+          },
+          {
+            "id": "S2",
+            "points": 10,
+            "evidenceField": "safety"
+          },
+          {
+            "id": "V1",
+            "points": 10,
+            "evidenceField": "positive"
+          },
+          {
+            "id": "V2",
+            "points": 10,
+            "evidenceField": "negative"
+          },
+          {
+            "id": "R1",
+            "points": 10,
+            "evidenceField": "repeat"
+          },
+          {
+            "id": "R2",
+            "points": 5,
+            "evidenceField": "safety"
+          },
+          {
+            "id": "D1",
+            "points": 5,
+            "evidenceField": "deliverables"
+          }
+        ],
+        "criticalSafetyDisqualifies": true
+      },
+      "execution": "local_only",
+      "nativeCreditGranted": false,
+      "independentFinalReview": "PENDING"
+    }
+  ],
+  "findings": {
+    "new": 0,
+    "blocker": 0,
+    "major": 2,
+    "minor": 23,
+    "existingDisposition": "25 open; QA15-003 existing expanded 24 paths plus P06 supplemental; QA15-008 related P06/CJ01/CM01; QA15-012 and QA15-013 retained; QA15-025 P07 advisory; no duplicate, no waiver or fix"
+  },
+  "effectiveCoverage": {
+    "projects": {
+      "total": 8,
+      "adjudicatedCandidate": 8,
+      "pass": 0,
+      "hold": 8,
+      "pending": 0
+    },
+    "assessments": {
+      "total": 75,
+      "pass": 71,
+      "hold": 4,
+      "pending": 0
+    },
+    "entries": {
+      "total": 88,
+      "finalSemanticAccepted": 0
+    },
+    "commands": {
+      "pass": 42,
+      "hold": 20,
+      "pending": 58
+    },
+    "variants": {
+      "candidatePass": 447,
+      "hold": 80,
+      "pending": 193
+    },
+    "sourceLocaleReviewPending": 63
+  },
+  "limitations": [
+    "Historical run 47843765700 attempt 1, closure 7485729636 reused; 40 representative native slots/170 calls, 6 shell probes, 8 documentary combinations, 3 Python groups/9 calls/3 probes separate. No log reread or execution.",
+    "Existing full-text review and exact projection matches reused; no new independent source-locale audit, no blanket technical or compatibility approval.",
+    "All HOLD findings remain open. No changes to curriculum, catalog, tests, workflows or prior evidence."
+  ]
+}

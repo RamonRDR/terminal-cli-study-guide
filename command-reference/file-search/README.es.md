@@ -20,7 +20,7 @@ Lecciones y proyectos relacionados (solo consulta): [Búsqueda de archivos](../.
 
 Busque en árbol demo delimitado el nombre literal note.txt; sin enlaces en la fixture.
 
-Detalles: Solo operandos fijos mostrados en alcance; consulte ayuda para otras opciones.
+Detalles: Limite el fixture a entradas comunes, visibles y no de sistema con miembros exactos conocidos; comodines y reglas de mayúsculas de CMD pueden coincidir con nombres cortos o con otra capitalización, así que compare con la lista conocida.
 
 Fixture: Árbol demo/ pequeño normal con tamaños y fechas conocidos. Solo inspección de enlace usa demo-link precreado, nunca siga destino.
 
@@ -54,7 +54,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `/s /b /a-d demo\note.txt`
   - Dependencias: `builtin` · `shell`
   - Entrada: `fixture-path` · Salida: `text:path`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m01.search-files` · `lookup-only`
 - **windows-powershell-5.1** · `m08.file-search.find-by-name.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Get-ChildItem -LiteralPath demo -Recurse -File | Where-Object Name -CEQ 'note.txt'`
@@ -75,7 +75,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
 
 Seleccione archivos regulares con extensión txt; reglas de mayúsculas varían por shell y sistema.
 
-Detalles: Solo operandos fijos mostrados en alcance; consulte ayuda para otras opciones.
+Detalles: Limite el fixture a entradas comunes, visibles y no de sistema con miembros exactos conocidos; comodines y reglas de mayúsculas de CMD pueden coincidir con nombres cortos o con otra capitalización, así que compare con la lista conocida.
 
 Fixture: Árbol demo/ pequeño normal con tamaños y fechas conocidos. Solo inspección de enlace usa demo-link precreado, nunca siga destino.
 
@@ -109,7 +109,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `/s /b /a-d demo\*.txt`
   - Dependencias: `builtin` · `shell`
   - Entrada: `fixture-path` · Salida: `text:path`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m01.search-files` · `lookup-only`
 - **windows-powershell-5.1** · `m08.file-search.find-by-extension.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Get-ChildItem -LiteralPath demo -Recurse -File -Filter '*.txt'`
@@ -130,7 +130,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
 
 Seleccione archivos regulares en lugar de directorios; fixture ordinaria, enlaces excluidos en preflight.
 
-Detalles: Solo operandos fijos mostrados en alcance; consulte ayuda para otras opciones.
+Detalles: Limite el fixture a entradas comunes, visibles y no de sistema con miembros exactos conocidos; comodines y reglas de mayúsculas de CMD pueden coincidir con nombres cortos o con otra capitalización, así que compare con la lista conocida.
 
 Fixture: Árbol demo/ pequeño normal con tamaños y fechas conocidos. Solo inspección de enlace usa demo-link precreado, nunca siga destino.
 
@@ -164,7 +164,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `/s /b /a-d demo`
   - Dependencias: `builtin` · `shell`
   - Entrada: `fixture-path` · Salida: `text:path`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m01.search-files` · `lookup-only`
 - **windows-powershell-5.1** · `m08.file-search.find-by-type.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Get-ChildItem -LiteralPath demo -File -Recurse`
@@ -185,7 +185,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
 
 Encuentre archivos normales mayores de tres bytes; use bytes en vez de bloques redondeados.
 
-Detalles: Solo operandos fijos mostrados en alcance; consulte ayuda para otras opciones.
+Detalles: Limite el fixture a entradas comunes, visibles y no de sistema con miembros exactos conocidos; comodines y reglas de mayúsculas de CMD pueden coincidir con nombres cortos o con otra capitalización, así que compare con la lista conocida.
 
 Fixture: Árbol demo/ pequeño normal con tamaños y fechas conocidos. Solo inspección de enlace usa demo-link precreado, nunca siga destino.
 
@@ -236,7 +236,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
 
 Encuentre archivos modificados en ventana del último día de la herramienta; importan redondeo y reloj.
 
-Detalles: Solo operandos fijos mostrados en alcance; consulte ayuda para otras opciones.
+Detalles: find -mtime -1 de BSD redondea la antigüedad hacia arriba en periodos completos de 24 horas, así que un archivo reciente puede quedar excluido; GNU y BSD no son equivalentes. Contraste con marcas de tiempo controladas y considere el límite del calendario local.
 
 Fixture: Árbol demo/ pequeño normal con tamaños y fechas conocidos. Solo inspección de enlace usa demo-link precreado, nunca siga destino.
 
@@ -321,7 +321,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `%I in (note.txt) do @echo %~zI`
   - Dependencias: `builtin` · `shell`
   - Entrada: `fixture-path` · Salida: `text:number`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m01.search-files` · `lookup-only`
 - **windows-powershell-5.1** · `m08.file-search.inspect-file-size.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `(Get-Item -LiteralPath note.txt).Length`
@@ -376,7 +376,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `%I in (note.txt) do @echo %~tI`
   - Dependencias: `builtin` · `shell`
   - Entrada: `fixture-path` · Salida: `text`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m01.search-files` · `lookup-only`
 - **windows-powershell-5.1** · `m08.file-search.inspect-timestamps.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `(Get-Item -LiteralPath note.txt).LastWriteTime`

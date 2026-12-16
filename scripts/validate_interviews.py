@@ -13,9 +13,9 @@ from scripts.render_assessments import GUIDES
 SCHEMA = "schemas/interview-catalog.schema.json"
 RENDERER = "scripts/render_interviews.py"
 PINS = {
-    CATALOG: "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+    CATALOG: "8b6bcb64a60b3c94bc5b1f38eb51f5bc2245df2a",
     SCHEMA: "dfbd93140eb8ec5905a2fe0ad3e252bd2e833d8a",
-    RENDERER: "ca7c372c58ef2b67e7f54c0aa268bd36376fecd9",
+    RENDERER: "0061bc44d8c510417cd3d3d07a808b72f910af6f",
 }
 IDS = tuple(f"T{level}{number:02}" for level in "JMS" for number in range(1, 9))
 SUFFIXES = ("", ".pt-BR", ".es")

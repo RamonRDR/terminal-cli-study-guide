@@ -20,7 +20,7 @@ Lecciones y proyectos relacionados (solo consulta): [Inspección de procesos](..
 
 Consulte procesos locales en solo lectura; oculte nombres e IDs del host en vez de publicarlos.
 
-Detalles: Solo operandos fijos mostrados en alcance; consulte ayuda para otras opciones.
+Detalles: Un listado general muestra otros procesos visibles; es solo referencia. La práctica real inspecciona solo su propio shell de práctica o un hijo finito propio, como en M04; nunca publique metadatos reales ni termine procesos desde esta lista.
 
 Fixture: Worker propio breve e identidad retenida por harness; demo.sh/demo.zsh/demo.cmd/demo.ps1 emiten marcador fijo y terminan.
 
@@ -54,7 +54,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `(none)`
   - Dependencias: `tasklist.exe` · `tool`
   - Entrada: `owned-process/job` · Salida: `text`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m04.processes` · `lookup-only`
 - **windows-powershell-5.1** · `m08.process-job-control.list-processes.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Get-Process | Select-Object Id,ProcessName`
@@ -109,7 +109,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `/FI "PID eq %CHILD_PID%"`
   - Dependencias: `tasklist.exe` · `tool`
   - Entrada: `owned-process/job` · Salida: `text`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m04.processes` · `lookup-only`
 - **windows-powershell-5.1** · `m08.process-job-control.inspect-process.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Get-Process -Id $childId`
@@ -164,7 +164,7 @@ Seguridad: Use worker fijo ficticio revisado, retenga identidad/handle, limite t
   - Operandos fijos: `/d /c demo.cmd`
   - Dependencias: `cmd.exe` · `tool`
   - Entrada: `owned-process/job` · Salida: `text`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m04.processes` · `lookup-only`
 - **windows-powershell-5.1** · `m08.process-job-control.start-child.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `powershell.exe -NoProfile -File .\demo.ps1`
@@ -342,7 +342,7 @@ Detalles: Solo operandos fijos mostrados en alcance; consulte ayuda para otras o
 
 Fixture: Worker propio breve e identidad retenida por harness; demo.sh/demo.zsh/demo.cmd/demo.ps1 emiten marcador fijo y terminan.
 
-Efecto: Leer u observar solamente; la salida local puede ser sensible.
+Efecto: Lee y consume la salida en caché del job; use -Keep para conservarla. La salida puede ser sensible.
 
 Seguridad: Use fixture desechable o inspección local de solo lectura; oculte datos del host. Compruebe herramienta, versión y salida.
 
