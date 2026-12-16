@@ -1,6 +1,6 @@
 {
   "sprint": "16B",
-  "state": "CANDIDATE_PENDING_MAINTAINER_VISUAL_ACCEPTANCE",
+  "state": "ACCEPTED_BY_MAINTAINER",
   "generator": {
     "path": "scripts/visual_identity/generate_assets.py",
     "sha256": "8b1f8e44727108cf095d65e14230dc58461097c689b6744e6567a4e00bcbf3c3",
@@ -267,5 +267,12 @@
       "source": "RamonRDR/git-study-guide@c0b8b35e285cf9632868810500aec625f2501478:docs/assets/learning-hub/study-python-pt-br.svg",
       "sourceSha256": "137aeeedaea83de038f4ba4c304bd9035edee9aa37410c4b4de828d4e3d74c6a"
     }
-  ]
+  ],
+  "acceptance": {
+    "date": "2026-12-16",
+    "channel": "maintainer conversation (in chat)",
+    "scope": "final export sheet of the 22 own exports and 12 shared copies at commit d7cfb083b69961f8699b3ec1fc967f4169c291a0, including the Git V1 light tokens #007D80/#06111F, the card subtitle and #17C964 card metrics",
+    "criterion": "AC-16.15",
+    "pending": "Brand Book acceptance of the new token #0E7A3C before 16D; private archive of masters and review sheet by the maintainer (AC-16.16)"
+  }
 }
