@@ -18,8 +18,8 @@
 - 13 · Simulacros: cerrada
 - 14 · Fundación Learning Hub: cerrada
 - 15 · QA curricular final: cerrada
-- 16 · Identidad visual: candidata 16C en Draft PR (exports 16B aceptados)
-- 17 · README y presentación: planificada
+- 16 · Identidad visual: cerrada
+- 17 · README y presentación: candidata
 - 18 · Publicación final v1.0.0: planificada
 
 Integración tras la publicación requiere aprobación separada.
@@ -157,3 +157,7 @@ Sprint 15 CERRADA 24/24. Main `c2a9fd836f039998d2fcf50516a7ca3b32730a21` · tree
 ## Sprint 16B / 16C
 
 16B: 22 exports deterministas y 12 copias compartidas byte por byte; lámina final aceptada por el mantenedor el 16/12/2026. El símbolo claro usa los tokens existentes de la marca madre `#007D80` y `#06111F` (precedente Git V1); `#0E7A3C` es el único token nuevo, pendiente de aceptación en el Brand Book. Logotipo 1000 × 300 sigue la submarca Git. 16C: validador de assets solo con biblioteca estándar y pruebas discriminantes; Draft PR. 16D y 16E requieren aprobación separada. [Procedencia de los assets](specs/visual-identity/asset-provenance.json).
+
+## Cierre de Sprint 16 / Sprint 17
+
+Sprint 16 integrada como main `5e88de9f` (PR #17), cerrada 24/24 después de que el job macOS posmerge se ejecutara en el intento 5 del run 49830778163 (intentos 1–4 sin runner alojado). La Sprint 17 alinea los tres README con la presentación Learning Hub. [Sprint 17](specs/repository-presentation/README.es.md).
