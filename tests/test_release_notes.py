@@ -32,6 +32,10 @@ def facts():
         "unavailable": status["unavailable"], "records": len(assessments["records"]) + interviews + mocks,
         "quizzes": kinds["quiz"], "challenges": kinds["challenge"], "questions": interviews, "mocks": mocks,
         "projects": types["project"], "assessment_entries": types["assessment"],
+        "locales": len(manifest["locales"]),
+        "powershell_major": int(commands["environments"][-1].rsplit("-", 1)[1]),
+        "findings": len(json.loads((ROOT / "docs/specs/final-curriculum-qa/qa-15c-implementation.json")
+                                   .read_text(encoding="utf-8"))["findings"]),
     }
 
 
@@ -43,15 +47,15 @@ def stated(text):
 class ReleaseNotesTests(unittest.TestCase):
     def test_counts_match_catalogs(self):
         f = facts()
-        expected = [f["modules"], f["entries"], f["lessons"], f["categories"], f["localized"],
-                    f["intents"], f["environments"], f["variants"], f["native"], f["documentary"],
-                    f["unverified"], f["unavailable"], f["records"], f["quizzes"], f["challenges"],
-                    f["questions"]]
-        self.assertEqual((f["projects"], f["assessment_entries"], f["mocks"]), (8, 8, 3))
+        # Every number in the Highlights section, in order, recomputed from canonical sources.
+        expected = [f["modules"], f["entries"], f["lessons"], f["categories"], f["projects"],
+                    f["assessment_entries"], f["locales"], f["localized"], f["intents"], f["environments"],
+                    f["powershell_major"], f["variants"], f["native"], f["documentary"], f["unverified"],
+                    f["unavailable"], f["records"], f["quizzes"], f["challenges"], f["questions"], f["mocks"],
+                    f["projects"], 15, f["findings"], 16, 17]
         for rel in NOTES:
             with self.subTest(notes=rel):
-                numbers = stated((ROOT / rel).read_text(encoding="utf-8"))
-                self.assertEqual([n for n in numbers if n in set(expected)][:len(expected)], expected)
+                self.assertEqual(stated((ROOT / rel).read_text(encoding="utf-8")), expected)
 
     def test_locales_share_structure(self):
         shapes = set()
@@ -70,9 +74,13 @@ class ReleaseNotesTests(unittest.TestCase):
                 self.assertIn(f"]({note})", text)
 
     def test_count_check_is_discriminating(self):
-        text = (ROOT / NOTES[0]).read_text(encoding="utf-8").replace("720 variants", "721 variants")
-        f = facts()
-        self.assertNotIn(f["variants"], stated(text))
+        text = (ROOT / NOTES[0]).read_text(encoding="utf-8")
+        baseline = stated(text)
+        for old, new in (("720 variants", "721 variants"), ("8 practical projects", "9 practical projects"),
+                         ("8 assessment entries", "9 assessment entries"), ("3 mock interviews", "4 mock interviews")):
+            with self.subTest(change=new):
+                self.assertIn(old, text)
+                self.assertNotEqual(stated(text.replace(old, new, 1)), baseline)
 
 
 if __name__ == "__main__":
