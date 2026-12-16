@@ -1,0 +1,643 @@
+{
+  "schema": "qa15b-scope-execution-v1",
+  "notCanonical": true,
+  "protocol": "PE-01 v1.0",
+  "date": "2026-12-15",
+  "sourceRevision": "8d7e537d56c15df4fe8031f591cdd810d328b354",
+  "sourceTree": "10860dae096b68904f4b059840c6ba85038cb429",
+  "baseline": "5efb1615bc86330c8740594371e025d20c4ded6d",
+  "baselineTree": "2fe58829b13568bf1771e3ca72e6ddbe78633203",
+  "priorLedger": {
+    "path": "docs/specs/final-curriculum-qa/qa-checkpoint-15e.json",
+    "blob": "e74853d9fe0673a24095b77379a887273e3611a1"
+  },
+  "application": "Cumulative evidence only; preserve all prior artifacts. Not a separate authorization gate.",
+  "gate": "HOLD",
+  "coverage": {
+    "entryStatus": {
+      "PASS": 47,
+      "HOLD": 41,
+      "PENDING": 0
+    },
+    "localeStatus": {
+      "PASS": 141,
+      "HOLD": 123,
+      "PENDING": 0
+    },
+    "historicalFullTextFiles": 201,
+    "historicalProjectionComparedFiles": 63,
+    "newProjectionPageSemanticReads": 3,
+    "projectionPageSemanticReadsRemaining": 60,
+    "nominalCurriculumPathBlobModeBaselineMatches": 264,
+    "nominalModuleEdges": 11,
+    "nominalEntryEdges": 87,
+    "localizedLinksChecked": 2184,
+    "missingLocalTargets": 0,
+    "anchorsInSelectedPages": 0,
+    "findingsIndexed": 31,
+    "findingsFullyConsolidated": 0,
+    "commands": {
+      "HOLD": 37,
+      "PASS": 83
+    },
+    "variants": {
+      "PASS": 595,
+      "HOLD": 125
+    },
+    "sources": {
+      "documentary": 643,
+      "unverified": 51,
+      "unavailable": 2,
+      "native-verified": 24
+    },
+    "assessments": {
+      "PASS": 71,
+      "HOLD": 4
+    },
+    "projects": {
+      "HOLD": 8
+    },
+    "moduleEntryStatus": {
+      "M00": {
+        "PASS": 7,
+        "HOLD": 1,
+        "PENDING": 0
+      },
+      "M01": {
+        "PASS": 8,
+        "HOLD": 0,
+        "PENDING": 0
+      },
+      "M02": {
+        "PASS": 6,
+        "HOLD": 1,
+        "PENDING": 0
+      },
+      "M03": {
+        "PASS": 5,
+        "HOLD": 2,
+        "PENDING": 0
+      },
+      "M04": {
+        "PASS": 0,
+        "HOLD": 9,
+        "PENDING": 0
+      },
+      "M05": {
+        "PASS": 10,
+        "HOLD": 0,
+        "PENDING": 0
+      },
+      "M06": {
+        "PASS": 5,
+        "HOLD": 4,
+        "PENDING": 0
+      },
+      "M07": {
+        "PASS": 0,
+        "HOLD": 8,
+        "PENDING": 0
+      },
+      "M08": {
+        "PASS": 4,
+        "HOLD": 10,
+        "PENDING": 0
+      },
+      "M09": {
+        "PASS": 2,
+        "HOLD": 6,
+        "PENDING": 0
+      }
+    },
+    "newIndependentProjectionFullReads": 63,
+    "projectionDistinctProseReviewed": 42,
+    "projectionTargetedSectionReads": 6,
+    "projectionIndependentFullReadsStillPending": 0,
+    "findingsNormalizedOriginal": 30,
+    "previousProjectionCountClarification": "The 3 prior quiz-junior pages are historically FULL_TEXT_READ, not FULL_PROJECTION_COMPARED. The 63 historical projection flags consist of 42 M08 + 21 M09; prior 60 residual count is retained as historical but not used to overstate independent full reads.",
+    "newCandidateLessonPass": 34,
+    "residualProjectionPagesRetrieved": 48,
+    "residualProjectionIndependentFullReadsCompleted": 10,
+    "findingsCandidateScopesIndexed": 31,
+    "sourceLocaleCrosswalkIntents": 120,
+    "sourceLocaleCrosswalkVariants": 720,
+    "sourceLocaleCrosswalkAssessments": 75,
+    "sourceLocaleCrosswalkMockRounds": 9,
+    "residualProjectionIndexedFullContentReviewed": 11,
+    "residualProjectionFullContentReviewed": 21,
+    "residualProjectionFullContentNotYetReviewed": 27,
+    "previouslyCreditedRawPageRereads": 12,
+    "newCandidateEntryPass": 1,
+    "newCandidateEntryHold": 1,
+    "strictIndependentFullReadFiles": 264,
+    "strictIndependentFullReadTrios": 88,
+    "newStrictIndependentReads": 38
+  },
+  "rawFullReads": [
+    {
+      "entryId": "m08.command-discovery",
+      "locale": "en",
+      "path": "command-reference/command-discovery/README.md",
+      "blob": "cf9e7d90bfa4512945c3262740e23c751b521acd",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "Discovery is not identity verification; builtins, aliases, functions, executables and CommandInfo are distinct; optional help and CMD macro scope remain bounded. QA15-014/026 retained.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.command-discovery",
+      "locale": "pt-BR",
+      "path": "command-reference/command-discovery/README.pt-BR.md",
+      "blob": "9765691d9e13179461bbc4daab843afc45563e3d",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "Discovery is not identity verification; builtins, aliases, functions, executables and CommandInfo are distinct; optional help and CMD macro scope remain bounded. QA15-014/026 retained.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.command-discovery",
+      "locale": "es",
+      "path": "command-reference/command-discovery/README.es.md",
+      "blob": "fa4cbadcf9a4e9f8789a28ef68edbcdc062e8403",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "Discovery is not identity verification; builtins, aliases, functions, executables and CommandInfo are distinct; optional help and CMD macro scope remain bounded. QA15-014/026 retained.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.filesystem-navigation",
+      "locale": "en",
+      "path": "command-reference/filesystem-navigation/README.md",
+      "blob": "76c6ebcf0d96e06d692323e4ca903572200c485f",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": true,
+      "strictRawFullRead": true,
+      "semanticReview": "Logical/physical paths and provider locations differ; inspect hidden membership, metadata and link boundaries; lexical resolution alone is not containment; stack changes are session-local. Preserve existing dispositions.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.filesystem-navigation",
+      "locale": "pt-BR",
+      "path": "command-reference/filesystem-navigation/README.pt-BR.md",
+      "blob": "90359794c9a640c2aa351e70a2cfee1b082bdb33",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": true,
+      "strictRawFullRead": true,
+      "semanticReview": "Logical/physical paths and provider locations differ; inspect hidden membership, metadata and link boundaries; lexical resolution alone is not containment; stack changes are session-local. Preserve existing dispositions.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.filesystem-navigation",
+      "locale": "es",
+      "path": "command-reference/filesystem-navigation/README.es.md",
+      "blob": "4f4e5dd41fd6ca031a76bceee4415ab941ea14c5",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": true,
+      "strictRawFullRead": true,
+      "semanticReview": "Logical/physical paths and provider locations differ; inspect hidden membership, metadata and link boundaries; lexical resolution alone is not containment; stack changes are session-local. Preserve existing dispositions.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.file-management",
+      "locale": "en",
+      "path": "command-reference/file-management/README.md",
+      "blob": "db47a44c7e2c0be944a5d81c38c7e66b8a68e956",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "Owned literal disposable targets only; copy membership and ordinary entry limits, append encoding and record termination; no unsafe recursive cleanup. QA15-016/017 retained.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.file-management",
+      "locale": "pt-BR",
+      "path": "command-reference/file-management/README.pt-BR.md",
+      "blob": "0b2f8064a20bf12260703d5f26b9b864e2736b69",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "Owned literal disposable targets only; copy membership and ordinary entry limits, append encoding and record termination; no unsafe recursive cleanup. QA15-016/017 retained.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.file-management",
+      "locale": "es",
+      "path": "command-reference/file-management/README.es.md",
+      "blob": "9ea65e7bcb22a75101d78bd8d7aa0778f29a9395",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "Owned literal disposable targets only; copy membership and ordinary entry limits, append encoding and record termination; no unsafe recursive cleanup. QA15-016/017 retained.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.file-search",
+      "locale": "en",
+      "path": "command-reference/file-search/README.md",
+      "blob": "86f14ed643021ae52b9028b810cc54aba1463c10",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "Search membership differs by visibility, provider, wildcard and case; BSD time predicate and Windows membership boundaries require clarification. QA15-018/027 retained.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.file-search",
+      "locale": "pt-BR",
+      "path": "command-reference/file-search/README.pt-BR.md",
+      "blob": "d6f8240e72c6cc609f88be216f1d06238b4ef47d",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "Search membership differs by visibility, provider, wildcard and case; BSD time predicate and Windows membership boundaries require clarification. QA15-018/027 retained.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.file-search",
+      "locale": "es",
+      "path": "command-reference/file-search/README.es.md",
+      "blob": "faae021a34fadae734b77aa46f4282e44f893006",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "Search membership differs by visibility, provider, wildcard and case; BSD time predicate and Windows membership boundaries require clarification. QA15-018/027 retained.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.text-processing",
+      "locale": "en",
+      "path": "command-reference/text-processing/README.md",
+      "blob": "427a7a976521179a2379b08b03cdea0d7752bb69",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": true,
+      "strictRawFullRead": true,
+      "semanticReview": "Fixed ASCII text and typed objects are distinct; exact/pattern matching, no match versus failure, record versus byte count, locale sort and adjacent uniqueness; fixed delimited fixture is not a general parser.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.text-processing",
+      "locale": "pt-BR",
+      "path": "command-reference/text-processing/README.pt-BR.md",
+      "blob": "f8c16078eb6bf2cfdfa51e1601c27ecdd891dba4",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": true,
+      "strictRawFullRead": true,
+      "semanticReview": "Fixed ASCII text and typed objects are distinct; exact/pattern matching, no match versus failure, record versus byte count, locale sort and adjacent uniqueness; fixed delimited fixture is not a general parser.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.text-processing",
+      "locale": "es",
+      "path": "command-reference/text-processing/README.es.md",
+      "blob": "23bf622f91b71aaeeb42754d495320789d3a4b4e",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": true,
+      "strictRawFullRead": true,
+      "semanticReview": "Fixed ASCII text and typed objects are distinct; exact/pattern matching, no match versus failure, record versus byte count, locale sort and adjacent uniqueness; fixed delimited fixture is not a general parser.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.streams-pipelines",
+      "locale": "pt-BR",
+      "path": "command-reference/streams-pipelines/README.pt-BR.md",
+      "blob": "4ed5bd75165eadb29a403d965e2c6f8aee0151d9",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": true,
+      "strictRawFullRead": true,
+      "semanticReview": "Standard streams and PowerShell typed objects/error records are distinct; exact owned redirection target, compatible append encoding, output ordering and fixed fixture scope; no implicit unverified stdin credit.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.streams-pipelines",
+      "locale": "es",
+      "path": "command-reference/streams-pipelines/README.es.md",
+      "blob": "04fd880ddfe14c264d9e5864c5b33d7a764d49d7",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": true,
+      "strictRawFullRead": true,
+      "semanticReview": "Standard streams and PowerShell typed objects/error records are distinct; exact owned redirection target, compatible append encoding, output ordering and fixed fixture scope; no implicit unverified stdin credit.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.environment-config",
+      "locale": "en",
+      "path": "command-reference/environment-config/README.md",
+      "blob": "0a0e8df7afd91abf5223fcafff411798193b0bb5",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "Fictional scoped values only; prefix queries and inherited PATH/empty entries, session scope, profiles and console macros remain distinct. QA15-010/014/019/028 retained.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.environment-config",
+      "locale": "pt-BR",
+      "path": "command-reference/environment-config/README.pt-BR.md",
+      "blob": "0e8dfc8f0d2747155b251537dd8e922479ce5154",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "Fictional scoped values only; prefix queries and inherited PATH/empty entries, session scope, profiles and console macros remain distinct. QA15-010/014/019/028 retained.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.environment-config",
+      "locale": "es",
+      "path": "command-reference/environment-config/README.es.md",
+      "blob": "1feccd66843f5c4ae054861e3ee0101103742d67",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "Fictional scoped values only; prefix queries and inherited PATH/empty entries, session scope, profiles and console macros remain distinct. QA15-010/014/019/028 retained.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.process-job-control",
+      "locale": "en",
+      "path": "command-reference/process-job-control/README.md",
+      "blob": "82037ad0df06f00d03c36c6ac84ef8efa003394c",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "Owned process identity, jobs versus processes, bounded wait, actual exit versus marker, PS5.1 illustration only, Receive-Job cache consumption. QA15-001/004/020/021 retained.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.process-job-control",
+      "locale": "pt-BR",
+      "path": "command-reference/process-job-control/README.pt-BR.md",
+      "blob": "f43a4baee73d2e7caddcf61ee021c453dd9e2cc1",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "Owned process identity, jobs versus processes, bounded wait, actual exit versus marker, PS5.1 illustration only, Receive-Job cache consumption. QA15-001/004/020/021 retained.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.process-job-control",
+      "locale": "es",
+      "path": "command-reference/process-job-control/README.es.md",
+      "blob": "63fa6909b63a048ab99ea1466c0cd571964970cb",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "Owned process identity, jobs versus processes, bounded wait, actual exit versus marker, PS5.1 illustration only, Receive-Job cache consumption. QA15-001/004/020/021 retained.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.permissions-identity",
+      "locale": "en",
+      "path": "command-reference/permissions-identity/README.md",
+      "blob": "246417bc14651030e6a4adff036c6fe0de411706",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": true,
+      "strictRawFullRead": true,
+      "semanticReview": "Mode bits, ACL, effective identity and token/group membership differ; owner is not effective permission. Optional read-only probes and fixture limits; no permission mutation.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.permissions-identity",
+      "locale": "pt-BR",
+      "path": "command-reference/permissions-identity/README.pt-BR.md",
+      "blob": "0702d0c7e4329773d8b3ac347ed3361af44cc637",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": true,
+      "strictRawFullRead": true,
+      "semanticReview": "Mode bits, ACL, effective identity and token/group membership differ; owner is not effective permission. Optional read-only probes and fixture limits; no permission mutation.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.permissions-identity",
+      "locale": "es",
+      "path": "command-reference/permissions-identity/README.es.md",
+      "blob": "1cf53a6e901a96716428cb26ccfbe7fcbc848582",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": true,
+      "strictRawFullRead": true,
+      "semanticReview": "Mode bits, ACL, effective identity and token/group membership differ; owner is not effective permission. Optional read-only probes and fixture limits; no permission mutation.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.system-resources",
+      "locale": "en",
+      "path": "command-reference/system-resources/README.md",
+      "blob": "d6a618939ebc4e5d4c641f08d431a5e89cab26cf",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "Kernel, OS build and legacy runtime reports are not interchangeable; inherited CMD architecture and processor-count caveats, memory and disk units, uptime versus boot time. QA15-028/029 retained.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.system-resources",
+      "locale": "pt-BR",
+      "path": "command-reference/system-resources/README.pt-BR.md",
+      "blob": "177394e2cec5e9f6817ae138e8dc2fa20be080c9",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "Kernel, OS build and legacy runtime reports are not interchangeable; inherited CMD architecture and processor-count caveats, memory and disk units, uptime versus boot time. QA15-028/029 retained.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.system-resources",
+      "locale": "es",
+      "path": "command-reference/system-resources/README.es.md",
+      "blob": "5dad574f03c65ccdef9a75912335979bee95ef1d",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "Kernel, OS build and legacy runtime reports are not interchangeable; inherited CMD architecture and processor-count caveats, memory and disk units, uptime versus boot time. QA15-028/029 retained.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.scripting-control",
+      "locale": "en",
+      "path": "command-reference/scripting-control/README.md",
+      "blob": "73f565ec590d92ad804ec184d497a4a4da42bad8",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "Fixed interpreter and arguments, native exit versus cmdlet success, explicit branches, loop variable mutation and dry-run versus actual effect. FAILED marker alone is not preserved status. QA15-008/009/023/030 retained.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.scripting-control",
+      "locale": "pt-BR",
+      "path": "command-reference/scripting-control/README.pt-BR.md",
+      "blob": "a27f1c8396ded1c60337ef7e6ae19149e77f9d7f",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "Fixed interpreter and arguments, native exit versus cmdlet success, explicit branches, loop variable mutation and dry-run versus actual effect. FAILED marker alone is not preserved status. QA15-008/009/023/030 retained.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.scripting-control",
+      "locale": "es",
+      "path": "command-reference/scripting-control/README.es.md",
+      "blob": "704af66e5944f53d501a488d350e1f9c3021f2d6",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "Fixed interpreter and arguments, native exit versus cmdlet success, explicit branches, loop variable mutation and dry-run versus actual effect. FAILED marker alone is not preserved status. QA15-008/009/023/030 retained.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.developer-workflows",
+      "locale": "en",
+      "path": "command-reference/developer-workflows/README.md",
+      "blob": "65df524fc2c5a661107d43c653cadec9aafca2dd",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "Resolve candidate tools before use; optional tooling, shell-only path, Git index refresh and pager, JSON types versus quoted CSV, OS ver versus interpreter version. QA15-011/024/025/026 retained.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.developer-workflows",
+      "locale": "pt-BR",
+      "path": "command-reference/developer-workflows/README.pt-BR.md",
+      "blob": "e9b6c81716bb7f138bf3eb864cce20b3e1152abe",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "Resolve candidate tools before use; optional tooling, shell-only path, Git index refresh and pager, JSON types versus quoted CSV, OS ver versus interpreter version. QA15-011/024/025/026 retained.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m08.developer-workflows",
+      "locale": "es",
+      "path": "command-reference/developer-workflows/README.es.md",
+      "blob": "05804ce4756ac02b010055cd221717f0534a2aa9",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "Resolve candidate tools before use; optional tooling, shell-only path, Git index refresh and pager, JSON types versus quoted CSV, OS ver versus interpreter version. QA15-011/024/025/026 retained.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m09.challenges",
+      "locale": "en",
+      "path": "challenges/README.md",
+      "blob": "5d351d773d4e390b36868b4609bddaa6bb1bbb7c",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "All 12 localized manual challenges reviewed; three native-planned records remain unverified, nine paper-only. 100-point human rubric and critical safety veto. CJ01 literal file/guard, CJ02 containment, CJ03 exact versus substring, CJ04 allowlist, CM01 separate streams/exit, CM02 candidate identity, CM03 JSON/CSV typing, CM04 overlap/failure, CS01 digest comparison, CS02 owned lifecycle, CS03 fail-closed publish, CS04 local-versus-external claim. QA15-008 retained; CS01 localized generated archive reference label adds evidence to QA15-015. PT CM02 order wording to be checked against canonical fixture; no new finding adjudicated.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m09.challenges",
+      "locale": "pt-BR",
+      "path": "challenges/README.pt-BR.md",
+      "blob": "fae4b99fe2f4d66afccd2cc2fa6e1cac39402a44",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "All 12 localized manual challenges reviewed; three native-planned records remain unverified, nine paper-only. 100-point human rubric and critical safety veto. CJ01 literal file/guard, CJ02 containment, CJ03 exact versus substring, CJ04 allowlist, CM01 separate streams/exit, CM02 candidate identity, CM03 JSON/CSV typing, CM04 overlap/failure, CS01 digest comparison, CS02 owned lifecycle, CS03 fail-closed publish, CS04 local-versus-external claim. QA15-008 retained; CS01 localized generated archive reference label adds evidence to QA15-015. PT CM02 order wording to be checked against canonical fixture; no new finding adjudicated.",
+      "newNativeCredit": 0
+    },
+    {
+      "entryId": "m09.challenges",
+      "locale": "es",
+      "path": "challenges/README.es.md",
+      "blob": "9b8f471b3ff5bf073e364780b201fb57a6b640d4",
+      "mode": "100644",
+      "method": "Independent raw full-content semantic reading in this execution; contiguous ranges recovered where tool output truncated",
+      "priorIndexed": false,
+      "strictRawFullRead": true,
+      "semanticReview": "All 12 localized manual challenges reviewed; three native-planned records remain unverified, nine paper-only. 100-point human rubric and critical safety veto. CJ01 literal file/guard, CJ02 containment, CJ03 exact versus substring, CJ04 allowlist, CM01 separate streams/exit, CM02 candidate identity, CM03 JSON/CSV typing, CM04 overlap/failure, CS01 digest comparison, CS02 owned lifecycle, CS03 fail-closed publish, CS04 local-versus-external claim. QA15-008 retained; CS01 localized generated archive reference label adds evidence to QA15-015. PT CM02 order wording to be checked against canonical fixture; no new finding adjudicated.",
+      "newNativeCredit": 0
+    }
+  ],
+  "findings": {
+    "preserved": 31,
+    "major": 2,
+    "minor": 29,
+    "blocker": 0,
+    "scopeEvidence": [
+      {
+        "id": "QA15-015",
+        "record": "CS01",
+        "locale": "pt-BR",
+        "path": "challenges/README.pt-BR.md",
+        "blob": "fae4b99fe2f4d66afccd2cc2fa6e1cac39402a44",
+        "line": 327,
+        "observed": "Arquivos compactados e integridade",
+        "disposition": "Additional derived label; correct canonical manifest title only after authorization; no direct projection edit"
+      },
+      {
+        "id": "QA15-015",
+        "record": "CS01",
+        "locale": "es",
+        "path": "challenges/README.es.md",
+        "blob": "9b8f471b3ff5bf073e364780b201fb57a6b640d4",
+        "line": 327,
+        "observed": "Archivos comprimidos e integridad",
+        "disposition": "Additional derived label; correct canonical manifest title only after authorization; no direct projection edit"
+      }
+    ],
+    "unadjudicatedObservation": {
+      "record": "CM02",
+      "path": "challenges/README.pt-BR.md",
+      "line": 217,
+      "observed": "A depois B",
+      "next": "Compare canonical locale and EN/ES ordering; disambiguate whether new finding required."
+    }
+  },
+  "prerequisites": {
+    "nominalEntryEdges": 87,
+    "nominalModuleEdges": 11,
+    "reviewedAtObjectiveLevel": "All entry objectives and declared edges inspected; progression from foundations to filesystem, streams, environment, processes, scripting, tooling, projects and assessments is coherent at objective level. Actual prerequisite prose and per-claim semantic reconciliation not fully closed; retain HOLD."
+  },
+  "limitations": [
+    "Raw read dimension is complete; no claim of completed global source-locale per-claim reconciliation, full semantic prerequisite/anchor verification or final findings consolidation.",
+    "Bulk mechanical navigation audit exceeded code execution per-call tool limit at 264 and 30-page attempts; no results credited from those attempts. Use smaller batches or existing pinned evidence.",
+    "No new native credit; no tests, project validator, CI, PR, merge, repin, release, curriculum edits, or later sprint."
+  ],
+  "next": [
+    "Complete residual claim-level source-locale review, semantic prerequisite/anchor verification, and finding scopes with exact canonical locators and downstream evidence.",
+    "Consolidate trilingual final reports and evaluate Gate B without conflating completed reading with acceptance."
+  ]
+}

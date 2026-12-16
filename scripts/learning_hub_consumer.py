@@ -24,10 +24,12 @@ from urllib.parse import unquote, urlsplit
 
 from scripts import validate as bootstrap
 from scripts import validate_curriculum as curriculum
-from scripts import validate_catalog as commands
-from scripts import validate_assessments as assessments
-from scripts import validate_interviews as interviews
-from scripts import validate_mocks as mocks
+# The pinned reference snapshot is judged by frozen tooling, not by the
+# current validators, so later curriculum corrections cannot change it.
+from scripts.reference_tooling import validate_catalog as commands
+from scripts.reference_tooling import validate_assessments as assessments
+from scripts.reference_tooling import validate_interviews as interviews
+from scripts.reference_tooling import validate_mocks as mocks
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCK_SCHEMA = "schemas/revision-lock.schema.json"

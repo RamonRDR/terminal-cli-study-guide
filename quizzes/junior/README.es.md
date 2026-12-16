@@ -172,7 +172,7 @@ D verifica el intérprete; `$PSVersionTable.PSVersion` indica versión. A es vis
 
 **QJ03 · Respuesta:** A.
 
-A identifica ejecutable, opción de listado largo y ruta. B convierte ruta en comando; C convierte opción en comando; D ignora roles de argumentos.
+A identifica nombre del comando, opción de listado largo y operando de ruta; si ls se resuelve a ejecutable, alias o función depende del shell. B convierte ruta en comando; C convierte opción en comando; D ignora roles de argumentos.
 
 **QJ04 · Respuesta:** C.
 

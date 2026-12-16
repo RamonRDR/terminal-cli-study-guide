@@ -4,7 +4,7 @@
 
 Study. Understand. Practice.
 
-Free independent guide from Ramon Rodriguez Learning Hub. Foundation closed; M00, M01, M02, M03 and M04 lessons available in this repository, remaining modules, projects, reference and assessments planned. v1.0.0 remains a target, not a release. No mandatory Python, Git or paid services.
+Free independent guide from Ramon Rodriguez Learning Hub. All ten modules (M00–M09) are published in this repository: lessons, practical projects, command reference and assessments. Final curriculum QA is in progress; v1.0.0 remains a target, not a release. No mandatory Python, Git or paid services.
 
 [Start M00: Terminal, shell and CLI](modules/m00/terminal-concepts/README.md)
 
@@ -15,6 +15,16 @@ Free independent guide from Ramon Rodriguez Learning Hub. Foundation closed; M00
 [Start M03: Environment variables](modules/m03/environment/README.md)
 
 [Start M04: Process inspection](modules/m04/processes/README.md)
+
+[Start M05: Script structure](modules/m05/script-basics/README.md)
+
+[Start M06: Developer tool discovery](modules/m06/tool-discovery/README.md)
+
+[Start M07: Workspace Builder](projects/workspace-builder/README.md)
+
+[Start M08: Help and command discovery](command-reference/command-discovery/README.md)
+
+[Start M09: Junior quizzes](quizzes/junior/README.md) · [Practical challenges](challenges/README.md) · [Technical questions](interviews/questions/README.md) · [Junior mock interview](interviews/mocks/junior/README.md)
 
 [Roadmap](docs/roadmap.md) · [Specification](docs/specs/project-foundation/specification.md) · [ADR](docs/adr/README.md)
 

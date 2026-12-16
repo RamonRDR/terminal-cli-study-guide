@@ -54,7 +54,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `(none)`
   - Dependencies: `whoami.exe` · `tool`
   - Input: `local-identity/fixture` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m04.permissions` · `lookup-only`
 - **windows-powershell-5.1** · `m08.permissions-identity.current-user.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `whoami.exe`
@@ -109,7 +109,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `/user`
   - Dependencies: `whoami.exe` · `tool`
   - Input: `local-identity/fixture` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m04.permissions` · `lookup-only`
 - **windows-powershell-5.1** · `m08.permissions-identity.user-id.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `whoami.exe /user`
@@ -164,7 +164,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `/groups`
   - Dependencies: `whoami.exe` · `tool`
   - Input: `local-identity/fixture` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m04.permissions` · `lookup-only`
 - **windows-powershell-5.1** · `m08.permissions-identity.group-memberships.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `whoami.exe /groups`
@@ -219,7 +219,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `/all`
   - Dependencies: `whoami.exe` · `tool`
   - Input: `local-identity/fixture` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m04.permissions` · `lookup-only`
 - **windows-powershell-5.1** · `m08.permissions-identity.effective-identity.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `whoami.exe /all`
@@ -274,7 +274,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `note.txt`
   - Dependencies: `attrib.exe` · `tool`
   - Input: `local-identity/fixture` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m04.permissions` · `lookup-only`
 - **windows-powershell-5.1** · `m08.permissions-identity.inspect-mode.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `(Get-Item -LiteralPath note.txt).Attributes`
@@ -329,7 +329,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `/q note.txt`
   - Dependencies: `builtin` · `shell`
   - Input: `local-identity/fixture` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m04.permissions` · `lookup-only`
 - **windows-powershell-5.1** · `m08.permissions-identity.inspect-owner.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `(Get-Acl -LiteralPath note.txt).Owner`
@@ -384,7 +384,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `note.txt`
   - Dependencies: `icacls.exe` · `tool`
   - Input: `local-identity/fixture` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m04.permissions` · `lookup-only`
 - **windows-powershell-5.1** · `m08.permissions-identity.inspect-acl.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Get-Acl -LiteralPath note.txt`
@@ -439,7 +439,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `note.txt`
   - Dependencies: `icacls.exe` · `tool`
   - Input: `local-identity/fixture` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m04.permissions` · `lookup-only`
 - **windows-powershell-5.1** · `m08.permissions-identity.inspect-access.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `(Get-Acl -LiteralPath note.txt).Access`

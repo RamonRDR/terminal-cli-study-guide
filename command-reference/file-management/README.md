@@ -54,7 +54,7 @@ Safety: Verify trusted root, parent and exact target; reject links, junctions an
   - Fixed operands: `fresh`
   - Dependencies: `builtin` · `shell`
   - Input: `fixture-path` · Output: `state`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m01.create-files` · `lookup-only`
 - **windows-powershell-5.1** · `m08.file-management.create-directory.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `New-Item -ItemType Directory -Path fresh`
@@ -109,7 +109,7 @@ Safety: Verify trusted root, parent and exact target; reject links, junctions an
   - Fixed operands: `nul > fresh.txt`
   - Dependencies: `builtin` · `shell`
   - Input: `fixture-path` · Output: `state`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m01.create-files` · `lookup-only`
 - **windows-powershell-5.1** · `m08.file-management.create-file.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `New-Item -ItemType File -Path fresh.txt`
@@ -164,7 +164,7 @@ Safety: Verify trusted root, parent and exact target; reject links, junctions an
   - Fixed operands: `demo>fresh.txt`
   - Dependencies: `builtin` · `shell`
   - Input: `fixture-path` · Output: `state`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m01.create-files` · `lookup-only`
 - **windows-powershell-5.1** · `m08.file-management.write-file.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Set-Content -LiteralPath fresh.txt -Value 'demo' -Encoding ascii`
@@ -185,7 +185,7 @@ Safety: Verify trusted root, parent and exact target; reject links, junctions an
 
 Append one fictional record to an owned regular file; verify prior bytes and encoding.
 
-Details: Only fixed shown operands are in scope; inspect tool help for other options.
+Details: Append a new record only to an empty file or one whose prior bytes use a compatible encoding and end with a native newline; otherwise the new text joins the last record.
 
 Fixture: Owned note.txt with fictional bytes and link-free demo/ tree. fresh or renamed destinations absent except explicitly existing append/delete fixture.
 
@@ -219,7 +219,7 @@ Safety: Verify trusted root, parent and exact target; reject links, junctions an
   - Fixed operands: `demo>>note.txt`
   - Dependencies: `builtin` · `shell`
   - Input: `fixture-path` · Output: `state`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m01.create-files` · `lookup-only`
 - **windows-powershell-5.1** · `m08.file-management.append-file.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Add-Content -LiteralPath note.txt -Value 'demo' -Encoding ascii`
@@ -274,7 +274,7 @@ Safety: Verify trusted root, parent and exact target; reject links, junctions an
   - Fixed operands: `/b note.txt fresh.txt`
   - Dependencies: `builtin` · `shell`
   - Input: `fixture-path` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m01.create-files` · `lookup-only`
 - **windows-powershell-5.1** · `m08.file-management.copy-file.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Copy-Item -LiteralPath note.txt -Destination fresh.txt`
@@ -295,7 +295,7 @@ Safety: Verify trusted root, parent and exact target; reject links, junctions an
 
 Copy a small link-free demo tree to a new absent fresh directory; inspect tree and bytes independently.
 
-Details: Only fixed shown operands are in scope; inspect tool help for other options.
+Details: XCOPY /E /I skips hidden and system files without /H; keep the fixture to ordinary visible non-system entries and compare membership, empty directories and bytes.
 
 Fixture: Owned note.txt with fictional bytes and link-free demo/ tree. fresh or renamed destinations absent except explicitly existing append/delete fixture.
 
@@ -329,7 +329,7 @@ Safety: Verify trusted root, parent and exact target; reject links, junctions an
   - Fixed operands: `demo fresh /E /I`
   - Dependencies: `xcopy.exe` · `tool`
   - Input: `fixture-path` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m01.create-files` · `lookup-only`
 - **windows-powershell-5.1** · `m08.file-management.copy-directory.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Copy-Item -LiteralPath demo -Destination fresh -Recurse`
@@ -384,7 +384,7 @@ Safety: Verify trusted root, parent and exact target; reject links, junctions an
   - Fixed operands: `note.txt fresh.txt`
   - Dependencies: `builtin` · `shell`
   - Input: `fixture-path` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m01.create-files` · `lookup-only`
 - **windows-powershell-5.1** · `m08.file-management.move-file.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Move-Item -LiteralPath note.txt -Destination fresh.txt`
@@ -439,7 +439,7 @@ Safety: Verify trusted root, parent and exact target; reject links, junctions an
   - Fixed operands: `note.txt renamed.txt`
   - Dependencies: `builtin` · `shell`
   - Input: `fixture-path` · Output: `state`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m01.create-files` · `lookup-only`
 - **windows-powershell-5.1** · `m08.file-management.rename-entry.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Rename-Item -LiteralPath note.txt -NewName renamed.txt`
@@ -494,7 +494,7 @@ Safety: Illustrative until independently verified owned regular file or empty di
   - Fixed operands: `/p fresh.txt`
   - Dependencies: `builtin` · `shell`
   - Input: `fixture-path` · Output: `state`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m01.create-files` · `lookup-only`
 - **windows-powershell-5.1** · `m08.file-management.remove-file.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Remove-Item -LiteralPath fresh.txt -Confirm`
@@ -549,7 +549,7 @@ Safety: Illustrative until independently verified owned regular file or empty di
   - Fixed operands: `fresh`
   - Dependencies: `builtin` · `shell`
   - Input: `fixture-path` · Output: `state`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m01.create-files` · `lookup-only`
 - **windows-powershell-5.1** · `m08.file-management.remove-empty-directory.windows-powershell-5.1` · `unverified`. No safe exact variant specified; do not infer support or impossibility.
   - Fixed invocation: Not specified; do not execute.

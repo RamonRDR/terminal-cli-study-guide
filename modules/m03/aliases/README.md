@@ -22,7 +22,7 @@ Use unique fictional names in an isolated shell. Inspect an alias and invoke a f
 
 Bash/Zsh: `alias m03alias='printf alias-marker'`; `alias m03alias`; `m03func() { printf '%s\n' function-marker; }`; `m03func`.
 
-PowerShell: `Set-Alias -Name m03alias -Value Write-Output -Scope Local`; `(Get-Command m03alias).CommandType`; `function m03func { 'function-marker' }`; `m03func`. CMD: `echo internal-marker`; `m03-probe.cmd`.
+PowerShell: `Set-Alias -Name m03alias -Value Write-Output -Scope Local`; `(Get-Command m03alias).CommandType`; `function m03func { 'function-marker' }`; `m03func`. CMD (in the verified noninteractive CMD from the PATH lab, never an interactive DOSKEY console): `echo internal-marker`; `m03-probe.cmd`.
 
 [Fixed evidence scope](../../../docs/specs/environment-configuration/README.md).
 

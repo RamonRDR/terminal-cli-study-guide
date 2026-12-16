@@ -20,9 +20,9 @@ P01 · junior · foundational.
 
 Crea exactamente tres directorios bajo la raíz y un archivo regular. Si el espacio exacto y verificado ya existe, informa éxito sin escribir; rechaza destino parcial, ocupado o de tipo incorrecto antes de escribir.
 
-Slots nativos planificados: Linux Bash, macOS Bash/Zsh, CMD, PowerShell 5.1/7.
+Slots nativos verificados con casos fijos representativos en el CI de Sprint 09: Linux Bash, macOS Bash/Zsh, CMD, PowerShell 5.1/7.
 
-Todos los ejemplos y cobertura son planificados/manuales en 09B; evidencia CI fija queda para 09C. Git Bash, WSL y emuladores no están certificados por ejemplos. Python o Git no son necesarios para práctica shell.
+Los ejemplos del estudiante siguen siendo manuales: el CI de Sprint 09 verificó casos fijos representativos y separados para los slots nativos anteriores, no estos fragmentos exactos. Git Bash, WSL y emuladores no están certificados por ejemplos. Python o Git no son necesarios para práctica shell.
 
 ## Espacio seguro y datos ficticios
 

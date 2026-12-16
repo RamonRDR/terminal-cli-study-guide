@@ -54,7 +54,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `demo`
   - Dependências: `builtin` · `shell`
   - Entrada: `literal-marker` · Saída: `text`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m02.streams` · `lookup-only`
 - **windows-powershell-5.1** · `m08.streams-pipelines.write-stdout.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `Write-Output 'demo'`
@@ -109,7 +109,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `demo-error 1>&2`
   - Dependências: `builtin` · `shell`
   - Entrada: `literal-marker` · Saída: `text:stderr`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m02.streams` · `lookup-only`
 - **windows-powershell-5.1** · `m08.streams-pipelines.write-stderr.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `Write-Error 'demo-error'`
@@ -164,7 +164,7 @@ Segurança: Confira raiz confiável, pai e alvo exato; rejeite links, junctions 
   - Operandos fixos: `demo>fresh.txt`
   - Dependências: `builtin` · `shell`
   - Entrada: `literal-marker` · Saída: `state`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m02.streams` · `lookup-only`
 - **windows-powershell-5.1** · `m08.streams-pipelines.redirect-stdout.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `Write-Output 'demo' > fresh.txt`
@@ -219,7 +219,7 @@ Segurança: Confira raiz confiável, pai e alvo exato; rejeite links, junctions 
   - Operandos fixos: `demo>>note.txt`
   - Dependências: `builtin` · `shell`
   - Entrada: `literal-marker` · Saída: `state`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m02.streams` · `lookup-only`
 - **windows-powershell-5.1** · `m08.streams-pipelines.append-stdout.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `Write-Output 'demo' >> note.txt`
@@ -274,7 +274,7 @@ Segurança: Confira raiz confiável, pai e alvo exato; rejeite links, junctions 
   - Operandos fixos: `demo-error 1>&2) 2>fresh.txt`
   - Dependências: `builtin` · `shell`
   - Entrada: `literal-marker` · Saída: `state`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m02.streams` · `lookup-only`
 - **windows-powershell-5.1** · `m08.streams-pipelines.redirect-stderr.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `Write-Error 'demo-error' 2> fresh.txt`
@@ -329,7 +329,7 @@ Segurança: Confira raiz confiável, pai e alvo exato; rejeite links, junctions 
   - Operandos fixos: `demo & echo error 1>&2) >fresh.txt 2>&1`
   - Dependências: `builtin` · `shell`
   - Entrada: `literal-marker` · Saída: `state`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m02.streams` · `lookup-only`
 - **windows-powershell-5.1** · `m08.streams-pipelines.merge-streams.windows-powershell-5.1` · `documentary`. Sintaxe ilustrativa; sem crédito nativo.
   - Invocação fixa: `& { Write-Output 'demo'; Write-Error 'error' } > fresh.txt 2>&1`
@@ -439,7 +439,7 @@ Segurança: Use fixture descartável ou inspeção local somente leitura; oculte
   - Operandos fixos: `/v /c "" < note.txt`
   - Dependências: `find.exe` · `tool`
   - Entrada: `text-stream` · Saída: `text:number`
-  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD.
+  - Resultado / erro: Confira ERRORLEVEL imediato quando documentado e saída/estado real; sem contrato universal para builtins CMD. %ERRORLEVEL% exige command extensions e nenhuma variável chamada ERRORLEVEL (limpe com set "ERRORLEVEL=" antes).
   - Evidência: `none` · `m02.streams` · `lookup-only`
 - **windows-powershell-5.1** · `m08.streams-pipelines.provide-stdin.windows-powershell-5.1` · `unverified`. Sem variante exata segura especificada; não inferir suporte nem impossibilidade.
   - Invocação fixa: Não especificada; não execute.

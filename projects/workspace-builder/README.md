@@ -20,9 +20,9 @@ P01 · junior · foundational.
 
 Create exactly three directories under the workspace root and one regular file. If the exact verified workspace already exists, report success without writing; reject a partial, occupied or wrong-type destination before any write.
 
-Planned native slots: Linux Bash, macOS Bash/Zsh, CMD, PowerShell 5.1/7.
+Native slots verified by representative fixed cases in Sprint 09 CI: Linux Bash, macOS Bash/Zsh, CMD, PowerShell 5.1/7.
 
-All examples and coverage are planned/manual at 09B; fixed CI evidence is deferred to 09C. Git Bash, WSL and terminal emulators are not certified by these examples. No Python or Git required for shell practice.
+Learner examples stay manual: Sprint 09 CI verified separate representative fixed cases for the native slots above, not these exact snippets. Git Bash, WSL and terminal emulators are not certified by these examples. No Python or Git required for shell practice.
 
 ## Safe workspace and fixtures
 

@@ -54,7 +54,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `note.txt`
   - Dependencias: `builtin` · `shell`
   - Entrada: `text-file` · Salida: `text`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m02.read-text` · `lookup-only`
 - **windows-powershell-5.1** · `m08.text-processing.read-text.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Get-Content -LiteralPath note.txt`
@@ -321,7 +321,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `/v /c "" < note.txt`
   - Dependencias: `find.exe` · `tool`
   - Entrada: `text-file` · Salida: `text:number`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m02.read-text` · `lookup-only`
 - **windows-powershell-5.1** · `m08.text-processing.count-lines.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `(Get-Content -LiteralPath note.txt | Measure-Object).Count`
@@ -376,7 +376,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `< note.txt`
   - Dependencias: `sort.exe` · `tool`
   - Entrada: `text-file` · Salida: `text`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m02.read-text` · `lookup-only`
 - **windows-powershell-5.1** · `m08.text-processing.sort-lines.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Get-Content -LiteralPath note.txt | Sort-Object -CaseSensitive`
@@ -533,7 +533,7 @@ Seguridad: Use fixture desechable o inspección local de solo lectura; oculte da
   - Operandos fijos: `/f "tokens=1 delims=|" %I in (records.txt) do @echo %I`
   - Dependencias: `builtin` · `shell`
   - Entrada: `text-file` · Salida: `text`
-  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD.
+  - Resultado / error: Revise ERRORLEVEL inmediato cuando se documente y salida/estado real; sin contrato universal para builtins CMD. %ERRORLEVEL% requiere command extensions y ninguna variable llamada ERRORLEVEL (límpiela con set "ERRORLEVEL=" antes).
   - Evidencia: `none` · `m02.read-text` · `lookup-only`
 - **windows-powershell-5.1** · `m08.text-processing.select-fields.windows-powershell-5.1` · `documentary`. Sintaxis ilustrativa; sin crédito nativo.
   - Invocación fija: `Get-Content -LiteralPath records.txt | ForEach-Object { ($_ -split '\|', 2)[0] }`

@@ -20,9 +20,9 @@ P03 · junior · foundational.
 
 Use apenas M07_MODE e M07_REGION, distinga presente e ausente e reporte exatamente dois registros. Defina sentinela fictícia M07_PRIVATE no filho isolado, mas nunca imprima nome ou valor no relatório/logs. Preserve configurações do pai.
 
-Slots nativos planejados: Linux Bash, macOS Bash/Zsh, CMD, PowerShell 5.1/7.
+Slots nativos verificados por casos fixos representativos no CI da Sprint 09: Linux Bash, macOS Bash/Zsh, CMD, PowerShell 5.1/7.
 
-Todos os exemplos e cobertura são planejados/manuais na 09B; evidência CI fixa fica para 09C. Git Bash, WSL e emuladores não são certificados pelos exemplos. Python ou Git não são exigidos para prática shell.
+Exemplos do estudante permanecem manuais: o CI da Sprint 09 verificou casos fixos representativos e separados para os slots nativos acima, não estes trechos exatos. Git Bash, WSL e emuladores não são certificados pelos exemplos. Python ou Git não são exigidos para prática shell.
 
 ## Ambiente seguro e dados fictícios
 

@@ -20,7 +20,7 @@ Related lessons and projects (lookup only): [System and resource information](..
 
 Read local operating-system release information; kernel and distribution versions are distinct.
 
-Details: Only fixed shown operands are in scope; inspect tool help for other options.
+Details: Windows PowerShell 5.1 reads OSVersion through legacy .NET Framework, which can report a compatibility version; it is runtime-reported metadata, not an independent OS oracle.
 
 Fixture: Read-only local host information; inspect disposable workspace volume, redact real details.
 
@@ -54,7 +54,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `(none)`
   - Dependencies: `builtin` · `shell`
   - Input: `local-system` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m04.system-info` · `lookup-only`
 - **windows-powershell-5.1** · `m08.system-resources.os-version.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `[Environment]::OSVersion.Version`
@@ -75,7 +75,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
 
 Inspect the reported kernel or OS build; do not equate Windows version metadata with a POSIX kernel release.
 
-Details: Only fixed shown operands are in scope; inspect tool help for other options.
+Details: Windows PowerShell 5.1 reads OSVersion through legacy .NET Framework, which can report a compatibility version; treat it as runtime-reported metadata.
 
 Fixture: Read-only local host information; inspect disposable workspace volume, redact real details.
 
@@ -109,7 +109,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `(none)`
   - Dependencies: `builtin` · `shell`
   - Input: `local-system` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m04.system-info` · `lookup-only`
 - **windows-powershell-5.1** · `m08.system-resources.kernel-version.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `[Environment]::OSVersion.Version`
@@ -164,7 +164,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `%PROCESSOR_ARCHITECTURE%`
   - Dependencies: `builtin` · `shell`
   - Input: `local-system` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m04.system-info` · `lookup-only`
 - **windows-powershell-5.1** · `m08.system-resources.architecture.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `$env:PROCESSOR_ARCHITECTURE`
@@ -219,7 +219,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `(none)`
   - Dependencies: `hostname.exe` · `tool`
   - Input: `local-system` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m04.system-info` · `lookup-only`
 - **windows-powershell-5.1** · `m08.system-resources.hostname.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `[Environment]::MachineName`
@@ -240,7 +240,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
 
 Inspect local CPU information; logical processor count is not necessarily physical core count.
 
-Details: Only fixed shown operands are in scope; inspect tool help for other options.
+Details: The count is the logical processors visible to this process; it can vary with OS version, processor groups, affinity and inherited environment values such as NUMBER_OF_PROCESSORS.
 
 Fixture: Read-only local host information; inspect disposable workspace volume, redact real details.
 
@@ -274,7 +274,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `%NUMBER_OF_PROCESSORS%`
   - Dependencies: `builtin` · `shell`
   - Input: `local-system` · Output: `text:number`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m04.system-info` · `lookup-only`
 - **windows-powershell-5.1** · `m08.system-resources.cpu-info.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `[Environment]::ProcessorCount`
@@ -380,7 +380,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `.`
   - Dependencies: `builtin` · `shell`
   - Input: `local-system` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m04.system-info` · `lookup-only`
 - **windows-powershell-5.1** · `m08.system-resources.disk-space.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Get-PSDrive -Name $PWD.Drive.Name`

@@ -20,9 +20,9 @@ P04 · mid-level · intermediate.
 
 Aceite somente registros com gramática LEVEL|event, LEVEL INFO/WARN/ERROR, event uma ou mais letras ASCII minúsculas ou underscores. Sem vazios, separadores extras ou espaços arbitrários. Conte nível exato, ordem INFO/WARN/ERROR e rejeite registro malformado antes de aceitar relatório.
 
-Slots nativos planejados: Linux Bash, macOS Zsh, CMD e PowerShell 7. macOS Bash e PowerShell 5.1 apenas documentais, não verificados, sem crédito nativo.
+Slots nativos verificados por casos fixos representativos no CI da Sprint 09: Linux Bash, macOS Zsh, CMD e PowerShell 7. macOS Bash e PowerShell 5.1 apenas documentais, não verificados, sem crédito nativo.
 
-Todos os exemplos e cobertura são planejados/manuais na 09B; evidência CI fixa fica para 09C. Git Bash, WSL e emuladores não são certificados pelos exemplos. Python ou Git não são exigidos para prática shell.
+Exemplos do estudante permanecem manuais: o CI da Sprint 09 verificou casos fixos representativos e separados para os slots nativos acima, não estes trechos exatos. Git Bash, WSL e emuladores não são certificados pelos exemplos. Python ou Git não são exigidos para prática shell.
 
 ## Ambiente seguro e dados fictícios
 

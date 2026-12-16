@@ -20,9 +20,9 @@ P06 · mid-level · intermediate.
 
 Implemente rota só shell com entrada fixa demo e contraste bad; emita result=DEMO em stdout com status 0, ou error=invalid-input em stderr com status 7 e sem saída de sucesso. Rota opcional Python stdlib fornece evidência equivalente Junior Python Backend, nunca dependência da rota shell.
 
-Slots nativos planejados: Linux Bash, macOS Bash/Zsh, CMD, PowerShell 5.1/7.
+Slots nativos verificados por casos fixos representativos no CI da Sprint 09: Linux Bash, macOS Bash/Zsh, CMD, PowerShell 5.1/7.
 
-Todos os exemplos e cobertura são planejados/manuais na 09B; evidência CI fixa fica para 09C. Git Bash, WSL e emuladores não são certificados pelos exemplos. Python ou Git não são exigidos para prática shell.
+Exemplos do estudante permanecem manuais: o CI da Sprint 09 verificou casos fixos representativos e separados para os slots nativos acima, não estes trechos exatos. Git Bash, WSL e emuladores não são certificados pelos exemplos. Python ou Git não são exigidos para prática shell.
 
 ## Ambiente seguro e dados fictícios
 
@@ -41,9 +41,9 @@ stderr contrast: error=invalid-input
 
 1. Salve script correspondente, execute em filho separado em primeiro plano com cada argumento fixo; sem serviço em background. Para Bash/Zsh use executável shell verificado com app.sh demo, depois app.sh bad; registre $? imediatamente após cada um.
 
-2. CMD inicie filho cmd /d /c app.cmd demo ou bad na raiz privada, registre ERRORLEVEL imediatamente. Variante CMD limitada a dois argumentos fixos; nunca passe texto arbitrário do usuário ao parser batch. PowerShell inicie powershell.exe ou pwsh verificado com -NoProfile -File app.ps1 demo ou bad; registre LASTEXITCODE imediatamente. Se política local bloquear arquivo, reporte limitação sem mudá-la.
+2. CMD inicie filho cmd /d /c app.cmd demo ou bad na raiz privada, registre ERRORLEVEL imediatamente. Variante CMD limitada a dois argumentos fixos; nunca passe texto arbitrário do usuário ao parser batch. PowerShell inicie powershell.exe ou pwsh verificado com -NoProfile -File app.ps1 demo ou bad; registre LASTEXITCODE imediatamente. Se política local bloquear arquivo, reporte limitação sem mudá-la. No CMD, antes do comando observado, execute `set "ERRORLEVEL="` para que nenhuma variável de ambiente herdada chamada ERRORLEVEL oculte o valor dinâmico; `%ERRORLEVEL%` expande para o último código de saída somente com as command extensions habilitadas (padrão; não inicie o CMD com `/e:off`).
 
-3. Opcionalmente execute Python 3 verificado com app.py demo e app.py bad; compare stdout, stderr e status com rota shell. Registre versão do interpretador, comando exato, saída e duração, nunca alegue teste de serviço API/backend. Evidência CI planejada como grupo positivo/negativo suplementar por SO.
+3. Opcionalmente execute Python 3 verificado com app.py demo e app.py bad; compare stdout, stderr e status com rota shell. Registre versão do interpretador, comando exato, saída e duração, nunca alegue teste de serviço API/backend. O CI da Sprint 09 executou um grupo Python positivo/negativo suplementar e separado por SO, não esta execução exata do estudante.
 
 ```bash
 # app.sh (also Zsh)

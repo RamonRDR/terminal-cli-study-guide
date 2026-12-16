@@ -172,7 +172,7 @@ D verifica o interpretador; `$PSVersionTable.PSVersion` informa versão. A é vi
 
 **QJ03 · Resposta:** A.
 
-A identifica executável, opção de listagem longa e caminho. B torna caminho comando; C torna opção comando; D ignora papéis dos argumentos.
+A identifica nome do comando, opção de listagem longa e operando de caminho; se ls resolve para executável, alias ou função depende do shell. B torna caminho comando; C torna opção comando; D ignora papéis dos argumentos.
 
 **QJ04 · Resposta:** C.
 

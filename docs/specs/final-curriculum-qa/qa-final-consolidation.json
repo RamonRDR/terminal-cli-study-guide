@@ -1,0 +1,141 @@
+{
+  "schema": "qa15b-consolidation-candidate-v1",
+  "notCanonical": true,
+  "protocol": "PE-01 v1.0",
+  "date": "2026-12-15",
+  "sourceRevision": "ed0061414ec746f2b67652524920fc9c884a7d67",
+  "sourceTree": "d77f7efe63c0aa4c3f0aa1a4860d00ade8b4a5f2",
+  "baseline": {
+    "sha": "5efb1615bc86330c8740594371e025d20c4ded6d",
+    "tree": "2fe58829b13568bf1771e3ca72e6ddbe78633203",
+    "signature": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrHaNPCRC1aQ7uu5UhlAAAUNQQAKjeDvHeNMOIjhA8voSI241h\nNXrQ1A8FZzQzwGicPUIEG1cdkTBzP5zDmp6TSt1I0XUlDT+1uI1UHaVmSHdbquoB\nyKWUio/qa1F9Z+8Qa5MW985uQ00d196Ap6xoy2ARxxNDg6fPrb6TvXKq/37oONS8\nZEj/Cwmu38qNZPj8owm0fPW+ylmO46P97NN2nbKDyjRp8YLFH6tkz6DskCfGytZP\nPvrqdwFRb+OojqC9spDVUJLjxP2i52kH8FqFip1BaN4IUYszZjR4bsEVhY17+8B4\noi7k34m9TpZPJDFpo8jXKFfLlzTIo6R8CYnpWxNcv79f4IK5SXLBGov57g4avzdo\nIXk4AbE1pzAbfkn79QPZ1+Hf9NiQnsqHWiIcpBx2uKazvmPFySEFZrkK8K6/1EWh\nrhgmeO0VWJr4XBPucOXRibg/WfyWJznLLNNQOCKBy0o2c5zDlApjOcwlclybmDxO\nZ/jpbabBl6hw2SNGzMKIF96huc88zkx4xWI+g+4roc8f37QwrFtdv3dw365I58wf\ny4Xx8pKc1cr4JYrcRr7M2VuuO6kq6ASOLt+PMFNGbUe6YLdFZRc8Qv69vR8LSbB5\npVXmWXa0Y45EoB4Eaj3HzsPgfdEcaPG6Rc7Ph2JQJQ8odTP+ejxeadElT/mWKbTi\nEG6XfgZ1Xt+sdW3U5eGz\n=3QPF\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree 2fe58829b13568bf1771e3ca72e6ddbe78633203\nparent d1f8243e1acb9c6f2630a34e87d372445599c660\nauthor Ramon Rodriguez <233343220+RamonRDR@users.noreply.github.com> 1797104463 -0300\ncommitter GitHub <noreply@github.com> 1797104463 -0300\n\nfeat: establish Learning Hub offline integration foundation (#15)\n\nImplement the revision-lock contract, offline consumer, reference validation and discriminating tests. Preserve published curriculum, historical evidence and integration boundaries.\n\nFinal Reaudit FMA-14.01-R4: 7658487704 (22/22 PASS).\nRC14-07 homologation: 7657727106 (840/840, 63/63).\nAuthorized guarded squash: 7658529452.",
+      "verified_at": "2026-12-12T19:41:04Z"
+    }
+  },
+  "ruleset": {
+    "id": 28407104,
+    "enforcement": "active",
+    "bypassActors": 0,
+    "currentUserCanBypass": "never"
+  },
+  "priorEvidence": {
+    "matrix": "9fdf5be79b685817acbfb293004ec950391addf6",
+    "scopeExecution": "d542c939b0c61c670fef1bc73edfd70a7657c217",
+    "checkpoint15e": "e74853d9fe0673a24095b77379a887273e3611a1"
+  },
+  "newLedgers": [
+    {
+      "path": "docs/specs/final-curriculum-qa/qa-navigation-ledger.json",
+      "blob": "95cb37784f3745311d5a4721da5177450f3fc88e"
+    },
+    {
+      "path": "docs/specs/final-curriculum-qa/qa-findings-consolidated.json",
+      "blob": "ac00252660f5cd306909331ae8f7571d3f507fa5"
+    },
+    {
+      "path": "docs/specs/final-curriculum-qa/qa-semantic-reconciliation.json",
+      "blob": "1c91da6762399159e273569e32bdd31cb9f925e9"
+    }
+  ],
+  "tasks": {
+    "T07": {
+      "disposition": "CANDIDATE_COVERAGE_RECORDED",
+      "scope": "264/264 prior full reads and 88/88 trios; all pinned source identities retained; no new raw-read credit."
+    },
+    "T08": {
+      "disposition": "CUMULATIVE_CANDIDATE_RECONCILIATION_RECORDED",
+      "scope": "120 intents, 720 variants, 75 assessments, nine mock rounds and eight projects. Prior individually reviewed reasons, exact localized source mapping, actual canonical identities, candidate statuses and 87/11 semantic progression rationales. Independent fresh source-locale per-claim re-certification not asserted."
+    },
+    "T09": {
+      "disposition": "CANDIDATE_NAVIGATION_AUDIT_RECORDED_WITH_FINDINGS",
+      "scope": "264 pages, 2862 local links, 792 language links, 261 localized prerequisite occurrences, 468 expected neighboring links (462 present; 6 missing forward edges). 0 broken existing local targets, 0 wrong-language destinations, 0 local fragment hyperlinks; 603 record headings and 9 mock parent-page associations. Three guide indexes have stale status and lack five module entry links."
+    },
+    "T10": {
+      "disposition": "CONSOLIDATED_CANDIDATE_REPORT_RECORDED",
+      "scope": "33 tracked IDs, 3 MAJOR / 30 MINOR, 0 BLOCKER; original 31 retained, QA15-032 and QA15-033 added. 75 targeted direct locator pages and prior 167/167 canonical pointer checks; scope extensions and historical OBS reconciled. No corrections or acceptance."
+    }
+  },
+  "counts": {
+    "fullReads": 264,
+    "trios": 88,
+    "entryCandidate": {
+      "PASS": 47,
+      "HOLD": 41
+    },
+    "localeCandidate": {
+      "PASS": 141,
+      "HOLD": 123
+    },
+    "commandIntents": {
+      "PASS": 83,
+      "HOLD": 37
+    },
+    "variants": {
+      "PASS": 595,
+      "HOLD": 125
+    },
+    "assessments": {
+      "PASS": 71,
+      "HOLD": 4
+    },
+    "projects": {
+      "HOLD": 8
+    },
+    "mockRounds": 9,
+    "sourceStatus": {
+      "documentary": 643,
+      "unverified": 51,
+      "unavailable": 2,
+      "native-verified": 24
+    },
+    "newNativeCredit": 0,
+    "originalFindings": {
+      "total": 31,
+      "MAJOR": 2,
+      "MINOR": 29
+    },
+    "trackedFindings": {
+      "total": 33,
+      "MAJOR": 3,
+      "MINOR": 30,
+      "BLOCKER": 0
+    },
+    "historicalAliasCount": 1,
+    "newFindingIds": [
+      "QA15-032",
+      "QA15-033"
+    ]
+  },
+  "gate": "HOLD",
+  "gateReasons": [
+    "Open MAJOR QA15-008, QA15-013, QA15-033; no correction authorized in 15B.",
+    "Other open findings, scope and historical editorial dispositions require maintainer adjudication before correction.",
+    "Independent claim-level source-locale acceptance is not established merely by cumulative prior candidate review and traceability; no final AC PASS or Sprint 15D/FMA claim."
+  ],
+  "phaseStatus": "Candidate audit deliverables consolidated; not a final 15B acceptance or Sprint 15 closure.",
+  "limitations": [
+    "The source reconciliation ledger is based on prior individual semantic judgments and full localized reads, exact current canonical identities and linked source notes. It does not imply fresh independent adjudication of every source-language claim; material unresolved claims remain HOLD, not silently promoted.",
+    "Navigation extraction covers inline local Markdown links outside fenced blocks and explicit heading/record locators; not external URL availability or a general Markdown parser. Group endpoint exceptions were reviewed against canonical renderers. No new runtime claims.",
+    "QA15-002 remains an original ledger identity linked to historical OBS-08.01, not a new independent defect. QA15-033 severity is an audit judgment on availability and discoverability, subject to separate scope disposition."
+  ],
+  "restrictions": {
+    "curriculumEdited": false,
+    "canonicalCatalogEdited": false,
+    "rendererEdited": false,
+    "testsRun": false,
+    "ciInvoked": false,
+    "prOpened": false,
+    "merged": false,
+    "repinned": false,
+    "released": false,
+    "integrationChanged": false,
+    "sprint15CStarted": false,
+    "sprint15DStarted": false,
+    "sprint15EStarted": false
+  },
+  "next": "Separate maintainer disposition of candidate audit/remaining independent semantic verification if required by Gate B. No automatic authorization or initiation of Sprint 15C."
+}

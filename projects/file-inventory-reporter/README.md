@@ -20,9 +20,9 @@ P02 · junior · foundational.
 
 Enumerate only regular files under data; output relative POSIX-style paths and byte sizes sorted ordinally by path, then count. Reject a missing, extra or incorrectly sized file against the independently supplied expected set.
 
-Planned native slots: Linux Bash, macOS Zsh, CMD and PowerShell 7. macOS Bash and PowerShell 5.1 documentary only, unverified, no native credit.
+Native slots verified by representative fixed cases in Sprint 09 CI: Linux Bash, macOS Zsh, CMD and PowerShell 7. macOS Bash and PowerShell 5.1 documentary only, unverified, no native credit.
 
-All examples and coverage are planned/manual at 09B; fixed CI evidence is deferred to 09C. Git Bash, WSL and terminal emulators are not certified by these examples. No Python or Git required for shell practice.
+Learner examples stay manual: Sprint 09 CI verified separate representative fixed cases for the native slots above, not these exact snippets. Git Bash, WSL and terminal emulators are not certified by these examples. No Python or Git required for shell practice.
 
 ## Safe workspace and fixtures
 

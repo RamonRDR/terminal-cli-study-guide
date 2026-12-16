@@ -2719,18 +2719,18 @@
           "type": "reference-category",
           "titles": {
             "en": "Archives and integrity",
-            "pt-BR": "Arquivos compactados e integridade",
-            "es": "Archivos comprimidos e integridad"
+            "pt-BR": "Arquivamento e integridade",
+            "es": "Archivado e integridad"
           },
           "objectives": {
             "en": [
               "Compare archive and integrity verification operations"
             ],
             "pt-BR": [
-              "Comparar operações de compactação e verificação de integridade"
+              "Comparar operações de arquivamento, compressão e verificação de integridade"
             ],
             "es": [
-              "Comparar operaciones de compresión y verificación de integridad"
+              "Comparar operaciones de archivado, compresión y verificación de integridad"
             ]
           },
           "prerequisites": [],

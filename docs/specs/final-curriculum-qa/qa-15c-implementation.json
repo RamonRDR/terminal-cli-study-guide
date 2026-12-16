@@ -1,0 +1,1347 @@
+{
+  "schema": "qa15c-implementation-candidate-v1",
+  "notCanonical": true,
+  "protocol": "PE-01 v1.0",
+  "date": "2026-12-16",
+  "base": {
+    "main": "5efb1615bc86330c8740594371e025d20c4ded6d",
+    "gateDisposition": "640c9bbc1c045125473976fbccc833501d97d956"
+  },
+  "candidateHead": "a151747ad156816a0ef2600b952d4993447a23f7",
+  "candidateTree": "13509e749e231b36888a456b3490639e26963295",
+  "authorization": {
+    "15C": "maintainer approved the six-item 15C scope on 2026-12-16 (chat)",
+    "frozenTooling": "maintainer chose frozen reference tooling on 2026-12-16 (chat)"
+  },
+  "commits": [
+    {
+      "sha": "600eb3f0fc86845d09bff28f75bfb6961a425e38",
+      "subject": "docs: list all ten published modules in guide indexes (QA15-033)"
+    },
+    {
+      "sha": "3ec1658fe7151fb81c127e683d1e4499c7ffc8da",
+      "subject": "docs: state CMD ERRORLEVEL preconditions in lessons (QA15-008)"
+    },
+    {
+      "sha": "002f94150c8c49cce9d6fff9299d461dc1864404",
+      "subject": "docs: align M04 PowerShell labels and Sprint 06 evidence wording (QA15-001, QA15-004, QA15-005)"
+    },
+    {
+      "sha": "8768c0adcfd7af1fc44a115b45ecd5c68fefc844",
+      "subject": "docs: replace historical planning wording in projects and M06 local app (QA15-002, QA15-003)"
+    },
+    {
+      "sha": "efe75e45adf9f3981e0467bd98f8baa8e437d6f9",
+      "subject": "docs: align M03 PATH evidence and CMD alias context (QA15-006, QA15-007)"
+    },
+    {
+      "sha": "0d8d13a368f6af66955744cac2da428ecd282a36",
+      "subject": "docs: match Spanish register of ERRORLEVEL precondition in M06 lessons (QA15-008)"
+    },
+    {
+      "sha": "b4d951cebe0ca060337366d6476da9e1584ee6bd",
+      "subject": "refactor: judge the pinned reference with frozen Sprint 14 tooling"
+    },
+    {
+      "sha": "9f5ac096d49121b60c45b49a9cd23c14c4a8e7e0",
+      "subject": "fix: add missing M09 forward navigation links (QA15-032)"
+    },
+    {
+      "sha": "4ee136f8a4c6d4bc260bd67cc65ab35acd638f54",
+      "subject": "fix: distinguish supervised stop from natural exit in senior quiz QS06 (QA15-013)"
+    },
+    {
+      "sha": "a151747ad156816a0ef2600b952d4993447a23f7",
+      "subject": "fix: correct catalog-owned QA findings and regenerate projections"
+    }
+  ],
+  "findings": [
+    {
+      "id": "QA15-001",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "002f94150c8c49cce9d6fff9299d461dc1864404"
+      ],
+      "expected": "Unambiguous PS7 practice; 5.1 illustration only.",
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-002",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "8768c0adcfd7af1fc44a115b45ecd5c68fefc844"
+      ],
+      "expected": "Separate learner example from already homologated representative S3 harness, without claiming exact snippets executed.",
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-003",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "8768c0adcfd7af1fc44a115b45ecd5c68fefc844"
+      ],
+      "expected": "Clearly separate historical planning and homologated representative CI; keep manual learner work and two documentary combinations.",
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-004",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "002f94150c8c49cce9d6fff9299d461dc1864404"
+      ],
+      "expected": "PS7 practice only; PS5.1 legacy illustration without native credit.",
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-005",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "002f94150c8c49cce9d6fff9299d461dc1864404"
+      ],
+      "expected": "Distinguish historical planning from completed representative mandatory native evidence, retaining two PS5.1 exceptions and no exact-snippet credit.",
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-006",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "efe75e45adf9f3981e0467bd98f8baa8e437d6f9"
+      ],
+      "expected": "Equivalent scoped evidence description, without universal or manual snippet credit.",
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-007",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "efe75e45adf9f3981e0467bd98f8baa8e437d6f9"
+      ],
+      "expected": "Keep the already mandated verified noninteractive transport explicit at the point of invocation; no interactive DOSKEY credit.",
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-008",
+      "severity": "MAJOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "3ec1658fe7151fb81c127e683d1e4499c7ffc8da",
+        "0d8d13a368f6af66955744cac2da428ecd282a36",
+        "a151747ad156816a0ef2600b952d4993447a23f7"
+      ],
+      "expected": "Establish dynamic status prerequisites before the observed operation or use a verified status mechanism that distinguishes success/failure; do not print previous inherited values.",
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-009",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "a151747ad156816a0ef2600b952d4993447a23f7"
+      ],
+      "expected": "Outcome specific to immediately preceding fixed native command and program-defined exit code; distinguish cmdlet $? separately.",
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-010",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "a151747ad156816a0ef2600b952d4993447a23f7"
+      ],
+      "expected": "Require preverified exclusive fictional prefix set (or exact-name guarded access), preserve no-real-data rule, and distinguish the CMD missing/empty limitation.",
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-011",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "a151747ad156816a0ef2600b952d4993447a23f7"
+      ],
+      "expected": "Distinguish working-tree/staged-content inspection from optional index metadata refresh; do not promise byte-level no-write behavior.",
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-012",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "a151747ad156816a0ef2600b952d4993447a23f7"
+      ],
+      "expected": "Distinguish a command name from its resolved kind; preserve A and the option/operand roles.",
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-013",
+      "severity": "MAJOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "4ee136f8a4c6d4bc260bd67cc65ab35acd638f54"
+      ],
+      "expected": "Explicitly distinguish natural completion from a full supervised lifecycle that requires a cooperative request before confirmed exit, bound to the same retained child, and separate cleanup evidence.",
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-014",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "a151747ad156816a0ef2600b952d4993447a23f7"
+      ],
+      "expected": "Explicitly require a new isolated console with only verified fictional macro definitions or keep this variant documentary-only without listing; distinguish macros from POSIX aliases.",
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-015",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "a151747ad156816a0ef2600b952d4993447a23f7"
+      ],
+      "expected": "Use neutral archive terminology for TAR/ZIP and distinguish actual compression where applicable; do not change tested syntax.",
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-016",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "a151747ad156816a0ef2600b952d4993447a23f7"
+      ],
+      "expected": "Require compatible encoding and empty file or prior final native newline for a new record.",
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-017",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "a151747ad156816a0ef2600b952d4993447a23f7"
+      ],
+      "expected": "Bound fixture to ordinary visible non-system entries and compare membership, empty directories and bytes.",
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-018",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "a151747ad156816a0ef2600b952d4993447a23f7"
+      ],
+      "expected": "Specify BSD-specific elapsed-time predicate and controlled timestamp contrast; no GNU/BSD equivalence claim.",
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-019",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "a151747ad156816a0ef2600b952d4993447a23f7"
+      ],
+      "expected": "Require verified nonempty trusted PATH with no empty/relative entries, or a separately constructed bounded list.",
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-020",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "a151747ad156816a0ef2600b952d4993447a23f7"
+      ],
+      "expected": "Distinguish general listing as documentary-only or explicitly constrain live inspection to isolated owned targets; no real metadata publication or termination.",
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-021",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "a151747ad156816a0ef2600b952d4993447a23f7"
+      ],
+      "expected": "Describe cache consumption and distinguish Keep retention; preserve completed owned job identity and cleanup.",
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-022",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "a151747ad156816a0ef2600b952d4993447a23f7"
+      ],
+      "expected": "Clarify M08 reference-only boundary for general inventories versus separately approved scoped live diagnostic; retain no external contact, no real inventory publication and no native credit.",
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-023",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "a151747ad156816a0ef2600b952d4993447a23f7"
+      ],
+      "expected": "Explicitly label branch-only illustration and distinguish handled outcome from propagated status; if teaching failure propagation, require exact captured status and independent oracle.",
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-024",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "a151747ad156816a0ef2600b952d4993447a23f7"
+      ],
+      "expected": "Align documentary invocation with no-pager or explicitly verified no-external-helper configuration; preserve optional tool and no blanket no-write claim.",
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-025",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "a151747ad156816a0ef2600b952d4993447a23f7"
+      ],
+      "expected": "Label ver as reported OS version, not independent shell executable version; record actual trusted executable identity/version separately if needed.",
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-026",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "a151747ad156816a0ef2600b952d4993447a23f7"
+      ],
+      "expected": {
+        "en": "Distinguish candidate lookup from trusted application resolution; align CMD PATH-only and PowerShell application-only scope with M06 or explicitly limit example to candidate discovery.",
+        "pt-BR": "Distinguir busca de candidatos de resolução confiável; alinhar escopo CMD somente PATH e PowerShell somente Application a M06 ou limitar explicitamente o exemplo a candidatos.",
+        "es": "Distinguir búsqueda de candidatos de resolución confiable; alinear alcance CMD solo PATH y PowerShell solo Application con M06 o limitar explícitamente el ejemplo a candidatos."
+      },
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-027",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "a151747ad156816a0ef2600b952d4993447a23f7"
+      ],
+      "expected": {
+        "en": "Specify visible ordinary entries and exact membership, handle Windows case/short names and local timestamp boundary; preserve tool-specific semantics.",
+        "pt-BR": "Especificar entradas comuns visíveis e membros exatos, tratar case/nomes curtos Windows e limite temporal local; preservar semântica específica.",
+        "es": "Especificar entradas ordinarias visibles y miembros exactos, tratar case/nombres cortos Windows y límite temporal local; preservar semántica específica."
+      },
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-028",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "a151747ad156816a0ef2600b952d4993447a23f7"
+      ],
+      "expected": {
+        "en": "Require defined fictional safe values or verified literal observation mechanism; clarify CPU count scope and retain existing architecture caveat.",
+        "pt-BR": "Exigir valores fictícios definidos seguros ou mecanismo literal verificado; esclarecer escopo de contagem CPU e manter ressalva de arquitetura.",
+        "es": "Exigir valores ficticios definidos seguros o mecanismo literal verificado; aclarar alcance de CPU y conservar salvedad de arquitectura."
+      },
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-029",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "a151747ad156816a0ef2600b952d4993447a23f7"
+      ],
+      "expected": {
+        "en": "Label legacy runtime-reported version and compatibility limitation; distinguish actual OS oracle without promoting native credit.",
+        "pt-BR": "Rotular versão informada pelo runtime legado e limitação de compatibilidade; distinguir oráculo real de SO sem crédito nativo.",
+        "es": "Rotular versión reportada por runtime legado y límite de compatibilidad; distinguir oráculo real de SO sin crédito nativo."
+      },
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-030",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "a151747ad156816a0ef2600b952d4993447a23f7"
+      ],
+      "expected": {
+        "en": "Describe variable assignment in disposable scope without implying file mutation; keep ordered fictional output and CMD metavariable distinction.",
+        "pt-BR": "Descrever atribuição de variável em escopo descartável sem implicar mutação de arquivo; preservar saída fictícia ordenada e distinção CMD.",
+        "es": "Describir asignación en ámbito desechable sin implicar mutación de archivo; conservar salida ficticia ordenada y distinción CMD."
+      },
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-031",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "a151747ad156816a0ef2600b952d4993447a23f7"
+      ],
+      "expected": {
+        "en": "Distinguish actual process exit code from payload/status and stdout.",
+        "pt-BR": "Distinguir código de saída real do processo de status do payload e stdout.",
+        "es": "Distinguir código de salida real del proceso del estado del payload y stdout."
+      },
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-032",
+      "severity": "MINOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "9f5ac096d49121b60c45b49a9cd23c14c4a8e7e0"
+      ],
+      "expected": {
+        "en": "Preserve same-locale previous/index/next navigation across the published manifest order, with only the actual end as terminal; do not create new assessment content.",
+        "pt-BR": "Preservar navegação anterior/índice/próximo no mesmo idioma pela ordem publicada do manifesto, encerrando apenas no fim real; sem criar avaliações.",
+        "es": "Conservar navegación anterior/índice/siguiente en el mismo idioma según orden publicado del manifiesto, finalizando solo al extremo real; sin crear evaluaciones."
+      },
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    },
+    {
+      "id": "QA15-033",
+      "severity": "MAJOR",
+      "status": "CORRECTED_CANDIDATE",
+      "commits": [
+        "600eb3f0fc86845d09bff28f75bfb6961a425e38"
+      ],
+      "expected": {
+        "en": "Accurately distinguish published curriculum from not-yet-released v1.0.0; provide same-locale entry links for all ten modules without claiming certification or release.",
+        "pt-BR": "Distinguir currículo publicado de v1.0.0 ainda não lançada; oferecer links de entrada nos dez módulos por idioma sem alegar certificação ou release.",
+        "es": "Distinguir currículo publicado de v1.0.0 aún no lanzada; ofrecer enlaces de entrada de los diez módulos por idioma sin afirmar certificación ni release."
+      },
+      "oracle": "15B oracle retained (see qa-findings-consolidated.json); deterministic validators and regenerated projections at HEAD",
+      "nativeCredit": false,
+      "limitations": "Documentary/manual wording only; no new native execution; final acceptance pending 15D CI, Codex and independent audit."
+    }
+  ],
+  "architecturalChange": {
+    "en": "The offline consumer validated the pinned d1f8243 snapshot with live validators and renderers, so any canonical correction broke 71 RealPinTests. Seven Sprint 14 modules were copied byte-for-byte (intra-package imports redirected) into scripts/reference_tooling and the consumer now imports them. Lock, pin, contract 0.2.0 and schemas unchanged.",
+    "pt-BR": "O consumer offline validava o snapshot fixado d1f8243 com validadores e renderizadores vivos, então qualquer correção canônica quebrava 71 RealPinTests. Sete módulos da Sprint 14 foram copiados byte a byte (imports internos redirecionados) para scripts/reference_tooling e o consumer passou a importá-los. Lock, pin, contrato 0.2.0 e schemas inalterados.",
+    "es": "El consumer offline validaba el snapshot fijado d1f8243 con validadores y renderizadores vivos, así que cualquier corrección canónica rompía 71 RealPinTests. Siete módulos de Sprint 14 se copiaron byte a byte (imports internos redirigidos) a scripts/reference_tooling y el consumer ahora los importa. Lock, pin, contrato 0.2.0 y schemas sin cambios.",
+    "tests": "tests/test_reference_tooling.py: 4 methods (byte derivation to pinned blobs, tamper detection, import confinement, consumer binding); negative control verified locally by appending one byte (FAILED) and restoring (OK)."
+  },
+  "manifestReconciliation": {
+    "approved": 135,
+    "changed": 159,
+    "extraJustified": {
+      "command-reference projections (12)": "outcomeDescriptions.cmd (QA15-008 canonical locator) is rendered in every CMD variant of all 14 categories",
+      "docs/specs/command-reference/README.{pt-BR,es}.md": "validator requires approved title parity for QA15-015 title change",
+      "docs/specs/mock-interviews/README.{pt-BR,es}.md": "validator requires mock prompt/model-answer text parity for QA15-031; spec pins updated",
+      "scripts/reference_tooling/* (8), scripts/learning_hub_consumer.py, tests/test_reference_tooling.py": "frozen tooling decision"
+    },
+    "approvedUnchanged": {
+      "interviews/mocks/{mid,senior}/README.md": "QA15-031 affects PT-BR/ES only"
+    }
+  },
+  "pinUpdates": {
+    "scripts/validate_assessments.py": [
+      "CATALOG_BLOB",
+      "MANIFEST_BLOB"
+    ],
+    "scripts/validate_interviews.py": [
+      "CATALOG",
+      "RENDERER"
+    ],
+    "scripts/validate_mocks.py": [
+      "CATALOG",
+      "SPEC pt-BR",
+      "SPEC es"
+    ],
+    "docs/specs/command-reference/evidence-map.json": [
+      "catalogBlob"
+    ]
+  },
+  "unchanged": [
+    "tests/fixtures/learning-hub/reference-lock.json",
+    "schemas/*",
+    "contract 0.2.0",
+    "variant syntax, effectCode and evidence status of all 720 variants",
+    "historical sprint specs and roadmap"
+  ],
+  "localRun": {
+    "classification": "local_only",
+    "environment": "ubuntu container, Python 3.13.18, Bash",
+    "head": "a151747ad156816a0ef2600b952d4993447a23f7",
+    "results": {
+      "unittest": "284/284 OK (280 baseline + 4 new)",
+      "validate.py": "395 Markdown files, 0 errors",
+      "validate_curriculum": "88 entries, 0 errors",
+      "smokes": "shell, M00-M03 and M05-M09 PASS; M04 network-diagnostics case 2 HOLD, identical at baseline 92b4298 without these changes (container network limitation)"
+    },
+    "note": "Not CI evidence; no native credit; macOS and Windows not run."
+  },
+  "fileIdentities": {
+    "README.md": {
+      "before": "af907cd8e0594c9148b0ba07583f3ecf01611bc1",
+      "after": "8cfc0fc1d2efb5c3c23798210268092489c451cc",
+      "mode": "100644"
+    },
+    "challenges/README.es.md": {
+      "before": "9b8f471b3ff5bf073e364780b201fb57a6b640d4",
+      "after": "514628eb7f579e8163ecd40a3f0dab8f74bb3980",
+      "mode": "100644"
+    },
+    "challenges/README.md": {
+      "before": "5d351d773d4e390b36868b4609bddaa6bb1bbb7c",
+      "after": "87e8d24483e89746ec5d1d59ee5e0eb6d6252425",
+      "mode": "100644"
+    },
+    "challenges/README.pt-BR.md": {
+      "before": "fae4b99fe2f4d66afccd2cc2fa6e1cac39402a44",
+      "after": "1399ddc8f38f85014b5b90115efe6c693345b90b",
+      "mode": "100644"
+    },
+    "command-reference/archive-integrity/README.es.md": {
+      "before": "cb693fe2ee0cfbe668ddf98f64755b80ab71998c",
+      "after": "31c085fb36a3a271375287952571c416ad1c8463",
+      "mode": "100644"
+    },
+    "command-reference/archive-integrity/README.md": {
+      "before": "9221a1f5210cae228b5ac346790ec3ea199d4433",
+      "after": "fe16dea864b9e6ab2aad15a6949c431b4964647d",
+      "mode": "100644"
+    },
+    "command-reference/archive-integrity/README.pt-BR.md": {
+      "before": "3811c855bc7ef9d2f7b4ab52aaec44f36f30ab9c",
+      "after": "734ca8656acf7143eff7c6dbf20ec250a3354f92",
+      "mode": "100644"
+    },
+    "command-reference/command-discovery/README.es.md": {
+      "before": "fa4cbadcf9a4e9f8789a28ef68edbcdc062e8403",
+      "after": "163dcf063790fccf6a9d50f08c76959c9caf4d7f",
+      "mode": "100644"
+    },
+    "command-reference/command-discovery/README.md": {
+      "before": "cf9e7d90bfa4512945c3262740e23c751b521acd",
+      "after": "76c86d01139133fd124899219a8d92701b3294da",
+      "mode": "100644"
+    },
+    "command-reference/command-discovery/README.pt-BR.md": {
+      "before": "9765691d9e13179461bbc4daab843afc45563e3d",
+      "after": "d7cb30981e21ca89408c64fb355d43dc38c881bb",
+      "mode": "100644"
+    },
+    "command-reference/developer-workflows/README.es.md": {
+      "before": "05804ce4756ac02b010055cd221717f0534a2aa9",
+      "after": "386ae8802d028d9af9d7b0e39da840008e4e59e8",
+      "mode": "100644"
+    },
+    "command-reference/developer-workflows/README.md": {
+      "before": "65df524fc2c5a661107d43c653cadec9aafca2dd",
+      "after": "5dd12428a2884cf43e71f464cefa3522af20570b",
+      "mode": "100644"
+    },
+    "command-reference/developer-workflows/README.pt-BR.md": {
+      "before": "e9b6c81716bb7f138bf3eb864cce20b3e1152abe",
+      "after": "3012ef798a7750b758e4a43f473360a8ddbd8c98",
+      "mode": "100644"
+    },
+    "command-reference/environment-config/README.es.md": {
+      "before": "1feccd66843f5c4ae054861e3ee0101103742d67",
+      "after": "767809ee4810ef03b606366f372f4da5532617ff",
+      "mode": "100644"
+    },
+    "command-reference/environment-config/README.md": {
+      "before": "0a0e8df7afd91abf5223fcafff411798193b0bb5",
+      "after": "8b681fe65ea9b289d210b06a953dc3d6025b2aa7",
+      "mode": "100644"
+    },
+    "command-reference/environment-config/README.pt-BR.md": {
+      "before": "0e8dfc8f0d2747155b251537dd8e922479ce5154",
+      "after": "b28ba8000ff2eac0127370b35aa2c5c5822f6233",
+      "mode": "100644"
+    },
+    "command-reference/file-management/README.es.md": {
+      "before": "9ea65e7bcb22a75101d78bd8d7aa0778f29a9395",
+      "after": "3ea26a934bd47432bedcd719a6f202c08f54f02d",
+      "mode": "100644"
+    },
+    "command-reference/file-management/README.md": {
+      "before": "db47a44c7e2c0be944a5d81c38c7e66b8a68e956",
+      "after": "cda0d3d8acb52120349151a7e4d6682e7e5c4566",
+      "mode": "100644"
+    },
+    "command-reference/file-management/README.pt-BR.md": {
+      "before": "0b2f8064a20bf12260703d5f26b9b864e2736b69",
+      "after": "fa5ccf1db359f975660ee56681937716b7fd55af",
+      "mode": "100644"
+    },
+    "command-reference/file-search/README.es.md": {
+      "before": "faae021a34fadae734b77aa46f4282e44f893006",
+      "after": "e4a8fcbf2431da365579da5c90b4719de5c76357",
+      "mode": "100644"
+    },
+    "command-reference/file-search/README.md": {
+      "before": "86f14ed643021ae52b9028b810cc54aba1463c10",
+      "after": "cfd05785dc3c8404be925de323eb6582c32c45b2",
+      "mode": "100644"
+    },
+    "command-reference/file-search/README.pt-BR.md": {
+      "before": "d6f8240e72c6cc609f88be216f1d06238b4ef47d",
+      "after": "311f0d4a89c5b6211a1856782ef642e846febc0c",
+      "mode": "100644"
+    },
+    "command-reference/filesystem-navigation/README.es.md": {
+      "before": "4f4e5dd41fd6ca031a76bceee4415ab941ea14c5",
+      "after": "d343578ace1b50738f1ca11c1c9dcc18caec5502",
+      "mode": "100644"
+    },
+    "command-reference/filesystem-navigation/README.md": {
+      "before": "76c6ebcf0d96e06d692323e4ca903572200c485f",
+      "after": "2cd350e30fa775838f523b57c6c0a8aa34dd9715",
+      "mode": "100644"
+    },
+    "command-reference/filesystem-navigation/README.pt-BR.md": {
+      "before": "90359794c9a640c2aa351e70a2cfee1b082bdb33",
+      "after": "6450bf86c43eeca86cb8123ad36ba5f17ccf6102",
+      "mode": "100644"
+    },
+    "command-reference/network/README.es.md": {
+      "before": "7d3ea949cdbe64535fd432ab9d75e355989c61f7",
+      "after": "6f4e60a924cebd42bc577ec7dff0cdd9a84aecd9",
+      "mode": "100644"
+    },
+    "command-reference/network/README.md": {
+      "before": "63d69f03332da7c1c1db40de7f3eb989fe5022f9",
+      "after": "3e4da36f84572da23c4b83af13448e76a48a9d3c",
+      "mode": "100644"
+    },
+    "command-reference/network/README.pt-BR.md": {
+      "before": "6c918474a7d5ea5baf531c7bcfef514879e1078f",
+      "after": "a3b5a8442217182af4f5fc576dfab8a0bb8ec43f",
+      "mode": "100644"
+    },
+    "command-reference/permissions-identity/README.es.md": {
+      "before": "1cf53a6e901a96716428cb26ccfbe7fcbc848582",
+      "after": "d2c49be1a9b3f40d0be0e88693c6a9263ae29b90",
+      "mode": "100644"
+    },
+    "command-reference/permissions-identity/README.md": {
+      "before": "246417bc14651030e6a4adff036c6fe0de411706",
+      "after": "5c3b82b2485feda93d4584c0b251e58570de9bf2",
+      "mode": "100644"
+    },
+    "command-reference/permissions-identity/README.pt-BR.md": {
+      "before": "0702d0c7e4329773d8b3ac347ed3361af44cc637",
+      "after": "a6731db7c750b9052077af6086e9fec2700e6e43",
+      "mode": "100644"
+    },
+    "command-reference/process-job-control/README.es.md": {
+      "before": "63fa6909b63a048ab99ea1466c0cd571964970cb",
+      "after": "2853631c9475a5ade6cf97056166a475c15cc863",
+      "mode": "100644"
+    },
+    "command-reference/process-job-control/README.md": {
+      "before": "82037ad0df06f00d03c36c6ac84ef8efa003394c",
+      "after": "cebd3c4c7642fd778ebca5d75d2098918d35aeb2",
+      "mode": "100644"
+    },
+    "command-reference/process-job-control/README.pt-BR.md": {
+      "before": "f43a4baee73d2e7caddcf61ee021c453dd9e2cc1",
+      "after": "25944e41b6442740ec2d8cb302fd150d315adea7",
+      "mode": "100644"
+    },
+    "command-reference/scripting-control/README.es.md": {
+      "before": "704af66e5944f53d501a488d350e1f9c3021f2d6",
+      "after": "6b8fc5106f573a62871416e79bc50a26509f6b34",
+      "mode": "100644"
+    },
+    "command-reference/scripting-control/README.md": {
+      "before": "73f565ec590d92ad804ec184d497a4a4da42bad8",
+      "after": "58442a301a45d0c1c24c8c6c521c42d7ba85a9db",
+      "mode": "100644"
+    },
+    "command-reference/scripting-control/README.pt-BR.md": {
+      "before": "a27f1c8396ded1c60337ef7e6ae19149e77f9d7f",
+      "after": "fe12091aa1eccff9a1354b5999160550e00af5d7",
+      "mode": "100644"
+    },
+    "command-reference/streams-pipelines/README.es.md": {
+      "before": "04fd880ddfe14c264d9e5864c5b33d7a764d49d7",
+      "after": "03b032ce0e5337f664dd0f2c7f46ed474b0b51b8",
+      "mode": "100644"
+    },
+    "command-reference/streams-pipelines/README.md": {
+      "before": "471d79ad57ad6ebdb3b1e77a5de9244698e513df",
+      "after": "1f8c462be0e1225f7e31a91c461959d2dab534cc",
+      "mode": "100644"
+    },
+    "command-reference/streams-pipelines/README.pt-BR.md": {
+      "before": "4ed5bd75165eadb29a403d965e2c6f8aee0151d9",
+      "after": "2ec1d939711e8d3b53df0702ca7b5e1c278845c8",
+      "mode": "100644"
+    },
+    "command-reference/system-resources/README.es.md": {
+      "before": "5dad574f03c65ccdef9a75912335979bee95ef1d",
+      "after": "8f10196de5c033581c4eccc03b104bcefcb3769b",
+      "mode": "100644"
+    },
+    "command-reference/system-resources/README.md": {
+      "before": "d6a618939ebc4e5d4c641f08d431a5e89cab26cf",
+      "after": "f1007a31239e60569e80a412cd44e785c6d4b937",
+      "mode": "100644"
+    },
+    "command-reference/system-resources/README.pt-BR.md": {
+      "before": "177394e2cec5e9f6817ae138e8dc2fa20be080c9",
+      "after": "ffb77a9c629c86730f14cd64ac4c16b92c5ade6f",
+      "mode": "100644"
+    },
+    "command-reference/text-processing/README.es.md": {
+      "before": "23bf622f91b71aaeeb42754d495320789d3a4b4e",
+      "after": "7cbafb119dbe4f314ff58c854f5f755ccafdadb5",
+      "mode": "100644"
+    },
+    "command-reference/text-processing/README.md": {
+      "before": "427a7a976521179a2379b08b03cdea0d7752bb69",
+      "after": "96d2b5e84cd9db41baec50e1ad54e50659f1dfc5",
+      "mode": "100644"
+    },
+    "command-reference/text-processing/README.pt-BR.md": {
+      "before": "f8c16078eb6bf2cfdfa51e1601c27ecdd891dba4",
+      "after": "a53c846fd2fe63d3cf07ebe94083c8c0e14a6278",
+      "mode": "100644"
+    },
+    "curriculum/assessment-catalog.json": {
+      "before": "16735c1a0665f9983ebc54307837da562033df5a",
+      "after": "dd0fa28f163cc37835fbe02d7fd406f4755a614a",
+      "mode": "100644"
+    },
+    "curriculum/command-catalog.json": {
+      "before": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+      "after": "2c27ebdc5f6d12017375c19cfc9a2b7e2567ee47",
+      "mode": "100644"
+    },
+    "curriculum/interview-catalog.json": {
+      "before": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+      "after": "8b6bcb64a60b3c94bc5b1f38eb51f5bc2245df2a",
+      "mode": "100644"
+    },
+    "curriculum/manifest.json": {
+      "before": "8b3e22dce9d3d5719b94bdf35de56c11ee657758",
+      "after": "e5ba030c8e336e15eef7ea983d91111404f13fb8",
+      "mode": "100644"
+    },
+    "curriculum/mock-catalog.json": {
+      "before": "617b883336ed645dfdbaaee1564a1962e23e6ebc",
+      "after": "c256c80eadd4b4d7d8bafdef2e41ae8ce6148d71",
+      "mode": "100644"
+    },
+    "docs/localized/README.es.md": {
+      "before": "5ca97f4482deba9e1e04f814a4419a45fe997445",
+      "after": "764d7326daea2f7857755545e9f623274ea0ff39",
+      "mode": "100644"
+    },
+    "docs/localized/README.pt-BR.md": {
+      "before": "be45350c5e40360e86888fd0ddd14ce7e85ca599",
+      "after": "cee3e79b5284fff7bc7087bcdb429a63fbea47cd",
+      "mode": "100644"
+    },
+    "docs/specs/command-reference/README.es.md": {
+      "before": "fd904394d6b8fd551c0c863d677f4e89827c524a",
+      "after": "80e96e4f33193bd138e435cd1bd9a18610e09808",
+      "mode": "100644"
+    },
+    "docs/specs/command-reference/README.pt-BR.md": {
+      "before": "2af0cd3111af02be457dd732d7a5d65717bee05c",
+      "after": "9ec7a02369efffc8c5c295ddce98f05af63b8c8d",
+      "mode": "100644"
+    },
+    "docs/specs/command-reference/evidence-map.json": {
+      "before": "d996f99f19bc20d016b089cb2b1222539785390a",
+      "after": "e2eba6ee0f023ba2f6c9db2163d5491d3bdfdbe8",
+      "mode": "100644"
+    },
+    "docs/specs/mock-interviews/README.es.md": {
+      "before": "30f639e04798d52f93082d9def780b591330e106",
+      "after": "44164733b94a90b58ac4320ab340941c1e2e93c9",
+      "mode": "100644"
+    },
+    "docs/specs/mock-interviews/README.pt-BR.md": {
+      "before": "1187d7ae3d81708817bace0367ba174b72f48cd4",
+      "after": "aa96838d71f186bac1438da0cdc555e60390021e",
+      "mode": "100644"
+    },
+    "interviews/mocks/mid/README.es.md": {
+      "before": "c88974b4fb2e1279b223d7422cb83ea1654030b0",
+      "after": "7b8dfe5809b88319f7642bc5e3e79f272a4d49b6",
+      "mode": "100644"
+    },
+    "interviews/mocks/mid/README.pt-BR.md": {
+      "before": "839fe37be3a0a26eca2848bc3eaa58900c7dfd07",
+      "after": "e42563de9a09aa61e5dd6449785b250e1003bca0",
+      "mode": "100644"
+    },
+    "interviews/mocks/senior/README.es.md": {
+      "before": "d23306bae8cb36164eaed41492d7b9794a92ba9e",
+      "after": "c3739a1ee2533bd6b304293b37b6246d294a1d1e",
+      "mode": "100644"
+    },
+    "interviews/mocks/senior/README.pt-BR.md": {
+      "before": "cd8425bdd497634cdf8f33c46216ad894b19bcb9",
+      "after": "8a5fbeb8636b2ad2acf8b18ccd33975e959b66fe",
+      "mode": "100644"
+    },
+    "interviews/questions/README.es.md": {
+      "before": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+      "after": "258bde6644b34543ea65baa701a1898eaa2cdd79",
+      "mode": "100644"
+    },
+    "interviews/questions/README.md": {
+      "before": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+      "after": "0dcb02dd1e0f0f5fbaecdaf38ce4e76615a7e4bb",
+      "mode": "100644"
+    },
+    "interviews/questions/README.pt-BR.md": {
+      "before": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+      "after": "20ee1905fbd5d496ac4d5375f905a46fbc84bf9f",
+      "mode": "100644"
+    },
+    "modules/m00/exit-status/README.es.md": {
+      "before": "5b4de3df8eb2246e964a0abd762625250776381d",
+      "after": "4b6b766ac7deb1fa30136a2d90e9ce8d6fa0b6f8",
+      "mode": "100644"
+    },
+    "modules/m00/exit-status/README.md": {
+      "before": "27e44156f3df3c6db127e4a4d5b38770b6afda57",
+      "after": "3d7933782da9d65efba9f99e2a3976c85fd3a9ac",
+      "mode": "100644"
+    },
+    "modules/m00/exit-status/README.pt-BR.md": {
+      "before": "08dcae27d0fa1f495f4ac905c0663f5f167f7b39",
+      "after": "604bc1552f2674de97c8c489de4bc7d62122533b",
+      "mode": "100644"
+    },
+    "modules/m02/filter-text/README.es.md": {
+      "before": "6b7c431590d19bbb686cdfbdc907f1e375fb5880",
+      "after": "cc9d31c1ded37728fa58d0098f1faf91b342e4e5",
+      "mode": "100644"
+    },
+    "modules/m02/filter-text/README.md": {
+      "before": "a7dbcfe87ca51eaab90da1143f36be29b16b210b",
+      "after": "53e50c48cbe0c5313c602bc71ccb2fe1d2bc574d",
+      "mode": "100644"
+    },
+    "modules/m02/filter-text/README.pt-BR.md": {
+      "before": "4e4b54c5bb4b610510d66a186727d7a628feda51",
+      "after": "af55c2079a7535bf72184113ac4fb00f0ef9aa81",
+      "mode": "100644"
+    },
+    "modules/m03/aliases/README.es.md": {
+      "before": "31f80232df2a0372160e504f3604950f3ba82644",
+      "after": "f88069ad77b82b08dde6fa39c4e6750f05eb51dd",
+      "mode": "100644"
+    },
+    "modules/m03/aliases/README.md": {
+      "before": "948da15aac2a922f00f815a863e964c90c85ff29",
+      "after": "6a322a7d9a526aa41052f678643a797a277baee1",
+      "mode": "100644"
+    },
+    "modules/m03/aliases/README.pt-BR.md": {
+      "before": "f31a24d8d909acd69d72e09fb3096946c5a9b5c6",
+      "after": "f0b9a90d1841c215cd075375e147eeaa6d2667de",
+      "mode": "100644"
+    },
+    "modules/m03/path-variable/README.es.md": {
+      "before": "cbb61aa3a32a18c2a978f671a1f85f89c4d3f455",
+      "after": "939ccee2a23c448ae2056e71bbf391d7c02c3215",
+      "mode": "100644"
+    },
+    "modules/m04/error-diagnostics/README.es.md": {
+      "before": "ed49e6da553ed42855c927668a6e5ce672c9a846",
+      "after": "f83c945461437d83127ce8a2debb765a3c188736",
+      "mode": "100644"
+    },
+    "modules/m04/error-diagnostics/README.md": {
+      "before": "e8490897acd2a91be502cf88c97e7cc1e8f77550",
+      "after": "8590d9300aa499d0160b8707f92222492b7de573",
+      "mode": "100644"
+    },
+    "modules/m04/error-diagnostics/README.pt-BR.md": {
+      "before": "ea44682fed89e5baf2b0d3ea52f316c777ea5cc2",
+      "after": "f7b5efd61b98c4752ddc33e56a0386f2cdf275c2",
+      "mode": "100644"
+    },
+    "modules/m04/identity/README.es.md": {
+      "before": "b5867cf62ef04ac9f8018c97ad9eda791f008c2c",
+      "after": "e5bce6e85401d3a08231651d266a79b621863684",
+      "mode": "100644"
+    },
+    "modules/m04/identity/README.md": {
+      "before": "ce0676169a1490bd14c827d3cace4fabfab110a8",
+      "after": "bc391d2c85428f8572ebf495c75c1ab8def87ad6",
+      "mode": "100644"
+    },
+    "modules/m04/identity/README.pt-BR.md": {
+      "before": "d9e9d1d7538ad8af5a5ea5872adb9962ae565aba",
+      "after": "678454fd752da740965e69430128c6b139215b32",
+      "mode": "100644"
+    },
+    "modules/m04/jobs/README.es.md": {
+      "before": "feaa3e4b6b0ed93896660bf5563b42cf842e6d32",
+      "after": "e8ca387d16ba129bfab8c6c9d70d9a9336208cab",
+      "mode": "100644"
+    },
+    "modules/m04/jobs/README.md": {
+      "before": "88bf7eaff4d1d2656d544aa41474f2b37cb269a9",
+      "after": "85cd938aceedb1623b0a223950ce74e2dafc5acb",
+      "mode": "100644"
+    },
+    "modules/m04/jobs/README.pt-BR.md": {
+      "before": "cd0c5ec415c2166fa46ae357268559531134d46f",
+      "after": "4ac279b3be5db6afa6b0b3f02620360213ca4ac1",
+      "mode": "100644"
+    },
+    "modules/m04/network-diagnostics/README.es.md": {
+      "before": "cb0e26ebd4eb4856a86291023595d5a14a5e30c5",
+      "after": "d892cb2ec0e36b034cc5bdeb194aeb9ee7d2f848",
+      "mode": "100644"
+    },
+    "modules/m04/network-diagnostics/README.md": {
+      "before": "d4e797f944b6beb146934e8aac36615ead1a32c2",
+      "after": "1e23b362c896c8a3a3171b3a19c794babafad80e",
+      "mode": "100644"
+    },
+    "modules/m04/network-diagnostics/README.pt-BR.md": {
+      "before": "683f2ea69a91eb0391b08eb94df84d6a07051f8c",
+      "after": "e6e4d31581a6ed30bf9f23ff0aa139a10b60153c",
+      "mode": "100644"
+    },
+    "modules/m04/permissions/README.es.md": {
+      "before": "77ed80c5de131b42ea1bc26d95dceabd5923596b",
+      "after": "3bceed5327b8032f3882ae9a76c3da77fbd2fd6b",
+      "mode": "100644"
+    },
+    "modules/m04/permissions/README.md": {
+      "before": "0ec2a24c3c97708063e742c119166bef75828bcc",
+      "after": "fe4bd5b640639f796dbdeda89971d89ad9c6ea0b",
+      "mode": "100644"
+    },
+    "modules/m04/permissions/README.pt-BR.md": {
+      "before": "f777e6c30844bd9e12cd928edf3fa31645e99614",
+      "after": "2031bc8d4713aae778435e5226e16f5bd1b282fb",
+      "mode": "100644"
+    },
+    "modules/m04/processes/README.es.md": {
+      "before": "118ecccd8bd60b49b8e1ed91aca45fa8ac33e3b0",
+      "after": "0e848d69f64d4d256ed32bc30f28bfe0ed58c013",
+      "mode": "100644"
+    },
+    "modules/m04/processes/README.md": {
+      "before": "857a241cec0476bd2a5585e82b84a3d8d4aca368",
+      "after": "092a2913b1745edbd1df18948dfc229db1d785b6",
+      "mode": "100644"
+    },
+    "modules/m04/processes/README.pt-BR.md": {
+      "before": "877042409e8333b8edfacf08401ae5f125b6942e",
+      "after": "c1366a2993137bf6e2923e169831a8e1568b05bf",
+      "mode": "100644"
+    },
+    "modules/m04/stop-process/README.es.md": {
+      "before": "5418df10c7924c4f9d9eb504e8fac17b48300b66",
+      "after": "40bd05e6e66a172008ff3440edd4d93ff67f5ed6",
+      "mode": "100644"
+    },
+    "modules/m04/stop-process/README.md": {
+      "before": "e832e60c45eca8fc99c4680cdd8706afb7e09408",
+      "after": "a4a4c8c9af0176d091087a1fb5e10f62486e632c",
+      "mode": "100644"
+    },
+    "modules/m04/stop-process/README.pt-BR.md": {
+      "before": "743b9dbbf9c82ad983f49bce4c8c041e1b10ed2f",
+      "after": "0907c1f95b4cb3925f116c289efe612d5d64d5e5",
+      "mode": "100644"
+    },
+    "modules/m04/system-info/README.es.md": {
+      "before": "05e50fee419c89f0f0c7bfea9dc74d5fa09ec4d5",
+      "after": "24874de2a633e692f903737d786f707e06f2faa1",
+      "mode": "100644"
+    },
+    "modules/m04/system-info/README.md": {
+      "before": "80029a9badaffc851104ae8140fe92523d177514",
+      "after": "63ce368cf5f1759dddc81b861b0dc0860e8bb107",
+      "mode": "100644"
+    },
+    "modules/m04/system-info/README.pt-BR.md": {
+      "before": "ea2f5696cd04ad6b875f3083eea5eedb715450f8",
+      "after": "f4af9bfb81e949cc6b788888a1f91647b76d8abd",
+      "mode": "100644"
+    },
+    "modules/m04/troubleshooting/README.es.md": {
+      "before": "464b00509e5a0f3670ce1efa088e993699eb2066",
+      "after": "44bfee2979cf6ce2d194698ca2ea9c93f661d1f9",
+      "mode": "100644"
+    },
+    "modules/m04/troubleshooting/README.md": {
+      "before": "00d5c468ce59ad19352764b840bfd5a4ac03f403",
+      "after": "f4b37222515d2dd32db256e82e577f1d7ff3e12f",
+      "mode": "100644"
+    },
+    "modules/m04/troubleshooting/README.pt-BR.md": {
+      "before": "2ab06307ad2428f790efa8c25c7d769a576b567e",
+      "after": "93306c38f0fb8ff8be6df0ad814214597a3c2b6d",
+      "mode": "100644"
+    },
+    "modules/m06/local-app/README.es.md": {
+      "before": "b43f70c06b93dc37faee7de517381c8c161324b3",
+      "after": "ae1158467cc9576cfe9e687b386f40f87bcd897a",
+      "mode": "100644"
+    },
+    "modules/m06/local-app/README.md": {
+      "before": "93b8a29d71c7055d8bb51bbc25fdc090d0fbae8a",
+      "after": "bcba0104b8f6b73351253df680c593480232ce12",
+      "mode": "100644"
+    },
+    "modules/m06/local-app/README.pt-BR.md": {
+      "before": "c210426119b5d01927d6fe710e394a884810349a",
+      "after": "b3ce752ba9efbe1799b8dfd6fcc1b5270e2bae7d",
+      "mode": "100644"
+    },
+    "modules/m06/reproducibility/README.es.md": {
+      "before": "c91de366ec6b63663d263a081ff0a477f9867193",
+      "after": "6335140b8182a63026c6540891b620d8fdb09216",
+      "mode": "100644"
+    },
+    "modules/m06/reproducibility/README.md": {
+      "before": "7441e5e7dbce82d6fd81a738a824edf9f262e4bf",
+      "after": "60d0a42ace5989b31af6e9b3e31546b25736ff2c",
+      "mode": "100644"
+    },
+    "modules/m06/reproducibility/README.pt-BR.md": {
+      "before": "52f79f6139377e786f8cfb27770059e5ea7251aa",
+      "after": "e04b25dd598d8d9fe0335a8fbdcdeb6bd4b0c0f5",
+      "mode": "100644"
+    },
+    "modules/m06/tool-discovery/README.es.md": {
+      "before": "db8118bff51026813c0cab249be476f458335ee3",
+      "after": "1c795506fe7a67dc3c4e7d047b69b29fe2e859b1",
+      "mode": "100644"
+    },
+    "modules/m06/tool-discovery/README.md": {
+      "before": "21b67be3377aa8e347ec2c974f8efe4498eaa5f2",
+      "after": "42c884de0208040373cdd0e9b8fc79048a5d822d",
+      "mode": "100644"
+    },
+    "modules/m06/tool-discovery/README.pt-BR.md": {
+      "before": "3fa8c735fb47289e418cd3a39081268591ff0ba8",
+      "after": "a178b73160b10e8bcc687c50b6f7f3ccd2a9a8b7",
+      "mode": "100644"
+    },
+    "modules/m06/workspace-layout/README.es.md": {
+      "before": "e323c49a91993519b2a941bc642d86c48bfe25a9",
+      "after": "2cb2fe69f01844a7b802be491151f472d8152063",
+      "mode": "100644"
+    },
+    "modules/m06/workspace-layout/README.md": {
+      "before": "50ffcca5985d7fb1b94e4f8a5dbf8e9e1664932b",
+      "after": "5459c6b00cd40f346ecd3d87d7aa9ae3dc3140ec",
+      "mode": "100644"
+    },
+    "modules/m06/workspace-layout/README.pt-BR.md": {
+      "before": "f0fc8019a54785d50af6860b8522516f21c64f37",
+      "after": "1538e18268cf463afbad55cf7131368c02a7e090",
+      "mode": "100644"
+    },
+    "projects/backup-restore-utility/README.es.md": {
+      "before": "0cda4a0a072aec8ddd1c9ffac0072bd393320131",
+      "after": "11febdf581d83d757a5abf23286e0d1560d968d7",
+      "mode": "100644"
+    },
+    "projects/backup-restore-utility/README.md": {
+      "before": "090b4589a3b10cc7ae9643f110c0ff0149a88b9d",
+      "after": "02cb4637e5991f0fa8dc2455d7280589688a4d75",
+      "mode": "100644"
+    },
+    "projects/backup-restore-utility/README.pt-BR.md": {
+      "before": "e44205f8b68b01643e5d779c4da67f76217b1104",
+      "after": "883cd6cc52fa6de01cf19d02c394a8387e5bbb64",
+      "mode": "100644"
+    },
+    "projects/cross-platform-health-check/README.es.md": {
+      "before": "744415521d1d16f368effd60ea625425c900292a",
+      "after": "e07dca63592660014ef7719ea191e5c5f572a289",
+      "mode": "100644"
+    },
+    "projects/cross-platform-health-check/README.md": {
+      "before": "a3e7cfc97a5376966b19c7b6aa7fc6a05f2385f0",
+      "after": "d9708b9dc5ec32f0932b39e3277cf4c519e1af23",
+      "mode": "100644"
+    },
+    "projects/cross-platform-health-check/README.pt-BR.md": {
+      "before": "162297a354263275cddd379aaa4b97a3acb8b635",
+      "after": "809b4ab54fbaa67ade3f03c5c525eb58011f95be",
+      "mode": "100644"
+    },
+    "projects/environment-inspector/README.es.md": {
+      "before": "67044a9707e30dde9133c9657b52cb07117bab19",
+      "after": "a4364868b37b44d877d0cd786e379015ce8835a5",
+      "mode": "100644"
+    },
+    "projects/environment-inspector/README.md": {
+      "before": "c23632eb6d949fb8932483403fe507d436e1588e",
+      "after": "635dddaeb576bbe1a4c2533c2d2c1b571c0fa0d4",
+      "mode": "100644"
+    },
+    "projects/environment-inspector/README.pt-BR.md": {
+      "before": "ede735ff2f68eea60b4671234c195068cc707d02",
+      "after": "0ccd3d9e40c62f9ee49acf18ca5189de5c96ef60",
+      "mode": "100644"
+    },
+    "projects/file-inventory-reporter/README.es.md": {
+      "before": "5343681f2f68f26a30574f679727703689fcf64d",
+      "after": "b9bf84111f19074cce527231faed9d446c7a50ec",
+      "mode": "100644"
+    },
+    "projects/file-inventory-reporter/README.md": {
+      "before": "b8a5ae2c9d0703e704e487aab9c8ed2b6008e8b4",
+      "after": "8d3b9101bcf50c5380153a322a78eceabfa30466",
+      "mode": "100644"
+    },
+    "projects/file-inventory-reporter/README.pt-BR.md": {
+      "before": "64727be9d5e454849d65c8a7e02989eaf5c95340",
+      "after": "95949e532b56cd415e68182cb4e3f404d7a9b51c",
+      "mode": "100644"
+    },
+    "projects/local-application-runner/README.es.md": {
+      "before": "d61943f1610d6e9f9115ffe622666851b21fe72c",
+      "after": "915e14f450f1911bd97ea6bad1cfb148a20759c5",
+      "mode": "100644"
+    },
+    "projects/local-application-runner/README.md": {
+      "before": "52b2000bcac224e305b8dfced731eee656af3d26",
+      "after": "4d7342c273a6b6bba9c4d7e8e1d7a6b2af8e407d",
+      "mode": "100644"
+    },
+    "projects/local-application-runner/README.pt-BR.md": {
+      "before": "d79a21ba43232f2cc3339c843d55e0e488bfba90",
+      "after": "8169d61e3aa6d38ce6451205d7d280881ffac76c",
+      "mode": "100644"
+    },
+    "projects/log-analyzer/README.es.md": {
+      "before": "2927ea87a032c2ccc0291d5f5178ba85ebdf5c6f",
+      "after": "66ae618c639fc9934f4c0e9e29ec18e44dacb8c2",
+      "mode": "100644"
+    },
+    "projects/log-analyzer/README.md": {
+      "before": "2f9616bfb80d873c4511559264f69e8af3a79b6b",
+      "after": "54d841129c14812e4498b86f90c82773ca93d4c9",
+      "mode": "100644"
+    },
+    "projects/log-analyzer/README.pt-BR.md": {
+      "before": "26c2a307a85e29853a4bf706ed2291e755804730",
+      "after": "a477b4873e881c9d52565476192665143f97816b",
+      "mode": "100644"
+    },
+    "projects/resilient-automation-pipeline/README.es.md": {
+      "before": "38a3bd0f5a490d56d70a760dcdf3d960d36f560c",
+      "after": "8c3738af13efa57bcf5f389034fbdeb0bf0f65e8",
+      "mode": "100644"
+    },
+    "projects/resilient-automation-pipeline/README.md": {
+      "before": "de1b8eec5441886f159fa77a9554ce952aec87f7",
+      "after": "b617f18ab596e8f463d95d9fb401a9c2bb59e8d7",
+      "mode": "100644"
+    },
+    "projects/resilient-automation-pipeline/README.pt-BR.md": {
+      "before": "4351572d4b3dabde57b7a24cbe5f5d5cb6cfa1ef",
+      "after": "1f15a432a660edfaa371228e027e3defb0965da2",
+      "mode": "100644"
+    },
+    "projects/workspace-builder/README.es.md": {
+      "before": "5c0a041574163b6acd829592e40b54302c7e826b",
+      "after": "433db725e84363a9ff43d69c30b0ac924b033ac4",
+      "mode": "100644"
+    },
+    "projects/workspace-builder/README.md": {
+      "before": "93ba22ef8cdefc56b9c61a71f472e81ea897cc6b",
+      "after": "2ea316e9fd55a24e4c7c70f42d6079cbb28a466c",
+      "mode": "100644"
+    },
+    "projects/workspace-builder/README.pt-BR.md": {
+      "before": "bb223c4d240b248de9b942d64afcdf825b1a9d8f",
+      "after": "8739c4cf1af076a9ba9062b412cd8e941bc5af66",
+      "mode": "100644"
+    },
+    "quizzes/junior/README.es.md": {
+      "before": "29a872e17b7372d833b01a69d7f11dc84be33dbe",
+      "after": "eea4fa592461e4b71e50dad402a44b94fc23e1a7",
+      "mode": "100644"
+    },
+    "quizzes/junior/README.md": {
+      "before": "6b9b85afecbafe4105e92325244b97e180e37f9d",
+      "after": "27418a6a68dd2fc3dfdc711c5890d318b66329e2",
+      "mode": "100644"
+    },
+    "quizzes/junior/README.pt-BR.md": {
+      "before": "b8ae3b8b880328436aabb22f89ae2a2509104389",
+      "after": "fe9e6a05afddfb7bcdc629ba313dbe48e372862c",
+      "mode": "100644"
+    },
+    "quizzes/senior/README.es.md": {
+      "before": "b86197c66eb58905344943341b8539ab3e54cad7",
+      "after": "c75697a363c2a560e42d20eeb91b69b90e504b51",
+      "mode": "100644"
+    },
+    "quizzes/senior/README.md": {
+      "before": "ae4c08142b189d3e4b4c487e959d5e3803789430",
+      "after": "9d2ad2d7b7aab35019b7f3ee7bb01f2b9a7867e3",
+      "mode": "100644"
+    },
+    "quizzes/senior/README.pt-BR.md": {
+      "before": "89bae4084b76c65e4712887325b8d7dd16fd5520",
+      "after": "b62da589286f794c07e1ff8f956ff83e82ec5289",
+      "mode": "100644"
+    },
+    "scripts/learning_hub_consumer.py": {
+      "before": "1b3c8ab97d1e5deb18e280ea3a357e2b0217b845",
+      "after": "dfbc32c4a78e45795440ebe18744dd9b2481773a",
+      "mode": "100644"
+    },
+    "scripts/reference_tooling/__init__.py": {
+      "before": null,
+      "after": "1476dd4f210cb43b3487b0315ef3abce940b4fda",
+      "mode": "100644"
+    },
+    "scripts/reference_tooling/render_assessments.py": {
+      "before": null,
+      "after": "e20f606c372878fd864ff85ea71c6135afbbf4a7",
+      "mode": "100644"
+    },
+    "scripts/reference_tooling/render_interviews.py": {
+      "before": null,
+      "after": "021c481bc4e34c3e2c279619c62c10e4f2d798e3",
+      "mode": "100644"
+    },
+    "scripts/reference_tooling/render_mocks.py": {
+      "before": null,
+      "after": "5f2bf5ea9c6c69cd6ca3b8bc102e05c328d3a54f",
+      "mode": "100644"
+    },
+    "scripts/reference_tooling/validate_assessments.py": {
+      "before": null,
+      "after": "acf84adc830348d7f47d01158ec1e4048c509521",
+      "mode": "100644"
+    },
+    "scripts/reference_tooling/validate_catalog.py": {
+      "before": null,
+      "after": "ac8a116efc0b3d9cd015dfb6fb4e9b97bd5b8e05",
+      "mode": "100644"
+    },
+    "scripts/reference_tooling/validate_interviews.py": {
+      "before": null,
+      "after": "cbefc1db4a2cf84d1492015b6a119613c755b850",
+      "mode": "100644"
+    },
+    "scripts/reference_tooling/validate_mocks.py": {
+      "before": null,
+      "after": "eb8e6182864e28a13a4527e6c9e7349951e256c0",
+      "mode": "100644"
+    },
+    "scripts/render_assessments.py": {
+      "before": "e20f606c372878fd864ff85ea71c6135afbbf4a7",
+      "after": "82b4e1529cfe7f7ebabd307096ff11f03da9fb4a",
+      "mode": "100644"
+    },
+    "scripts/render_interviews.py": {
+      "before": "ca7c372c58ef2b67e7f54c0aa268bd36376fecd9",
+      "after": "0061bc44d8c510417cd3d3d07a808b72f910af6f",
+      "mode": "100644"
+    },
+    "scripts/validate_assessments.py": {
+      "before": "84490659961fadb64b7dde60a5b1603fb05dfdb9",
+      "after": "2bd2af047f3fc881ffcbd9b1fc5954c82c6a0418",
+      "mode": "100644"
+    },
+    "scripts/validate_interviews.py": {
+      "before": "ca203a0f86fbf7ed16b2d852fabcfc410ecc5b11",
+      "after": "b09974623ca3ab30a70b838c6398c15dc7d49e81",
+      "mode": "100644"
+    },
+    "scripts/validate_mocks.py": {
+      "before": "6faf678e2108546e5ec6d10a6bafe3f7e5790fe7",
+      "after": "a97725cd286a1fd1c8f46458635027a8a43df261",
+      "mode": "100644"
+    },
+    "tests/test_reference_tooling.py": {
+      "before": null,
+      "after": "b4966ab3c47db91e3f14207f371e85c06557d825",
+      "mode": "100644"
+    }
+  },
+  "gate": {
+    "implementationCandidate": "READY_FOR_DRAFT_PR",
+    "curriculumQuality": "PENDING_15D"
+  }
+}

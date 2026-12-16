@@ -54,7 +54,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `demo`
   - Dependencies: `builtin` · `shell`
   - Input: `literal-marker` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m02.streams` · `lookup-only`
 - **windows-powershell-5.1** · `m08.streams-pipelines.write-stdout.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Write-Output 'demo'`
@@ -109,7 +109,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `demo-error 1>&2`
   - Dependencies: `builtin` · `shell`
   - Input: `literal-marker` · Output: `text:stderr`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m02.streams` · `lookup-only`
 - **windows-powershell-5.1** · `m08.streams-pipelines.write-stderr.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Write-Error 'demo-error'`
@@ -164,7 +164,7 @@ Safety: Verify trusted root, parent and exact target; reject links, junctions an
   - Fixed operands: `demo>fresh.txt`
   - Dependencies: `builtin` · `shell`
   - Input: `literal-marker` · Output: `state`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m02.streams` · `lookup-only`
 - **windows-powershell-5.1** · `m08.streams-pipelines.redirect-stdout.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Write-Output 'demo' > fresh.txt`
@@ -219,7 +219,7 @@ Safety: Verify trusted root, parent and exact target; reject links, junctions an
   - Fixed operands: `demo>>note.txt`
   - Dependencies: `builtin` · `shell`
   - Input: `literal-marker` · Output: `state`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m02.streams` · `lookup-only`
 - **windows-powershell-5.1** · `m08.streams-pipelines.append-stdout.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Write-Output 'demo' >> note.txt`
@@ -274,7 +274,7 @@ Safety: Verify trusted root, parent and exact target; reject links, junctions an
   - Fixed operands: `demo-error 1>&2) 2>fresh.txt`
   - Dependencies: `builtin` · `shell`
   - Input: `literal-marker` · Output: `state`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m02.streams` · `lookup-only`
 - **windows-powershell-5.1** · `m08.streams-pipelines.redirect-stderr.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Write-Error 'demo-error' 2> fresh.txt`
@@ -329,7 +329,7 @@ Safety: Verify trusted root, parent and exact target; reject links, junctions an
   - Fixed operands: `demo & echo error 1>&2) >fresh.txt 2>&1`
   - Dependencies: `builtin` · `shell`
   - Input: `literal-marker` · Output: `state`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m02.streams` · `lookup-only`
 - **windows-powershell-5.1** · `m08.streams-pipelines.merge-streams.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `& { Write-Output 'demo'; Write-Error 'error' } > fresh.txt 2>&1`
@@ -439,7 +439,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `/v /c "" < note.txt`
   - Dependencies: `find.exe` · `tool`
   - Input: `text-stream` · Output: `text:number`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m02.streams` · `lookup-only`
 - **windows-powershell-5.1** · `m08.streams-pipelines.provide-stdin.windows-powershell-5.1` · `unverified`. No safe exact variant specified; do not infer support or impossibility.
   - Fixed invocation: Not specified; do not execute.

@@ -20,7 +20,7 @@ Related lessons and projects (lookup only): [Help and discovery](../../modules/m
 
 Find the executable or command resolved by the shell; inspect the result before running it.
 
-Details: Only fixed shown operands are in scope; inspect tool help for other options.
+Details: Results are candidates, not proof of executable identity: CMD where.exe without a PATH qualifier also searches the current directory. For trusted application resolution use the narrower M06 lookup.
 
 Fixture: Disposable local shell and known command names; help may be absent.
 
@@ -54,7 +54,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `cmd.exe`
   - Dependencies: `where.exe` · `tool`
   - Input: `command-name` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m00.help-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.command-discovery.locate-command.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Get-Command Get-Location`
@@ -160,7 +160,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `cmd.exe`
   - Dependencies: `where.exe` · `tool`
   - Input: `command-name` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m00.help-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.command-discovery.list-command-candidates.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Get-Command Get-Location -All`
@@ -207,7 +207,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `/?`
   - Dependencies: `builtin` · `shell`
   - Input: `command-name` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m00.help-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.command-discovery.view-usage.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Get-Help Get-Location`
@@ -262,7 +262,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `dir`
   - Dependencies: `help.exe` · `tool`
   - Input: `command-name` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m00.help-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.command-discovery.read-help.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Get-Help Get-Location -Full`
@@ -317,7 +317,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `| findstr /I "copy"`
   - Dependencies: `help.exe`, `findstr.exe` · `tool`
   - Input: `command-name` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m00.help-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.command-discovery.find-help-topic.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Get-Help *Location*`
@@ -372,7 +372,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `(none)`
   - Dependencies: `builtin` · `shell`
   - Input: `command-name` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m00.help-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.command-discovery.inspect-command-version.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `$PSVersionTable.PSVersion`
@@ -393,7 +393,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
 
 Inspect the alias definition, not an assumed implementation; aliases may be absent.
 
-Details: Only fixed shown operands are in scope; inspect tool help for other options.
+Details: CMD doskey /macros lists every macro of the current console; run it only in a new isolated console holding only verified fictional macros. DOSKEY macros are console input substitutions, not POSIX aliases.
 
 Fixture: Disposable local shell and known command names; help may be absent.
 
@@ -427,7 +427,7 @@ Safety: Use a disposable fixture or read-only local inspection; redact host data
   - Fixed operands: `/macros`
   - Dependencies: `doskey.exe` · `tool`
   - Input: `command-name` · Output: `text`
-  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract.
+  - Outcome / error: Inspect immediate ERRORLEVEL where documented and actual output/state; no universal CMD builtin status contract. %ERRORLEVEL% needs command extensions and no variable named ERRORLEVEL (clear it with set "ERRORLEVEL=" first).
   - Evidence: `none` · `m00.help-discovery` · `lookup-only`
 - **windows-powershell-5.1** · `m08.command-discovery.resolve-alias.windows-powershell-5.1` · `documentary`. Illustrative syntax; no native credit.
   - Fixed invocation: `Get-Alias dir`

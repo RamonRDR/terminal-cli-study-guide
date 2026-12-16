@@ -20,9 +20,9 @@ P02 · junior · foundational.
 
 Enumera solo archivos regulares en data; salida de rutas relativas estilo POSIX y tamaños en bytes ordenados ordinalmente por ruta, luego recuento. Rechaza archivo ausente, extra o tamaño incorrecto frente al conjunto esperado independiente.
 
-Slots nativos planificados: Linux Bash, macOS Zsh, CMD y PowerShell 7. macOS Bash y PowerShell 5.1 solo documentales, no verificados, sin crédito nativo.
+Slots nativos verificados con casos fijos representativos en el CI de Sprint 09: Linux Bash, macOS Zsh, CMD y PowerShell 7. macOS Bash y PowerShell 5.1 solo documentales, no verificados, sin crédito nativo.
 
-Todos los ejemplos y cobertura son planificados/manuales en 09B; evidencia CI fija queda para 09C. Git Bash, WSL y emuladores no están certificados por ejemplos. Python o Git no son necesarios para práctica shell.
+Los ejemplos del estudiante siguen siendo manuales: el CI de Sprint 09 verificó casos fijos representativos y separados para los slots nativos anteriores, no estos fragmentos exactos. Git Bash, WSL y emuladores no están certificados por ejemplos. Python o Git no son necesarios para práctica shell.
 
 ## Espacio seguro y datos ficticios
 
