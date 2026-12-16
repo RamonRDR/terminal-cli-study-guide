@@ -18,8 +18,8 @@
 - 13 · Mock Interviews: closed
 - 14 · Learning Hub Foundation: closed
 - 15 · Curriculum Final QA: closed
-- 16 · Visual Identity: 16C Draft PR candidate (16B exports accepted)
-- 17 · README & Repository Presentation: planned
+- 16 · Visual Identity: closed 23/24 (AC-16.24 pending macOS runner capacity on main)
+- 17 · README & Repository Presentation: candidate
 - 18 · Final Release v1.0.0: planned
 
 Integration after release requires separate approval.
@@ -157,3 +157,7 @@ Sprint 15 CLOSED 24/24. Main `c2a9fd836f039998d2fcf50516a7ca3b32730a21` · tree 
 ## Sprint 16B / 16C
 
 16B: 22 deterministic exports and 12 byte-identical shared copies; final sheet accepted by the maintainer on 2026-12-16. Light symbol uses the existing parent tokens `#007D80` and `#06111F` (Git V1 precedent); `#0E7A3C` is the only new token, pending Brand Book acceptance. Logo 1000 × 300 follows the Git submark. 16C: standard-library asset validator with discriminating tests; Draft PR. 16D and 16E need separate approval. [Asset provenance](specs/visual-identity/asset-provenance.json).
+
+## Sprint 16 closure / Sprint 17
+
+Sprint 16 merged as main `5e88de9f` (PR #17), 23/24; AC-16.24 waits for a macOS post-merge job that GitHub could not schedule. Sprint 17 aligns the three READMEs with the Learning Hub presentation. [Sprint 17](specs/repository-presentation/README.md).
