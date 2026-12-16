@@ -9,8 +9,9 @@ from scripts import validate_assets as assets
 
 ROOT = Path(__file__).resolve().parents[1]
 HUB = assets.HUB
-COPY = ("docs/assets", "docs/specs", "scripts/visual_identity", "curriculum", ".github/workflows")
-FILES = ("LICENSE",)
+COPY = ("docs/assets", "docs/specs/visual-identity", "scripts/visual_identity")
+FILES = ("LICENSE", ".github/workflows/quality.yml", "curriculum/manifest.json",
+         "curriculum/command-catalog.json", "curriculum/assessment-catalog.json")
 
 
 class AssetValidatorTests(unittest.TestCase):
@@ -20,6 +21,7 @@ class AssetValidatorTests(unittest.TestCase):
         for rel in COPY:
             shutil.copytree(ROOT / rel, self.root / rel)
         for rel in FILES:
+            (self.root / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / rel, self.root / rel)
 
     def tearDown(self):
