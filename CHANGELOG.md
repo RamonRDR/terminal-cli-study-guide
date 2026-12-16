@@ -2,7 +2,11 @@
 
 [English](CHANGELOG.md) · [Português](docs/localized/CHANGELOG.pt-BR.md) · [Español](docs/localized/CHANGELOG.es.md)
 
-## Unreleased
+## 1.0.0
+
+First stable release. Release notes: [v1.0.0](docs/releases/v1.0.0.md). The tag and GitHub Release are created only after the release commit is merged and verified.
+
+## Development history (before 1.0.0)
 
 - Proposed Sprint 01B foundation documents, repository configuration and bootstrap quality checks. No release or tag created.
 
