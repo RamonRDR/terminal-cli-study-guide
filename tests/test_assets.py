@@ -56,6 +56,12 @@ class AssetValidatorTests(unittest.TestCase):
         found = self.errors()
         self.assertIn(f"{HUB}/logo.png: missing asset", found)
         self.assertIn(f"{HUB}/extra.svg: unexpected asset", found)
+        (self.root / HUB / "extra.svg").unlink()
+        (self.root / HUB / "drafts").mkdir()
+        (self.root / HUB / "drafts" / "extra.svg").write_text("<svg/>", encoding="utf-8")
+        found = self.errors()
+        self.assertIn(f"{HUB}/drafts: subdirectories are not allowed in asset folders", found)
+        self.assertIn(f"{HUB}/drafts/extra.svg: unexpected asset", found)
 
     def test_byte_tamper_is_detected(self):
         self.edit(f"{HUB}/logo-mark.svg", "#17C964", "#17C965")
@@ -71,15 +77,26 @@ class AssetValidatorTests(unittest.TestCase):
             '<image href="https://example.com/a.png"/>': "forbidden element image",
             '<g onload="x()"/>': "event handler attribute onload",
             '<path d="M0 0" fill="url(https://example.com/#a)"/>': "external or data reference",
+            '<path d="M0 0" fill="URL(https://example.com/#a)"/>': "external or data reference",
+            '<path d="M0 0" fill="&#x55;rl(https://example.com/#a)"/>': "external or data reference",
+            '<path d="M0 0" fill="u\\72l(https://example.com/#a)"/>': "escaped attribute value",
             "<style>path{fill:red}</style>": "forbidden element style",
             '<animate attributeName="x"/>': "forbidden element animate",
             '<text x="0" y="0">live</text>': "forbidden element text",
+        }
+        prefixed = {
+            '<?xml-stylesheet href="https://example.com/a.css"?>': "stylesheet instruction",
+            '<!DOCTYPE svg [<!ENTITY a "b">]>': "DOCTYPE, entity",
         }
         rel = f"{HUB}/logo-mark.svg"
         original = (self.root / rel).read_text(encoding="utf-8")
         for snippet, fragment in cases.items():
             with self.subTest(snippet=snippet):
                 (self.root / rel).write_text(original.replace("</svg>", snippet + "</svg>"), encoding="utf-8")
+                self.assertFlags(fragment)
+        for snippet, fragment in prefixed.items():
+            with self.subTest(snippet=snippet):
+                (self.root / rel).write_text(snippet + original, encoding="utf-8")
                 self.assertFlags(fragment)
 
     def test_dimensions(self):

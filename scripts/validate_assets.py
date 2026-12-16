@@ -74,6 +74,8 @@ def png_size(data: bytes) -> tuple[int, int] | None:
 
 def svg_errors(rel: str, text: str, allow_text: bool = False) -> tuple[list[str], tuple[int, int] | None, str | None]:
     errors: list[str] = []
+    if re.search(r"<!ENTITY|<!DOCTYPE|<\?xml-stylesheet|data:", text, re.I):
+        return [f"{rel}: DOCTYPE, entity, stylesheet instruction or data URI is not allowed"], None, None
     try:
         root = ET.fromstring(text)
     except ET.ParseError as exc:
@@ -99,12 +101,13 @@ def svg_errors(rel: str, text: str, allow_text: bool = False) -> tuple[list[str]
             local = name.split("}")[-1]
             if local.lower().startswith("on"):
                 errors.append(f"{rel}: event handler attribute {local}")
-            if local in ("href", "src") or "url(" in value and not re.fullmatch(r"url\(#[\w-]+\)", value.strip()):
+            folded = value.lower()
+            if "\\" in value:
+                errors.append(f"{rel}: escaped attribute value in {local}")
+            if local in ("href", "src") or "url(" in folded and not re.fullmatch(r"url\(#[\w-]+\)", folded.strip()):
                 errors.append(f"{rel}: external or data reference in {local}")
             if local == "style" or "@import" in value:
                 errors.append(f"{rel}: inline style is not allowed")
-    if re.search(r"<!ENTITY|<!DOCTYPE|data:", text, re.I):
-        errors.append(f"{rel}: DOCTYPE, entity or data URI is not allowed")
     title_el = root.find(SVG_NS + "title")
     title = (title_el.text or "").strip() if title_el is not None else ""
     if not title:
@@ -144,8 +147,14 @@ def validate(root: Path = ROOT) -> list[str]:
         errors.append(f"provenance shared copies differ: missing {sorted(set(SHARED) - set(copies))}, "
                       f"extra {sorted(set(copies) - set(SHARED))}")
     expected = expected_own | set(SHARED) | {f"{HUB}/{r}" for r in READMES}
-    present = {p.relative_to(root).as_posix() for d in (HUB, LANG) if (root / d).is_dir()
-               for p in (root / d).iterdir() if p.is_file()}
+    present: set[str] = set()
+    for d in (HUB, LANG):
+        for p in sorted((root / d).rglob("*")) if (root / d).is_dir() else ():
+            rel = p.relative_to(root).as_posix()
+            if p.is_dir():
+                errors.append(f"{rel}: subdirectories are not allowed in asset folders")
+            else:
+                present.add(rel)
     for rel in sorted(expected - present):
         errors.append(f"{rel}: missing asset")
     for rel in sorted(present - expected):
