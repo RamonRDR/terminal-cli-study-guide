@@ -28,7 +28,7 @@ Caminhos conforme o Brand Book: `docs/assets/learning-hub/` e `docs/assets/langu
 
 Métricas do card somente do manifesto e catálogos (sem contagens variáveis na identidade permanente): 10 módulos, 120 intenções de comando, 8 projetos, 36 quizzes. Recalcular se o catálogo mudar.
 
-Divergência a resolver na 16B: o Brand Book lista o logotipo horizontal da marca-mãe como 900 × 240; a submarca Git aprovada usa 1000 × 300. Padrão: seguir o precedente da submarca aprovada e registrar a exceção.
+Divergência a resolver na 16B: o Brand Book lista o logotipo horizontal da marca-mãe como 900 × 240; a submarca Git aprovada usa 1000 × 300. Resolvido na 16B: 1000 × 300, seguindo a submarca aprovada; exceção registrada na proveniência dos assets. Símbolo claro: os tokens existentes da marca-mãe `#007D80` (4.52:1 sobre `#F1F5F9`) e `#06111F` substituem os propostos `#007F7A` e `#1F2937`, seguindo o símbolo claro do Git V1; `#0E7A3C` permanece o único token novo.
 
 ## 4. Regras técnicas
 

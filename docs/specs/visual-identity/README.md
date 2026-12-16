@@ -28,7 +28,7 @@ Paths follow the Brand Book: `docs/assets/learning-hub/` and `docs/assets/langua
 
 Card metrics from the manifest and catalogs only (no variable counts on permanent identity): 10 modules, 120 command intents, 8 projects, 36 quizzes. Recalculate if the catalog changes.
 
-Divergence to settle in 16B: Brand Book lists the parent horizontal logo as 900 × 240; the approved Git submark uses 1000 × 300. Default: follow the approved submark precedent and record the exception.
+Divergence to settle in 16B: Brand Book lists the parent horizontal logo as 900 × 240; the approved Git submark uses 1000 × 300. Resolved in 16B: 1000 × 300, following the approved submark; exception recorded in the asset provenance. Light symbol: the existing parent tokens `#007D80` (4.52:1 on `#F1F5F9`) and `#06111F` replace the proposed `#007F7A` and `#1F2937`, following the Git V1 light symbol; `#0E7A3C` stays the only new token.
 
 ## 4. Technical rules
 

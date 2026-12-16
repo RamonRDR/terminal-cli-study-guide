@@ -18,7 +18,7 @@
 - 13 · Simulacros: cerrada
 - 14 · Fundación Learning Hub: cerrada
 - 15 · QA curricular final: cerrada
-- 16 · Identidad visual: candidata de especificación 16A
+- 16 · Identidad visual: candidata 16C en Draft PR (exports 16B aceptados)
 - 17 · README y presentación: planificada
 - 18 · Publicación final v1.0.0: planificada
 
@@ -153,3 +153,7 @@ Sprint 15 CERRADA 24/24. Main `c2a9fd836f039998d2fcf50516a7ca3b32730a21` · tree
 16A solo especificación: dirección aprobada (geometría de la marca madre, glifo de prompt de terminal), acento Terminal `#17C964` en oscuro y dos tokens claros propuestos, 22 exports propios más badges compartidos copiados, 24 AC pendientes. 16B–16E con aprobaciones separadas.
 
 [Sprint 16A](specs/visual-identity/README.es.md).
+
+## Sprint 16B / 16C
+
+16B: 22 exports deterministas y 12 copias compartidas byte por byte; lámina final aceptada por el mantenedor el 16/12/2026. El símbolo claro usa los tokens existentes de la marca madre `#007D80` y `#06111F` (precedente Git V1); `#0E7A3C` es el único token nuevo, pendiente de aceptación en el Brand Book. Logotipo 1000 × 300 sigue la submarca Git. 16C: validador de assets solo con biblioteca estándar y pruebas discriminantes; Draft PR. 16D y 16E requieren aprobación separada. [Procedencia de los assets](specs/visual-identity/asset-provenance.json).

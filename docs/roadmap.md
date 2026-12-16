@@ -18,7 +18,7 @@
 - 13 · Mock Interviews: closed
 - 14 · Learning Hub Foundation: closed
 - 15 · Curriculum Final QA: closed
-- 16 · Visual Identity: 16A specification candidate
+- 16 · Visual Identity: 16C Draft PR candidate (16B exports accepted)
 - 17 · README & Repository Presentation: planned
 - 18 · Final Release v1.0.0: planned
 
@@ -153,3 +153,7 @@ Sprint 15 CLOSED 24/24. Main `c2a9fd836f039998d2fcf50516a7ca3b32730a21` · tree 
 16A specification only: approved direction (parent geometry, terminal prompt glyph), Terminal accent `#17C964` on dark and two proposed light tokens, 22 own exports plus copied shared badges, 24 AC pending. 16B–16E separate approvals.
 
 [Sprint 16A](specs/visual-identity/README.md).
+
+## Sprint 16B / 16C
+
+16B: 22 deterministic exports and 12 byte-identical shared copies; final sheet accepted by the maintainer on 2026-12-16. Light symbol uses the existing parent tokens `#007D80` and `#06111F` (Git V1 precedent); `#0E7A3C` is the only new token, pending Brand Book acceptance. Logo 1000 × 300 follows the Git submark. 16C: standard-library asset validator with discriminating tests; Draft PR. 16D and 16E need separate approval. [Asset provenance](specs/visual-identity/asset-provenance.json).
