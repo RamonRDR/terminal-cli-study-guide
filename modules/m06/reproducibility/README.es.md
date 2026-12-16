@@ -25,7 +25,10 @@ cat './demo report.txt'
 printf 'status=%s\n' "$?"
 ```
 
+En CMD, antes del comando observado, ejecuta `set "ERRORLEVEL="` para que ninguna variable de entorno heredada llamada ERRORLEVEL oculte el valor dinámico; `%ERRORLEVEL%` se expande al último código de salida solo mientras las command extensions estén habilitadas (predeterminado; no inicies CMD con `/e:off`).
+
 ```batch
+set "ERRORLEVEL="
 type "demo report.txt"
 echo status=%ERRORLEVEL%
 ```

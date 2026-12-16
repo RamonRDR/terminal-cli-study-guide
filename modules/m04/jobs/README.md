@@ -20,7 +20,7 @@ Preparation for every live activity: follow the [safe workspace](../../m00/safe-
 
 Linux Bash/macOS Bash or Zsh: compare `sleep 2` with `sleep 2 &`, immediately `m04_pid=$!`, then `wait "$m04_pid"`. In an interactive shell jobs can list its own jobs; fg and bg require job control and are illustrative only here. A finite sleep ends even if you stop interacting.
 
-CMD: `start "" /wait "%SystemRoot%\System32\cmd.exe" /d /c exit 0` then immediately `echo %ERRORLEVEL%`. The empty quoted title is intentional. Without /wait start may return before the child exits; this is a conceptual contrast, not a reliable PID or job table. Do not open an unbounded background child.
+CMD: `start "" /wait "%SystemRoot%\System32\cmd.exe" /d /c exit 0` then immediately `echo %ERRORLEVEL%`. The empty quoted title is intentional. Without /wait start may return before the child exits; this is a conceptual contrast, not a reliable PID or job table. Do not open an unbounded background child. In CMD, before the observed command, run `set "ERRORLEVEL="` so that no inherited environment variable named ERRORLEVEL hides the dynamic value; `%ERRORLEVEL%` expands to the last exit code only while command extensions are enabled (the default; do not start CMD with `/e:off`).
 
 **Coverage limitation:** The Windows PowerShell 5.1 background-job example is a legacy illustration only, not natively verified; read it without executing it on 5.1. Use PowerShell 7 for the owned-job practical activity, subject to all safety preconditions. This does not claim exact lesson snippets were executed by CI.
 

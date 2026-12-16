@@ -16,7 +16,7 @@ Exit status communicates completion: native programs typically use zero for succ
 
 ## Examples
 
-CMD: run `cmd /d /c exit 7`, then separately `echo %ERRORLEVEL%`. PowerShell on Windows: run `cmd.exe /d /c exit 7`, then `$LASTEXITCODE`; use `Write-Output 'ok'` and inspect `$?` immediately for a successful cmdlet. Bash/Zsh: `(exit 7)` then `printf '%s\n' "$?"`. The parentheses isolate the exit from the interactive shell.
+CMD: run `cmd /d /c exit 7`, then separately `echo %ERRORLEVEL%`. PowerShell on Windows: run `cmd.exe /d /c exit 7`, then `$LASTEXITCODE`; use `Write-Output 'ok'` and inspect `$?` immediately for a successful cmdlet. Bash/Zsh: `(exit 7)` then `printf '%s\n' "$?"`. The parentheses isolate the exit from the interactive shell. In CMD, before the observed command, run `set "ERRORLEVEL="` so that no inherited environment variable named ERRORLEVEL hides the dynamic value; `%ERRORLEVEL%` expands to the last exit code only while command extensions are enabled (the default; do not start CMD with `/e:off`).
 
 Examples are instructional expectations, not blanket compatibility claims. See the [evidence scope](../../../docs/specs/getting-started/README.md); only fixed runner cases are tested.
 

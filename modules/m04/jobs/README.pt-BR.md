@@ -20,7 +20,7 @@ Preparação de toda atividade real: siga as aulas de [workspace seguro](../../m
 
 Linux Bash/macOS Bash ou Zsh: compare `sleep 2` com `sleep 2 &`, imediatamente `m04_pid=$!`, depois `wait "$m04_pid"`. Em shell interativo jobs lista seus próprios jobs; fg e bg requerem job control e são só ilustrativos aqui. Sleep finito termina mesmo se parar de interagir.
 
-CMD: `start "" /wait "%SystemRoot%\System32\cmd.exe" /d /c exit 0` depois imediatamente `echo %ERRORLEVEL%`. Título vazio entre aspas é intencional. Sem /wait start pode retornar antes do filho sair; contraste conceitual, não PID confiável nem tabela de jobs. Não abra filho de segundo plano ilimitado.
+CMD: `start "" /wait "%SystemRoot%\System32\cmd.exe" /d /c exit 0` depois imediatamente `echo %ERRORLEVEL%`. Título vazio entre aspas é intencional. Sem /wait start pode retornar antes do filho sair; contraste conceitual, não PID confiável nem tabela de jobs. Não abra filho de segundo plano ilimitado. No CMD, antes do comando observado, execute `set "ERRORLEVEL="` para que nenhuma variável de ambiente herdada chamada ERRORLEVEL oculte o valor dinâmico; `%ERRORLEVEL%` expande para o último código de saída somente com as command extensions habilitadas (padrão; não inicie o CMD com `/e:off`).
 
 **Limitação de cobertura:** o exemplo de job em segundo plano do Windows PowerShell 5.1 é apenas ilustração legada, sem homologação nativa; leia sem executar no 5.1. Use PowerShell 7 para a atividade prática de job próprio, sob todas as precondições de segurança. Isso não alega execução dos trechos exatos da aula pelo CI.
 

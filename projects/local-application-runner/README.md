@@ -41,7 +41,7 @@ stderr contrast: error=invalid-input
 
 1. Save the matching script, then execute it in a separate foreground child with each fixed argument; no background service. For Bash or Zsh use the verified shell executable with app.sh demo, then app.sh bad; record $? immediately after each.
 
-2. For CMD launch a child cmd /d /c app.cmd demo or bad from the private root, record ERRORLEVEL immediately. CMD variant is limited to the two fixed arguments; never feed arbitrary user text to batch parsing. For PowerShell launch the verified powershell.exe or pwsh executable with -NoProfile -File app.ps1 demo or bad; record LASTEXITCODE immediately. If local policy blocks the file, report the limitation instead of changing policy.
+2. For CMD launch a child cmd /d /c app.cmd demo or bad from the private root, record ERRORLEVEL immediately. CMD variant is limited to the two fixed arguments; never feed arbitrary user text to batch parsing. For PowerShell launch the verified powershell.exe or pwsh executable with -NoProfile -File app.ps1 demo or bad; record LASTEXITCODE immediately. If local policy blocks the file, report the limitation instead of changing policy. In CMD, before the observed command, run `set "ERRORLEVEL="` so that no inherited environment variable named ERRORLEVEL hides the dynamic value; `%ERRORLEVEL%` expands to the last exit code only while command extensions are enabled (the default; do not start CMD with `/e:off`).
 
 3. Optionally run a verified Python 3 executable with app.py demo and app.py bad; compare stdout, stderr and status with shell route. Record interpreter version, exact command, exit and elapsed time, never claim an API/backend service was tested. CI evidence is planned as one supplementary positive/negative group per OS.
 

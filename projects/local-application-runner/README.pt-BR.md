@@ -41,7 +41,7 @@ stderr contrast: error=invalid-input
 
 1. Salve script correspondente, execute em filho separado em primeiro plano com cada argumento fixo; sem serviço em background. Para Bash/Zsh use executável shell verificado com app.sh demo, depois app.sh bad; registre $? imediatamente após cada um.
 
-2. CMD inicie filho cmd /d /c app.cmd demo ou bad na raiz privada, registre ERRORLEVEL imediatamente. Variante CMD limitada a dois argumentos fixos; nunca passe texto arbitrário do usuário ao parser batch. PowerShell inicie powershell.exe ou pwsh verificado com -NoProfile -File app.ps1 demo ou bad; registre LASTEXITCODE imediatamente. Se política local bloquear arquivo, reporte limitação sem mudá-la.
+2. CMD inicie filho cmd /d /c app.cmd demo ou bad na raiz privada, registre ERRORLEVEL imediatamente. Variante CMD limitada a dois argumentos fixos; nunca passe texto arbitrário do usuário ao parser batch. PowerShell inicie powershell.exe ou pwsh verificado com -NoProfile -File app.ps1 demo ou bad; registre LASTEXITCODE imediatamente. Se política local bloquear arquivo, reporte limitação sem mudá-la. No CMD, antes do comando observado, execute `set "ERRORLEVEL="` para que nenhuma variável de ambiente herdada chamada ERRORLEVEL oculte o valor dinâmico; `%ERRORLEVEL%` expande para o último código de saída somente com as command extensions habilitadas (padrão; não inicie o CMD com `/e:off`).
 
 3. Opcionalmente execute Python 3 verificado com app.py demo e app.py bad; compare stdout, stderr e status com rota shell. Registre versão do interpretador, comando exato, saída e duração, nunca alegue teste de serviço API/backend. Evidência CI planejada como grupo positivo/negativo suplementar por SO.
 

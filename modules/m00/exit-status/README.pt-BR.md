@@ -16,7 +16,7 @@ Status de saída comunica conclusão: programas nativos normalmente usam zero pa
 
 ## Exemplos
 
-CMD: execute `cmd /d /c exit 7`, depois separadamente `echo %ERRORLEVEL%`. PowerShell no Windows: execute `cmd.exe /d /c exit 7`, depois `$LASTEXITCODE`; use `Write-Output 'ok'` e confira `$?` imediatamente para cmdlet bem-sucedido. Bash/Zsh: `(exit 7)`, depois `printf '%s\n' "$?"`. Parênteses isolam a saída do shell interativo.
+CMD: execute `cmd /d /c exit 7`, depois separadamente `echo %ERRORLEVEL%`. PowerShell no Windows: execute `cmd.exe /d /c exit 7`, depois `$LASTEXITCODE`; use `Write-Output 'ok'` e confira `$?` imediatamente para cmdlet bem-sucedido. Bash/Zsh: `(exit 7)`, depois `printf '%s\n' "$?"`. Parênteses isolam a saída do shell interativo. No CMD, antes do comando observado, execute `set "ERRORLEVEL="` para que nenhuma variável de ambiente herdada chamada ERRORLEVEL oculte o valor dinâmico; `%ERRORLEVEL%` expande para o último código de saída somente com as command extensions habilitadas (padrão; não inicie o CMD com `/e:off`).
 
 Exemplos são expectativas didáticas, não alegações gerais de compatibilidade. Veja o [escopo de evidências](../../../docs/specs/getting-started/README.pt-BR.md); somente casos fixos dos runners são testados.
 
