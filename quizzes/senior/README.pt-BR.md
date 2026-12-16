@@ -87,11 +87,11 @@ Dificuldade: Avançada · Senioridade recomendada: Senior · Formato: Escolha ú
 
 Referências curriculares: [Ciclo de aplicação local](../../modules/m06/local-app/README.pt-BR.md)
 
-Aplicação própria finita emite marcador start e depois stop. O que estabelece resultado do ciclo de vida?
+Aplicação própria sob supervisão emite marcador start e depois stop. O que estabelece o resultado do ciclo de vida supervisionado completo, e não apenas uma saída natural finita?
 
 - A. Mensagem stop sempre prova término.
 - B. Marcador start sozinho prova prontidão e saída.
-- C. Verificar prontidão pelo check definido, reter identidade do filho, esperar saída real e verificar cleanup.
+- C. Verificar prontidão pelo check definido, reter identidade do filho, enviar o pedido cooperativo de parada a esse mesmo filho, esperar sua saída real e verificar cleanup separadamente.
 - D. Encerrar todo processo com mesmo nome.
 
 ### QS07 · Rejeitar corrupção de mesmo tamanho por digest e inventário independentes
@@ -184,7 +184,7 @@ A distingue schema e transporte sem pressupor ferramentas opcionais. C quebra CS
 
 **QS06 · Resposta:** C.
 
-C verifica fases e escopo independentemente. B confunde existência e prontidão; A substitui saída real por texto; D mira processos alheios.
+C verifica cada fase no mesmo filho retido: prontidão, pedido cooperativo de parada, saída real e cleanup como evidência separada. Saída natural sem pedido de parada mostra apenas conclusão, não o ciclo de vida supervisionado completo. B confunde existência e prontidão; A substitui saída real por texto; D mira processos alheios.
 
 **QS07 · Resposta:** D.
 

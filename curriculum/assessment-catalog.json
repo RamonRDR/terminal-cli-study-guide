@@ -2080,9 +2080,9 @@
       "execution": "deterministic",
       "evidence": [],
       "prompt": {
-        "en": "A finite own application emits a start marker and later a stop marker. What establishes its lifecycle result?",
-        "pt-BR": "Aplicação própria finita emite marcador start e depois stop. O que estabelece resultado do ciclo de vida?",
-        "es": "Aplicación propia finita emite marcador start y luego stop. ¿Qué establece resultado del ciclo de vida?"
+        "en": "An own application under supervision emits a start marker and later a stop marker. What establishes its full supervised lifecycle result, as opposed to a finite natural exit?",
+        "pt-BR": "Aplicação própria sob supervisão emite marcador start e depois stop. O que estabelece o resultado do ciclo de vida supervisionado completo, e não apenas uma saída natural finita?",
+        "es": "Aplicación propia bajo supervisión emite marcador start y luego stop. ¿Qué establece el resultado del ciclo de vida supervisado completo, y no solo una salida natural finita?"
       },
       "options": [
         {
@@ -2104,9 +2104,9 @@
         {
           "id": "C",
           "text": {
-            "en": "Verify readiness by the specified check, retain child identity, wait for actual exit and verify cleanup.",
-            "pt-BR": "Verificar prontidão pelo check definido, reter identidade do filho, esperar saída real e verificar cleanup.",
-            "es": "Verificar disponibilidad con comprobación definida, retener identidad del hijo, esperar salida real y verificar limpieza."
+            "en": "Verify readiness by the specified check, retain child identity, send the cooperative stop request to that same child, wait for its actual exit and verify cleanup separately.",
+            "pt-BR": "Verificar prontidão pelo check definido, reter identidade do filho, enviar o pedido cooperativo de parada a esse mesmo filho, esperar sua saída real e verificar cleanup separadamente.",
+            "es": "Verificar disponibilidad con comprobación definida, retener identidad del hijo, enviar la solicitud cooperativa de parada a ese mismo hijo, esperar su salida real y verificar limpieza por separado."
           }
         },
         {
@@ -2123,9 +2123,9 @@
         "optionId": "C"
       },
       "explanation": {
-        "en": "C independently checks the lifecycle phases and scope. B conflates existence and readiness; A substitutes text for exit; D targets unrelated processes.",
-        "pt-BR": "C verifica fases e escopo independentemente. B confunde existência e prontidão; A substitui saída real por texto; D mira processos alheios.",
-        "es": "C comprueba fases y alcance independientemente. B confunde existencia y disponibilidad; A sustituye salida real por texto; D apunta a procesos ajenos."
+        "en": "C checks each phase on the same retained child: readiness, the cooperative stop request, actual exit, and cleanup as separate evidence. A natural exit without a stop request shows completion only, not the full supervised lifecycle. B conflates existence and readiness; A substitutes text for exit; D targets unrelated processes.",
+        "pt-BR": "C verifica cada fase no mesmo filho retido: prontidão, pedido cooperativo de parada, saída real e cleanup como evidência separada. Saída natural sem pedido de parada mostra apenas conclusão, não o ciclo de vida supervisionado completo. B confunde existência e prontidão; A substitui saída real por texto; D mira processos alheios.",
+        "es": "C comprueba cada fase en el mismo hijo retenido: disponibilidad, solicitud cooperativa de parada, salida real y limpieza como evidencia separada. Una salida natural sin solicitud de parada solo muestra conclusión, no el ciclo de vida supervisado completo. B confunde existencia y disponibilidad; A sustituye salida real por texto; D apunta a procesos ajenos."
       }
     },
     {
