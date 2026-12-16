@@ -2,7 +2,11 @@
 
 [English](../../CHANGELOG.md) · [Português](CHANGELOG.pt-BR.md) · [Español](CHANGELOG.es.md)
 
-## Não publicado
+## 1.0.0
+
+Primeira versão estável. Notas de versão: [v1.0.0](../releases/v1.0.0.pt-BR.md). A tag e o GitHub Release são criados somente depois que o commit de release for integrado e verificado.
+
+## Histórico de desenvolvimento (antes da 1.0.0)
 
 - Fundação proposta da Sprint 01B: documentação, configuração do repositório e verificações iniciais de qualidade. Sem release ou tag criada.
 

@@ -2,7 +2,11 @@
 
 [English](../../CHANGELOG.md) · [Português](CHANGELOG.pt-BR.md) · [Español](CHANGELOG.es.md)
 
-## No publicado
+## 1.0.0
+
+Primera versión estable. Notas de versión: [v1.0.0](../releases/v1.0.0.es.md). La etiqueta y el GitHub Release se crean solo después de integrar y verificar el commit de publicación.
+
+## Historial de desarrollo (antes de 1.0.0)
 
 - Fundación propuesta de Sprint 01B: documentación, configuración y comprobaciones iniciales de calidad. Sin publicación ni etiqueta creada.
 
