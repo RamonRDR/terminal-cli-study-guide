@@ -1,0 +1,2758 @@
+{
+  "schema": "qa15b-gate-disposition-v1",
+  "notCanonical": true,
+  "protocol": "PE-01 v1.0",
+  "date": "2026-12-16",
+  "sourceRevision": "92b4298f9c2b894d3bb5bb78aaa9ec58c307dd34",
+  "sourceTree": "2367d7bf0f34c845eaf8fb05c330e8dd93e0c770",
+  "baseline": {
+    "main": "5efb1615bc86330c8740594371e025d20c4ded6d",
+    "tree": "2fe58829b13568bf1771e3ca72e6ddbe78633203",
+    "signatureVerified": true
+  },
+  "ruleset": {
+    "id": 28407104,
+    "enforcement": "active",
+    "bypassActors": 0,
+    "currentUserCanBypass": "never"
+  },
+  "openPullRequests": 0,
+  "reusedEvidence": {
+    "qa-checkpoint-13.json": "a4f61abbe8708ab4a4a34abe9f7b9c997e277d8a",
+    "qa-checkpoint-14.json": "11f03adf468abda5746da6ebbd0b1926c99fa013",
+    "qa-checkpoint-14b.json": "9d5bbc6f7322992f4134fa2b3233c76df3f57d17",
+    "qa-checkpoint-15.json": "a16c9cdfc25d08ecfd52407641f9f45b543ad08c",
+    "qa-checkpoint-15b.json": "4e6cd2dd13fbccbbbee2eb94b72138853bfee3ba",
+    "qa-checkpoint-15c.json": "87a69540a1ada6cf093e62b3a1d6d448b00f1cea",
+    "qa-checkpoint-15d.json": "134c5f010573fc3e97b41611c571290535197246",
+    "qa-checkpoint-15e.json": "e74853d9fe0673a24095b77379a887273e3611a1",
+    "qa-final-consolidation.json": "acc4baf8df60cc87c1b955f02c8f9680c220f746",
+    "qa-findings-consolidated.json": "ac00252660f5cd306909331ae8f7571d3f507fa5",
+    "qa-matrix.json": "9fdf5be79b685817acbfb293004ec950391addf6",
+    "qa-navigation-ledger.json": "95cb37784f3745311d5a4721da5177450f3fc88e",
+    "qa-scope-execution.json": "d542c939b0c61c670fef1bc73edfd70a7657c217",
+    "qa-semantic-reconciliation.json": "1c91da6762399159e273569e32bdd31cb9f925e9"
+  },
+  "residualVerification": {
+    "QA15-008": "Confirmed at HEAD: m00.exit-status line 19 expands %ERRORLEVEL% after cmd /d /c exit 7 without stating extension or absent-variable precondition. Residual repository-wide pattern check recorded in row.",
+    "QA15-013": "Confirmed at HEAD: assessment-catalog QS06 title names stop, prompt describes a finite app, answer C omits a cooperative stop request; explanation claims lifecycle phases checked.",
+    "QA15-033": "Confirmed at HEAD: README.md line 7 states M05-M09 planned; five Start links only; localized indexes equivalent.",
+    "QA15-032": "Confirmed at HEAD: challenges/README.md and interviews/questions/README.md (three locales) end without Next link; quizzes/senior has Next to challenges."
+  },
+  "localRun": {
+    "classification": "local_only",
+    "environment": "ubuntu container, Python 3.13.18",
+    "head": "92b4298f9c2b894d3bb5bb78aaa9ec58c307dd34",
+    "results": {
+      "scripts/validate.py": "395 Markdown files, 0 errors",
+      "scripts.validate_curriculum": "10 modules, 88 entries, 0 errors",
+      "unittest": "280/280 OK"
+    },
+    "note": "Not CI evidence; no native credit; shell smokes not run."
+  },
+  "newDependencyFinding": {
+    "en": "Canonical catalog and renderer blobs are pinned at HEAD by validators and the command evidence map. Any approved canonical correction requires updating these pin constants in the same candidate, which the Sprint 15 specification otherwise treats as read-only. The Sprint 13 reference lock pins revision d1f8243 and is unaffected.",
+    "pt-BR": "Blobs dos catálogos canônicos e renderizadores são fixados na HEAD pelos validadores e pelo evidence map de comandos. Toda correção canônica aprovada exige atualizar essas constantes no mesmo candidato, que a especificação da Sprint 15 trata como somente leitura. O reference lock da Sprint 13 fixa a revisão d1f8243 e não é afetado.",
+    "es": "Los blobs de catálogos canónicos y renderizadores están fijados en HEAD por los validadores y el evidence map de comandos. Toda corrección canónica aprobada exige actualizar esas constantes en el mismo candidato, que la especificación de Sprint 15 trata como solo lectura. El reference lock de Sprint 13 fija la revisión d1f8243 y no se ve afectado.",
+    "pinLocations": [
+      "docs/specs/command-reference/evidence-map.json (catalog blob)",
+      "scripts/validate_assessments.py#CATALOG_BLOB",
+      "scripts/validate_interviews.py#PINNED[CATALOG]",
+      "scripts/validate_interviews.py#PINNED[RENDERER]",
+      "scripts/validate_mocks.py#PINNED[CATALOG]"
+    ],
+    "unaffected": "tests/fixtures/learning-hub/reference-lock.json (revision d1f8243e1acb9c6f2630a34e87d372445599c660)"
+  },
+  "findings": [
+    {
+      "id": "QA15-001",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "modules/m04/stop-process/README.es.md",
+          "class": "handwritten",
+          "blob": "5418df10c7924c4f9d9eb504e8fac17b48300b66",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/stop-process/README.md",
+          "class": "handwritten",
+          "blob": "e832e60c45eca8fc99c4680cdd8706afb7e09408",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/stop-process/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "743b9dbbf9c82ad983f49bce4c8c041e1b10ed2f",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": []
+    },
+    {
+      "id": "QA15-002",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "modules/m06/local-app/README.es.md",
+          "class": "handwritten",
+          "blob": "b43f70c06b93dc37faee7de517381c8c161324b3",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m06/local-app/README.md",
+          "class": "handwritten",
+          "blob": "93b8a29d71c7055d8bb51bbc25fdc090d0fbae8a",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m06/local-app/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "c210426119b5d01927d6fe710e394a884810349a",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": []
+    },
+    {
+      "id": "QA15-003",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "projects/backup-restore-utility/README.es.md",
+          "class": "handwritten",
+          "blob": "0cda4a0a072aec8ddd1c9ffac0072bd393320131",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/backup-restore-utility/README.md",
+          "class": "handwritten",
+          "blob": "090b4589a3b10cc7ae9643f110c0ff0149a88b9d",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/backup-restore-utility/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "e44205f8b68b01643e5d779c4da67f76217b1104",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/cross-platform-health-check/README.es.md",
+          "class": "handwritten",
+          "blob": "744415521d1d16f368effd60ea625425c900292a",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/cross-platform-health-check/README.md",
+          "class": "handwritten",
+          "blob": "a3e7cfc97a5376966b19c7b6aa7fc6a05f2385f0",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/cross-platform-health-check/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "162297a354263275cddd379aaa4b97a3acb8b635",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/environment-inspector/README.es.md",
+          "class": "handwritten",
+          "blob": "67044a9707e30dde9133c9657b52cb07117bab19",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/environment-inspector/README.md",
+          "class": "handwritten",
+          "blob": "c23632eb6d949fb8932483403fe507d436e1588e",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/environment-inspector/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "ede735ff2f68eea60b4671234c195068cc707d02",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/file-inventory-reporter/README.es.md",
+          "class": "handwritten",
+          "blob": "5343681f2f68f26a30574f679727703689fcf64d",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/file-inventory-reporter/README.md",
+          "class": "handwritten",
+          "blob": "b8a5ae2c9d0703e704e487aab9c8ed2b6008e8b4",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/file-inventory-reporter/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "64727be9d5e454849d65c8a7e02989eaf5c95340",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/local-application-runner/README.es.md",
+          "class": "handwritten",
+          "blob": "d61943f1610d6e9f9115ffe622666851b21fe72c",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/local-application-runner/README.md",
+          "class": "handwritten",
+          "blob": "52b2000bcac224e305b8dfced731eee656af3d26",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/local-application-runner/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "d79a21ba43232f2cc3339c843d55e0e488bfba90",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/log-analyzer/README.es.md",
+          "class": "handwritten",
+          "blob": "2927ea87a032c2ccc0291d5f5178ba85ebdf5c6f",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/log-analyzer/README.md",
+          "class": "handwritten",
+          "blob": "2f9616bfb80d873c4511559264f69e8af3a79b6b",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/log-analyzer/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "26c2a307a85e29853a4bf706ed2291e755804730",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/resilient-automation-pipeline/README.es.md",
+          "class": "handwritten",
+          "blob": "38a3bd0f5a490d56d70a760dcdf3d960d36f560c",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/resilient-automation-pipeline/README.md",
+          "class": "handwritten",
+          "blob": "de1b8eec5441886f159fa77a9554ce952aec87f7",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/resilient-automation-pipeline/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "4351572d4b3dabde57b7a24cbe5f5d5cb6cfa1ef",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/workspace-builder/README.es.md",
+          "class": "handwritten",
+          "blob": "5c0a041574163b6acd829592e40b54302c7e826b",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/workspace-builder/README.md",
+          "class": "handwritten",
+          "blob": "93ba22ef8cdefc56b9c61a71f472e81ea897cc6b",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/workspace-builder/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "bb223c4d240b248de9b942d64afcdf825b1a9d8f",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": []
+    },
+    {
+      "id": "QA15-004",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "modules/m04/jobs/README.es.md",
+          "class": "handwritten",
+          "blob": "feaa3e4b6b0ed93896660bf5563b42cf842e6d32",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/jobs/README.md",
+          "class": "handwritten",
+          "blob": "88bf7eaff4d1d2656d544aa41474f2b37cb269a9",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/jobs/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "cd0c5ec415c2166fa46ae357268559531134d46f",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": []
+    },
+    {
+      "id": "QA15-005",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "modules/m04/error-diagnostics/README.es.md",
+          "class": "handwritten",
+          "blob": "ed49e6da553ed42855c927668a6e5ce672c9a846",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/error-diagnostics/README.md",
+          "class": "handwritten",
+          "blob": "e8490897acd2a91be502cf88c97e7cc1e8f77550",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/error-diagnostics/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "ea44682fed89e5baf2b0d3ea52f316c777ea5cc2",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/identity/README.es.md",
+          "class": "handwritten",
+          "blob": "b5867cf62ef04ac9f8018c97ad9eda791f008c2c",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/identity/README.md",
+          "class": "handwritten",
+          "blob": "ce0676169a1490bd14c827d3cace4fabfab110a8",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/identity/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "d9e9d1d7538ad8af5a5ea5872adb9962ae565aba",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/jobs/README.es.md",
+          "class": "handwritten",
+          "blob": "feaa3e4b6b0ed93896660bf5563b42cf842e6d32",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/jobs/README.md",
+          "class": "handwritten",
+          "blob": "88bf7eaff4d1d2656d544aa41474f2b37cb269a9",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/jobs/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "cd0c5ec415c2166fa46ae357268559531134d46f",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/network-diagnostics/README.es.md",
+          "class": "handwritten",
+          "blob": "cb0e26ebd4eb4856a86291023595d5a14a5e30c5",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/network-diagnostics/README.md",
+          "class": "handwritten",
+          "blob": "d4e797f944b6beb146934e8aac36615ead1a32c2",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/network-diagnostics/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "683f2ea69a91eb0391b08eb94df84d6a07051f8c",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/permissions/README.es.md",
+          "class": "handwritten",
+          "blob": "77ed80c5de131b42ea1bc26d95dceabd5923596b",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/permissions/README.md",
+          "class": "handwritten",
+          "blob": "0ec2a24c3c97708063e742c119166bef75828bcc",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/permissions/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "f777e6c30844bd9e12cd928edf3fa31645e99614",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/processes/README.es.md",
+          "class": "handwritten",
+          "blob": "118ecccd8bd60b49b8e1ed91aca45fa8ac33e3b0",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/processes/README.md",
+          "class": "handwritten",
+          "blob": "857a241cec0476bd2a5585e82b84a3d8d4aca368",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/processes/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "877042409e8333b8edfacf08401ae5f125b6942e",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/system-info/README.es.md",
+          "class": "handwritten",
+          "blob": "05e50fee419c89f0f0c7bfea9dc74d5fa09ec4d5",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/system-info/README.md",
+          "class": "handwritten",
+          "blob": "80029a9badaffc851104ae8140fe92523d177514",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/system-info/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "ea2f5696cd04ad6b875f3083eea5eedb715450f8",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/troubleshooting/README.es.md",
+          "class": "handwritten",
+          "blob": "464b00509e5a0f3670ce1efa088e993699eb2066",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/troubleshooting/README.md",
+          "class": "handwritten",
+          "blob": "00d5c468ce59ad19352764b840bfd5a4ac03f403",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/troubleshooting/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "2ab06307ad2428f790efa8c25c7d769a576b567e",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": []
+    },
+    {
+      "id": "QA15-006",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "modules/m03/path-variable/README.es.md",
+          "class": "handwritten",
+          "blob": "cbb61aa3a32a18c2a978f671a1f85f89c4d3f455",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": []
+    },
+    {
+      "id": "QA15-007",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "modules/m03/aliases/README.es.md",
+          "class": "handwritten",
+          "blob": "31f80232df2a0372160e504f3604950f3ba82644",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m03/aliases/README.md",
+          "class": "handwritten",
+          "blob": "948da15aac2a922f00f815a863e964c90c85ff29",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m03/aliases/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "f31a24d8d909acd69d72e09fb3096946c5a9b5c6",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": []
+    },
+    {
+      "id": "QA15-008",
+      "severity": "MAJOR",
+      "disposition": "CONFIRMED_CORRECT_IN_15C",
+      "targets": [
+        {
+          "path": "challenges/README.es.md",
+          "class": "generated",
+          "blob": "9b8f471b3ff5bf073e364780b201fb57a6b640d4",
+          "mode": "100644"
+        },
+        {
+          "path": "challenges/README.md",
+          "class": "generated",
+          "blob": "5d351d773d4e390b36868b4609bddaa6bb1bbb7c",
+          "mode": "100644"
+        },
+        {
+          "path": "challenges/README.pt-BR.md",
+          "class": "generated",
+          "blob": "fae4b99fe2f4d66afccd2cc2fa6e1cac39402a44",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/scripting-control/README.es.md",
+          "class": "generated",
+          "blob": "704af66e5944f53d501a488d350e1f9c3021f2d6",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/scripting-control/README.md",
+          "class": "generated",
+          "blob": "73f565ec590d92ad804ec184d497a4a4da42bad8",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/scripting-control/README.pt-BR.md",
+          "class": "generated",
+          "blob": "a27f1c8396ded1c60337ef7e6ae19149e77f9d7f",
+          "mode": "100644"
+        },
+        {
+          "path": "curriculum/assessment-catalog.json",
+          "class": "canonical",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "mode": "100644"
+        },
+        {
+          "path": "curriculum/command-catalog.json",
+          "class": "canonical",
+          "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+          "mode": "100644"
+        },
+        {
+          "path": "curriculum/interview-catalog.json",
+          "class": "canonical",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "mode": "100644"
+        },
+        {
+          "path": "interviews/questions/README.es.md",
+          "class": "generated",
+          "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+          "mode": "100644"
+        },
+        {
+          "path": "interviews/questions/README.md",
+          "class": "generated",
+          "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+          "mode": "100644"
+        },
+        {
+          "path": "interviews/questions/README.pt-BR.md",
+          "class": "generated",
+          "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m00/exit-status/README.es.md",
+          "class": "handwritten",
+          "blob": "5b4de3df8eb2246e964a0abd762625250776381d",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m00/exit-status/README.md",
+          "class": "handwritten",
+          "blob": "27e44156f3df3c6db127e4a4d5b38770b6afda57",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m00/exit-status/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "08dcae27d0fa1f495f4ac905c0663f5f167f7b39",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m02/filter-text/README.es.md",
+          "class": "handwritten",
+          "blob": "6b7c431590d19bbb686cdfbdc907f1e375fb5880",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m02/filter-text/README.md",
+          "class": "handwritten",
+          "blob": "a7dbcfe87ca51eaab90da1143f36be29b16b210b",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m02/filter-text/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "4e4b54c5bb4b610510d66a186727d7a628feda51",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/error-diagnostics/README.es.md",
+          "class": "handwritten",
+          "blob": "ed49e6da553ed42855c927668a6e5ce672c9a846",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/error-diagnostics/README.md",
+          "class": "handwritten",
+          "blob": "e8490897acd2a91be502cf88c97e7cc1e8f77550",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/error-diagnostics/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "ea44682fed89e5baf2b0d3ea52f316c777ea5cc2",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/jobs/README.es.md",
+          "class": "handwritten",
+          "blob": "feaa3e4b6b0ed93896660bf5563b42cf842e6d32",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/jobs/README.md",
+          "class": "handwritten",
+          "blob": "88bf7eaff4d1d2656d544aa41474f2b37cb269a9",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/jobs/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "cd0c5ec415c2166fa46ae357268559531134d46f",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/stop-process/README.es.md",
+          "class": "handwritten",
+          "blob": "5418df10c7924c4f9d9eb504e8fac17b48300b66",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/stop-process/README.md",
+          "class": "handwritten",
+          "blob": "e832e60c45eca8fc99c4680cdd8706afb7e09408",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m04/stop-process/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "743b9dbbf9c82ad983f49bce4c8c041e1b10ed2f",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m06/reproducibility/README.es.md",
+          "class": "handwritten",
+          "blob": "c91de366ec6b63663d263a081ff0a477f9867193",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m06/reproducibility/README.md",
+          "class": "handwritten",
+          "blob": "7441e5e7dbce82d6fd81a738a824edf9f262e4bf",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m06/reproducibility/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "52f79f6139377e786f8cfb27770059e5ea7251aa",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m06/tool-discovery/README.es.md",
+          "class": "handwritten",
+          "blob": "db8118bff51026813c0cab249be476f458335ee3",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m06/tool-discovery/README.md",
+          "class": "handwritten",
+          "blob": "21b67be3377aa8e347ec2c974f8efe4498eaa5f2",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m06/tool-discovery/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "3fa8c735fb47289e418cd3a39081268591ff0ba8",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m06/workspace-layout/README.es.md",
+          "class": "handwritten",
+          "blob": "e323c49a91993519b2a941bc642d86c48bfe25a9",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m06/workspace-layout/README.md",
+          "class": "handwritten",
+          "blob": "50ffcca5985d7fb1b94e4f8a5dbf8e9e1664932b",
+          "mode": "100644"
+        },
+        {
+          "path": "modules/m06/workspace-layout/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "f0fc8019a54785d50af6860b8522516f21c64f37",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/local-application-runner/README.es.md",
+          "class": "handwritten",
+          "blob": "d61943f1610d6e9f9115ffe622666851b21fe72c",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/local-application-runner/README.md",
+          "class": "handwritten",
+          "blob": "52b2000bcac224e305b8dfced731eee656af3d26",
+          "mode": "100644"
+        },
+        {
+          "path": "projects/local-application-runner/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "d79a21ba43232f2cc3339c843d55e0e488bfba90",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": [
+        "docs/specs/command-reference/evidence-map.json (catalog blob)",
+        "scripts/validate_assessments.py#CATALOG_BLOB",
+        "scripts/validate_interviews.py#PINNED[CATALOG]"
+      ],
+      "residualPatternCheck": {
+        "method": "git grep -l -E '%ERRORLEVEL%' outside docs/specs at HEAD",
+        "hits": 34,
+        "notInRecordedScope": 5,
+        "adjudication": {
+          "modules/m05/error-handling/README{,.pt-BR,.es}.md": "conceptual capture rule at line 15, no CMD example invocation; no scope extension",
+          "scripts/m05_smoke.py, scripts/m08_smoke.py": "harnesses already reset with set \"ERRORLEVEL=\" before capture; internal oracle for the proposed correction, not affected"
+        },
+        "scopeExtension": false
+      }
+    },
+    {
+      "id": "QA15-009",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "command-reference/scripting-control/README.es.md",
+          "class": "generated",
+          "blob": "704af66e5944f53d501a488d350e1f9c3021f2d6",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/scripting-control/README.md",
+          "class": "generated",
+          "blob": "73f565ec590d92ad804ec184d497a4a4da42bad8",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/scripting-control/README.pt-BR.md",
+          "class": "generated",
+          "blob": "a27f1c8396ded1c60337ef7e6ae19149e77f9d7f",
+          "mode": "100644"
+        },
+        {
+          "path": "curriculum/command-catalog.json",
+          "class": "canonical",
+          "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": [
+        "docs/specs/command-reference/evidence-map.json (catalog blob)"
+      ]
+    },
+    {
+      "id": "QA15-010",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "command-reference/environment-config/README.es.md",
+          "class": "generated",
+          "blob": "1feccd66843f5c4ae054861e3ee0101103742d67",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/environment-config/README.md",
+          "class": "generated",
+          "blob": "0a0e8df7afd91abf5223fcafff411798193b0bb5",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/environment-config/README.pt-BR.md",
+          "class": "generated",
+          "blob": "0e8dfc8f0d2747155b251537dd8e922479ce5154",
+          "mode": "100644"
+        },
+        {
+          "path": "curriculum/command-catalog.json",
+          "class": "canonical",
+          "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": [
+        "docs/specs/command-reference/evidence-map.json (catalog blob)"
+      ]
+    },
+    {
+      "id": "QA15-011",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "command-reference/developer-workflows/README.es.md",
+          "class": "generated",
+          "blob": "05804ce4756ac02b010055cd221717f0534a2aa9",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/developer-workflows/README.md",
+          "class": "generated",
+          "blob": "65df524fc2c5a661107d43c653cadec9aafca2dd",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/developer-workflows/README.pt-BR.md",
+          "class": "generated",
+          "blob": "e9b6c81716bb7f138bf3eb864cce20b3e1152abe",
+          "mode": "100644"
+        },
+        {
+          "path": "curriculum/command-catalog.json",
+          "class": "canonical",
+          "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": [
+        "docs/specs/command-reference/evidence-map.json (catalog blob)"
+      ]
+    },
+    {
+      "id": "QA15-012",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "curriculum/assessment-catalog.json",
+          "class": "canonical",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "mode": "100644"
+        },
+        {
+          "path": "quizzes/junior/README.es.md",
+          "class": "generated",
+          "blob": "29a872e17b7372d833b01a69d7f11dc84be33dbe",
+          "mode": "100644"
+        },
+        {
+          "path": "quizzes/junior/README.md",
+          "class": "generated",
+          "blob": "6b9b85afecbafe4105e92325244b97e180e37f9d",
+          "mode": "100644"
+        },
+        {
+          "path": "quizzes/junior/README.pt-BR.md",
+          "class": "generated",
+          "blob": "b8ae3b8b880328436aabb22f89ae2a2509104389",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": [
+        "scripts/validate_assessments.py#CATALOG_BLOB"
+      ]
+    },
+    {
+      "id": "QA15-013",
+      "severity": "MAJOR",
+      "disposition": "CONFIRMED_CORRECT_IN_15C",
+      "targets": [
+        {
+          "path": "curriculum/assessment-catalog.json",
+          "class": "canonical",
+          "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+          "mode": "100644"
+        },
+        {
+          "path": "quizzes/senior/README.es.md",
+          "class": "generated",
+          "blob": "b86197c66eb58905344943341b8539ab3e54cad7",
+          "mode": "100644"
+        },
+        {
+          "path": "quizzes/senior/README.md",
+          "class": "generated",
+          "blob": "ae4c08142b189d3e4b4c487e959d5e3803789430",
+          "mode": "100644"
+        },
+        {
+          "path": "quizzes/senior/README.pt-BR.md",
+          "class": "generated",
+          "blob": "89bae4084b76c65e4712887325b8d7dd16fd5520",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": [
+        "scripts/validate_assessments.py#CATALOG_BLOB"
+      ]
+    },
+    {
+      "id": "QA15-014",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "command-reference/command-discovery/README.es.md",
+          "class": "generated",
+          "blob": "fa4cbadcf9a4e9f8789a28ef68edbcdc062e8403",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/command-discovery/README.md",
+          "class": "generated",
+          "blob": "cf9e7d90bfa4512945c3262740e23c751b521acd",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/command-discovery/README.pt-BR.md",
+          "class": "generated",
+          "blob": "9765691d9e13179461bbc4daab843afc45563e3d",
+          "mode": "100644"
+        },
+        {
+          "path": "curriculum/command-catalog.json",
+          "class": "canonical",
+          "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": [
+        "docs/specs/command-reference/evidence-map.json (catalog blob)"
+      ]
+    },
+    {
+      "id": "QA15-015",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "challenges/README.es.md",
+          "class": "generated",
+          "blob": "9b8f471b3ff5bf073e364780b201fb57a6b640d4",
+          "mode": "100644"
+        },
+        {
+          "path": "challenges/README.pt-BR.md",
+          "class": "generated",
+          "blob": "fae4b99fe2f4d66afccd2cc2fa6e1cac39402a44",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/archive-integrity/README.es.md",
+          "class": "generated",
+          "blob": "cb693fe2ee0cfbe668ddf98f64755b80ab71998c",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/archive-integrity/README.md",
+          "class": "generated",
+          "blob": "9221a1f5210cae228b5ac346790ec3ea199d4433",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/archive-integrity/README.pt-BR.md",
+          "class": "generated",
+          "blob": "3811c855bc7ef9d2f7b4ab52aaec44f36f30ab9c",
+          "mode": "100644"
+        },
+        {
+          "path": "curriculum/command-catalog.json",
+          "class": "canonical",
+          "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+          "mode": "100644"
+        },
+        {
+          "path": "curriculum/interview-catalog.json",
+          "class": "canonical",
+          "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+          "mode": "100644"
+        },
+        {
+          "path": "curriculum/manifest.json",
+          "class": "canonical",
+          "blob": "8b3e22dce9d3d5719b94bdf35de56c11ee657758",
+          "mode": "100644"
+        },
+        {
+          "path": "interviews/questions/README.es.md",
+          "class": "generated",
+          "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+          "mode": "100644"
+        },
+        {
+          "path": "interviews/questions/README.md",
+          "class": "generated",
+          "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+          "mode": "100644"
+        },
+        {
+          "path": "interviews/questions/README.pt-BR.md",
+          "class": "generated",
+          "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+          "mode": "100644"
+        },
+        {
+          "path": "quizzes/senior/README.es.md",
+          "class": "generated",
+          "blob": "b86197c66eb58905344943341b8539ab3e54cad7",
+          "mode": "100644"
+        },
+        {
+          "path": "quizzes/senior/README.pt-BR.md",
+          "class": "generated",
+          "blob": "89bae4084b76c65e4712887325b8d7dd16fd5520",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": [
+        "docs/specs/command-reference/evidence-map.json (catalog blob)",
+        "scripts/validate_interviews.py#PINNED[CATALOG]"
+      ]
+    },
+    {
+      "id": "QA15-016",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "command-reference/file-management/README.es.md",
+          "class": "generated",
+          "blob": "9ea65e7bcb22a75101d78bd8d7aa0778f29a9395",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/file-management/README.md",
+          "class": "generated",
+          "blob": "db47a44c7e2c0be944a5d81c38c7e66b8a68e956",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/file-management/README.pt-BR.md",
+          "class": "generated",
+          "blob": "0b2f8064a20bf12260703d5f26b9b864e2736b69",
+          "mode": "100644"
+        },
+        {
+          "path": "curriculum/command-catalog.json",
+          "class": "canonical",
+          "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": [
+        "docs/specs/command-reference/evidence-map.json (catalog blob)"
+      ]
+    },
+    {
+      "id": "QA15-017",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "command-reference/file-management/README.es.md",
+          "class": "generated",
+          "blob": "9ea65e7bcb22a75101d78bd8d7aa0778f29a9395",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/file-management/README.md",
+          "class": "generated",
+          "blob": "db47a44c7e2c0be944a5d81c38c7e66b8a68e956",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/file-management/README.pt-BR.md",
+          "class": "generated",
+          "blob": "0b2f8064a20bf12260703d5f26b9b864e2736b69",
+          "mode": "100644"
+        },
+        {
+          "path": "curriculum/command-catalog.json",
+          "class": "canonical",
+          "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": [
+        "docs/specs/command-reference/evidence-map.json (catalog blob)"
+      ]
+    },
+    {
+      "id": "QA15-018",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "command-reference/file-search/README.es.md",
+          "class": "generated",
+          "blob": "faae021a34fadae734b77aa46f4282e44f893006",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/file-search/README.md",
+          "class": "generated",
+          "blob": "86f14ed643021ae52b9028b810cc54aba1463c10",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/file-search/README.pt-BR.md",
+          "class": "generated",
+          "blob": "d6f8240e72c6cc609f88be216f1d06238b4ef47d",
+          "mode": "100644"
+        },
+        {
+          "path": "curriculum/command-catalog.json",
+          "class": "canonical",
+          "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": [
+        "docs/specs/command-reference/evidence-map.json (catalog blob)"
+      ]
+    },
+    {
+      "id": "QA15-019",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "command-reference/environment-config/README.es.md",
+          "class": "generated",
+          "blob": "1feccd66843f5c4ae054861e3ee0101103742d67",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/environment-config/README.md",
+          "class": "generated",
+          "blob": "0a0e8df7afd91abf5223fcafff411798193b0bb5",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/environment-config/README.pt-BR.md",
+          "class": "generated",
+          "blob": "0e8dfc8f0d2747155b251537dd8e922479ce5154",
+          "mode": "100644"
+        },
+        {
+          "path": "curriculum/command-catalog.json",
+          "class": "canonical",
+          "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": [
+        "docs/specs/command-reference/evidence-map.json (catalog blob)"
+      ]
+    },
+    {
+      "id": "QA15-020",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "command-reference/process-job-control/README.es.md",
+          "class": "generated",
+          "blob": "63fa6909b63a048ab99ea1466c0cd571964970cb",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/process-job-control/README.md",
+          "class": "generated",
+          "blob": "82037ad0df06f00d03c36c6ac84ef8efa003394c",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/process-job-control/README.pt-BR.md",
+          "class": "generated",
+          "blob": "f43a4baee73d2e7caddcf61ee021c453dd9e2cc1",
+          "mode": "100644"
+        },
+        {
+          "path": "curriculum/command-catalog.json",
+          "class": "canonical",
+          "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": [
+        "docs/specs/command-reference/evidence-map.json (catalog blob)"
+      ]
+    },
+    {
+      "id": "QA15-021",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "command-reference/process-job-control/README.es.md",
+          "class": "generated",
+          "blob": "63fa6909b63a048ab99ea1466c0cd571964970cb",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/process-job-control/README.md",
+          "class": "generated",
+          "blob": "82037ad0df06f00d03c36c6ac84ef8efa003394c",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/process-job-control/README.pt-BR.md",
+          "class": "generated",
+          "blob": "f43a4baee73d2e7caddcf61ee021c453dd9e2cc1",
+          "mode": "100644"
+        },
+        {
+          "path": "curriculum/command-catalog.json",
+          "class": "canonical",
+          "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": [
+        "docs/specs/command-reference/evidence-map.json (catalog blob)"
+      ]
+    },
+    {
+      "id": "QA15-022",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "command-reference/network/README.es.md",
+          "class": "generated",
+          "blob": "7d3ea949cdbe64535fd432ab9d75e355989c61f7",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/network/README.md",
+          "class": "generated",
+          "blob": "63d69f03332da7c1c1db40de7f3eb989fe5022f9",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/network/README.pt-BR.md",
+          "class": "generated",
+          "blob": "6c918474a7d5ea5baf531c7bcfef514879e1078f",
+          "mode": "100644"
+        },
+        {
+          "path": "curriculum/command-catalog.json",
+          "class": "canonical",
+          "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": [
+        "docs/specs/command-reference/evidence-map.json (catalog blob)"
+      ]
+    },
+    {
+      "id": "QA15-023",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "command-reference/scripting-control/README.es.md",
+          "class": "generated",
+          "blob": "704af66e5944f53d501a488d350e1f9c3021f2d6",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/scripting-control/README.md",
+          "class": "generated",
+          "blob": "73f565ec590d92ad804ec184d497a4a4da42bad8",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/scripting-control/README.pt-BR.md",
+          "class": "generated",
+          "blob": "a27f1c8396ded1c60337ef7e6ae19149e77f9d7f",
+          "mode": "100644"
+        },
+        {
+          "path": "curriculum/command-catalog.json",
+          "class": "canonical",
+          "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": [
+        "docs/specs/command-reference/evidence-map.json (catalog blob)"
+      ]
+    },
+    {
+      "id": "QA15-024",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "command-reference/developer-workflows/README.es.md",
+          "class": "generated",
+          "blob": "05804ce4756ac02b010055cd221717f0534a2aa9",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/developer-workflows/README.md",
+          "class": "generated",
+          "blob": "65df524fc2c5a661107d43c653cadec9aafca2dd",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/developer-workflows/README.pt-BR.md",
+          "class": "generated",
+          "blob": "e9b6c81716bb7f138bf3eb864cce20b3e1152abe",
+          "mode": "100644"
+        },
+        {
+          "path": "curriculum/command-catalog.json",
+          "class": "canonical",
+          "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": [
+        "docs/specs/command-reference/evidence-map.json (catalog blob)"
+      ]
+    },
+    {
+      "id": "QA15-025",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "command-reference/developer-workflows/README.es.md",
+          "class": "generated",
+          "blob": "05804ce4756ac02b010055cd221717f0534a2aa9",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/developer-workflows/README.md",
+          "class": "generated",
+          "blob": "65df524fc2c5a661107d43c653cadec9aafca2dd",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/developer-workflows/README.pt-BR.md",
+          "class": "generated",
+          "blob": "e9b6c81716bb7f138bf3eb864cce20b3e1152abe",
+          "mode": "100644"
+        },
+        {
+          "path": "curriculum/command-catalog.json",
+          "class": "canonical",
+          "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": [
+        "docs/specs/command-reference/evidence-map.json (catalog blob)"
+      ]
+    },
+    {
+      "id": "QA15-026",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "command-reference/command-discovery/README.es.md",
+          "class": "generated",
+          "blob": "fa4cbadcf9a4e9f8789a28ef68edbcdc062e8403",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/command-discovery/README.md",
+          "class": "generated",
+          "blob": "cf9e7d90bfa4512945c3262740e23c751b521acd",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/command-discovery/README.pt-BR.md",
+          "class": "generated",
+          "blob": "9765691d9e13179461bbc4daab843afc45563e3d",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/developer-workflows/README.es.md",
+          "class": "generated",
+          "blob": "05804ce4756ac02b010055cd221717f0534a2aa9",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/developer-workflows/README.md",
+          "class": "generated",
+          "blob": "65df524fc2c5a661107d43c653cadec9aafca2dd",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/developer-workflows/README.pt-BR.md",
+          "class": "generated",
+          "blob": "e9b6c81716bb7f138bf3eb864cce20b3e1152abe",
+          "mode": "100644"
+        },
+        {
+          "path": "curriculum/command-catalog.json",
+          "class": "canonical",
+          "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": [
+        "docs/specs/command-reference/evidence-map.json (catalog blob)"
+      ]
+    },
+    {
+      "id": "QA15-027",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "command-reference/file-search/README.es.md",
+          "class": "generated",
+          "blob": "faae021a34fadae734b77aa46f4282e44f893006",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/file-search/README.md",
+          "class": "generated",
+          "blob": "86f14ed643021ae52b9028b810cc54aba1463c10",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/file-search/README.pt-BR.md",
+          "class": "generated",
+          "blob": "d6f8240e72c6cc609f88be216f1d06238b4ef47d",
+          "mode": "100644"
+        },
+        {
+          "path": "curriculum/command-catalog.json",
+          "class": "canonical",
+          "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": [
+        "docs/specs/command-reference/evidence-map.json (catalog blob)"
+      ]
+    },
+    {
+      "id": "QA15-028",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "command-reference/environment-config/README.es.md",
+          "class": "generated",
+          "blob": "1feccd66843f5c4ae054861e3ee0101103742d67",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/environment-config/README.md",
+          "class": "generated",
+          "blob": "0a0e8df7afd91abf5223fcafff411798193b0bb5",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/environment-config/README.pt-BR.md",
+          "class": "generated",
+          "blob": "0e8dfc8f0d2747155b251537dd8e922479ce5154",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/system-resources/README.es.md",
+          "class": "generated",
+          "blob": "5dad574f03c65ccdef9a75912335979bee95ef1d",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/system-resources/README.md",
+          "class": "generated",
+          "blob": "d6a618939ebc4e5d4c641f08d431a5e89cab26cf",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/system-resources/README.pt-BR.md",
+          "class": "generated",
+          "blob": "177394e2cec5e9f6817ae138e8dc2fa20be080c9",
+          "mode": "100644"
+        },
+        {
+          "path": "curriculum/command-catalog.json",
+          "class": "canonical",
+          "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": [
+        "docs/specs/command-reference/evidence-map.json (catalog blob)"
+      ]
+    },
+    {
+      "id": "QA15-029",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "command-reference/system-resources/README.es.md",
+          "class": "generated",
+          "blob": "5dad574f03c65ccdef9a75912335979bee95ef1d",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/system-resources/README.md",
+          "class": "generated",
+          "blob": "d6a618939ebc4e5d4c641f08d431a5e89cab26cf",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/system-resources/README.pt-BR.md",
+          "class": "generated",
+          "blob": "177394e2cec5e9f6817ae138e8dc2fa20be080c9",
+          "mode": "100644"
+        },
+        {
+          "path": "curriculum/command-catalog.json",
+          "class": "canonical",
+          "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": [
+        "docs/specs/command-reference/evidence-map.json (catalog blob)"
+      ]
+    },
+    {
+      "id": "QA15-030",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "command-reference/scripting-control/README.es.md",
+          "class": "generated",
+          "blob": "704af66e5944f53d501a488d350e1f9c3021f2d6",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/scripting-control/README.md",
+          "class": "generated",
+          "blob": "73f565ec590d92ad804ec184d497a4a4da42bad8",
+          "mode": "100644"
+        },
+        {
+          "path": "command-reference/scripting-control/README.pt-BR.md",
+          "class": "generated",
+          "blob": "a27f1c8396ded1c60337ef7e6ae19149e77f9d7f",
+          "mode": "100644"
+        },
+        {
+          "path": "curriculum/command-catalog.json",
+          "class": "canonical",
+          "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": [
+        "docs/specs/command-reference/evidence-map.json (catalog blob)"
+      ]
+    },
+    {
+      "id": "QA15-031",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "curriculum/mock-catalog.json",
+          "class": "canonical",
+          "blob": "617b883336ed645dfdbaaee1564a1962e23e6ebc",
+          "mode": "100644"
+        },
+        {
+          "path": "interviews/mocks/mid/README.es.md",
+          "class": "generated",
+          "blob": "c88974b4fb2e1279b223d7422cb83ea1654030b0",
+          "mode": "100644"
+        },
+        {
+          "path": "interviews/mocks/mid/README.md",
+          "class": "generated",
+          "blob": "2b0542716c06670ca31f3932c4d296df059bb91c",
+          "mode": "100644"
+        },
+        {
+          "path": "interviews/mocks/mid/README.pt-BR.md",
+          "class": "generated",
+          "blob": "839fe37be3a0a26eca2848bc3eaa58900c7dfd07",
+          "mode": "100644"
+        },
+        {
+          "path": "interviews/mocks/senior/README.es.md",
+          "class": "generated",
+          "blob": "d23306bae8cb36164eaed41492d7b9794a92ba9e",
+          "mode": "100644"
+        },
+        {
+          "path": "interviews/mocks/senior/README.md",
+          "class": "generated",
+          "blob": "9e77da061cab14a4313112a367379ebdd2648164",
+          "mode": "100644"
+        },
+        {
+          "path": "interviews/mocks/senior/README.pt-BR.md",
+          "class": "generated",
+          "blob": "cd8425bdd497634cdf8f33c46216ad894b19bcb9",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": [
+        "scripts/validate_mocks.py#PINNED[CATALOG]"
+      ]
+    },
+    {
+      "id": "QA15-032",
+      "severity": "MINOR",
+      "disposition": "CONFIRMED_PROPOSED_FOR_15C",
+      "targets": [
+        {
+          "path": "challenges/README.es.md",
+          "class": "generated",
+          "blob": "9b8f471b3ff5bf073e364780b201fb57a6b640d4",
+          "mode": "100644"
+        },
+        {
+          "path": "challenges/README.md",
+          "class": "generated",
+          "blob": "5d351d773d4e390b36868b4609bddaa6bb1bbb7c",
+          "mode": "100644"
+        },
+        {
+          "path": "challenges/README.pt-BR.md",
+          "class": "generated",
+          "blob": "fae4b99fe2f4d66afccd2cc2fa6e1cac39402a44",
+          "mode": "100644"
+        },
+        {
+          "path": "interviews/questions/README.es.md",
+          "class": "generated",
+          "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+          "mode": "100644"
+        },
+        {
+          "path": "interviews/questions/README.md",
+          "class": "generated",
+          "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+          "mode": "100644"
+        },
+        {
+          "path": "interviews/questions/README.pt-BR.md",
+          "class": "generated",
+          "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+          "mode": "100644"
+        },
+        {
+          "path": "scripts/render_assessments.py",
+          "class": "renderer",
+          "blob": "e20f606c372878fd864ff85ea71c6135afbbf4a7",
+          "mode": "100644"
+        },
+        {
+          "path": "scripts/render_interviews.py",
+          "class": "renderer",
+          "blob": "ca7c372c58ef2b67e7f54c0aa268bd36376fecd9",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": [
+        "scripts/validate_interviews.py#PINNED[RENDERER]"
+      ]
+    },
+    {
+      "id": "QA15-033",
+      "severity": "MAJOR",
+      "disposition": "CONFIRMED_CORRECT_IN_15C",
+      "targets": [
+        {
+          "path": "README.md",
+          "class": "handwritten",
+          "blob": "af907cd8e0594c9148b0ba07583f3ecf01611bc1",
+          "mode": "100644"
+        },
+        {
+          "path": "docs/localized/README.es.md",
+          "class": "handwritten",
+          "blob": "5ca97f4482deba9e1e04f814a4419a45fe997445",
+          "mode": "100644"
+        },
+        {
+          "path": "docs/localized/README.pt-BR.md",
+          "class": "handwritten",
+          "blob": "be45350c5e40360e86888fd0ddd14ce7e85ca599",
+          "mode": "100644"
+        }
+      ],
+      "pinDependencies": []
+    }
+  ],
+  "proposed15cManifest": {
+    "distinctPaths": 131,
+    "byClass": {
+      "handwritten": 76,
+      "generated": 48,
+      "canonical": 5,
+      "renderer": 2
+    },
+    "pinFilesAdditional": [
+      "docs/specs/command-reference/evidence-map.json",
+      "scripts/validate_assessments.py",
+      "scripts/validate_interviews.py",
+      "scripts/validate_mocks.py"
+    ],
+    "paths": {
+      "README.md": {
+        "class": "handwritten",
+        "blob": "af907cd8e0594c9148b0ba07583f3ecf01611bc1",
+        "findings": [
+          "QA15-033"
+        ]
+      },
+      "challenges/README.es.md": {
+        "class": "generated",
+        "blob": "9b8f471b3ff5bf073e364780b201fb57a6b640d4",
+        "findings": [
+          "QA15-008",
+          "QA15-015",
+          "QA15-032"
+        ]
+      },
+      "challenges/README.md": {
+        "class": "generated",
+        "blob": "5d351d773d4e390b36868b4609bddaa6bb1bbb7c",
+        "findings": [
+          "QA15-008",
+          "QA15-032"
+        ]
+      },
+      "challenges/README.pt-BR.md": {
+        "class": "generated",
+        "blob": "fae4b99fe2f4d66afccd2cc2fa6e1cac39402a44",
+        "findings": [
+          "QA15-008",
+          "QA15-015",
+          "QA15-032"
+        ]
+      },
+      "command-reference/archive-integrity/README.es.md": {
+        "class": "generated",
+        "blob": "cb693fe2ee0cfbe668ddf98f64755b80ab71998c",
+        "findings": [
+          "QA15-015"
+        ]
+      },
+      "command-reference/archive-integrity/README.md": {
+        "class": "generated",
+        "blob": "9221a1f5210cae228b5ac346790ec3ea199d4433",
+        "findings": [
+          "QA15-015"
+        ]
+      },
+      "command-reference/archive-integrity/README.pt-BR.md": {
+        "class": "generated",
+        "blob": "3811c855bc7ef9d2f7b4ab52aaec44f36f30ab9c",
+        "findings": [
+          "QA15-015"
+        ]
+      },
+      "command-reference/command-discovery/README.es.md": {
+        "class": "generated",
+        "blob": "fa4cbadcf9a4e9f8789a28ef68edbcdc062e8403",
+        "findings": [
+          "QA15-014",
+          "QA15-026"
+        ]
+      },
+      "command-reference/command-discovery/README.md": {
+        "class": "generated",
+        "blob": "cf9e7d90bfa4512945c3262740e23c751b521acd",
+        "findings": [
+          "QA15-014",
+          "QA15-026"
+        ]
+      },
+      "command-reference/command-discovery/README.pt-BR.md": {
+        "class": "generated",
+        "blob": "9765691d9e13179461bbc4daab843afc45563e3d",
+        "findings": [
+          "QA15-014",
+          "QA15-026"
+        ]
+      },
+      "command-reference/developer-workflows/README.es.md": {
+        "class": "generated",
+        "blob": "05804ce4756ac02b010055cd221717f0534a2aa9",
+        "findings": [
+          "QA15-011",
+          "QA15-024",
+          "QA15-025",
+          "QA15-026"
+        ]
+      },
+      "command-reference/developer-workflows/README.md": {
+        "class": "generated",
+        "blob": "65df524fc2c5a661107d43c653cadec9aafca2dd",
+        "findings": [
+          "QA15-011",
+          "QA15-024",
+          "QA15-025",
+          "QA15-026"
+        ]
+      },
+      "command-reference/developer-workflows/README.pt-BR.md": {
+        "class": "generated",
+        "blob": "e9b6c81716bb7f138bf3eb864cce20b3e1152abe",
+        "findings": [
+          "QA15-011",
+          "QA15-024",
+          "QA15-025",
+          "QA15-026"
+        ]
+      },
+      "command-reference/environment-config/README.es.md": {
+        "class": "generated",
+        "blob": "1feccd66843f5c4ae054861e3ee0101103742d67",
+        "findings": [
+          "QA15-010",
+          "QA15-019",
+          "QA15-028"
+        ]
+      },
+      "command-reference/environment-config/README.md": {
+        "class": "generated",
+        "blob": "0a0e8df7afd91abf5223fcafff411798193b0bb5",
+        "findings": [
+          "QA15-010",
+          "QA15-019",
+          "QA15-028"
+        ]
+      },
+      "command-reference/environment-config/README.pt-BR.md": {
+        "class": "generated",
+        "blob": "0e8dfc8f0d2747155b251537dd8e922479ce5154",
+        "findings": [
+          "QA15-010",
+          "QA15-019",
+          "QA15-028"
+        ]
+      },
+      "command-reference/file-management/README.es.md": {
+        "class": "generated",
+        "blob": "9ea65e7bcb22a75101d78bd8d7aa0778f29a9395",
+        "findings": [
+          "QA15-016",
+          "QA15-017"
+        ]
+      },
+      "command-reference/file-management/README.md": {
+        "class": "generated",
+        "blob": "db47a44c7e2c0be944a5d81c38c7e66b8a68e956",
+        "findings": [
+          "QA15-016",
+          "QA15-017"
+        ]
+      },
+      "command-reference/file-management/README.pt-BR.md": {
+        "class": "generated",
+        "blob": "0b2f8064a20bf12260703d5f26b9b864e2736b69",
+        "findings": [
+          "QA15-016",
+          "QA15-017"
+        ]
+      },
+      "command-reference/file-search/README.es.md": {
+        "class": "generated",
+        "blob": "faae021a34fadae734b77aa46f4282e44f893006",
+        "findings": [
+          "QA15-018",
+          "QA15-027"
+        ]
+      },
+      "command-reference/file-search/README.md": {
+        "class": "generated",
+        "blob": "86f14ed643021ae52b9028b810cc54aba1463c10",
+        "findings": [
+          "QA15-018",
+          "QA15-027"
+        ]
+      },
+      "command-reference/file-search/README.pt-BR.md": {
+        "class": "generated",
+        "blob": "d6f8240e72c6cc609f88be216f1d06238b4ef47d",
+        "findings": [
+          "QA15-018",
+          "QA15-027"
+        ]
+      },
+      "command-reference/network/README.es.md": {
+        "class": "generated",
+        "blob": "7d3ea949cdbe64535fd432ab9d75e355989c61f7",
+        "findings": [
+          "QA15-022"
+        ]
+      },
+      "command-reference/network/README.md": {
+        "class": "generated",
+        "blob": "63d69f03332da7c1c1db40de7f3eb989fe5022f9",
+        "findings": [
+          "QA15-022"
+        ]
+      },
+      "command-reference/network/README.pt-BR.md": {
+        "class": "generated",
+        "blob": "6c918474a7d5ea5baf531c7bcfef514879e1078f",
+        "findings": [
+          "QA15-022"
+        ]
+      },
+      "command-reference/process-job-control/README.es.md": {
+        "class": "generated",
+        "blob": "63fa6909b63a048ab99ea1466c0cd571964970cb",
+        "findings": [
+          "QA15-020",
+          "QA15-021"
+        ]
+      },
+      "command-reference/process-job-control/README.md": {
+        "class": "generated",
+        "blob": "82037ad0df06f00d03c36c6ac84ef8efa003394c",
+        "findings": [
+          "QA15-020",
+          "QA15-021"
+        ]
+      },
+      "command-reference/process-job-control/README.pt-BR.md": {
+        "class": "generated",
+        "blob": "f43a4baee73d2e7caddcf61ee021c453dd9e2cc1",
+        "findings": [
+          "QA15-020",
+          "QA15-021"
+        ]
+      },
+      "command-reference/scripting-control/README.es.md": {
+        "class": "generated",
+        "blob": "704af66e5944f53d501a488d350e1f9c3021f2d6",
+        "findings": [
+          "QA15-008",
+          "QA15-009",
+          "QA15-023",
+          "QA15-030"
+        ]
+      },
+      "command-reference/scripting-control/README.md": {
+        "class": "generated",
+        "blob": "73f565ec590d92ad804ec184d497a4a4da42bad8",
+        "findings": [
+          "QA15-008",
+          "QA15-009",
+          "QA15-023",
+          "QA15-030"
+        ]
+      },
+      "command-reference/scripting-control/README.pt-BR.md": {
+        "class": "generated",
+        "blob": "a27f1c8396ded1c60337ef7e6ae19149e77f9d7f",
+        "findings": [
+          "QA15-008",
+          "QA15-009",
+          "QA15-023",
+          "QA15-030"
+        ]
+      },
+      "command-reference/system-resources/README.es.md": {
+        "class": "generated",
+        "blob": "5dad574f03c65ccdef9a75912335979bee95ef1d",
+        "findings": [
+          "QA15-028",
+          "QA15-029"
+        ]
+      },
+      "command-reference/system-resources/README.md": {
+        "class": "generated",
+        "blob": "d6a618939ebc4e5d4c641f08d431a5e89cab26cf",
+        "findings": [
+          "QA15-028",
+          "QA15-029"
+        ]
+      },
+      "command-reference/system-resources/README.pt-BR.md": {
+        "class": "generated",
+        "blob": "177394e2cec5e9f6817ae138e8dc2fa20be080c9",
+        "findings": [
+          "QA15-028",
+          "QA15-029"
+        ]
+      },
+      "curriculum/assessment-catalog.json": {
+        "class": "canonical",
+        "blob": "16735c1a0665f9983ebc54307837da562033df5a",
+        "findings": [
+          "QA15-008",
+          "QA15-012",
+          "QA15-013"
+        ]
+      },
+      "curriculum/command-catalog.json": {
+        "class": "canonical",
+        "blob": "a76c60380bf19cf6bf9ee4f518081494d71366b5",
+        "findings": [
+          "QA15-008",
+          "QA15-009",
+          "QA15-010",
+          "QA15-011",
+          "QA15-014",
+          "QA15-015",
+          "QA15-016",
+          "QA15-017",
+          "QA15-018",
+          "QA15-019",
+          "QA15-020",
+          "QA15-021",
+          "QA15-022",
+          "QA15-023",
+          "QA15-024",
+          "QA15-025",
+          "QA15-026",
+          "QA15-027",
+          "QA15-028",
+          "QA15-029",
+          "QA15-030"
+        ]
+      },
+      "curriculum/interview-catalog.json": {
+        "class": "canonical",
+        "blob": "e8ad6bd834473102b46eec2039fc425a5f8e9aae",
+        "findings": [
+          "QA15-008",
+          "QA15-015"
+        ]
+      },
+      "curriculum/manifest.json": {
+        "class": "canonical",
+        "blob": "8b3e22dce9d3d5719b94bdf35de56c11ee657758",
+        "findings": [
+          "QA15-015"
+        ]
+      },
+      "curriculum/mock-catalog.json": {
+        "class": "canonical",
+        "blob": "617b883336ed645dfdbaaee1564a1962e23e6ebc",
+        "findings": [
+          "QA15-031"
+        ]
+      },
+      "docs/localized/README.es.md": {
+        "class": "handwritten",
+        "blob": "5ca97f4482deba9e1e04f814a4419a45fe997445",
+        "findings": [
+          "QA15-033"
+        ]
+      },
+      "docs/localized/README.pt-BR.md": {
+        "class": "handwritten",
+        "blob": "be45350c5e40360e86888fd0ddd14ce7e85ca599",
+        "findings": [
+          "QA15-033"
+        ]
+      },
+      "interviews/mocks/mid/README.es.md": {
+        "class": "generated",
+        "blob": "c88974b4fb2e1279b223d7422cb83ea1654030b0",
+        "findings": [
+          "QA15-031"
+        ]
+      },
+      "interviews/mocks/mid/README.md": {
+        "class": "generated",
+        "blob": "2b0542716c06670ca31f3932c4d296df059bb91c",
+        "findings": [
+          "QA15-031"
+        ]
+      },
+      "interviews/mocks/mid/README.pt-BR.md": {
+        "class": "generated",
+        "blob": "839fe37be3a0a26eca2848bc3eaa58900c7dfd07",
+        "findings": [
+          "QA15-031"
+        ]
+      },
+      "interviews/mocks/senior/README.es.md": {
+        "class": "generated",
+        "blob": "d23306bae8cb36164eaed41492d7b9794a92ba9e",
+        "findings": [
+          "QA15-031"
+        ]
+      },
+      "interviews/mocks/senior/README.md": {
+        "class": "generated",
+        "blob": "9e77da061cab14a4313112a367379ebdd2648164",
+        "findings": [
+          "QA15-031"
+        ]
+      },
+      "interviews/mocks/senior/README.pt-BR.md": {
+        "class": "generated",
+        "blob": "cd8425bdd497634cdf8f33c46216ad894b19bcb9",
+        "findings": [
+          "QA15-031"
+        ]
+      },
+      "interviews/questions/README.es.md": {
+        "class": "generated",
+        "blob": "8d807de76ffd63b7028ef320a8e2b68931fee161",
+        "findings": [
+          "QA15-008",
+          "QA15-015",
+          "QA15-032"
+        ]
+      },
+      "interviews/questions/README.md": {
+        "class": "generated",
+        "blob": "b7893a96f68e3e35f8def1f16e4e49b9716a65b8",
+        "findings": [
+          "QA15-008",
+          "QA15-015",
+          "QA15-032"
+        ]
+      },
+      "interviews/questions/README.pt-BR.md": {
+        "class": "generated",
+        "blob": "c2dbc44376c2d30926cff2748ba75c539e1f6179",
+        "findings": [
+          "QA15-008",
+          "QA15-015",
+          "QA15-032"
+        ]
+      },
+      "modules/m00/exit-status/README.es.md": {
+        "class": "handwritten",
+        "blob": "5b4de3df8eb2246e964a0abd762625250776381d",
+        "findings": [
+          "QA15-008"
+        ]
+      },
+      "modules/m00/exit-status/README.md": {
+        "class": "handwritten",
+        "blob": "27e44156f3df3c6db127e4a4d5b38770b6afda57",
+        "findings": [
+          "QA15-008"
+        ]
+      },
+      "modules/m00/exit-status/README.pt-BR.md": {
+        "class": "handwritten",
+        "blob": "08dcae27d0fa1f495f4ac905c0663f5f167f7b39",
+        "findings": [
+          "QA15-008"
+        ]
+      },
+      "modules/m02/filter-text/README.es.md": {
+        "class": "handwritten",
+        "blob": "6b7c431590d19bbb686cdfbdc907f1e375fb5880",
+        "findings": [
+          "QA15-008"
+        ]
+      },
+      "modules/m02/filter-text/README.md": {
+        "class": "handwritten",
+        "blob": "a7dbcfe87ca51eaab90da1143f36be29b16b210b",
+        "findings": [
+          "QA15-008"
+        ]
+      },
+      "modules/m02/filter-text/README.pt-BR.md": {
+        "class": "handwritten",
+        "blob": "4e4b54c5bb4b610510d66a186727d7a628feda51",
+        "findings": [
+          "QA15-008"
+        ]
+      },
+      "modules/m03/aliases/README.es.md": {
+        "class": "handwritten",
+        "blob": "31f80232df2a0372160e504f3604950f3ba82644",
+        "findings": [
+          "QA15-007"
+        ]
+      },
+      "modules/m03/aliases/README.md": {
+        "class": "handwritten",
+        "blob": "948da15aac2a922f00f815a863e964c90c85ff29",
+        "findings": [
+          "QA15-007"
+        ]
+      },
+      "modules/m03/aliases/README.pt-BR.md": {
+        "class": "handwritten",
+        "blob": "f31a24d8d909acd69d72e09fb3096946c5a9b5c6",
+        "findings": [
+          "QA15-007"
+        ]
+      },
+      "modules/m03/path-variable/README.es.md": {
+        "class": "handwritten",
+        "blob": "cbb61aa3a32a18c2a978f671a1f85f89c4d3f455",
+        "findings": [
+          "QA15-006"
+        ]
+      },
+      "modules/m04/error-diagnostics/README.es.md": {
+        "class": "handwritten",
+        "blob": "ed49e6da553ed42855c927668a6e5ce672c9a846",
+        "findings": [
+          "QA15-005",
+          "QA15-008"
+        ]
+      },
+      "modules/m04/error-diagnostics/README.md": {
+        "class": "handwritten",
+        "blob": "e8490897acd2a91be502cf88c97e7cc1e8f77550",
+        "findings": [
+          "QA15-005",
+          "QA15-008"
+        ]
+      },
+      "modules/m04/error-diagnostics/README.pt-BR.md": {
+        "class": "handwritten",
+        "blob": "ea44682fed89e5baf2b0d3ea52f316c777ea5cc2",
+        "findings": [
+          "QA15-005",
+          "QA15-008"
+        ]
+      },
+      "modules/m04/identity/README.es.md": {
+        "class": "handwritten",
+        "blob": "b5867cf62ef04ac9f8018c97ad9eda791f008c2c",
+        "findings": [
+          "QA15-005"
+        ]
+      },
+      "modules/m04/identity/README.md": {
+        "class": "handwritten",
+        "blob": "ce0676169a1490bd14c827d3cace4fabfab110a8",
+        "findings": [
+          "QA15-005"
+        ]
+      },
+      "modules/m04/identity/README.pt-BR.md": {
+        "class": "handwritten",
+        "blob": "d9e9d1d7538ad8af5a5ea5872adb9962ae565aba",
+        "findings": [
+          "QA15-005"
+        ]
+      },
+      "modules/m04/jobs/README.es.md": {
+        "class": "handwritten",
+        "blob": "feaa3e4b6b0ed93896660bf5563b42cf842e6d32",
+        "findings": [
+          "QA15-004",
+          "QA15-005",
+          "QA15-008"
+        ]
+      },
+      "modules/m04/jobs/README.md": {
+        "class": "handwritten",
+        "blob": "88bf7eaff4d1d2656d544aa41474f2b37cb269a9",
+        "findings": [
+          "QA15-004",
+          "QA15-005",
+          "QA15-008"
+        ]
+      },
+      "modules/m04/jobs/README.pt-BR.md": {
+        "class": "handwritten",
+        "blob": "cd0c5ec415c2166fa46ae357268559531134d46f",
+        "findings": [
+          "QA15-004",
+          "QA15-005",
+          "QA15-008"
+        ]
+      },
+      "modules/m04/network-diagnostics/README.es.md": {
+        "class": "handwritten",
+        "blob": "cb0e26ebd4eb4856a86291023595d5a14a5e30c5",
+        "findings": [
+          "QA15-005"
+        ]
+      },
+      "modules/m04/network-diagnostics/README.md": {
+        "class": "handwritten",
+        "blob": "d4e797f944b6beb146934e8aac36615ead1a32c2",
+        "findings": [
+          "QA15-005"
+        ]
+      },
+      "modules/m04/network-diagnostics/README.pt-BR.md": {
+        "class": "handwritten",
+        "blob": "683f2ea69a91eb0391b08eb94df84d6a07051f8c",
+        "findings": [
+          "QA15-005"
+        ]
+      },
+      "modules/m04/permissions/README.es.md": {
+        "class": "handwritten",
+        "blob": "77ed80c5de131b42ea1bc26d95dceabd5923596b",
+        "findings": [
+          "QA15-005"
+        ]
+      },
+      "modules/m04/permissions/README.md": {
+        "class": "handwritten",
+        "blob": "0ec2a24c3c97708063e742c119166bef75828bcc",
+        "findings": [
+          "QA15-005"
+        ]
+      },
+      "modules/m04/permissions/README.pt-BR.md": {
+        "class": "handwritten",
+        "blob": "f777e6c30844bd9e12cd928edf3fa31645e99614",
+        "findings": [
+          "QA15-005"
+        ]
+      },
+      "modules/m04/processes/README.es.md": {
+        "class": "handwritten",
+        "blob": "118ecccd8bd60b49b8e1ed91aca45fa8ac33e3b0",
+        "findings": [
+          "QA15-005"
+        ]
+      },
+      "modules/m04/processes/README.md": {
+        "class": "handwritten",
+        "blob": "857a241cec0476bd2a5585e82b84a3d8d4aca368",
+        "findings": [
+          "QA15-005"
+        ]
+      },
+      "modules/m04/processes/README.pt-BR.md": {
+        "class": "handwritten",
+        "blob": "877042409e8333b8edfacf08401ae5f125b6942e",
+        "findings": [
+          "QA15-005"
+        ]
+      },
+      "modules/m04/stop-process/README.es.md": {
+        "class": "handwritten",
+        "blob": "5418df10c7924c4f9d9eb504e8fac17b48300b66",
+        "findings": [
+          "QA15-001",
+          "QA15-008"
+        ]
+      },
+      "modules/m04/stop-process/README.md": {
+        "class": "handwritten",
+        "blob": "e832e60c45eca8fc99c4680cdd8706afb7e09408",
+        "findings": [
+          "QA15-001",
+          "QA15-008"
+        ]
+      },
+      "modules/m04/stop-process/README.pt-BR.md": {
+        "class": "handwritten",
+        "blob": "743b9dbbf9c82ad983f49bce4c8c041e1b10ed2f",
+        "findings": [
+          "QA15-001",
+          "QA15-008"
+        ]
+      },
+      "modules/m04/system-info/README.es.md": {
+        "class": "handwritten",
+        "blob": "05e50fee419c89f0f0c7bfea9dc74d5fa09ec4d5",
+        "findings": [
+          "QA15-005"
+        ]
+      },
+      "modules/m04/system-info/README.md": {
+        "class": "handwritten",
+        "blob": "80029a9badaffc851104ae8140fe92523d177514",
+        "findings": [
+          "QA15-005"
+        ]
+      },
+      "modules/m04/system-info/README.pt-BR.md": {
+        "class": "handwritten",
+        "blob": "ea2f5696cd04ad6b875f3083eea5eedb715450f8",
+        "findings": [
+          "QA15-005"
+        ]
+      },
+      "modules/m04/troubleshooting/README.es.md": {
+        "class": "handwritten",
+        "blob": "464b00509e5a0f3670ce1efa088e993699eb2066",
+        "findings": [
+          "QA15-005"
+        ]
+      },
+      "modules/m04/troubleshooting/README.md": {
+        "class": "handwritten",
+        "blob": "00d5c468ce59ad19352764b840bfd5a4ac03f403",
+        "findings": [
+          "QA15-005"
+        ]
+      },
+      "modules/m04/troubleshooting/README.pt-BR.md": {
+        "class": "handwritten",
+        "blob": "2ab06307ad2428f790efa8c25c7d769a576b567e",
+        "findings": [
+          "QA15-005"
+        ]
+      },
+      "modules/m06/local-app/README.es.md": {
+        "class": "handwritten",
+        "blob": "b43f70c06b93dc37faee7de517381c8c161324b3",
+        "findings": [
+          "QA15-002"
+        ]
+      },
+      "modules/m06/local-app/README.md": {
+        "class": "handwritten",
+        "blob": "93b8a29d71c7055d8bb51bbc25fdc090d0fbae8a",
+        "findings": [
+          "QA15-002"
+        ]
+      },
+      "modules/m06/local-app/README.pt-BR.md": {
+        "class": "handwritten",
+        "blob": "c210426119b5d01927d6fe710e394a884810349a",
+        "findings": [
+          "QA15-002"
+        ]
+      },
+      "modules/m06/reproducibility/README.es.md": {
+        "class": "handwritten",
+        "blob": "c91de366ec6b63663d263a081ff0a477f9867193",
+        "findings": [
+          "QA15-008"
+        ]
+      },
+      "modules/m06/reproducibility/README.md": {
+        "class": "handwritten",
+        "blob": "7441e5e7dbce82d6fd81a738a824edf9f262e4bf",
+        "findings": [
+          "QA15-008"
+        ]
+      },
+      "modules/m06/reproducibility/README.pt-BR.md": {
+        "class": "handwritten",
+        "blob": "52f79f6139377e786f8cfb27770059e5ea7251aa",
+        "findings": [
+          "QA15-008"
+        ]
+      },
+      "modules/m06/tool-discovery/README.es.md": {
+        "class": "handwritten",
+        "blob": "db8118bff51026813c0cab249be476f458335ee3",
+        "findings": [
+          "QA15-008"
+        ]
+      },
+      "modules/m06/tool-discovery/README.md": {
+        "class": "handwritten",
+        "blob": "21b67be3377aa8e347ec2c974f8efe4498eaa5f2",
+        "findings": [
+          "QA15-008"
+        ]
+      },
+      "modules/m06/tool-discovery/README.pt-BR.md": {
+        "class": "handwritten",
+        "blob": "3fa8c735fb47289e418cd3a39081268591ff0ba8",
+        "findings": [
+          "QA15-008"
+        ]
+      },
+      "modules/m06/workspace-layout/README.es.md": {
+        "class": "handwritten",
+        "blob": "e323c49a91993519b2a941bc642d86c48bfe25a9",
+        "findings": [
+          "QA15-008"
+        ]
+      },
+      "modules/m06/workspace-layout/README.md": {
+        "class": "handwritten",
+        "blob": "50ffcca5985d7fb1b94e4f8a5dbf8e9e1664932b",
+        "findings": [
+          "QA15-008"
+        ]
+      },
+      "modules/m06/workspace-layout/README.pt-BR.md": {
+        "class": "handwritten",
+        "blob": "f0fc8019a54785d50af6860b8522516f21c64f37",
+        "findings": [
+          "QA15-008"
+        ]
+      },
+      "projects/backup-restore-utility/README.es.md": {
+        "class": "handwritten",
+        "blob": "0cda4a0a072aec8ddd1c9ffac0072bd393320131",
+        "findings": [
+          "QA15-003"
+        ]
+      },
+      "projects/backup-restore-utility/README.md": {
+        "class": "handwritten",
+        "blob": "090b4589a3b10cc7ae9643f110c0ff0149a88b9d",
+        "findings": [
+          "QA15-003"
+        ]
+      },
+      "projects/backup-restore-utility/README.pt-BR.md": {
+        "class": "handwritten",
+        "blob": "e44205f8b68b01643e5d779c4da67f76217b1104",
+        "findings": [
+          "QA15-003"
+        ]
+      },
+      "projects/cross-platform-health-check/README.es.md": {
+        "class": "handwritten",
+        "blob": "744415521d1d16f368effd60ea625425c900292a",
+        "findings": [
+          "QA15-003"
+        ]
+      },
+      "projects/cross-platform-health-check/README.md": {
+        "class": "handwritten",
+        "blob": "a3e7cfc97a5376966b19c7b6aa7fc6a05f2385f0",
+        "findings": [
+          "QA15-003"
+        ]
+      },
+      "projects/cross-platform-health-check/README.pt-BR.md": {
+        "class": "handwritten",
+        "blob": "162297a354263275cddd379aaa4b97a3acb8b635",
+        "findings": [
+          "QA15-003"
+        ]
+      },
+      "projects/environment-inspector/README.es.md": {
+        "class": "handwritten",
+        "blob": "67044a9707e30dde9133c9657b52cb07117bab19",
+        "findings": [
+          "QA15-003"
+        ]
+      },
+      "projects/environment-inspector/README.md": {
+        "class": "handwritten",
+        "blob": "c23632eb6d949fb8932483403fe507d436e1588e",
+        "findings": [
+          "QA15-003"
+        ]
+      },
+      "projects/environment-inspector/README.pt-BR.md": {
+        "class": "handwritten",
+        "blob": "ede735ff2f68eea60b4671234c195068cc707d02",
+        "findings": [
+          "QA15-003"
+        ]
+      },
+      "projects/file-inventory-reporter/README.es.md": {
+        "class": "handwritten",
+        "blob": "5343681f2f68f26a30574f679727703689fcf64d",
+        "findings": [
+          "QA15-003"
+        ]
+      },
+      "projects/file-inventory-reporter/README.md": {
+        "class": "handwritten",
+        "blob": "b8a5ae2c9d0703e704e487aab9c8ed2b6008e8b4",
+        "findings": [
+          "QA15-003"
+        ]
+      },
+      "projects/file-inventory-reporter/README.pt-BR.md": {
+        "class": "handwritten",
+        "blob": "64727be9d5e454849d65c8a7e02989eaf5c95340",
+        "findings": [
+          "QA15-003"
+        ]
+      },
+      "projects/local-application-runner/README.es.md": {
+        "class": "handwritten",
+        "blob": "d61943f1610d6e9f9115ffe622666851b21fe72c",
+        "findings": [
+          "QA15-003",
+          "QA15-008"
+        ]
+      },
+      "projects/local-application-runner/README.md": {
+        "class": "handwritten",
+        "blob": "52b2000bcac224e305b8dfced731eee656af3d26",
+        "findings": [
+          "QA15-003",
+          "QA15-008"
+        ]
+      },
+      "projects/local-application-runner/README.pt-BR.md": {
+        "class": "handwritten",
+        "blob": "d79a21ba43232f2cc3339c843d55e0e488bfba90",
+        "findings": [
+          "QA15-003",
+          "QA15-008"
+        ]
+      },
+      "projects/log-analyzer/README.es.md": {
+        "class": "handwritten",
+        "blob": "2927ea87a032c2ccc0291d5f5178ba85ebdf5c6f",
+        "findings": [
+          "QA15-003"
+        ]
+      },
+      "projects/log-analyzer/README.md": {
+        "class": "handwritten",
+        "blob": "2f9616bfb80d873c4511559264f69e8af3a79b6b",
+        "findings": [
+          "QA15-003"
+        ]
+      },
+      "projects/log-analyzer/README.pt-BR.md": {
+        "class": "handwritten",
+        "blob": "26c2a307a85e29853a4bf706ed2291e755804730",
+        "findings": [
+          "QA15-003"
+        ]
+      },
+      "projects/resilient-automation-pipeline/README.es.md": {
+        "class": "handwritten",
+        "blob": "38a3bd0f5a490d56d70a760dcdf3d960d36f560c",
+        "findings": [
+          "QA15-003"
+        ]
+      },
+      "projects/resilient-automation-pipeline/README.md": {
+        "class": "handwritten",
+        "blob": "de1b8eec5441886f159fa77a9554ce952aec87f7",
+        "findings": [
+          "QA15-003"
+        ]
+      },
+      "projects/resilient-automation-pipeline/README.pt-BR.md": {
+        "class": "handwritten",
+        "blob": "4351572d4b3dabde57b7a24cbe5f5d5cb6cfa1ef",
+        "findings": [
+          "QA15-003"
+        ]
+      },
+      "projects/workspace-builder/README.es.md": {
+        "class": "handwritten",
+        "blob": "5c0a041574163b6acd829592e40b54302c7e826b",
+        "findings": [
+          "QA15-003"
+        ]
+      },
+      "projects/workspace-builder/README.md": {
+        "class": "handwritten",
+        "blob": "93ba22ef8cdefc56b9c61a71f472e81ea897cc6b",
+        "findings": [
+          "QA15-003"
+        ]
+      },
+      "projects/workspace-builder/README.pt-BR.md": {
+        "class": "handwritten",
+        "blob": "bb223c4d240b248de9b942d64afcdf825b1a9d8f",
+        "findings": [
+          "QA15-003"
+        ]
+      },
+      "quizzes/junior/README.es.md": {
+        "class": "generated",
+        "blob": "29a872e17b7372d833b01a69d7f11dc84be33dbe",
+        "findings": [
+          "QA15-012"
+        ]
+      },
+      "quizzes/junior/README.md": {
+        "class": "generated",
+        "blob": "6b9b85afecbafe4105e92325244b97e180e37f9d",
+        "findings": [
+          "QA15-012"
+        ]
+      },
+      "quizzes/junior/README.pt-BR.md": {
+        "class": "generated",
+        "blob": "b8ae3b8b880328436aabb22f89ae2a2509104389",
+        "findings": [
+          "QA15-012"
+        ]
+      },
+      "quizzes/senior/README.es.md": {
+        "class": "generated",
+        "blob": "b86197c66eb58905344943341b8539ab3e54cad7",
+        "findings": [
+          "QA15-013",
+          "QA15-015"
+        ]
+      },
+      "quizzes/senior/README.md": {
+        "class": "generated",
+        "blob": "ae4c08142b189d3e4b4c487e959d5e3803789430",
+        "findings": [
+          "QA15-013"
+        ]
+      },
+      "quizzes/senior/README.pt-BR.md": {
+        "class": "generated",
+        "blob": "89bae4084b76c65e4712887325b8d7dd16fd5520",
+        "findings": [
+          "QA15-013",
+          "QA15-015"
+        ]
+      },
+      "scripts/render_assessments.py": {
+        "class": "renderer",
+        "blob": "e20f606c372878fd864ff85ea71c6135afbbf4a7",
+        "findings": [
+          "QA15-032"
+        ]
+      },
+      "scripts/render_interviews.py": {
+        "class": "renderer",
+        "blob": "ca7c372c58ef2b67e7f54c0aa268bd36376fecd9",
+        "findings": [
+          "QA15-032"
+        ]
+      }
+    }
+  },
+  "gate": {
+    "auditDeliverable": "COMPLETE_FOR_MAINTAINER_DISPOSITION",
+    "maintainerScopeAcceptance": "PENDING",
+    "curriculumQuality": "HOLD (3 MAJOR open)"
+  },
+  "restrictions": {
+    "curriculumEdited": false,
+    "canonicalCatalogEdited": false,
+    "rendererEdited": false,
+    "ciInvoked": false,
+    "prOpened": false,
+    "sprint15CStarted": false
+  }
+}
