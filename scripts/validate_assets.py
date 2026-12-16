@@ -52,7 +52,7 @@ BADGE_TITLES = {
     "study-terminal-pt-br": "Estude Terminal",
     "study-terminal-es": "Estudia Terminal",
 }
-SHARED = tuple(f"{HUB}/{n}-{l}.svg" for n in ("badge", "study-python", "study-git")
+SHARED = tuple(f"{HUB}/{n}-{l}.svg" for n in ("badge", "study-python", "study-git", "study-sql")
                for l in ("en", "pt-br", "es")) + tuple(f"{LANG}/language-{l}-v2.svg" for l in ("en", "pt-br", "es"))
 ALLOWED_ELEMENTS = {"svg", "title", "desc", "g", "path", "rect", "circle", "ellipse", "line",
                     "polyline", "polygon", "defs", "linearGradient", "radialGradient", "stop",
