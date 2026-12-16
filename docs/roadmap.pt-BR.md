@@ -17,8 +17,8 @@
 - 12 · Entrevistas técnicas: encerrada
 - 13 · Simulados: encerrada
 - 14 · Fundação Learning Hub: encerrada
-- 15 · QA curricular final: candidata de especificação 15A
-- 16 · Identidade visual: planejada
+- 15 · QA curricular final: encerrada
+- 16 · Identidade visual: candidata de especificação 16A
 - 17 · README e apresentação: planejada
 - 18 · Release final v1.0.0: planejada
 
@@ -145,3 +145,11 @@ Sprint 14 ENCERRADA 24/24; assinatura, tree exata, pai único, exclusão automá
 15A somente planejamento: QA semântico rastreável de 10 módulos/88 IDs/264 arquivos, 75 avaliações/oito projetos, 120 intenções/720 variantes, reutilização de evidências e findings controlados. 24 AC pendentes; 15B auditoria em leitura, 15C correções/PR autorizados separadamente, 15D auditoria independente, 15E squash protegido e encerramento pós-merge real. Sem edição curricular, repin, runtime/crédito nativo novo, ativação registry ou release. OBS e ressalvas mantidas.
 
 [Sprint 15A](specs/final-curriculum-qa/README.pt-BR.md).
+
+## Encerramento da Sprint 15 / Sprint 16A
+
+Sprint 15 ENCERRADA 24/24. Main `c2a9fd836f039998d2fcf50516a7ca3b32730a21` · tree `eea883c402b65cde19d8d084d236c9fc8c4e4676` · parent único `5efb1615bc86330c8740594371e025d20c4ded6d` · assinatura válida · squash PR #16, branch apagada, Ruleset 28407104 inalterado · push/main 49795490541 tentativa 1 SUCCESS, 852/852 (284 por runner), 63/63 · [Encerramento 7770864806](https://github.com/RamonRDR/terminal-cli-study-guide/pull/16#issuecomment-7770864806) · [FMA-15.01 7770119509](https://github.com/RamonRDR/terminal-cli-study-guide/pull/16#issuecomment-7770119509). 33/33 findings de QA corrigidos; referência fixada julgada pelo tooling congelado da Sprint 14; lock, contrato 0.2.0 e schemas inalterados; sem novo crédito nativo. Progresso 16/19 (84,21%).
+
+16A somente especificação: direção aprovada (geometria da marca-mãe, glifo de prompt de terminal), acento Terminal `#17C964` no escuro e dois tokens claros propostos, 22 exports próprios mais badges compartilhados copiados, 24 AC pendentes. 16B–16E com aprovações separadas.
+
+[Sprint 16A](specs/visual-identity/README.pt-BR.md).
