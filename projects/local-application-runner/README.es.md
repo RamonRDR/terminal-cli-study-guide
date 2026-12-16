@@ -20,9 +20,9 @@ P06 · mid-level · intermediate.
 
 Implementa ruta solo shell con entrada fija demo y contraste bad; emite result=DEMO en stdout con estado 0, o error=invalid-input en stderr con estado 7 y sin salida de éxito. Ruta opcional Python stdlib ofrece evidencia equivalente Junior Python Backend, nunca dependencia de ruta shell.
 
-Slots nativos planificados: Linux Bash, macOS Bash/Zsh, CMD, PowerShell 5.1/7.
+Slots nativos verificados con casos fijos representativos en el CI de Sprint 09: Linux Bash, macOS Bash/Zsh, CMD, PowerShell 5.1/7.
 
-Todos los ejemplos y cobertura son planificados/manuales en 09B; evidencia CI fija queda para 09C. Git Bash, WSL y emuladores no están certificados por ejemplos. Python o Git no son necesarios para práctica shell.
+Los ejemplos del estudiante siguen siendo manuales: el CI de Sprint 09 verificó casos fijos representativos y separados para los slots nativos anteriores, no estos fragmentos exactos. Git Bash, WSL y emuladores no están certificados por ejemplos. Python o Git no son necesarios para práctica shell.
 
 ## Espacio seguro y datos ficticios
 
@@ -43,7 +43,7 @@ stderr contrast: error=invalid-input
 
 2. CMD inicia hijo cmd /d /c app.cmd demo o bad en raíz privada, registra ERRORLEVEL inmediatamente. Variante CMD limitada a dos argumentos fijos; nunca pases texto arbitrario de usuario al parser batch. PowerShell inicia powershell.exe o pwsh verificado con -NoProfile -File app.ps1 demo o bad; registra LASTEXITCODE inmediatamente. Si política local bloquea archivo, informa limitación sin cambiarla. En CMD, antes del comando observado, ejecuta `set "ERRORLEVEL="` para que ninguna variable de entorno heredada llamada ERRORLEVEL oculte el valor dinámico; `%ERRORLEVEL%` se expande al último código de salida solo mientras las command extensions estén habilitadas (predeterminado; no inicies CMD con `/e:off`).
 
-3. Opcionalmente ejecuta Python 3 verificado con app.py demo y app.py bad; compara stdout, stderr y estado con ruta shell. Registra versión de intérprete, comando exacto, salida y duración, nunca afirmes prueba de servicio API/backend. Evidencia CI prevista como grupo positivo/negativo suplementario por SO.
+3. Opcionalmente ejecuta Python 3 verificado con app.py demo y app.py bad; compara stdout, stderr y estado con ruta shell. Registra versión de intérprete, comando exacto, salida y duración, nunca afirmes prueba de servicio API/backend. El CI de Sprint 09 ejecutó un grupo Python positivo/negativo suplementario y separado por SO, no esta ejecución exacta del estudiante.
 
 ```bash
 # app.sh (also Zsh)

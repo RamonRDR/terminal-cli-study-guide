@@ -41,7 +41,7 @@ Write-Output 'state=stopped'
 
 ## Resultados esperados
 
-Tres líneas lógicas state=ready, result=ok, state=stopped y conclusión exitosa en ejemplo fijo foreground. Marcadores solos no son evidencia externa de proceso. S3 QA usará hijo directo propio retenido, identidad/disponibilidad, check nativo shell, parada cooperativa, salida/estado reales, timeout y limpieza; supervisión harness distinta de observación nativa. Sin seis gestores nativos independientes.
+Tres líneas lógicas state=ready, result=ok, state=stopped y conclusión exitosa en ejemplo fijo foreground. Marcadores solos no son evidencia externa de proceso. El harness S3 separado, homologado en el CI de Sprint 08, usó hijo directo propio retenido, identidad/disponibilidad, check nativo shell, parada cooperativa, salida/estado reales, timeout y limpieza; supervisión harness distinta de observación nativa. Sin seis gestores nativos independientes.
 
 ## Errores comunes
 
@@ -53,7 +53,7 @@ Solo hijo directo propio desechable; nunca mate procesos ajenos, abra puertos de
 
 ## Actividad guiada
 
-Dibuje estados ausente, iniciando, listo, deteniendo, finalizado. Para cada indique observación distinta, timeout y respuesta segura al fallo. Compare marcadores foreground con evidencia S3 supervisada planificada más fuerte. Sin instalar Python.
+Dibuje estados ausente, iniciando, listo, deteniendo, finalizado. Para cada indique observación distinta, timeout y respuesta segura al fallo. Compare marcadores foreground con la evidencia S3 supervisada más fuerte, homologada por separado; este fragmento exacto no fue ejecutado por CI. Sin instalar Python.
 
 ## Resumen
 

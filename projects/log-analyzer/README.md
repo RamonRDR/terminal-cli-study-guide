@@ -20,9 +20,9 @@ P04 · mid-level · intermediate.
 
 Accept exactly records with grammar LEVEL|event, LEVEL one of INFO/WARN/ERROR, event one or more ASCII lowercase letters or underscores. No blanks, extra separators or arbitrary whitespace. Count by exact level, order INFO/WARN/ERROR, and reject malformed records before accepting a report.
 
-Planned native slots: Linux Bash, macOS Zsh, CMD and PowerShell 7. macOS Bash and PowerShell 5.1 documentary only, unverified, no native credit.
+Native slots verified by representative fixed cases in Sprint 09 CI: Linux Bash, macOS Zsh, CMD and PowerShell 7. macOS Bash and PowerShell 5.1 documentary only, unverified, no native credit.
 
-All examples and coverage are planned/manual at 09B; fixed CI evidence is deferred to 09C. Git Bash, WSL and terminal emulators are not certified by these examples. No Python or Git required for shell practice.
+Learner examples stay manual: Sprint 09 CI verified separate representative fixed cases for the native slots above, not these exact snippets. Git Bash, WSL and terminal emulators are not certified by these examples. No Python or Git required for shell practice.
 
 ## Safe workspace and fixtures
 

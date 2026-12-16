@@ -20,9 +20,9 @@ P07 · senior · advanced.
 
 Report OS family, actual shell/version, resolved trusted tool availability, and verified relative workspace file read. Normalize OS family to linux, macos or windows and the two checks to OK; preserve raw version meaning, not equal strings. No hardware inventory, credentials, hostnames, usernames or network checks.
 
-Planned native slots: Linux Bash, macOS Zsh, CMD and PowerShell 7. macOS Bash and PowerShell 5.1 documentary only, unverified, no native credit.
+Native slots verified by representative fixed cases in Sprint 09 CI: Linux Bash, macOS Zsh, CMD and PowerShell 7. macOS Bash and PowerShell 5.1 documentary only, unverified, no native credit.
 
-All examples and coverage are planned/manual at 09B; fixed CI evidence is deferred to 09C. Git Bash, WSL and terminal emulators are not certified by these examples. No Python or Git required for shell practice.
+Learner examples stay manual: Sprint 09 CI verified separate representative fixed cases for the native slots above, not these exact snippets. Git Bash, WSL and terminal emulators are not certified by these examples. No Python or Git required for shell practice.
 
 ## Safe workspace and fixtures
 

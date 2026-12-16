@@ -20,9 +20,9 @@ P06 · mid-level · intermediate.
 
 Implement the shell-only route with the fixed input demo and the contrast bad; emit result=DEMO on stdout with exit 0, or error=invalid-input on stderr with exit 7 and no success output. The optional stdlib Python route provides equivalent Junior Python Backend evidence, never a dependency of the shell route.
 
-Planned native slots: Linux Bash, macOS Bash/Zsh, CMD, PowerShell 5.1/7.
+Native slots verified by representative fixed cases in Sprint 09 CI: Linux Bash, macOS Bash/Zsh, CMD, PowerShell 5.1/7.
 
-All examples and coverage are planned/manual at 09B; fixed CI evidence is deferred to 09C. Git Bash, WSL and terminal emulators are not certified by these examples. No Python or Git required for shell practice.
+Learner examples stay manual: Sprint 09 CI verified separate representative fixed cases for the native slots above, not these exact snippets. Git Bash, WSL and terminal emulators are not certified by these examples. No Python or Git required for shell practice.
 
 ## Safe workspace and fixtures
 
@@ -43,7 +43,7 @@ stderr contrast: error=invalid-input
 
 2. For CMD launch a child cmd /d /c app.cmd demo or bad from the private root, record ERRORLEVEL immediately. CMD variant is limited to the two fixed arguments; never feed arbitrary user text to batch parsing. For PowerShell launch the verified powershell.exe or pwsh executable with -NoProfile -File app.ps1 demo or bad; record LASTEXITCODE immediately. If local policy blocks the file, report the limitation instead of changing policy. In CMD, before the observed command, run `set "ERRORLEVEL="` so that no inherited environment variable named ERRORLEVEL hides the dynamic value; `%ERRORLEVEL%` expands to the last exit code only while command extensions are enabled (the default; do not start CMD with `/e:off`).
 
-3. Optionally run a verified Python 3 executable with app.py demo and app.py bad; compare stdout, stderr and status with shell route. Record interpreter version, exact command, exit and elapsed time, never claim an API/backend service was tested. CI evidence is planned as one supplementary positive/negative group per OS.
+3. Optionally run a verified Python 3 executable with app.py demo and app.py bad; compare stdout, stderr and status with shell route. Record interpreter version, exact command, exit and elapsed time, never claim an API/backend service was tested. Sprint 09 CI ran one separate supplementary positive/negative Python group per OS, not this exact learner run.
 
 ```bash
 # app.sh (also Zsh)
