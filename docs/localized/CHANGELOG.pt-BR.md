@@ -4,6 +4,8 @@
 
 ## Não publicado
 
+- Integração com o Learning Hub: o guia está registrado no Learning Hub; o bloco do hub no README, gerado pelo sincronizador do hub, vincula Python, Git, SQL e Terminal e o novo [registro de guias relacionados](../specs/learning-hub-foundation/related-guides.pt-BR.md). Aulas, catálogos e a tag v1.0.0 não mudam.
+
 - Manutenção: o pin do consumidor offline do Learning Hub passa da Sprint 13 (`d1f8243`) para a release v1.0.0 (`ad01054`), para que o registry possa travar o conteúdo publicado. As ferramentas de referência congeladas são derivadas novamente da v1.0.0 e os limites de conteúdo passam a 4 MiB por arquivo e 32 MiB no total. O conteúdo para estudantes não muda.
 
 ## 1.0.0

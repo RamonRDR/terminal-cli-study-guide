@@ -23,8 +23,9 @@
   <a href="https://github.com/RamonRDR/git-study-guide/blob/main/README.md"><img src="docs/assets/learning-hub/study-git-en.svg" alt="Study Git" width="207" height="34" /></a>
   <a href="https://github.com/RamonRDR/sql-study-guide/blob/main/README.md"><img src="docs/assets/learning-hub/study-sql-en.svg" alt="Study SQL" width="207" height="34" /></a>
   <a href="README.md" title="Current guide"><img src="docs/assets/learning-hub/study-terminal-en.svg" alt="Study Terminal (Current guide)" width="207" height="34" /></a>
-  <br/><sub>Current guide: Terminal &amp; CLI</sub>
+  <br/><sub>Current guide: Terminal</sub>
 </p>
+<p align="center"><a href="docs/specs/learning-hub-foundation/related-guides.md">Related learning topics: Terminal, Python, Git and SQL</a></p>
 <!-- learning-hub:end -->
 
 <p align="center"><sub>Created and maintained by Ramon Rodriguez</sub></p>
