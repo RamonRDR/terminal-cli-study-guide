@@ -2,11 +2,11 @@
 
 [English](handoff.md) · [Português](handoff.pt-BR.md) · [Español](handoff.es.md) · [Specification](README.md) · [Contract](integration-contract.md)
 
-Reference only; not active. The signed content pin is Sprint 13; the tooling revision, handoff revision and future release tag/commit are independently approved and recorded externally, never embedded as self-referential SHA. The fixture is not an active registry/site lock.
+Reference only; not active. The content pin is the v1.0.0 release commit (the Sprint 13 pin d1f8243 is superseded); the tooling revision, handoff revision and future release tag/commit are independently approved and recorded externally, never embedded as self-referential SHA. The fixture is not an active registry/site lock.
 
-- Content revision: `d1f8243e1acb9c6f2630a34e87d372445599c660`
-- Tree: `29a02edd279ab2e7206144dfac0aeb6f593953a3`
-- 432 regular files (100644), 128 directories, 6083711 bytes.
+- Content revision: `ad010546dc290acd07c55f0fdb5ef0ecab6fe8ae`
+- Tree: `dc4195f09d3b010c89eace7488df777c2a77ba41`
+- 535 regular files (100644), 140 directories, 18503519 bytes.
 - [Reference lock](../../../tests/fixtures/learning-hub/reference-lock.json) · [Lock schema](../../../schemas/revision-lock.schema.json) · [Consumer](../../../scripts/learning_hub_consumer.py)
 
 Run from separately approved tooling, with a pre-existing local repository and independently approved external lock. No acquisition by the consumer. Missing objects fail closed. Exit 0 only after exact checks and cleanup; nonzero is HOLD. The example is maintainer documentation, not a learner requirement.

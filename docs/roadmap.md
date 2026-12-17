@@ -165,3 +165,7 @@ Sprint 16 merged as main `5e88de9f` (PR #17), closed 24/24 after the macOS post-
 ## Sprint 18
 
 Release notes, changelog 1.0.0 and README 1.0 status; tag and GitHub Release follow merge and verification. [Sprint 18](specs/final-release/README.md) · [Release notes](releases/v1.0.0.md).
+
+## After 1.0.0: Learning Hub consumer pin
+
+The consumer reference pin moves to the v1.0.0 release (`ad010546dc290acd07c55f0fdb5ef0ecab6fe8ae`, tree `dc4195f0`): 535 files, 140 directories, 18503519 bytes. The frozen reference tooling is re-derived from v1.0.0, and the limits become 4 MiB per file and 32 MiB in total. The registry registration follows in the Learning Hub repository. [Handoff](specs/learning-hub-foundation/handoff.md).
