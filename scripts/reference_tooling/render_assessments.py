@@ -14,6 +14,7 @@ CATALOG = "curriculum/assessment-catalog.json"
 MANIFEST = "curriculum/manifest.json"
 LOCALES = ("en", "pt-BR", "es")
 PARENTS = ("m09.quiz-junior", "m09.quiz-mid", "m09.quiz-senior", "m09.challenges")
+NEXT_GROUP = "m09.technical-questions"
 GUIDES = {"en": "README.md", "pt-BR": "docs/localized/README.pt-BR.md",
           "es": "docs/localized/README.es.md"}
 
@@ -96,6 +97,11 @@ def render_page(catalog, manifest, entry_id, locale):
             target = entries[PARENTS[neighbor]]
             nav.append(link(label(key) + ": " + target["titles"][locale],
                             target["localizedPaths"][locale]))
+    if entry_id == PARENTS[-1]:
+        # QA15-032: continue to the next published M09 group in manifest order.
+        target = entries[NEXT_GROUP]
+        nav.append(link(label("next") + ": " + target["titles"][locale],
+                        target["localizedPaths"][locale]))
     lines.extend(["## " + label("navigation"), "", " · ".join(nav), ""])
     return "\n".join(lines)
 

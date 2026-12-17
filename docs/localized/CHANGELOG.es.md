@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG.md) · [Português](CHANGELOG.pt-BR.md) · [Español](CHANGELOG.es.md)
 
+## No publicado
+
+- Mantenimiento: el pin del consumidor offline del Learning Hub pasa de la Sprint 13 (`d1f8243`) a la release v1.0.0 (`ad01054`), para que el registry pueda fijar el contenido publicado. Las herramientas de referencia congeladas se derivan de nuevo de la v1.0.0 y los límites de contenido pasan a 4 MiB por archivo y 32 MiB en total. El contenido para estudiantes no cambia.
+
 ## 1.0.0
 
 Primera versión estable. Notas de versión: [v1.0.0](../releases/v1.0.0.es.md). La etiqueta y el GitHub Release se crean solo después de integrar y verificar el commit de publicación.

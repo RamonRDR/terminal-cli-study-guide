@@ -105,6 +105,11 @@ LABELS = {
         "pt-BR": "Anterior",
         "es": "Anterior"
     },
+    "next": {
+        "en": "Next",
+        "pt-BR": "Próximo",
+        "es": "Siguiente"
+    },
     "intro": {
         "en": "Answer each question before reading the public model answer. Accept technically equivalent reasoning. All cases and traces are fictional and may be answered offline; no execution is required.",
         "pt-BR": "Responda antes de ler a resposta-modelo pública. Aceite raciocínio tecnicamente equivalente. Todos os casos e rastros são fictícios e podem ser respondidos offline; nenhuma execução é exigida.",
@@ -173,6 +178,9 @@ def render_page(catalog, manifest, locale):
     nav = [link(label("guide"), GUIDES[locale]),
            link(label("previous") + ": " + previous["titles"][locale],
                 previous["localizedPaths"][locale])]
+    following = entries["m09.mock-junior"]
+    nav.append(link(label("next") + ": " + following["titles"][locale],
+                    following["localizedPaths"][locale]))
     lines.extend(["## " + label("evidence"), "", label("limit"), "",
                   "## " + label("navigation"), "", " · ".join(nav), ""])
     return "\n".join(lines)

@@ -2,6 +2,10 @@
 
 [English](CHANGELOG.md) · [Português](docs/localized/CHANGELOG.pt-BR.md) · [Español](docs/localized/CHANGELOG.es.md)
 
+## Unreleased
+
+- Maintenance: the offline Learning Hub consumer pin moves from Sprint 13 (`d1f8243`) to the v1.0.0 release (`ad01054`) so the registry can lock the published content. The frozen reference tooling is re-derived from v1.0.0 and the content limits are 4 MiB per file and 32 MiB in total. Learner content is unchanged.
+
 ## 1.0.0
 
 First stable release. Release notes: [v1.0.0](docs/releases/v1.0.0.md). The tag and GitHub Release are created only after the release commit is merged and verified.

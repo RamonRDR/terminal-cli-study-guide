@@ -15,7 +15,7 @@ from scripts import learning_hub_consumer as consumer
 
 ROOT = consumer.ROOT
 REFERENCE = json.loads((ROOT / consumer.REFERENCE).read_bytes())
-EXPECTED = (432, 128, 6083711)
+EXPECTED = (535, 140, 18503519)
 
 
 def deadline():
@@ -439,7 +439,7 @@ class RealPinTests(unittest.TestCase):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             self.assertEqual(consumer.main(["--repository", str(ROOT), "--lock", str(lock)]), 0)
-        self.assertIn("PASS; 432 files; 128 directories; 6083711 bytes", out.getvalue())
+        self.assertIn("PASS; 535 files; 140 directories; 18503519 bytes", out.getvalue())
 
     def test_repeat_and_local_rollback(self):
         a = self.lock_file(REFERENCE, "a.json")

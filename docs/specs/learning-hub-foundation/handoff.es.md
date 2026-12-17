@@ -2,11 +2,11 @@
 
 [English](handoff.md) · [Português](handoff.pt-BR.md) · [Español](handoff.es.md) · [Especificación](README.es.md) · [Contrato](integration-contract.es.md)
 
-Solo referencia; no activo. El pin de contenido firmado es Sprint 13; revisión de tooling, revisión de handoff y tag/commit de release futuro se aprueban independientemente y registran externamente, nunca como SHA autorreferente. Fixture no es lock activo de registry/site.
+Solo referencia; no activo. El pin de contenido es el commit de la release v1.0.0 (el pin d1f8243 de la Sprint 13 queda sustituido); revisión de tooling, revisión de handoff y tag/commit de release futuro se aprueban independientemente y registran externamente, nunca como SHA autorreferente. Fixture no es lock activo de registry/site.
 
-- Revisión de contenido: `d1f8243e1acb9c6f2630a34e87d372445599c660`
-- Tree: `29a02edd279ab2e7206144dfac0aeb6f593953a3`
-- 432 archivos regulares (100644), 128 directorios, 6083711 bytes.
+- Revisión de contenido: `ad010546dc290acd07c55f0fdb5ef0ecab6fe8ae`
+- Tree: `dc4195f09d3b010c89eace7488df777c2a77ba41`
+- 535 archivos regulares (100644), 140 directorios, 18503519 bytes.
 - [Lock de referencia](../../../tests/fixtures/learning-hub/reference-lock.json) · [Schema del lock](../../../schemas/revision-lock.schema.json) · [Consumidor](../../../scripts/learning_hub_consumer.py)
 
 Ejecutar desde tooling aprobado aparte, con repositorio local preexistente y lock externo aprobado independientemente. Sin adquisición por el consumidor. Objetos ausentes fallan cerrados. Exit 0 solo tras comprobaciones exactas y cleanup; no cero es HOLD. Ejemplo es documentación de mantenedor, no requisito del estudiante.
