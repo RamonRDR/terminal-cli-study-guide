@@ -50,8 +50,8 @@ COMPONENT = re.compile(r"[A-Za-z0-9_.-]{1,120}")
 RESERVED = re.compile(r"(?:con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\..*)?", re.I)
 MAX_FILES = 1024
 MAX_DIRS = 1024
-MAX_BLOB = 2 * 1024 * 1024
-MAX_TOTAL = 16 * 1024 * 1024
+MAX_BLOB = 4 * 1024 * 1024
+MAX_TOTAL = 32 * 1024 * 1024
 MAX_LOCK = 32 * 1024
 MAX_GIT_SECONDS = 60
 TOTAL_SECONDS = 240
@@ -324,7 +324,7 @@ def snapshot(git, lock):
     require(total <= MAX_TOTAL, "expanded file budget")
     reference = assessments.strict_json(bounded_file(ROOT / REFERENCE, MAX_LOCK))
     if lock["revision"] == reference["revision"]:
-        require((len(files), len(dirs), total) == (432, 128, 6083711), "reference inventory drift")
+        require((len(files), len(dirs), total) == (535, 140, 18503519), "reference inventory drift")
     return files, dirs, data
 
 

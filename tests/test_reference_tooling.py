@@ -1,4 +1,4 @@
-"""Frozen reference tooling stays byte-derived from main 5efb161 (Sprint 14)."""
+"""Frozen reference tooling stays byte-derived from release v1.0.0 (ad01054)."""
 import hashlib
 import re
 import unittest
@@ -8,14 +8,14 @@ from scripts import learning_hub_consumer as consumer
 
 ROOT = Path(__file__).resolve().parents[1]
 FROZEN = ROOT / "scripts" / "reference_tooling"
-# git blob ids of scripts/<name>.py at 5efb1615bc86330c8740594371e025d20c4ded6d
+# git blob ids of scripts/<name>.py at ad010546dc290acd07c55f0fdb5ef0ecab6fe8ae
 ORIGINAL = {
     "validate_catalog": "ac8a116efc0b3d9cd015dfb6fb4e9b97bd5b8e05",
-    "validate_assessments": "84490659961fadb64b7dde60a5b1603fb05dfdb9",
-    "render_assessments": "e20f606c372878fd864ff85ea71c6135afbbf4a7",
-    "validate_interviews": "ca203a0f86fbf7ed16b2d852fabcfc410ecc5b11",
-    "render_interviews": "ca7c372c58ef2b67e7f54c0aa268bd36376fecd9",
-    "validate_mocks": "6faf678e2108546e5ec6d10a6bafe3f7e5790fe7",
+    "validate_assessments": "2bd2af047f3fc881ffcbd9b1fc5954c82c6a0418",
+    "render_assessments": "82b4e1529cfe7f7ebabd307096ff11f03da9fb4a",
+    "validate_interviews": "b09974623ca3ab30a70b838c6398c15dc7d49e81",
+    "render_interviews": "0061bc44d8c510417cd3d3d07a808b72f910af6f",
+    "validate_mocks": "a97725cd286a1fd1c8f46458635027a8a43df261",
     "render_mocks": "493e77b18a5f9f1b26557945d9d846d2e9538ad5",
 }
 PACKAGE = re.compile(r"\bfrom scripts\.reference_tooling\.(" + "|".join(ORIGINAL) + r")\b")

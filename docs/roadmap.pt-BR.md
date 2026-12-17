@@ -165,3 +165,7 @@ Sprint 16 integrada como main `5e88de9f` (PR #17), encerrada 24/24 depois que o 
 ## Sprint 18
 
 Notas de versão, changelog 1.0.0 e status 1.0 no README; tag e GitHub Release vêm após merge e verificação. [Sprint 18](specs/final-release/README.pt-BR.md) · [Notas de versão](releases/v1.0.0.pt-BR.md).
+
+## Depois da 1.0.0: pin do consumidor do Learning Hub
+
+O pin de referência do consumidor passa para a release v1.0.0 (`ad010546dc290acd07c55f0fdb5ef0ecab6fe8ae`, tree `dc4195f0`): 535 arquivos, 140 diretórios, 18503519 bytes. As ferramentas de referência congeladas são derivadas novamente da v1.0.0, e os limites passam a 4 MiB por arquivo e 32 MiB no total. O registro no registry vem em seguida, no repositório do Learning Hub. [Handoff](specs/learning-hub-foundation/handoff.pt-BR.md).
