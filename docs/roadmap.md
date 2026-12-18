@@ -19,8 +19,8 @@
 - 14 · Learning Hub Foundation: closed
 - 15 · Curriculum Final QA: closed
 - 16 · Visual Identity: closed
-- 17 · README & Repository Presentation: candidate
-- 18 · Final Release v1.0.0: candidate (tag and Release after merge)
+- 17 · README & Repository Presentation: closed
+- 18 · Final Release v1.0.0: closed (tag and Release v1.0.0 published)
 
 Integration after release requires separate approval.
 

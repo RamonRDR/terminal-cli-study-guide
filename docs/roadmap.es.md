@@ -19,8 +19,8 @@
 - 14 · Fundación Learning Hub: cerrada
 - 15 · QA curricular final: cerrada
 - 16 · Identidad visual: cerrada
-- 17 · README y presentación: candidata
-- 18 · Publicación final v1.0.0: candidata (etiqueta y Release tras el merge)
+- 17 · README y presentación: cerrada
+- 18 · Publicación final v1.0.0: cerrada (etiqueta y Release v1.0.0 publicadas)
 
 Integración tras la publicación requiere aprobación separada.
 
