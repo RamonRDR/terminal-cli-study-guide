@@ -4,6 +4,8 @@
 
 ## No publicado
 
+- Roadmap: las Sprints 17 y 18 figuran como cerradas en los tres idiomas, de acuerdo con los PR #18 y #19 y con la etiqueta y la Release v1.0.0 publicadas.
+
 - Integración con el Learning Hub: la guía está registrada en el Learning Hub; el bloque del hub en el README, generado por el sincronizador del hub, enlaza Python, Git, SQL y Terminal y el nuevo [registro de guías relacionadas](../specs/learning-hub-foundation/related-guides.es.md). Lecciones, catálogos y la etiqueta v1.0.0 no cambian.
 
 - Mantenimiento: el pin del consumidor offline del Learning Hub pasa de la Sprint 13 (`d1f8243`) a la release v1.0.0 (`ad01054`), para que el registry pueda fijar el contenido publicado. Las herramientas de referencia congeladas se derivan de nuevo de la v1.0.0 y los límites de contenido pasan a 4 MiB por archivo y 32 MiB en total. El contenido para estudiantes no cambia.
