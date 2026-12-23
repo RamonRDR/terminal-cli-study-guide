@@ -52,7 +52,8 @@ BADGE_TITLES = {
     "study-terminal-pt-br": "Estude Terminal",
     "study-terminal-es": "Estudia Terminal",
 }
-SHARED = tuple(f"{HUB}/{n}-{l}.svg" for n in ("badge", "study-python", "study-git", "study-sql")
+SOURCES = ("RamonRDR/git-study-guide@", "RamonRDR/learning-hub@")
+SHARED = tuple(f"{HUB}/{n}-{l}.svg" for n in ("badge", "study-python", "study-git", "study-sql", "study-http-api", "study-fastapi")
                for l in ("en", "pt-br", "es")) + tuple(f"{LANG}/language-{l}-v2.svg" for l in ("en", "pt-br", "es"))
 ALLOWED_ELEMENTS = {"svg", "title", "desc", "g", "path", "rect", "circle", "ellipse", "line",
                     "polyline", "polygon", "defs", "linearGradient", "radialGradient", "stop",
@@ -168,7 +169,7 @@ def validate(root: Path = ROOT) -> list[str]:
             errors.append(f"{rel}: SHA-256 differs from provenance")
         if rel in copies and entry.get("sourceSha256") != entry.get("sha256"):
             errors.append(f"{rel}: shared copy is not byte-identical to its recorded source")
-        if rel in copies and not str(entry.get("source", "")).startswith("RamonRDR/git-study-guide@"):
+        if rel in copies and not str(entry.get("source", "")).startswith(SOURCES):
             errors.append(f"{rel}: shared copy source is not recorded")
 
     svg_sizes: dict[str, tuple[int, int]] = {}

@@ -2,7 +2,7 @@
 
 [English](related-guides.md) · [Português](related-guides.pt-BR.md) · [Español](related-guides.es.md)
 
-Terminal & CLI Study Guide v1.0.0 is published in the Ramon Rodriguez Learning Hub together with Python Study Guide v2.0.0, Git Study Guide v1.0.0 and SQL Study Guide v1.0.0. These optional references connect published Terminal v1.0.0 topics to the other guides. Every guide remains independently usable; frozen lessons, manifests and tags are preserved.
+Terminal & CLI Study Guide v1.0.0 is published in the Ramon Rodriguez Learning Hub together with Python Study Guide v2.0.0, Git Study Guide v1.0.0, SQL Study Guide v1.0.0, HTTP & API Study Guide v1.0.0 and FastAPI Study Guide v1.0.0. These optional references connect published Terminal v1.0.0 topics to the other guides. Every guide remains independently usable; frozen lessons, manifests and tags are preserved.
 
 ## Python
 
@@ -41,7 +41,32 @@ Terminal & CLI Study Guide v1.0.0 is published in the Ramon Rodriguez Learning H
 | Cleaning and filtering data | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m02/filter-text/README.md) | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/projects/data-cleanup-validation/README.md) |
 | Independent integration contracts | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.md) | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.md) |
 
-The pairs mirror the Terminal tables in the Python, Git and SQL related guides registers. Before each update, verify release destinations, language parity and canonical integrity. Web consumers must use approved content SHAs and independent contracts, not these presentation links.
+## HTTP & API
+
+| Topic | Terminal source (v1.0.0) | HTTP & API complement (v1.0.0) |
+| --- | --- | --- |
+| Installing and finding tools | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m06/tool-discovery/README.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/modules/m00/installing-curl/README.md) |
+| Quoting in curl commands | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m00/quoting-escaping/README.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/modules/m07/curl-in-depth/README.md) |
+| Running a local application | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m06/local-app/README.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/modules/m00/practice-api-setup/README.md) |
+| Diagnosing connections and requests | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m04/network-diagnostics/README.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/modules/m02/diagnosing-failures/README.md) |
+| Structured data | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m06/structured-data/README.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/modules/m03/json-syntax/README.md) |
+| Text encoding | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m02/encoding/README.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/modules/m03/encoding-utf8/README.md) |
+| PowerShell and other shells | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m00/shell-selection/README.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/modules/m07/powershell-clients/README.md) |
+| Independent integration contracts | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.md) |
+
+## FastAPI
+
+| Topic | Terminal source (v1.0.0) | FastAPI complement (v1.0.0) |
+| --- | --- | --- |
+| Running a local application | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m06/local-app/README.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m00/asgi-and-uvicorn/README.md) |
+| Virtual environments and PATH | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m03/path-variable/README.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m00/python-environment/README.md) |
+| Environment variables | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m03/environment/README.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m03/settings/README.md) |
+| Processes and workers | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m04/processes/README.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m08/workers-and-concurrency/README.md) |
+| Project folders | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m06/workspace-layout/README.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m00/project-layout/README.md) |
+| Logs | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m05/logging/README.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m08/middleware/README.md) |
+| Independent integration contracts | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.md) |
+
+The pairs mirror the Terminal tables in the related guides registers of the other guides. Before each update, verify release destinations, language parity and canonical integrity. Web consumers must use approved content SHAs and independent contracts, not these presentation links.
 
 ## Related documents
 

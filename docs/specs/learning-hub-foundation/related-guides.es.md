@@ -2,7 +2,7 @@
 
 [English](related-guides.md) · [Português](related-guides.pt-BR.md) · [Español](related-guides.es.md)
 
-Terminal & CLI Study Guide v1.0.0 está publicado en el Ramon Rodriguez Learning Hub junto con Python Study Guide v2.0.0, Git Study Guide v1.0.0 y SQL Study Guide v1.0.0. Estas referencias opcionales conectan temas publicados de Terminal v1.0.0 con las otras guías. Cada guía sigue siendo independiente; se preservan lecciones congeladas, manifiestos y etiquetas.
+Terminal & CLI Study Guide v1.0.0 está publicado en el Ramon Rodriguez Learning Hub junto con Python Study Guide v2.0.0, Git Study Guide v1.0.0, SQL Study Guide v1.0.0, HTTP & API Study Guide v1.0.0 y FastAPI Study Guide v1.0.0. Estas referencias opcionales conectan temas publicados de Terminal v1.0.0 con las otras guías. Cada guía sigue siendo independiente; se preservan lecciones congeladas, manifiestos y etiquetas.
 
 ## Python
 
@@ -41,7 +41,32 @@ Terminal & CLI Study Guide v1.0.0 está publicado en el Ramon Rodriguez Learning
 | Limpieza y filtrado de datos | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m02/filter-text/README.es.md) | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/projects/data-cleanup-validation/README.es.md) |
 | Contratos de integración independientes | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.es.md) | [SQL](https://github.com/RamonRDR/sql-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.es.md) |
 
-Los pares reflejan las tablas de Terminal en los registros de guías relacionadas de Python, Git y SQL. Antes de cada actualización, verifica los destinos de las releases, la paridad de idiomas y la integridad canónica. Los consumidores web deben usar los SHA de contenido aprobados y contratos independientes, no estos enlaces de presentación.
+## HTTP & API
+
+| Tema | Origen Terminal (v1.0.0) | Complemento HTTP & API (v1.0.0) |
+| --- | --- | --- |
+| Instalar y encontrar herramientas | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m06/tool-discovery/README.es.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/modules/m00/installing-curl/README.es.md) |
+| Comillas en comandos curl | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m00/quoting-escaping/README.es.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/modules/m07/curl-in-depth/README.es.md) |
+| Ejecutar una aplicación local | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m06/local-app/README.es.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/modules/m00/practice-api-setup/README.es.md) |
+| Diagnosticar conexiones y solicitudes | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m04/network-diagnostics/README.es.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/modules/m02/diagnosing-failures/README.es.md) |
+| Datos estructurados | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m06/structured-data/README.es.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/modules/m03/json-syntax/README.es.md) |
+| Codificación de texto | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m02/encoding/README.es.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/modules/m03/encoding-utf8/README.es.md) |
+| PowerShell y otros shells | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m00/shell-selection/README.es.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/modules/m07/powershell-clients/README.es.md) |
+| Contratos de integración independientes | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.es.md) | [HTTP & API](https://github.com/RamonRDR/http-api-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.es.md) |
+
+## FastAPI
+
+| Tema | Origen Terminal (v1.0.0) | Complemento FastAPI (v1.0.0) |
+| --- | --- | --- |
+| Ejecutar una aplicación local | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m06/local-app/README.es.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m00/asgi-and-uvicorn/README.es.md) |
+| Entornos virtuales y PATH | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m03/path-variable/README.es.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m00/python-environment/README.es.md) |
+| Variables de entorno | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m03/environment/README.es.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m03/settings/README.es.md) |
+| Procesos y workers | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m04/processes/README.es.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m08/workers-and-concurrency/README.es.md) |
+| Carpetas del proyecto | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m06/workspace-layout/README.es.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m00/project-layout/README.es.md) |
+| Logs | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m05/logging/README.es.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m08/middleware/README.es.md) |
+| Contratos de integración independientes | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.es.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.es.md) |
+
+Los pares reflejan las tablas de Terminal en los registros de guías relacionadas de las otras guías. Antes de cada actualización, verifica los destinos de las releases, la paridad de idiomas y la integridad canónica. Los consumidores web deben usar los SHA de contenido aprobados y contratos independientes, no estos enlaces de presentación.
 
 ## Documentos relacionados
 

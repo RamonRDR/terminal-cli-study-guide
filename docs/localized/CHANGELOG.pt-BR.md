@@ -4,6 +4,8 @@
 
 ## Não publicado
 
+- Atualização do Learning Hub: o bloco do hub no README, gerado pelo sincronizador do hub, agora também vincula HTTP & API e FastAPI, e o [registro de guias relacionados](../specs/learning-hub-foundation/related-guides.pt-BR.md) cobre os dois. O lock de referência do consumidor cita o mesmo conteúdo da v1.0.0 pelo novo ID do commit, porque o histórico foi reescrito em 21/12/2026 para remover metadados pessoais; a árvore e os blobs travados são iguais. Aulas, catálogos, tags e releases não mudam.
+
 - Roadmap: as Sprints 17 e 18 passam a constar como encerradas nos três idiomas, de acordo com os PRs #18 e #19 e com a tag e a Release v1.0.0 publicadas.
 
 - Integração com o Learning Hub: o guia está registrado no Learning Hub; o bloco do hub no README, gerado pelo sincronizador do hub, vincula Python, Git, SQL e Terminal e o novo [registro de guias relacionados](../specs/learning-hub-foundation/related-guides.pt-BR.md). Aulas, catálogos e a tag v1.0.0 não mudam.

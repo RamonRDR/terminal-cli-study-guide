@@ -232,6 +232,24 @@
       "sourceSha256": "18b701fc98c5590e22c219d9c2bd903b33efe40fe4aa79ee7391c6702d48f94a"
     },
     {
+      "path": "docs/assets/learning-hub/study-fastapi-en.svg",
+      "sha256": "383afbf246e31bc8cef6d8862382e4de898a76a6e1433d9093b666ebff287291",
+      "source": "RamonRDR/learning-hub@181777e29772a98d30b8b25473764d8ec4d77990:docs/assets/learning-hub/study-fastapi-en.svg",
+      "sourceSha256": "383afbf246e31bc8cef6d8862382e4de898a76a6e1433d9093b666ebff287291"
+    },
+    {
+      "path": "docs/assets/learning-hub/study-fastapi-es.svg",
+      "sha256": "2d5b9d0ea9d3b6b3cb48471d246819e5697d6657061270cd5fb5a83837f65b01",
+      "source": "RamonRDR/learning-hub@181777e29772a98d30b8b25473764d8ec4d77990:docs/assets/learning-hub/study-fastapi-es.svg",
+      "sourceSha256": "2d5b9d0ea9d3b6b3cb48471d246819e5697d6657061270cd5fb5a83837f65b01"
+    },
+    {
+      "path": "docs/assets/learning-hub/study-fastapi-pt-br.svg",
+      "sha256": "a531fa9693aa26d42df56f090896e3a947a8ad9fa15e3d3671327dc0179bbd81",
+      "source": "RamonRDR/learning-hub@181777e29772a98d30b8b25473764d8ec4d77990:docs/assets/learning-hub/study-fastapi-pt-br.svg",
+      "sourceSha256": "a531fa9693aa26d42df56f090896e3a947a8ad9fa15e3d3671327dc0179bbd81"
+    },
+    {
       "path": "docs/assets/learning-hub/study-git-en.svg",
       "sha256": "400f0e5be8d80f890811edd5805cc352461e5b1f4150b684d3866fc67dc1f414",
       "source": "RamonRDR/git-study-guide@c0b8b35e285cf9632868810500aec625f2501478:docs/assets/learning-hub/study-git-en.svg",
@@ -248,6 +266,24 @@
       "sha256": "790bdfec450f31c7ace8e091758d6811be5e8e26095a65ee988f8b1c16082541",
       "source": "RamonRDR/git-study-guide@c0b8b35e285cf9632868810500aec625f2501478:docs/assets/learning-hub/study-git-pt-br.svg",
       "sourceSha256": "790bdfec450f31c7ace8e091758d6811be5e8e26095a65ee988f8b1c16082541"
+    },
+    {
+      "path": "docs/assets/learning-hub/study-http-api-en.svg",
+      "sha256": "977ead265e5f53e797a7daa3013430f2454448a17b91cf9ddc563e65bd355108",
+      "source": "RamonRDR/learning-hub@181777e29772a98d30b8b25473764d8ec4d77990:docs/assets/learning-hub/study-http-api-en.svg",
+      "sourceSha256": "977ead265e5f53e797a7daa3013430f2454448a17b91cf9ddc563e65bd355108"
+    },
+    {
+      "path": "docs/assets/learning-hub/study-http-api-es.svg",
+      "sha256": "4260430d40b3747b1af0888fb0a01fc18f1be4436322ec7dcfe8cad86baf8399",
+      "source": "RamonRDR/learning-hub@181777e29772a98d30b8b25473764d8ec4d77990:docs/assets/learning-hub/study-http-api-es.svg",
+      "sourceSha256": "4260430d40b3747b1af0888fb0a01fc18f1be4436322ec7dcfe8cad86baf8399"
+    },
+    {
+      "path": "docs/assets/learning-hub/study-http-api-pt-br.svg",
+      "sha256": "e4ec028386fec2b959008e8295cb09415e9129236bc57fb28501e74c8551ab15",
+      "source": "RamonRDR/learning-hub@181777e29772a98d30b8b25473764d8ec4d77990:docs/assets/learning-hub/study-http-api-pt-br.svg",
+      "sourceSha256": "e4ec028386fec2b959008e8295cb09415e9129236bc57fb28501e74c8551ab15"
     },
     {
       "path": "docs/assets/learning-hub/study-python-en.svg",
@@ -297,6 +333,10 @@
     {
       "sprint": "17",
       "change": "Added study-sql-{en,pt-br,es}.svg byte-for-byte from RamonRDR/git-study-guide@364a9ca1377b20377a6518f3a9f2313c11e74156 for the Learning Hub README block (SQL Study Guide published after the 16B source revision)."
+    },
+    {
+      "date": "2026-12-23",
+      "change": "Added study-http-api-{en,pt-br,es}.svg and study-fastapi-{en,pt-br,es}.svg byte-for-byte from RamonRDR/learning-hub@181777e29772a98d30b8b25473764d8ec4d77990 for the Learning Hub README block."
     }
   ]
 }

@@ -12,6 +12,6 @@ Lámina final de exports aceptada por el mantenedor el 16/12/2026 (Sprint 16B) (
 - [Vista previa social](repository-preview.svg) · [PNG](repository-preview.png)
 - [Tarjeta](study-guide-card.svg) · [PNG](study-guide-card.png)
 - [EN](study-terminal-en.svg) · [PT-BR](study-terminal-pt-br.svg) · [ES](study-terminal-es.svg)
-- Compartidos: [Learning Hub EN](badge-en.svg) · [PT-BR](badge-pt-br.svg) · [ES](badge-es.svg) · [Python](study-python-es.svg) · [Git](study-git-es.svg) · [SQL](study-sql-es.svg) · [Idiomas](../language-badges/language-es-v2.svg)
+- Compartidos: [Learning Hub EN](badge-en.svg) · [PT-BR](badge-pt-br.svg) · [ES](badge-es.svg) · [Python](study-python-es.svg) · [Git](study-git-es.svg) · [SQL](study-sql-es.svg) · [HTTP & API](study-http-api-es.svg) · [FastAPI](study-fastapi-es.svg) · [Idiomas](../language-badges/language-es-v2.svg)
 - El paquete fuente aprobado y la lámina de revisión permanecen en el archivo privado del mantenedor; el acceso no es requisito para utilizar esta guía.
 - [MIT](../../../LICENSE) · [Git Study Guide](https://github.com/RamonRDR/git-study-guide) · [Python Study Guide v2.0.0](https://github.com/RamonRDR/python-study-guide/releases/tag/v2.0.0)
