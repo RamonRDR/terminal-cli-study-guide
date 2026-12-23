@@ -61,6 +61,7 @@ CASES = {
         "extra": (dict(DATA, **{"data/extra.txt": b"Q"}), {}, [([], 2, [], "unexpected-inventory")], None),
         "hidden extra": (dict(DATA, **{"data/.extra": b"Q"}), {}, [([], 2, [], "unexpected-inventory")], None),
         "missing": (without(DATA, "data/a.txt"), {}, [([], 2, [], "unexpected-inventory")], None),
+        "odd name": ({**without(DATA, "data/a.txt"), "data/;x": b"A"}, {}, [([], 2, [], "unexpected-inventory")], None),
         "size": (dict(DATA, **{"data/a.txt": b"AA"}), {}, [([], 2, [], "unexpected-inventory")], None),
         "directory": (dict(DATA, **{"data/sub": None}), {}, [([], 2, [], "unexpected-inventory")], None),
         "empty data": ({"data": None}, {}, [([], 2, [], "unexpected-inventory")], None),

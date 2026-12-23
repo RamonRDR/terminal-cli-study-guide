@@ -9,13 +9,15 @@ if not "%n%"=="2" goto reject
 call :count /a:-d-l
 if not "%n%"=="2" goto reject
 
+rem FOR /F skips lines that begin with ; unless eol names another character.
+rem A file name cannot contain the character used here.
 set "invalid="
-for /f "delims=" %%F in ('dir /b /a /on data') do for %%I in ("data\%%F") do (
+for /f "eol=| delims=" %%F in ('dir /b /a /on data') do for %%I in ("data\%%F") do (
     if not "%%F|%%~zI"=="a.txt|1" if not "%%F|%%~zI"=="demo report.txt|3" set "invalid=1"
 )
 if defined invalid goto reject
 
-for /f "delims=" %%F in ('dir /b /a /on data') do for %%I in ("data\%%F") do echo data/%%F^|%%~zI
+for /f "eol=| delims=" %%F in ('dir /b /a /on data') do for %%I in ("data\%%F") do echo data/%%F^|%%~zI
 echo count=%n%
 exit /b 0
 
