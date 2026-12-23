@@ -64,7 +64,6 @@
 <p align="center">
   <a href="https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/49820565261"><img alt="Ubuntu 294 PASS" src="https://img.shields.io/badge/Ubuntu-294%20PASS-2E7D32" /></a>
   <a href="https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/49820565261"><img alt="Windows 294 PASS" src="https://img.shields.io/badge/Windows-294%20PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/49820565261"><img alt="macOS 294 PASS" src="https://img.shields.io/badge/macOS-294%20PASS-2E7D32" /></a>
 </p>
 
 <hr />
@@ -91,7 +90,7 @@
   <a href="command-reference/command-discovery/README.md"><img alt="Command intents 120" src="https://img.shields.io/badge/Command%20intents-120-5B21B6" /></a>
 </p>
 
-<sub>Verified quality snapshot: <a href="https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/49820565261">GitHub Actions run 49820565261</a> on tree dfd01bd2, identical to main 5e88de9f, 2026-12-16 UTC. Counts are snapshots, not live metrics. The three OS jobs run the same 294-test suite; do not sum them. Shell examples are verified by representative fixed cases, not by executing every learner lab; links checks internal Markdown links, not external URL availability; secrets checks are heuristic.</sub>
+<sub>Verified quality snapshot: <a href="https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/49820565261">GitHub Actions run 49820565261</a> on tree dfd01bd2, identical to main 5e88de9f, 2026-12-16 UTC. Counts are snapshots, not live metrics. The Ubuntu and Windows jobs run the same 294-test suite; do not sum them. Shell examples are verified by representative fixed cases, not by executing every learner lab; links checks internal Markdown links, not external URL availability; secrets checks are heuristic.</sub>
 <!-- technical-badges:end -->
 
 </div>
