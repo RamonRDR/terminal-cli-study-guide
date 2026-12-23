@@ -2,11 +2,13 @@
 
 [English](../../CHANGELOG.md) · [Português](CHANGELOG.pt-BR.md) · [Español](CHANGELOG.es.md)
 
-## No publicado
+## 1.1.0
 
-- Proyectos prácticos: siete proyectos ahora enlazan una solución de referencia completa, en los tres idiomas, con un script para Bash y Zsh, uno para CMD y uno para PowerShell. Local Application Runner ya muestra sus scripts. Las pruebas unitarias ejecutan los archivos publicados en cada shell disponible en la máquina. Las instrucciones, rúbricas, lecciones, tags y releases no cambian.
-- CI: se ejecuta solo en Ubuntu y Windows. El job de macOS y la ejecución semanal se eliminaron, porque muchas veces GitHub no tenía un runner de macOS disponible ([ADR-0009](../adr/0009-repository-governance.es.md)). macOS ya no se verifica. Las lecciones, las tags y las releases no cambian.
-- Actualización del Learning Hub: el bloque del hub en el README, generado por el sincronizador del hub, ahora también enlaza HTTP & API y FastAPI, y el [registro de guías relacionadas](../specs/learning-hub-foundation/related-guides.es.md) cubre las dos. El lock de referencia del consumidor nombra el mismo contenido de v1.0.0 por su nuevo ID de commit, porque el historial se reescribió el 21/12/2026 para eliminar metadatos personales; el árbol y los blobs bloqueados son iguales. Las lecciones, los catálogos, las etiquetas y las releases no cambian.
+Notas de versión: [v1.1.0](../releases/v1.1.0.es.md).
+
+- Proyectos prácticos: siete proyectos ahora enlazan una solución de referencia completa, en los tres idiomas, con un script para Bash y Zsh, uno para CMD y uno para PowerShell. Local Application Runner ya muestra sus scripts. Las pruebas unitarias ejecutan los archivos publicados en cada shell disponible en la máquina. Las instrucciones, rúbricas y lecciones no cambian.
+- CI: se ejecuta solo en Ubuntu y Windows. El job de macOS y la ejecución semanal se eliminaron, porque muchas veces GitHub no tenía un runner de macOS disponible ([ADR-0009](../adr/0009-repository-governance.es.md)). macOS ya no se verifica. Las lecciones no cambian.
+- Actualización del Learning Hub: el bloque del hub en el README, generado por el sincronizador del hub, ahora también enlaza HTTP & API y FastAPI, y el [registro de guías relacionadas](../specs/learning-hub-foundation/related-guides.es.md) cubre las dos. El lock de referencia del consumidor nombra el mismo contenido de v1.0.0 por su nuevo ID de commit, porque el historial se reescribió el 21/12/2026 para eliminar metadatos personales; el árbol y los blobs bloqueados son iguales. Las lecciones y los catálogos no cambian.
 
 - Roadmap: las Sprints 17 y 18 figuran como cerradas en los tres idiomas, de acuerdo con los PR #18 y #19 y con la etiqueta y la Release v1.0.0 publicadas.
 

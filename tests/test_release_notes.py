@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 NOTES = ("docs/releases/v1.0.0.md", "docs/releases/v1.0.0.pt-BR.md", "docs/releases/v1.0.0.es.md")
+CURRENT = tuple(rel.replace("v1.0.0", "v1.1.0") for rel in NOTES)
 
 
 def load(name):
@@ -58,11 +59,13 @@ class ReleaseNotesTests(unittest.TestCase):
                 self.assertEqual(stated((ROOT / rel).read_text(encoding="utf-8")), expected)
 
     def test_locales_share_structure(self):
-        shapes = set()
-        for rel in NOTES:
-            text = (ROOT / rel).read_text(encoding="utf-8")
-            shapes.add((text.count("\n## "), text.count("\n- "), tuple(re.findall(r"\d+", text))))
-        self.assertEqual(len(shapes), 1)
+        for notes in (NOTES, CURRENT):
+            shapes = set()
+            for rel in notes:
+                text = (ROOT / rel).read_text(encoding="utf-8")
+                shapes.add((text.count("\n## "), text.count("\n- "), tuple(re.findall(r"\d+", text))))
+            with self.subTest(notes=notes[0]):
+                self.assertEqual(len(shapes), 1)
 
     def test_changelog_links_notes(self):
         for changelog, note in (("CHANGELOG.md", "docs/releases/v1.0.0.md"),
@@ -70,8 +73,9 @@ class ReleaseNotesTests(unittest.TestCase):
                                 ("docs/localized/CHANGELOG.es.md", "../releases/v1.0.0.es.md")):
             with self.subTest(changelog=changelog):
                 text = (ROOT / changelog).read_text(encoding="utf-8")
-                self.assertIn("\n## 1.0.0\n", text)
-                self.assertIn(f"]({note})", text)
+                for version in ("1.1.0", "1.0.0"):
+                    section = text.split(f"\n## {version}\n", 1)[1].split("\n## ", 1)[0]
+                    self.assertIn(f"]({note.replace('1.0.0', version)})", section)
 
     def test_count_check_is_discriminating(self):
         text = (ROOT / NOTES[0]).read_text(encoding="utf-8")
