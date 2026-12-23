@@ -4,7 +4,7 @@
 
 Solo referencia; no activo. El pin de contenido es el commit de la release v1.0.0 (el pin d1f8243 de la Sprint 13 queda sustituido); revisión de tooling, revisión de handoff y tag/commit de release futuro se aprueban independientemente y registran externamente, nunca como SHA autorreferente. Fixture no es lock activo de registry/site.
 
-- Revisión de contenido: `ad010546dc290acd07c55f0fdb5ef0ecab6fe8ae`
+- Revisión de contenido: `ad93b00caf9038ed333016e95a97ed82289d8ed1`
 - Tree: `dc4195f09d3b010c89eace7488df777c2a77ba41`
 - 535 archivos regulares (100644), 140 directorios, 18503519 bytes.
 - [Lock de referencia](../../../tests/fixtures/learning-hub/reference-lock.json) · [Schema del lock](../../../schemas/revision-lock.schema.json) · [Consumidor](../../../scripts/learning_hub_consumer.py)

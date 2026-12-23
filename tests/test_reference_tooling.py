@@ -1,4 +1,4 @@
-"""Frozen reference tooling stays byte-derived from release v1.0.0 (ad01054)."""
+"""Frozen reference tooling stays byte-derived from release v1.0.0 (ad93b00)."""
 import hashlib
 import re
 import unittest
@@ -8,7 +8,7 @@ from scripts import learning_hub_consumer as consumer
 
 ROOT = Path(__file__).resolve().parents[1]
 FROZEN = ROOT / "scripts" / "reference_tooling"
-# git blob ids of scripts/<name>.py at ad010546dc290acd07c55f0fdb5ef0ecab6fe8ae
+# git blob ids of scripts/<name>.py at ad93b00caf9038ed333016e95a97ed82289d8ed1
 ORIGINAL = {
     "validate_catalog": "ac8a116efc0b3d9cd015dfb6fb4e9b97bd5b8e05",
     "validate_assessments": "2bd2af047f3fc881ffcbd9b1fc5954c82c6a0418",
