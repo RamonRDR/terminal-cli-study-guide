@@ -47,6 +47,7 @@ El estado 9 indica un fallo inesperado, como una escritura denegada. Detente e i
 
 - result.txt nunca tiene contenido parcial. El trabajo ocurre en stage.txt, y el cambio de nombre solo llega después de releer y comparar los bytes preparados.
 - El total se calcula a partir de la entrada, y el registro esperado se escribe aparte. Si la suma fuera incorrecta, la comparación lo detectaría.
+- En CMD, SET /P lee solo la primera línea y FOR /F omite las líneas en blanco. El script compara el SHA-256 del registro, así que una línea de más no pasa inadvertida.
 - La repetición sigue validando la entrada y el resultado anterior. Solo omite la escritura.
 - El script elimina stage.txt solo si esta ejecución lo creó. Un archivo que ya estaba allí puede ser evidencia de otro fallo, así que se detiene.
 

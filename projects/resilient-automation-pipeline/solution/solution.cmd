@@ -4,15 +4,25 @@ rem Argument: normal (default) or inject, which fails after staging.
 rem Exit status: 0 published or unchanged, 2 rejected, 7 injected failure, 9 unexpected failure.
 setlocal EnableExtensions DisableDelayedExpansion
 set "tools=%SystemRoot%\System32"
+rem SHA-256 of the expected record, total=5 with CRLF, calculated outside this script.
+set "expected=3de0fd829a0a7dc7892c655fe17c3e640d2f94e9019833e0de611e764ab93afb"
 set "mode=%~1"
 if not defined mode set "mode=normal"
 set "reason=mode"
 if not "%mode%"=="normal" if not "%mode%"=="inject" goto reject
 
-rem 1. Validate the input and calculate the total. Two records with CRLF are 10 bytes.
+rem 1. Validate the input and calculate the total. FOR /F would hide blank lines,
+rem so first check the size (two records with CRLF are 10 bytes), the number of
+rem physical lines and the final newline.
 set "reason=input"
 if not exist orders.txt goto reject
 for %%F in (orders.txt) do if not "%%~zF"=="10" goto reject
+set "n="
+for /f %%N in ('%tools%\findstr.exe /n "^" orders.txt ^| %tools%\find.exe /c ":"') do set "n=%%N"
+if not "%n%"=="2" goto reject
+rem The mark is alone on its line only if the file ends with a newline.
+(type orders.txt & echo #) | %tools%\findstr.exe /b /c:"#" >nul
+if errorlevel 1 goto reject
 call :count A
 if not "%n%"=="1" goto reject
 call :count B
@@ -70,12 +80,13 @@ set "n="
 for /f %%N in ('%tools%\findstr.exe /r /x /c:"%1|[0123456789]" orders.txt ^| %tools%\find.exe /c /v ""') do set "n=%%N"
 exit /b 0
 
-rem Status 0 only for the line total=5 and its CRLF: 9 bytes.
+rem Status 0 only for the exact bytes. SET /P would read just the first line, so
+rem compare the SHA-256, which is the second line that CERTUTIL prints.
 :exact
-if not "%~z1"=="9" exit /b 1
-set "content="
-set /p content=<%1
-rem !name! is read after CMD parses the line, so quotes or & in the value are only text.
+set "hash="
+for /f "skip=1 delims=" %%H in ('%tools%\certutil.exe -hashfile %1 SHA256') do if not defined hash set "hash=%%H"
+if not defined hash exit /b 1
+rem Some Windows versions put spaces in the hash. For a directory this is an error text.
 setlocal EnableDelayedExpansion
-if not "!content!"=="total=5" exit /b 1
+if /i not "!hash: =!"=="%expected%" exit /b 1
 exit /b 0

@@ -14,9 +14,10 @@ if errorlevel 2 goto input
 if not errorlevel 1 goto syntax
 
 rem FOR /F skips blank lines, so compare its records with the physical lines.
+rem FINDSTR /N puts a number and a colon before every line, blank ones included.
 set "lines="
 set /a records=0
-for /f %%N in ('%tools%\find.exe /c /v "" ^<events.log') do set "lines=%%N"
+for /f %%N in ('%tools%\findstr.exe /n "^" events.log ^| %tools%\find.exe /c ":"') do set "lines=%%N"
 for /f "delims=" %%R in (events.log) do set /a records+=1
 if not defined lines goto input
 if "%records%"=="0" goto syntax

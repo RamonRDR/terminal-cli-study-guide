@@ -47,6 +47,7 @@ Status 9 means an unexpected failure, such as a denied write. Stop and inspect t
 
 - result.txt never holds partial content. The work happens in stage.txt, and the rename comes only after the staged bytes are read again and compared.
 - The total is calculated from the input, and the expected record is written separately. If the sum were wrong, the comparison would find it.
+- In CMD, SET /P reads only the first line and FOR /F skips blank lines. The script compares the SHA-256 of the record, so an extra line cannot hide.
 - The repeat still validates the input and the previous result. It only skips the writing.
 - The script removes stage.txt only if this run created it. A file that was already there may be evidence of another failure, so it stops.
 

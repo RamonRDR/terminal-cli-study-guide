@@ -47,6 +47,7 @@ O status 9 indica uma falha inesperada, como uma escrita negada. Pare e inspecio
 
 - result.txt nunca tem conteúdo parcial. O trabalho acontece em stage.txt, e a renomeação só vem depois que os bytes preparados são relidos e comparados.
 - O total é calculado a partir da entrada, e o registro esperado é escrito à parte. Se a soma estivesse errada, a comparação encontraria.
+- No CMD, SET /P lê só a primeira linha e FOR /F pula linhas em branco. O script compara o SHA-256 do registro, então uma linha a mais não passa despercebida.
 - A repetição ainda valida a entrada e o resultado anterior. Ela só pula a escrita.
 - O script remove stage.txt só se esta execução o criou. Um arquivo que já estava lá pode ser evidência de outra falha, então ele para.
 

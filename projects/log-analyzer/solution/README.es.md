@@ -44,7 +44,7 @@ El estado 9 indica un fallo inesperado, como una escritura denegada. Detente e i
 
 - El patrón cubre la línea completa, de principio a fin. Sin las anclas, xINFO|a o INFO|a|b pasarían.
 - Sintaxis y significado son comprobaciones separadas. Un log puede estar bien formado y aun así no ser el esperado.
-- En CMD, FOR /F omite las líneas en blanco. El script primero pide a FINDSTR /V cualquier línea inválida, y después compara el número de líneas físicas, de FIND /C, con los registros leídos por FOR /F.
+- En CMD, FOR /F omite las líneas en blanco. El script primero pide a FINDSTR /V cualquier línea inválida, y después compara el número de líneas físicas, numeradas por FINDSTR /N, con los registros leídos por FOR /F.
 - Los intervalos de FINDSTR pueden seguir el orden del idioma, así que [a-z] puede aceptar mayúsculas. El script enumera las letras una a una.
 
 ## Evidencia que entregar

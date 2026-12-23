@@ -44,7 +44,7 @@ Status 9 means an unexpected failure, such as a denied write. Stop and inspect t
 
 - The pattern covers the full line, from start to end. Without the anchors, xINFO|a or INFO|a|b would pass.
 - Syntax and meaning are separate checks. A log can be well formed and still not be the expected one.
-- In CMD, FOR /F skips blank lines. The script first asks FINDSTR /V for any invalid line, and then compares the number of physical lines, from FIND /C, with the records read by FOR /F.
+- In CMD, FOR /F skips blank lines. The script first asks FINDSTR /V for any invalid line, and then compares the number of physical lines, numbered by FINDSTR /N, with the records read by FOR /F.
 - FINDSTR ranges can follow the order of the language, so [a-z] can accept uppercase letters. The script lists the letters one by one.
 
 ## Evidence to submit
