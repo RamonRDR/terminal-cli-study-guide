@@ -4,6 +4,7 @@
 
 ## Não publicado
 
+- Projetos práticos: sete projetos agora vinculam uma solução de referência completa, nos três idiomas, com um script para Bash e Zsh, um para CMD e um para PowerShell. O Local Application Runner já mostra seus scripts. Os testes unitários executam os arquivos publicados em cada shell disponível na máquina. Instruções, rubricas, aulas, tags e releases não mudam.
 - CI: roda só no Ubuntu e no Windows. O job de macOS e a execução semanal foram removidos, porque muitas vezes o GitHub não tinha runner de macOS disponível ([ADR-0009](../adr/0009-repository-governance.pt-BR.md)). O macOS não é mais verificado. Aulas, tags e releases não mudam.
 - Atualização do Learning Hub: o bloco do hub no README, gerado pelo sincronizador do hub, agora também vincula HTTP & API e FastAPI, e o [registro de guias relacionados](../specs/learning-hub-foundation/related-guides.pt-BR.md) cobre os dois. O lock de referência do consumidor cita o mesmo conteúdo da v1.0.0 pelo novo ID do commit, porque o histórico foi reescrito em 21/12/2026 para remover metadados pessoais; a árvore e os blobs travados são iguais. Aulas, catálogos, tags e releases não mudam.
 

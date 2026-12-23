@@ -59,6 +59,8 @@ total=5
 
 Registre status real, stdout/stderr conforme aplicável, valores esperados versus reais e inventário antes/depois. Resultado inesperado é falha; não declare sucesso apenas pelo status. Fixtures sintéticas de oráculo não contam como execuções nativas.
 
+Depois da sua tentativa, compare com a [solução de referência](solution/README.pt-BR.md).
+
 ## Rubrica e limpeza
 
 Funcional 35 / Segurança 25 / Validação 20 / Reprodutibilidade 15 / Documentação 5.

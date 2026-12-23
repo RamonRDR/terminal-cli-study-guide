@@ -55,6 +55,8 @@ Entrega utilidad, inventarios de tres raíces, evidencia de comparación binaria
 
 Registra estado real, stdout/stderr según corresponda, valores esperados frente a reales e inventario antes/después. Resultado inesperado es fallo; no declares éxito solo por estado. Fixtures sintéticas de oráculo no cuentan como ejecuciones nativas.
 
+Después de tu intento, compáralo con la [solución de referencia](solution/README.es.md).
+
 ## Rúbrica y limpieza
 
 Funcional 35 / Seguridad 25 / Validación 20 / Reproducibilidad 15 / Documentación 5.
