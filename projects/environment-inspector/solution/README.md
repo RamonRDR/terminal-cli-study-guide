@@ -67,6 +67,7 @@ Without M07_MODE, or with another value in it, the status is 2, there is no repo
 - It is an allowlist: the script asks for two names. A list of everything with the private parts removed would leak the first name nobody thought of.
 - No unexpected value is shown. The only mode that can be printed is demo, and the region is only present or absent. If someone puts the private value in the wrong name, it still does not appear.
 - Bash and Zsh distinguish absent from empty with ${NAME+x}. CMD cannot store an empty value, so there is nothing to distinguish.
+- In CMD, %NAME% is pasted into the line before it is parsed, so a quote and an & in the value could run a command. !NAME! is read later, as plain text.
 - The values exist only in the child, so the parent does not need to be restored.
 
 ## Evidence to submit

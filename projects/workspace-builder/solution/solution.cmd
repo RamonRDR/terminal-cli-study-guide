@@ -45,7 +45,9 @@ if not exist "%report%" exit /b 1
 for %%F in ("%report%") do if not "%%~zF"=="5" exit /b 1
 set "content="
 set /p content=<"%report%"
-if not "%content%"=="READY" exit /b 1
+rem !name! is read after CMD parses the line, so quotes or & in the value are only text.
+setlocal EnableDelayedExpansion
+if not "!content!"=="READY" exit /b 1
 exit /b 0
 
 rem %1 is the DIR attribute filter, %2 the directory. The result goes to n.

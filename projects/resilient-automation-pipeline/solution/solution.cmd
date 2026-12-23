@@ -75,5 +75,7 @@ rem Status 0 only for the line total=5 and its CRLF: 9 bytes.
 if not "%~z1"=="9" exit /b 1
 set "content="
 set /p content=<%1
-if not "%content%"=="total=5" exit /b 1
+rem !name! is read after CMD parses the line, so quotes or & in the value are only text.
+setlocal EnableDelayedExpansion
+if not "!content!"=="total=5" exit /b 1
 exit /b 0

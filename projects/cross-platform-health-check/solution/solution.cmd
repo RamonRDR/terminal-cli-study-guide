@@ -26,7 +26,9 @@ if not exist health.txt goto reject
 for %%F in (health.txt) do if not "%%~zF"=="5" goto reject
 set "content="
 set /p content=<health.txt
-if not "%content%"=="READY" goto reject
+rem !name! is read after CMD parses the line, so quotes or & in the value are only text.
+setlocal EnableDelayedExpansion
+if not "!content!"=="READY" goto reject
 
 echo os=windows
 echo shell=cmd %version%

@@ -70,7 +70,9 @@ if not exist "%~1" exit /b 1
 if not "%~z1"=="%2" exit /b 1
 set "content="
 set /p content=<"%~1"
-if not "%content%"=="%3" exit /b 1
+rem !name! is read after CMD parses the line, so quotes or & in the value are only text.
+setlocal EnableDelayedExpansion
+if not "!content!"=="%3" exit /b 1
 exit /b 0
 
 rem %1 is the DIR attribute filter, %2 the directory. The result goes to n.

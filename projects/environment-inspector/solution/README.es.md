@@ -67,6 +67,7 @@ Sin M07_MODE, o con otro valor en él, el estado es 2, no hay informe y stderr t
 - Es una lista de permitidos: el script pide dos nombres. Una lista de todo con las partes privadas eliminadas filtraría el primer nombre en el que nadie pensó.
 - Ningún valor inesperado aparece. El único modo que puede imprimirse es demo, y la región solo está presente o ausente. Si alguien pone el valor privado en el nombre equivocado, sigue sin aparecer.
 - Bash y Zsh distinguen ausente de vacío con ${NAME+x}. CMD no guarda un valor vacío, así que no hay nada que distinguir.
+- En CMD, %NAME% se pega en la línea antes de interpretarla, así que una comilla y un & en el valor podrían ejecutar un comando. !NAME! se lee después, como texto simple.
 - Los valores existen solo en el hijo, así que el padre no necesita restaurarse.
 
 ## Evidencia que entregar

@@ -3,7 +3,9 @@ rem Environment Inspector for CMD. It reads two names and never lists the enviro
 rem Exit status: 0 accepted report, 2 required mode missing or invalid.
 setlocal EnableExtensions DisableDelayedExpansion
 
-if not "%M07_MODE%"=="demo" goto reject
+rem !name! is read after CMD parses the line, so quotes or & in the value are only text.
+setlocal EnableDelayedExpansion
+if not "!M07_MODE!"=="demo" goto reject
 rem CMD has no empty value: a name is defined or absent.
 set "region=ABSENT"
 if defined M07_REGION set "region=PRESENT"
