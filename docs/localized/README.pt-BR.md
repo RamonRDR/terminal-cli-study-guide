@@ -131,7 +131,7 @@ Standard: 36 quizzes (12/12/12), 12 desafios (4/4/4), 24 perguntas técnicas (8/
 
 ## Status atual
 
-**Terminal &amp; CLI Study Guide 1.0.** Os dez módulos (M00–M09) estão publicados: 88 entradas (58 aulas, 14 categorias de referência, oito projetos e oito entradas de avaliação), 120 intenções de comando em seis ambientes de shell e 75 registros de avaliação (36 quizzes, 12 desafios, 24 perguntas técnicas, três simulados). As notas de versão estão no [changelog](CHANGELOG.pt-BR.md); versões oficialmente publicadas constam em [Releases](https://github.com/RamonRDR/terminal-cli-study-guide/releases). Contrato Learning Hub versionado preparado; registry, runtime no navegador e integração do site são trabalhos separados.
+**Terminal &amp; CLI Study Guide 1.1.** Os dez módulos (M00–M09) estão publicados: 88 entradas (58 aulas, 14 categorias de referência, oito projetos e oito entradas de avaliação), 120 intenções de comando em seis ambientes de shell e 75 registros de avaliação (36 quizzes, 12 desafios, 24 perguntas técnicas, três simulados). As notas de versão estão no [changelog](CHANGELOG.pt-BR.md); versões oficialmente publicadas constam em [Releases](https://github.com/RamonRDR/terminal-cli-study-guide/releases). Contrato Learning Hub versionado preparado; registry, runtime no navegador e integração do site são trabalhos separados.
 
 - [Handoff Learning Hub](../../docs/specs/learning-hub-foundation/handoff.pt-BR.md)
 

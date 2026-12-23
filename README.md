@@ -131,7 +131,7 @@ Standard: 36 quizzes (12/12/12), 12 challenges (4/4/4), 24 technical questions (
 
 ## Current status
 
-**Terminal &amp; CLI Study Guide 1.0.** All ten modules (M00–M09) are published: 88 entries (58 lessons, 14 reference categories, eight projects and eight assessment entries), 120 command intents across six shell environments and 75 assessment records (36 quizzes, 12 challenges, 24 technical questions, three mocks). Release notes are in the [changelog](CHANGELOG.md); official published versions are listed in [Releases](https://github.com/RamonRDR/terminal-cli-study-guide/releases). The versioned Learning Hub contract is prepared; registry, browser runtime and site integration remain separate work.
+**Terminal &amp; CLI Study Guide 1.1.** All ten modules (M00–M09) are published: 88 entries (58 lessons, 14 reference categories, eight projects and eight assessment entries), 120 command intents across six shell environments and 75 assessment records (36 quizzes, 12 challenges, 24 technical questions, three mocks). Release notes are in the [changelog](CHANGELOG.md); official published versions are listed in [Releases](https://github.com/RamonRDR/terminal-cli-study-guide/releases). The versioned Learning Hub contract is prepared; registry, browser runtime and site integration remain separate work.
 
 - [Learning Hub handoff](docs/specs/learning-hub-foundation/handoff.md)
 
