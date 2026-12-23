@@ -85,6 +85,9 @@ CASES = {
         "empty": ({"events.log": b""}, {}, [([], 2, [], "syntax")], None),
         "wrong count": ({"events.log": lines(LOG.replace(b"INFO|task_finished", b"WARN|task_finished"))}, {},
                         [([], 2, [], "semantic")], None),
+        "blank first line": ({"events.log": lines(b"\n" + LOG)}, {}, [([], 2, [], "syntax")], None),
+        "blank middle line": ({"events.log": lines(LOG.replace(b"WARN", b"\nWARN"))}, {}, [([], 2, [], "syntax")], None),
+        "blank lines only": ({"events.log": lines(b"\n\n")}, {}, [([], 2, [], "syntax")], None),
         "missing": ({}, {}, [([], 2, [], "input")], None),
     },
     "backup-restore-utility": {
@@ -214,12 +217,20 @@ class ProjectSolutionTests(unittest.TestCase):
         family = "powershell" if name == "pwsh" else name
         self.assertRegex(shown[1], r"^shell=" + family + r" [0-9]+\.[0-9]+[^ /\\]*$")
 
+    def check_other_system(self, prefix):
+        """The PowerShell health check is for Windows and says so elsewhere."""
+        script = ROOT / "projects/cross-platform-health-check/solution/solution.ps1"
+        result = subprocess.run([*prefix, str(script)], stdin=subprocess.DEVNULL, capture_output=True, timeout=60)
+        self.assertEqual((result.returncode, result.stdout, result.stderr.split()), (2, b"", [b"error=os"]))
+
     def test_every_case_in_every_shell(self):
         count = 0
         for shell in shells():
             for project, cases in CASES.items():
                 if not WINDOWS and shell[0] == "pwsh" and project == "cross-platform-health-check":
-                    continue  # The PowerShell version checks cmd.exe, so it is for Windows.
+                    with self.subTest(shell="pwsh", project=project, case="other system"):
+                        self.check_other_system(shell[2])
+                    continue
                 for case in cases:
                     with self.subTest(shell=shell[0], project=project, case=case):
                         self.run_case(shell, project, case)
@@ -251,14 +262,6 @@ class ProjectSolutionTests(unittest.TestCase):
                                         stdin=subprocess.DEVNULL, capture_output=True)
                 self.assertEqual((result.returncode, result.stdout.decode().splitlines(), result.stderr),
                                  (0, ["M07_MODE=demo", "M07_REGION=ABSENT"], b""))
-
-    def test_powershell_health_check_rejects_other_systems(self):
-        if WINDOWS or not shutil.which("pwsh"):
-            self.skipTest("needs PowerShell 7 outside Windows")
-        script = ROOT / "projects/cross-platform-health-check/solution/solution.ps1"
-        result = subprocess.run([shutil.which("pwsh"), "-NoProfile", "-NonInteractive", "-File", str(script)],
-                                stdin=subprocess.DEVNULL, capture_output=True, timeout=60)
-        self.assertEqual((result.returncode, result.stdout, result.stderr.split()), (2, b"", [b"error=os"]))
 
     def test_pages_link_the_files_and_the_project(self):
         self.assertEqual(len(CASES), 7)

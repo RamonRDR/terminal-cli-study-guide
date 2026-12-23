@@ -44,7 +44,7 @@ O status 9 indica uma falha inesperada, como uma escrita negada. Pare e inspecio
 
 - O padrão cobre a linha inteira, do começo ao fim. Sem as âncoras, xINFO|a ou INFO|a|b passariam.
 - Sintaxe e significado são verificações separadas. Um log pode estar bem formado e ainda não ser o esperado.
-- No CMD, FOR /F pula linhas em branco. O script compara o número de linhas físicas, do FIND /C, com o número de linhas válidas, do FINDSTR.
+- No CMD, FOR /F pula linhas em branco. O script primeiro pede ao FINDSTR /V qualquer linha inválida, e depois compara o número de linhas físicas, do FIND /C, com os registros lidos pelo FOR /F.
 - Os intervalos do FINDSTR podem seguir a ordem do idioma, então [a-z] pode aceitar maiúsculas. O script lista as letras uma a uma.
 
 ## Evidências para entregar

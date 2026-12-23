@@ -8,13 +8,19 @@ set "word=[abcdefghijklmnopqrstuvwxyz_][abcdefghijklmnopqrstuvwxyz_]*"
 
 if not exist events.log goto input
 
-rem Every physical line, blank ones included, must match one full-line pattern.
+rem /v lists the lines that match no full-line pattern: status 0 means at least one.
+%tools%\findstr.exe /v /r /x /c:"INFO|%word%" /c:"WARN|%word%" /c:"ERROR|%word%" events.log >nul
+if errorlevel 2 goto input
+if not errorlevel 1 goto syntax
+
+rem FOR /F skips blank lines, so compare its records with the physical lines.
 set "lines="
-set "valid="
+set /a records=0
 for /f %%N in ('%tools%\find.exe /c /v "" ^<events.log') do set "lines=%%N"
-for /f %%N in ('%tools%\findstr.exe /r /x /c:"INFO|%word%" /c:"WARN|%word%" /c:"ERROR|%word%" events.log ^| %tools%\find.exe /c /v ""') do set "valid=%%N"
+for /f "delims=" %%R in (events.log) do set /a records+=1
 if not defined lines goto input
-if not "%lines%"=="%valid%" goto syntax
+if "%records%"=="0" goto syntax
+if not "%lines%"=="%records%" goto syntax
 
 for %%L in (INFO WARN ERROR) do call :level %%L
 if not "%INFO%,%WARN%,%ERROR%"=="2,1,1" goto semantic
