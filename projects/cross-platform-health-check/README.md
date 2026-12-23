@@ -54,6 +54,8 @@ Submit diagnostics and four ordered logical fields: os=actual normalized family,
 
 Record exact observed status, stdout/stderr as applicable, expected vs actual values, and before/after inventory. Any unexpected result is failure; do not assert success from the exit code alone. Synthetic oracle fixtures do not count as native executions.
 
+After your own attempt, compare it with the [reference solution](solution/README.md).
+
 ## Rubric and cleanup
 
 Functional 35 / Safety 25 / Validation 20 / Reproducibility 15 / Documentation 5.

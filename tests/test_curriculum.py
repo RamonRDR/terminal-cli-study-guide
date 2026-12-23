@@ -120,7 +120,10 @@ class CurriculumTests(unittest.TestCase):
         paths = [p for m in self.published["modules"] for e in m["entries"]
                  if e["status"] == "published" for p in e["localizedPaths"].values()]
         contents = {p: (ROOT / p).read_bytes().decode("utf-8") for p in paths}
-        return paths + list(GUIDE_READMES.values()), contents
+        # Project pages link their reference solutions, which are not catalog entries.
+        solutions = [p.relative_to(ROOT).as_posix()
+                     for p in sorted((ROOT / "projects").glob("*/solution/README*.md"))]
+        return paths + list(GUIDE_READMES.values()) + solutions, contents
 
     def test_published_trilingual_files(self):
         paths, contents = self.publication_data()
