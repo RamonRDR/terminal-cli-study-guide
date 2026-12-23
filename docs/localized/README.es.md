@@ -64,7 +64,6 @@
 <p align="center">
   <a href="https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/49820565261"><img alt="Ubuntu 294 PASS" src="https://img.shields.io/badge/Ubuntu-294%20PASS-2E7D32" /></a>
   <a href="https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/49820565261"><img alt="Windows 294 PASS" src="https://img.shields.io/badge/Windows-294%20PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/49820565261"><img alt="macOS 294 PASS" src="https://img.shields.io/badge/macOS-294%20PASS-2E7D32" /></a>
 </p>
 
 <hr />
@@ -91,7 +90,7 @@
   <a href="../../command-reference/command-discovery/README.es.md"><img alt="Command intents 120" src="https://img.shields.io/badge/Command%20intents-120-5B21B6" /></a>
 </p>
 
-<sub>Snapshot de calidad verificado: <a href="https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/49820565261">GitHub Actions run 49820565261</a> en el árbol dfd01bd2, idéntico a main 5e88de9f, 16/12/2026 UTC. Los recuentos son snapshots, no métricas en vivo. Los tres SO ejecutan la misma suite de 294 pruebas; no sumar. Los ejemplos de shell se verifican con casos fijos representativos, no ejecutando todos los labs; links verifica enlaces Markdown internos, no disponibilidad externa; secrets es heurístico.</sub>
+<sub>Snapshot de calidad verificado: <a href="https://github.com/RamonRDR/terminal-cli-study-guide/actions/runs/49820565261">GitHub Actions run 49820565261</a> en el árbol dfd01bd2, idéntico a main 5e88de9f, 16/12/2026 UTC. Los recuentos son snapshots, no métricas en vivo. Ubuntu y Windows ejecutan la misma suite de 294 pruebas; no sumar. Los ejemplos de shell se verifican con casos fijos representativos, no ejecutando todos los labs; links verifica enlaces Markdown internos, no disponibilidad externa; secrets es heurístico.</sub>
 <!-- technical-badges:end -->
 
 </div>
