@@ -12,6 +12,6 @@ Prancha final de exports aceita pelo mantenedor em 16/12/2026 (Sprint 16B) (veja
 - [Prévia social](repository-preview.svg) · [PNG](repository-preview.png)
 - [Card](study-guide-card.svg) · [PNG](study-guide-card.png)
 - [EN](study-terminal-en.svg) · [PT-BR](study-terminal-pt-br.svg) · [ES](study-terminal-es.svg)
-- Compartilhados: [Learning Hub EN](badge-en.svg) · [PT-BR](badge-pt-br.svg) · [ES](badge-es.svg) · [Python](study-python-pt-br.svg) · [Git](study-git-pt-br.svg) · [SQL](study-sql-pt-br.svg) · [HTTP & API](study-http-api-pt-br.svg) · [FastAPI](study-fastapi-pt-br.svg) · [Idiomas](../language-badges/language-pt-br-v2.svg)
+- Compartilhados: [Learning Hub EN](badge-en.svg) · [PT-BR](badge-pt-br.svg) · [ES](badge-es.svg) · [Python](study-python-pt-br.svg) · [Git](study-git-pt-br.svg) · [SQL](study-sql-pt-br.svg) · [HTTP & API](study-http-api-pt-br.svg) · [FastAPI](study-fastapi-pt-br.svg) · [Software Testing](study-software-testing-pt-br.svg) · [Idiomas](../language-badges/language-pt-br-v2.svg)
 - O pacote fonte aprovado e a prancha de revisão permanecem no arquivo privado do mantenedor; o acesso não é pré-requisito para utilizar este guia.
 - [MIT](../../../LICENSE) · [Git Study Guide](https://github.com/RamonRDR/git-study-guide) · [Python Study Guide v2.0.0](https://github.com/RamonRDR/python-study-guide/releases/tag/v2.0.0)
