@@ -2,7 +2,7 @@
 
 [English](related-guides.md) · [Português](related-guides.pt-BR.md) · [Español](related-guides.es.md)
 
-Terminal & CLI Study Guide v1.0.0 is published in the Ramon Rodriguez Learning Hub together with Python Study Guide v2.0.0, Git Study Guide v1.0.0, SQL Study Guide v1.0.0, HTTP & API Study Guide v1.0.0 and FastAPI Study Guide v1.0.0. These optional references connect published Terminal v1.0.0 topics to the other guides. Every guide remains independently usable; frozen lessons, manifests and tags are preserved.
+Terminal & CLI Study Guide v1.0.0 is published in the Ramon Rodriguez Learning Hub together with Python Study Guide v2.0.0, Git Study Guide v1.0.0, SQL Study Guide v1.0.0, HTTP & API Study Guide v1.0.0, FastAPI Study Guide v1.0.0 and Software Testing Study Guide v1.0.0. These optional references connect published Terminal v1.0.0 topics to the other guides. Every guide remains independently usable; frozen lessons, manifests and tags are preserved.
 
 ## Python
 
@@ -65,6 +65,18 @@ Terminal & CLI Study Guide v1.0.0 is published in the Ramon Rodriguez Learning H
 | Project folders | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m06/workspace-layout/README.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m00/project-layout/README.md) |
 | Logs | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m05/logging/README.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m08/middleware/README.md) |
 | Independent integration contracts | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.md) |
+
+## Software Testing
+
+| Topic | Terminal source (v1.0.0) | Software Testing complement (v1.0.0) |
+| --- | --- | --- |
+| Virtual environments and PATH | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m03/path-variable/README.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m00/python-environment/README.md) |
+| Exit status of a command | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m00/exit-status/README.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m05/command-line-tests/README.md) |
+| Environment variables | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m03/environment/README.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m04/monkeypatch/README.md) |
+| Standard output and errors | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m02/streams/README.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m06/logs-and-captured-output/README.md) |
+| Project folders | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m06/workspace-layout/README.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m00/test-layout/README.md) |
+| Reproducible work | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m06/reproducibility/README.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m06/reproducing-a-defect/README.md) |
+| Independent integration contracts | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/docs/adr/0007-integration-contract.md) |
 
 The pairs mirror the Terminal tables in the related guides registers of the other guides. Before each update, verify release destinations, language parity and canonical integrity. Web consumers must use approved content SHAs and independent contracts, not these presentation links.
 

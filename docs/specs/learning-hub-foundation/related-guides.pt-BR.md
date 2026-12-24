@@ -2,7 +2,7 @@
 
 [English](related-guides.md) · [Português](related-guides.pt-BR.md) · [Español](related-guides.es.md)
 
-O Terminal & CLI Study Guide v1.0.0 está publicado no Ramon Rodriguez Learning Hub junto com o Python Study Guide v2.0.0, o Git Study Guide v1.0.0, o SQL Study Guide v1.0.0, o HTTP & API Study Guide v1.0.0 e o FastAPI Study Guide v1.0.0. Estas referências opcionais conectam temas publicados do Terminal v1.0.0 aos outros guias. Cada guia permanece independente; aulas congeladas, manifestos e tags são preservados.
+O Terminal & CLI Study Guide v1.0.0 está publicado no Ramon Rodriguez Learning Hub junto com o Python Study Guide v2.0.0, o Git Study Guide v1.0.0, o SQL Study Guide v1.0.0, o HTTP & API Study Guide v1.0.0, o FastAPI Study Guide v1.0.0 e o Software Testing Study Guide v1.0.0. Estas referências opcionais conectam temas publicados do Terminal v1.0.0 aos outros guias. Cada guia permanece independente; aulas congeladas, manifestos e tags são preservados.
 
 ## Python
 
@@ -65,6 +65,18 @@ O Terminal & CLI Study Guide v1.0.0 está publicado no Ramon Rodriguez Learning 
 | Pastas do projeto | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m06/workspace-layout/README.pt-BR.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m00/project-layout/README.pt-BR.md) |
 | Logs | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m05/logging/README.pt-BR.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/modules/m08/middleware/README.pt-BR.md) |
 | Contratos de integração independentes | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.pt-BR.md) | [FastAPI](https://github.com/RamonRDR/fastapi-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.pt-BR.md) |
+
+## Software Testing
+
+| Tema | Origem Terminal (v1.0.0) | Complemento Software Testing (v1.0.0) |
+| --- | --- | --- |
+| Ambientes virtuais e PATH | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m03/path-variable/README.pt-BR.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m00/python-environment/README.pt-BR.md) |
+| Código de saída de um comando | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m00/exit-status/README.pt-BR.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m05/command-line-tests/README.pt-BR.md) |
+| Variáveis de ambiente | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m03/environment/README.pt-BR.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m04/monkeypatch/README.pt-BR.md) |
+| Saída padrão e erros | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m02/streams/README.pt-BR.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m06/logs-and-captured-output/README.pt-BR.md) |
+| Pastas do projeto | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m06/workspace-layout/README.pt-BR.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m00/test-layout/README.pt-BR.md) |
+| Trabalho reproduzível | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/modules/m06/reproducibility/README.pt-BR.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/modules/m06/reproducing-a-defect/README.pt-BR.md) |
+| Contratos de integração independentes | [Terminal](https://github.com/RamonRDR/terminal-cli-study-guide/blob/v1.0.0/docs/specs/learning-hub-foundation/integration-contract.pt-BR.md) | [Software Testing](https://github.com/RamonRDR/software-testing-study-guide/blob/v1.0.0/docs/adr/0007-integration-contract.pt-BR.md) |
 
 Os pares espelham as tabelas do Terminal nos registros de guias relacionados dos outros guias. Antes de cada atualização, verifique destinos das releases, paridade de idiomas e integridade canônica. Consumidores web devem usar os SHAs de conteúdo aprovados e contratos independentes, não estes links de apresentação.
 

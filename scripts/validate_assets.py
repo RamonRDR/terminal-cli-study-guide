@@ -53,7 +53,9 @@ BADGE_TITLES = {
     "study-terminal-es": "Estudia Terminal",
 }
 SOURCES = ("RamonRDR/git-study-guide@", "RamonRDR/learning-hub@")
-SHARED = tuple(f"{HUB}/{n}-{l}.svg" for n in ("badge", "study-python", "study-git", "study-sql", "study-http-api", "study-fastapi")
+SHARED = tuple(f"{HUB}/{n}-{l}.svg"
+               for n in ("badge", "study-python", "study-git", "study-sql", "study-http-api", "study-fastapi",
+                         "study-software-testing")
                for l in ("en", "pt-br", "es")) + tuple(f"{LANG}/language-{l}-v2.svg" for l in ("en", "pt-br", "es"))
 ALLOWED_ELEMENTS = {"svg", "title", "desc", "g", "path", "rect", "circle", "ellipse", "line",
                     "polyline", "polygon", "defs", "linearGradient", "radialGradient", "stop",

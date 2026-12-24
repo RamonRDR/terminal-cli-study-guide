@@ -304,6 +304,24 @@
       "sourceSha256": "137aeeedaea83de038f4ba4c304bd9035edee9aa37410c4b4de828d4e3d74c6a"
     },
     {
+      "path": "docs/assets/learning-hub/study-software-testing-en.svg",
+      "sha256": "f116f10372c7e69712f3b23e3f3809a648d6dc6b35e91621c30f0338208a8553",
+      "source": "RamonRDR/learning-hub@abe06c460744e2404e6c63add3dea6f2de4d955b:docs/assets/learning-hub/study-software-testing-en.svg",
+      "sourceSha256": "f116f10372c7e69712f3b23e3f3809a648d6dc6b35e91621c30f0338208a8553"
+    },
+    {
+      "path": "docs/assets/learning-hub/study-software-testing-es.svg",
+      "sha256": "56f8d7b6ee04a68811f83ec6354f7057207d5824e7ccf3bc7b6fa5a88ecc0e36",
+      "source": "RamonRDR/learning-hub@abe06c460744e2404e6c63add3dea6f2de4d955b:docs/assets/learning-hub/study-software-testing-es.svg",
+      "sourceSha256": "56f8d7b6ee04a68811f83ec6354f7057207d5824e7ccf3bc7b6fa5a88ecc0e36"
+    },
+    {
+      "path": "docs/assets/learning-hub/study-software-testing-pt-br.svg",
+      "sha256": "6e17dc5699ed04cf1aa48581a21770ee69fe8b435f54897bac2263fa9b8031d3",
+      "source": "RamonRDR/learning-hub@abe06c460744e2404e6c63add3dea6f2de4d955b:docs/assets/learning-hub/study-software-testing-pt-br.svg",
+      "sourceSha256": "6e17dc5699ed04cf1aa48581a21770ee69fe8b435f54897bac2263fa9b8031d3"
+    },
+    {
       "path": "docs/assets/learning-hub/study-sql-en.svg",
       "sha256": "d54684fe5f9b74a8610c0b6a661aa630fc7cf9c78f9c4549cbed0ea5400ccd8c",
       "source": "RamonRDR/git-study-guide@364a9ca1377b20377a6518f3a9f2313c11e74156:docs/assets/learning-hub/study-sql-en.svg",
@@ -337,6 +355,10 @@
     {
       "date": "2026-12-23",
       "change": "Added study-http-api-{en,pt-br,es}.svg and study-fastapi-{en,pt-br,es}.svg byte-for-byte from RamonRDR/learning-hub@181777e29772a98d30b8b25473764d8ec4d77990 for the Learning Hub README block."
+    },
+    {
+      "date": "2026-12-24",
+      "change": "Added study-software-testing-{en,pt-br,es}.svg byte-for-byte from RamonRDR/learning-hub@abe06c460744e2404e6c63add3dea6f2de4d955b for the Learning Hub README block."
     }
   ]
 }
